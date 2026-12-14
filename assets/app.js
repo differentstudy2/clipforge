@@ -881,6 +881,16 @@ function go(page, push){
     }
   }
   if(typeof updateSeo==="function" && typeof TT!=="undefined" && TT) updateSeo(page);
+  if(typeof TOOL_DEFS!=="undefined" && TOOL_DEFS.some(function(d){return d.id===page;})){
+    var tp=$("page-"+page);
+    if(tp){
+      var tst=(typeof toolState!=="undefined" && toolState[page])||{};
+      var hasWork=page==="split" ? !!(typeof state!=="undefined" && state.file)
+        : !!(tst.file||(tst.clips&&tst.clips.length)||(tst.images&&tst.images.length)||tst.result);
+      if(typeof initToolAnim==="function") initToolAnim(tp, page, hasWork);
+      tp.classList.remove("anim-in"); void tp.offsetWidth; tp.classList.add("anim-in");
+    }
+  }
   window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 $$(".tab").forEach(function(t){ t.addEventListener("click",function(){ go(t.dataset.page); }); });
@@ -2329,7 +2339,7 @@ var TOOL_ICONS={
 var VIDEO_EXTS=["mp4","mov","webm","mkv","avi","m4v","ts","wmv","flv","3gp","mpg","mpeg"];
 var AUDIO_EXTS=["mp3","wav","m4a","aac","ogg","oga","flac","opus","wma"];
 var TOOL_DEFS=[
-  {id:"split", tags:["10s","30s","9:16","ZIP"]},
+  {id:"split", tags:["10s","30s","9:16","ZIP"], formats:"MP4 · MOV · WEBM · MKV · AVI · M4V"},
   {id:"compress", tags:["MP4","720p","480p"], accept:"video",
    formats:"MP4 · MOV · WEBM · MKV · AVI · M4V"},
   {id:"gif", tags:["GIF","480px","15 FPS"], accept:"video",
@@ -2496,7 +2506,7 @@ function renderToolPage(id){
   if(!page) return;
   var head=toolHero(id) +
     '<input type="file" id="'+id+'-file" accept="'+toolAcceptAttr(def)+'" class="sr" aria-label="'+esc(tt(id+"Name"))+'" />' +
-    (id==="volume" ? volumeFormatStrip() : "");
+    toolFormatStrip(id);
   var body;
   if(!st.file){
     body='<div class="drop" id="'+id+'-drop">' +
@@ -2597,16 +2607,7 @@ function bindToolPage(id){
   $$("[data-pick]",page).forEach(function(b){
     b.addEventListener("click",function(){ if(!state.running) input.click(); });
   });
-  if(id==="volume"){
-    var volHow=page.querySelector("[data-vol-how]");
-    initVolumeAnim(page, !!st.file);
-    if(volHow) volHow.addEventListener("click",function(){
-      var steps=page.querySelector(".land-how, .how-grid");
-      if(steps) steps.scrollIntoView({behavior:
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block:"start"});
-    });
-  }
+  initToolAnim(page, id, !!st.file);
   input.addEventListener("change",function(){
     if(input.files && input.files[0]) loadToolFile(id, input.files[0]);
     input.value="";
@@ -3021,6 +3022,7 @@ function renderToolResult(id){
   });
 }
 function applyToolLanguage(){
+  TOOL_DEFS.forEach(function(d){ var p=$("page-"+d.id); if(p) p.classList.add("tool-page"); });
   renderToolsMenu();
   renderToolsLanding();
   if(typeof renderAllTools==="function") renderAllTools();
@@ -3952,7 +3954,7 @@ function xJob(id, st, inName, outName){
 }
 
 /* ---------- merge: several clips, in the user's order ---------- */
-function xToolHead(id, inputHtml){ return toolHero(id)+inputHtml; }
+function xToolHead(id, inputHtml){ return toolHero(id)+inputHtml+toolFormatStrip(id); }
 function xToolInfo(id){
   return '<section class="tool-info"><div class="land-head"><h2>'+esc(tt("howTitle"))+'</h2></div>' +
     '<div class="how-grid">' +
@@ -4053,6 +4055,7 @@ function updateMergeUi(){
 }
 function bindMergePage(){
   var st=toolState.merge, page=$("page-merge"), input=$("merge-file");
+  initToolAnim(page, "merge", !!st.clips.length);
   $$("[data-pick]",page).forEach(function(b){
     b.addEventListener("click",function(){ if(!state.running) input.click(); });
   });
@@ -5124,6 +5127,7 @@ function updateSlideshowUi(){
 }
 function bindSlideshowPage(){
   var st=toolState.slideshow,page=$("page-slideshow"),input=$("slideshow-file");
+  initToolAnim(page, "slideshow", !!st.images.length);
   $$("[data-pick]",page).forEach(function(b){ b.addEventListener("click",function(){ if(!state.running) input.click(); }); });
   input.addEventListener("change",function(){ var f=Array.prototype.slice.call(input.files||[]); input.value=""; if(f.length) addSlides(f); });
   var drop=$("slideshow-drop");
@@ -5278,6 +5282,7 @@ function renderRecorderPage(id){
   if($(id+"-stop")) $(id+"-stop").addEventListener("click",function(){ stopRecording(id); });
   if($(id+"-pause")) $(id+"-pause").addEventListener("click",function(){ pauseRecording(id); });
   renderToolError(id); renderToolResult(id); recTick(id);
+  initToolAnim(page, id, active||!!st.result);
 }
 function recTick(id){
   var st=toolState[id],el=$(id+"-time"); if(!el) return;
@@ -5386,10 +5391,10 @@ function updateYUi(id){
 /* ===== categories, mega menu, per-tool SEO content, footer ===== */
 var TOOL_CATS=[
   {id:"cut", tools:["split","trim","merge","audio","gif"]},
-  {id:"size", tools:["compress","convert","crop","resize"]},
-  {id:"social", tools:["vertical","text","watermark","frames"]},
-  {id:"sound", tools:["soundtrack","volume","mute","voice"]},
-  {id:"effects", tools:["rotate","loop","reverse","fade"]},
+  {id:"size", tools:["compress","convert","crop","resize","compressmp4","movmp4","webmmp4","gifmp4","imgcompress"]},
+  {id:"social", tools:["vertical","text","watermark","frames","subtitles"]},
+  {id:"sound", tools:["soundtrack","volume","mute","voice","mp4mp3","addmusic"]},
+  {id:"effects", tools:["rotate","loop","reverse","fade","speed"]},
   {id:"create", tools:["thumbnail","slideshow","screen","webcam"]}
 ];
 /* the tool whose icon heads each footer section card */
@@ -5569,9 +5574,15 @@ function renderToolsLanding(){
   var fb=$("foot-badges");
   if(fb) fb.innerHTML=u.badges.map(function(b){ return '<span>'+esc(b)+'</span>'; }).join("");
   var sh=$("split-head");
-  if(sh) sh.innerHTML=toolHero("split");
+  if(sh){
+    sh.innerHTML=toolHero("split")+toolFormatStrip("split");
+    $$("[data-pick]",sh).forEach(function(b){
+      b.addEventListener("click",function(){ fileInput.click(); });
+    });
+  }
   var ss=$("split-seo");
   if(ss) ss.innerHTML=seoToolInfo("split");
+  initToolAnim($("page-split"), "split", !!(typeof state!=="undefined" && state.file));
 }
 
 /* ===== tool landing pages (LANDING_LANDING_V1): studio hero, feature
@@ -5670,72 +5681,93 @@ en:{pill:"Completely free · runs in your browser",pick:"Pick a video or audio t
 hi:{pill:"पूरी तरह फ़्री · ब्राउज़र में ही चलता है",pick:"वीडियो या ऑडियो चुनकर शुरू करें",how:"कैसे काम करता है",
  chip1:"300% तक",chip2:"तस्वीर हूबहू कॉपी",fmt:"समर्थित फ़ॉर्मैट"}};
 function volUi(){ return VOL_UI[LANG]||VOL_UI.bn; }
-function volumeFormatStrip(){
-  var def=toolDef("volume")||{formats:""};
-  return '<div class="format-strip vol-formats"><b>'+esc(volUi().fmt)+'</b>'+
+function toolFormatStrip(id){
+  var def=toolDef(id)||{formats:""};
+  if(!def.formats) return "";
+  return '<div class="format-strip tool-formats'+(id==="volume" ? " vol-formats" : "")+
+    '" data-cat="'+toolCat(id).id+'"><b>'+esc(volUi().fmt)+'</b>'+
     def.formats.split("·").map(function(x){ return '<span>'+esc(x.trim())+'</span>'; }).join("")+'</div>';
 }
+function volumeFormatStrip(){ return toolFormatStrip("volume"); }
 var volAnimTimer=null, volAnimObs=null, volWaveTimer=null;
-function initVolumeAnim(page, skipEnter){
-  if(volAnimTimer){ clearInterval(volAnimTimer); volAnimTimer=null; }
-  if(volAnimObs){ volAnimObs.disconnect(); volAnimObs=null; }
+/* Animation layer for every tool page (generalized from Volume Adjust,
+   2026-12-15): staggered hero entrance, headline word-wave loop, demo
+   timecode, IntersectionObserver scroll reveal, demo pause off screen.
+   Plays even under prefers-reduced-motion (owner request: his Windows has
+   animation effects off, which froze the demo). Timers are global and
+   query the visible page fresh each tick, so re-renders cannot detach
+   them and hidden pages cost nothing. */
+function bindHow(page){
+  var b=page.querySelector("[data-how]");
+  if(b && !b.dataset.bound){ b.dataset.bound="1"; b.addEventListener("click",function(){
+    var steps=page.querySelector(".how-grid")||document.getElementById("how-it-works");
+    if(steps) steps.scrollIntoView({behavior:"smooth",block:"start"});
+  }); }
+  var rec=page.querySelector("[data-rec]");
+  if(rec && !rec.dataset.bound){ rec.dataset.bound="1"; rec.addEventListener("click",function(){
+    var run=page.querySelector(".rec-actions .btn-primary");
+    if(run) run.click();
+  }); }
+}
+function initToolAnim(page, id, skipEnter){
+  if(!page) return;
+  page.classList.add("tool-page");
+  page.classList.toggle("tool-noenter", !!skipEnter);
   page.classList.toggle("vol-noenter", !!skipEnter);
-  var pct=page.querySelector("[data-vol-pct]"), tc=page.querySelector("[data-vol-tc]");
-  /* Animation plays even under prefers-reduced-motion (owner request
-     2026-12-15: his Windows has animation effects off, which froze the demo). */
-  /* % label + timecode follow the CSS slider (5s alternate, 22%->88% fill
-     mapped to 50%->300%) and playhead (7s cycle, 88% travel of 107s). */
-  var start=Date.now();
-  function ease(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
-  function tick(){
-    if(!page.isConnected){ clearInterval(volAnimTimer); volAnimTimer=null; return; }
-    if(document.hidden) return;
-    var el=Date.now()-start;
-    if(pct){
-      var ph=(el%10000)/5000, w=22+66*ease(ph<1 ? ph : 2-ph);
-      pct.textContent=(Math.round((50+(w-22)*250/66)/5)*5)+"%";
-      pct.style.left=(9+0.82*w)+"%";
-    }
-    if(tc){
-      var sec=Math.round(ease(Math.min((el%7000)/7000/0.88,1))*107);
-      var mm=Math.floor(sec/60), ss=sec%60;
-      tc.textContent="00:"+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
-    }
+  bindHow(page);
+  if(!volAnimTimer){
+    var start=Date.now();
+    function ease(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+    volAnimTimer=setInterval(function(){
+      var el=Date.now()-start;
+      var tc=document.querySelector(".page.on [data-tc]");
+      if(tc){
+        var sec=Math.round(ease(Math.min((el%7000)/7000/0.88,1))*107);
+        var mm=Math.floor(sec/60), ss=sec%60;
+        tc.textContent="00:"+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
+      }
+      var pct=document.querySelector(".page.on [data-vol-pct]");
+      if(pct){
+        var ph=(el%10000)/5000, w=22+66*ease(ph<1 ? ph : 2-ph);
+        pct.textContent=(Math.round((50+(w-22)*250/66)/5)*5)+"%";
+        pct.style.left=(9+0.82*w)+"%";
+      }
+    },200);
   }
-  tick(); volAnimTimer=setInterval(tick,200);
-  /* Headline word wave driven by JS so it visibly loops on every machine,
-     including ones with animation effects turned off in the OS. */
-  /* Query fresh every tick: if the page re-renders, the wave follows the
-     new headline instead of transforming detached nodes. */
-  if(volWaveTimer){ clearInterval(volWaveTimer); volWaveTimer=null; }
-  var volWaveStart=Date.now();
-  volWaveTimer=setInterval(function(){
-    var els=document.querySelectorAll("#page-volume .vol-hero .hero h1 .vol-word");
-    if(!els.length) return;
-    var t=(Date.now()-volWaveStart)/1000;
-    for(var i=0;i<els.length;i++){
-      var y=Math.sin(t*2.4-i*0.55)*9;
-      els[i].style.transform="translateY("+y.toFixed(1)+"px)";
-    }
-  },50);
+  if(!volWaveTimer){
+    var waveStart=Date.now();
+    volWaveTimer=setInterval(function(){
+      var els=document.querySelectorAll(".page.on .home-hero h1 .h-word");
+      if(!els.length) return;
+      var t=(Date.now()-waveStart)/1000;
+      for(var i=0;i<els.length;i++){
+        var y=Math.sin(t*2.4-i*0.55)*9;
+        els[i].style.transform="translateY("+y.toFixed(1)+"px)";
+      }
+    },50);
+  }
   if(!("IntersectionObserver" in window)) return;
-  /* Scroll reveal, added by JS only: without JS (or without IO) every
-     section stays visible. Demo animations pause while off screen. */
-  var demo=page.querySelector(".vol-demo-wrap");
-  volAnimObs=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.target===demo){ demo.classList.toggle("vol-paused", !en.isIntersecting); return; }
-      if(en.isIntersecting){ en.target.classList.add("vol-in"); volAnimObs.unobserve(en.target); }
-    });
-  },{threshold:.1,rootMargin:"0px 0px -36px 0px"});
-  if(demo) volAnimObs.observe(demo);
-  var sel=".vol-formats,.seo-info.vol-home .land-head,.seo-info.vol-home .feat-card,"+
+  if(!volAnimObs){
+    volAnimObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.target.classList.contains("home-demo-wrap")){
+          en.target.classList.toggle("anim-paused", !en.isIntersecting);
+          en.target.classList.toggle("vol-paused", !en.isIntersecting);
+          return;
+        }
+        if(en.isIntersecting){ en.target.classList.add("vol-in"); volAnimObs.unobserve(en.target); }
+      });
+    },{threshold:.1,rootMargin:"0px 0px -36px 0px"});
+  }
+  page.querySelectorAll(".home-demo-wrap").forEach(function(el){ volAnimObs.observe(el); });
+  var sel=".tool-formats,.seo-info.vol-home .land-head,.seo-info.vol-home .feat-card,"+
     ".seo-info.vol-home .vol-why .copy,.seo-info.vol-home .use-row,"+
     ".seo-info.vol-home .how-step,.seo-info.vol-home .fmt-card,"+
     ".seo-info.vol-home .seo-about,.seo-info.vol-home .tips-list li,"+
     ".seo-info.vol-home .why-wrap,.seo-info.vol-home .seo-faq details,"+
     ".seo-info.vol-home .related-grid .tool-card,.seo-info.vol-home .vol-cta";
   page.querySelectorAll(sel).forEach(function(el){
+    if(el.classList.contains("vol-reveal")) return;
     var idx=0, p=el.parentElement;
     if(p){ for(var j=0;j<p.children.length;j++) if(p.children[j]===el){ idx=j; break; } }
     el.style.transitionDelay=(Math.min(idx,5)*70)+"ms";
@@ -5743,81 +5775,139 @@ function initVolumeAnim(page, skipEnter){
     volAnimObs.observe(el);
   });
 }
-function volumeHero(){
-  var lu=landUi(), vu=volUi(), s=(SEO[LANG]||SEO.bn)["volume"];
-  var h1=s ? s[0] : tt("volumeName");
-  var parts=h1.split("—");
-  /* Headline words wrapped so each one waves in a loop (owner request:
-     the hero text animation must keep running, not play once). */
-  var volWordN=0;
-  function volWords(text){
-    return text.split(/\s+/).filter(Boolean).map(function(w){
-      return '<span class="vol-word" style="--d:'+(volWordN++*0.14).toFixed(2)+'s">'+esc(w)+'</span>';
-    }).join(" ");
-  }
-  var h1Html=parts.length>1
-    ? volWords(parts[0].trim())+' <span class="cut">— '+volWords(parts.slice(1).join("—").trim())+'</span>'
-    : volWords(h1);
-  var check='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+function initVolumeAnim(page, skipEnter){ initToolAnim(page, "volume", skipEnter); }
+/* Home-style hero for every tool (generalized from Volume Adjust):
+   pill, keyword H1 with gradient accent + JS word-wave loop, description,
+   primary CTA (file picker / record), ghost CTA to steps, trust list,
+   dark editor demo panel with a per-tool animated visual, floating chips.
+   Category colour grading via data-cat custom properties. */
+var HERO_UI={
+bn:{pill:"সম্পূর্ণ ফ্রি · ব্রাউজারেই চলে",pick:"ফাইল বেছে শুরু করুন",pickImg:"ছবি বেছে শুরু করুন",
+ pickMany:"ফাইল বেছে শুরু করুন",rec:"রেকর্ডিং শুরু করুন",how:"কীভাবে কাজ করে",
+ chip2:"আপলোড ছাড়াই",guideT:"সেটিং বাছাইয়ের গাইড"},
+en:{pill:"Completely free · runs in your browser",pick:"Pick a file to start",pickImg:"Pick an image to start",
+ pickMany:"Pick files to start",rec:"Start recording",how:"How it works",
+ chip2:"No upload needed",guideT:"Choosing the right settings"},
+hi:{pill:"पूरी तरह फ़्री · ब्राउज़र में ही चलता है",pick:"फ़ाइल चुनकर शुरू करें",pickImg:"तस्वीर चुनकर शुरू करें",
+ pickMany:"फ़ाइलें चुनकर शुरू करें",rec:"रिकॉर्डिंग शुरू करें",how:"कैसे काम करता है",
+ chip2:"अपलोड के बिना",guideT:"सही सेटिंग चुनने की गाइड"}};
+function heroUi(){ return HERO_UI[LANG]||HERO_UI.bn; }
+/* per-tool settings-guide paragraph (unique SEO content, bn/en/hi) */
+var LAND_GUIDE={"split":{"bn":"সেটিং বাছাই: Reels বা Shorts-এর জন্য ১০ বা ৩০ সেকেন্ডের অংশ সাধারণত সবচেয়ে সুবিধাজনক। শুধু ভাগ করলেই হলে দ্রুত কপি রাখুন — ছবির মান একদম আগের মতো থাকে আর কাজও হয় সেকেন্ডে। নির্দিষ্ট মুহূর্তে কাটতে চাইলে নির্ভুল কাট বেছে কাস্টম কাট পয়েন্ট দিন; এতে আবার এনকোড হয় বলে একটু সময় লাগে।","en":"Choosing settings: 10- or 30-second parts suit Reels and Shorts best. If you only need the video divided, keep fast copy — quality stays identical and it finishes in seconds. For cuts at exact moments, pick precise cut with custom cut points; it re-encodes, so it takes a little longer.","hi":"सेटिंग चुनना: Reels या Shorts के लिए 10 या 30 सेकंड के हिस्से सबसे ठीक रहते हैं। सिर्फ़ बाँटना हो तो फ़ास्ट कॉपी रखें — क्वालिटी बिल्कुल वैसी रहती है और काम सेकंडों में होता है। ठीक किसी पल पर काटना हो तो कस्टम कट पॉइंट के साथ सटीक कट चुनें; इसमें फिर से एनकोड होता है, इसलिए थोड़ा समय लगता है।"},"compress":{"bn":"সেটিং বাছাই: WhatsApp বা মেসেঞ্জারে পাঠাতে ৪৮০p-ই যথেষ্ট, আর YouTube-এর জন্য ৭২০p ভালো ভারসাম্য। মান এক ধাপ কমালেই ফাইল অনেক ছোট হয়, তাই প্রথমে মাঝারি মান দিয়ে দেখুন — চোখে পার্থক্য না বুঝলে সেটাই রাখুন। মূল ফাইলটা সবসময় আলাদা করে রেখে দিন।","en":"Choosing settings: 480p is plenty for WhatsApp or Messenger, while 720p is a good balance for YouTube. Dropping quality one step shrinks the file a lot, so try the balanced setting first — if you cannot see a difference, keep it. Always keep your original file aside.","hi":"सेटिंग चुनना: WhatsApp या Messenger के लिए 480p काफ़ी है, YouTube के लिए 720p अच्छा संतुलन है। क्वालिटी एक कदम घटाने से फ़ाइल बहुत छोटी हो जाती है, इसलिए पहले संतुलित सेटिंग आज़माएँ — फ़र्क़ न दिखे तो वही रखें। मूल फ़ाइल हमेशा अलग रख लें।"},"gif":{"bn":"সেটিং বাছাই: GIF যত লম্বা আর যত বড়, ফাইল তত ভারী — ৩–৫ সেকেন্ডের মজার মুহূর্তই সবচেয়ে ভালো কাজ করে। চ্যাটে পাঠাতে ৪৮০px প্রস্থ আর ১৫ FPS যথেষ্ট মসৃণ। লেখা বা মুখ স্পষ্ট রাখতে হলে প্রস্থ বাড়ান, তবে ফাইলের আকারও বাড়বে।","en":"Choosing settings: the longer and larger a GIF, the heavier the file — a 3–5 second moment works best. For chat, 480px wide at 15 FPS looks smooth enough. Raise the width when faces or text must stay readable, knowing the file grows too.","hi":"सेटिंग चुनना: GIF जितना लंबा और बड़ा, फ़ाइल उतनी भारी — 3–5 सेकंड का पल सबसे अच्छा रहता है। चैट के लिए 480px चौड़ाई और 15 FPS काफ़ी स्मूद है। चेहरा या लिखा साफ़ रखना हो तो चौड़ाई बढ़ाएँ, पर फ़ाइल भी बड़ी होगी।"},"audio":{"bn":"সেটিং বাছাই: রিংটোন বা গানের অংশের জন্য ১৯২ kbps ভালো মান দেয়, আর সংরক্ষণের জন্য ৩২০ kbps নিন। শুধু কথা বা লেকচার হলে ১২৮ kbps-এই স্পষ্ট শোনা যায় আর ফাইলও ছোট থাকে। শুরু-শেষের সময় সেকেন্ড ধরে ঠিক করলে অপ্রয়োজনীয় নীরবতা বাদ যায়।","en":"Choosing settings: 192 kbps sounds great for ringtones and song clips; use 320 kbps for keeping. Speech and lectures stay clear at 128 kbps with a much smaller file. Setting exact start and end times trims away needless silence.","hi":"सेटिंग चुनना: रिंगटोन या गाने के हिस्से के लिए 192 kbps अच्छा है, संभालकर रखने के लिए 320 kbps लें। बातचीत या लेक्चर 128 kbps पर भी साफ़ सुनाई देता है और फ़ाइल छोटी रहती है। शुरू-अंत का समय ठीक से देने से बेकार की ख़ामोशी हट जाती है।"},"convert":{"bn":"সেটিং বাছাই: প্রায় সব জায়গায় চলার জন্য MP4-ই নিরাপদ পছন্দ, আর শুধু শব্দ দরকার হলে MP3। ওয়েবসাইটের জন্য WebM ছোট হয়, তবে পুরনো প্লেয়ারে নাও চলতে পারে। ফরম্যাট বদলালেই মান বাড়ে না — মূল ফাইল যেমন, ফলও তেমনই থাকে।","en":"Choosing settings: MP4 is the safe choice that plays almost everywhere; pick MP3 when you only need sound. WebM is smaller for websites but may not play on older players. Converting never adds quality — the result matches the source.","hi":"सेटिंग चुनना: लगभग हर जगह चलने के लिए MP4 सुरक्षित है; सिर्फ़ आवाज़ चाहिए तो MP3 चुनें। वेबसाइट के लिए WebM छोटा होता है, पर पुराने प्लेयर में नहीं भी चल सकता। फ़ॉर्मैट बदलने से क्वालिटी नहीं बढ़ती — नतीजा मूल जैसा ही रहता है।"},"merge":{"bn":"সেটিং বাছাই: সব ক্লিপ একই ফোনে তোলা হলে প্রথম ক্লিপের মাপই রাখুন, তাতে মান সবচেয়ে ভালো থাকে। মিশ্র মাপের ক্লিপ হলে ৭২০p বেছে নিলে ফাইল হালকা হয় আর সব জায়গায় চলে। জোড়ার আগে ক্রমটা সাজিয়ে নিন — পরে বদলাতে হলে আবার বানাতে হবে।","en":"Choosing settings: if every clip came from the same phone, keep the first clip's size for the best quality. With mixed sizes, 720p keeps the file light and playable everywhere. Arrange the order before joining — changing it later means building again.","hi":"सेटिंग चुनना: सारे क्लिप एक ही फ़ोन के हों तो पहले क्लिप का आकार रखें, क्वालिटी सबसे अच्छी रहेगी। अलग-अलग आकार हों तो 720p से फ़ाइल हल्की रहती है और हर जगह चलती है। जोड़ने से पहले क्रम सजा लें — बाद में बदलना हो तो फिर बनाना पड़ेगा।"},"vertical":{"bn":"সেটিং বাছাই: Reels আর Shorts-এর জন্য ৯:১৬, ফিড পোস্টের জন্য ৪:৫ বা ১:১ ভালো। ব্লার ব্যাকগ্রাউন্ডে পুরো ছবিটা দেখা যায়, তাই ল্যান্ডস্কেপ ভিডিও কেটে ফেলার বদলে এটাই নিরাপদ। মুখ বা লেখা ধারের কাছে থাকলে আগে একবার প্রিভিউ দেখে নিন।","en":"Choosing settings: 9:16 suits Reels and Shorts; 4:5 or 1:1 fits feed posts. The blurred background keeps the whole picture visible, so it is safer than cropping a landscape video. If faces or text sit near the edges, check the preview first.","hi":"सेटिंग चुनना: Reels और Shorts के लिए 9:16, फ़ीड पोस्ट के लिए 4:5 या 1:1 ठीक है। ब्लर बैकग्राउंड में पूरी तस्वीर दिखती है, इसलिए लैंडस्केप वीडियो काटने से यह सुरक्षित है। चेहरा या लिखा किनारे के पास हो तो पहले प्रीव्यू देख लें।"},"soundtrack":{"bn":"সেটিং বাছাই: গান বদলানোর আগে ভিডিওর দৈর্ঘ্যের কাছাকাছি গান বেছে নিন, তাহলে হঠাৎ থেমে যাওয়ার ভাবটা কমে। নিজের গলার কথা থাকলে মূল শব্দ পুরো বাদ না দিয়ে হালকা করে মেশান। কপিরাইটযুক্ত গান পোস্ট করলে প্ল্যাটফর্ম আপত্তি করতে পারে — নিজের বা ফ্রি গান নিরাপদ।","en":"Choosing settings: pick a song close to the video's length so it does not stop abruptly. If the clip has speech, mix the original sound low instead of removing it. Posting copyrighted music can draw platform claims — your own or free music is safer.","hi":"सेटिंग चुनना: वीडियो की लंबाई के क़रीब का गाना चुनें ताकि वह अचानक न रुके। क्लिप में बातचीत हो तो मूल आवाज़ पूरी हटाने के बजाय हल्की मिलाएँ। कॉपीराइट वाला गाना पोस्ट करने पर प्लेटफ़ॉर्म आपत्ति कर सकता है — अपना या फ़्री गाना सुरक्षित है।"},"watermark":{"bn":"সেটিং বাছাই: ওয়াটারমার্ক কোণায় ছোট করে রাখলে ছবি নষ্ট হয় না, আবার চুরিও কঠিন হয়। হালকা স্বচ্ছ লেখা সাধারণত সাদা ঘন লেখার চেয়ে সুন্দর লাগে। বাংলা বা হিন্দি লেখা সরাসরি টাইপ করুন — ঠিকমতোই বসবে।","en":"Choosing settings: a small watermark in a corner protects your work without spoiling the picture. Light, semi-transparent text usually looks better than solid white. Type Bengali or Hindi directly — it renders correctly.","hi":"सेटिंग चुनना: कोने में छोटा वॉटरमार्क तस्वीर बिगाड़े बिना काम की हिफ़ाज़त करता है। हल्का पारदर्शी लिखा ठोस सफ़ेद से ज़्यादा अच्छा लगता है। बांग्ला या हिंदी सीधे टाइप करें — सही बैठेगा।"},"rotate":{"bn":"সেটিং বাছাই: ফোন আড়াআড়ি ধরে তোলা ভিডিও সাধারণত ৯০° বা ২৭০° ঘোরালেই সোজা হয়। আয়নার মতো উল্টো লেখা ঠিক করতে ফ্লিপ ব্যবহার করুন। ঘোরানোর পর ধারে কালো জায়গা এলে ক্রপ টুল দিয়ে কেটে নিন।","en":"Choosing settings: a sideways phone video usually straightens with a 90° or 270° rotation. Use flip to fix mirror-reversed text. If black edges appear after rotating, trim them with the Crop tool.","hi":"सेटिंग चुनना: आड़ा पकड़कर लिया वीडियो आम तौर पर 90° या 270° घुमाने से सीधा हो जाता है। शीशे जैसा उल्टा लिखा ठीक करने के लिए फ़्लिप करें। घुमाने के बाद काले किनारे आएँ तो क्रॉप टूल से काट लें।"},"volume":{"bn":"সেটিং বাছাই: আস্তে রেকর্ড হওয়া ক্লাস বা বক্তৃতায় ২০০% সাধারণত যথেষ্ট; ৩০০% দিলে শব্দ ফেটে যেতে পারে। উল্টোদিকে খুব জোরে শব্দ হলে ৫০% করে দিন। ছবি হুবহু কপি হয়, তাই মান নিয়ে চিন্তা নেই — শুধু শব্দটাই বদলায়।","en":"Choosing settings: 200% is usually enough for a quietly recorded class or speech; 300% can make sound harsh. For an overly loud clip, try 50%. The picture is copied exactly, so only the sound changes.","hi":"सेटिंग चुनना: धीरे रिकॉर्ड हुई क्लास या भाषण के लिए 200% आम तौर पर काफ़ी है; 300% पर आवाज़ फट सकती है। बहुत तेज़ आवाज़ हो तो 50% कर दें। तस्वीर हूबहू कॉपी होती है, सिर्फ़ आवाज़ बदलती है।"},"loop":{"bn":"সেটিং বাছাই: স্ট্যাটাস বা ব্যাকগ্রাউন্ডের জন্য ছোট ক্লিপ ৩–৫ বার ঘোরালেই যথেষ্ট লম্বা হয়। লুপের শুরু আর শেষ মিলিয়ে গেলে চোখে ধরা পড়ে না। মোট দৈর্ঘ্য বেশি হলে ফাইলও বড় হয়, তাই প্রয়োজনের বেশি ঘোরাবেন না।","en":"Choosing settings: looping a short clip 3–5 times is plenty for a status or background. When the start and end match, the loop is invisible. Longer totals mean bigger files, so loop only as much as you need.","hi":"सेटिंग चुनना: स्टेटस या बैकग्राउंड के लिए छोटा क्लिप 3–5 बार घुमाना काफ़ी है। शुरू और अंत मिल जाएँ तो लूप दिखता ही नहीं। कुल लंबाई ज़्यादा हो तो फ़ाइल भी बड़ी होती है, इसलिए ज़रूरत से ज़्यादा न घुमाएँ।"},"reverse":{"bn":"সেটিং বাছাই: পানি ছিটানো, লাফ বা পড়ে যাওয়ার মতো মুহূর্ত উল্টো চালালে সবচেয়ে মজা লাগে। ক্লিপ ৬০ সেকেন্ডের মধ্যে রাখুন — ব্রাউজারের মেমোরির জন্যই এই সীমা। শব্দও উল্টো হয়ে যাবে, চাইলে পরে মিউট করে গান বসিয়ে নিন।","en":"Choosing settings: splashes, jumps and falls look best reversed. Keep clips within 60 seconds — that limit protects browser memory. The sound reverses too; mute it afterwards and add music if you like.","hi":"सेटिंग चुनना: पानी के छींटे, कूद या गिरने जैसे पल उल्टा चलाने पर सबसे मज़ेदार लगते हैं। क्लिप 60 सेकंड के अंदर रखें — यह सीमा ब्राउज़र मेमोरी के लिए है। आवाज़ भी उल्टी हो जाएगी; चाहें तो बाद में म्यूट करके गाना लगा लें।"},"fade":{"bn":"সেটিং বাছাই: ১ সেকেন্ডের ফেড প্রায় সব ক্লিপেই স্বাভাবিক লাগে; ধীর, সিনেমাটিক ভাব চাইলে ২–৩ সেকেন্ড নিন। শুধু শব্দে ফেড দিলে ছবি হঠাৎ শুরু হলেও কানে ধাক্কা লাগে না। দুই প্রান্তেই ফেড দিলে ক্লিপটা গোছানো মনে হয়।","en":"Choosing settings: a 1-second fade feels natural on most clips; use 2–3 seconds for a slower, cinematic feel. Fading only the sound avoids a harsh start even when the picture cuts in. Fading both ends makes a clip feel finished.","hi":"सेटिंग चुनना: 1 सेकंड का फ़ेड ज़्यादातर क्लिप पर स्वाभाविक लगता है; धीमा सिनेमाई भाव चाहिए तो 2–3 सेकंड लें। सिर्फ़ आवाज़ पर फ़ेड देने से शुरुआत कानों को नहीं चुभती। दोनों सिरों पर फ़ेड हो तो क्लिप पूरा लगता है।"},"frames":{"bn":"সেটিং বাছাই: থাম্বনেইলের জন্য একটা ভালো মুহূর্ত বেছে সেই সময়ের ফ্রেম নিন; অনেক ছবি দরকার হলে ব্যবধান দিয়ে বের করুন। PNG মান ভালো কিন্তু ফাইল বড়, JPG হালকা। ঝাপসা ফ্রেম এলে এক সেকেন্ড আগে-পরে আবার চেষ্টা করুন।","en":"Choosing settings: for a thumbnail, pick one strong moment and grab that frame; use an interval when you need many images. PNG keeps quality but is heavy; JPG is light. If a frame is blurry, try a second earlier or later.","hi":"सेटिंग चुनना: थंबनेल के लिए एक अच्छा पल चुनकर उसी का फ़्रेम लें; कई तस्वीरें चाहिए तो अंतराल से निकालें। PNG की क्वालिटी अच्छी पर फ़ाइल भारी, JPG हल्का है। फ़्रेम धुंधला आए तो एक सेकंड आगे-पीछे फिर कोशिश करें।"},"trim":{"bn":"সেটিং বাছাই: আগে পুরো ক্লিপটা দেখে শুরু আর শেষের মুহূর্ত ঠিক করুন, তারপর কাটুন। শুধু মাঝের অংশ রাখলে ফাইলও ছোট হয়, পোস্ট করাও সহজ। নির্ভুল মুহূর্তে কাটতে চাইলে সেকেন্ডের ভগ্নাংশ পর্যন্ত সময় দেওয়া যায়।","en":"Choosing settings: watch the clip once, note the exact start and end moments, then trim. Keeping only the needed middle also shrinks the file. Times can be set to a fraction of a second for an exact cut.","hi":"सेटिंग चुनना: पहले पूरा क्लिप देखकर शुरू और अंत के पल तय करें, फिर काटें। सिर्फ़ ज़रूरी हिस्सा रखने से फ़ाइल भी छोटी होती है। सटीक कट के लिए समय सेकंड के हिस्से तक दिया जा सकता है।"},"crop":{"bn":"সেটিং বাছাই: Reels-এর জন্য ৯:১৬, প্রোফাইল বা ফিডের জন্য ১:১, আর YouTube-এর জন্য ১৬:৯ নিন। ক্রপ বাক্সটা মুখের ওপর রেখে ধারগুলো মেলান — বিষয় মাঝখানে থাকলেই ছবি ভালো লাগে। বেশি ক্রপ করলে ছবি ঝাপসা হতে পারে, তাই প্রয়োজনের বেশি কাটবেন না।","en":"Choosing settings: use 9:16 for Reels, 1:1 for profiles and feeds, 16:9 for YouTube. Place the crop box over the subject and align the edges — centred subjects look best. Cropping too much can soften the picture, so cut only what you must.","hi":"सेटिंग चुनना: Reels के लिए 9:16, प्रोफ़ाइल या फ़ीड के लिए 1:1 और YouTube के लिए 16:9 लें। क्रॉप बॉक्स विषय पर रखकर किनारे मिलाएँ — विषय बीच में हो तो तस्वीर अच्छी लगती है। ज़्यादा क्रॉप से तस्वीर धुंधली हो सकती है, इसलिए ज़रूरत भर ही काटें।"},"resize":{"bn":"সেটিং বাছাই: পুরো ছবি রাখতে চাইলে 'ফিট', ফ্রেম ভরাতে চাইলে 'ফিল' বেছে নিন — ফিলে ধার কিছুটা কাটা পড়তে পারে। আপলোডের সীমা থাকলে ৭২০p সাধারণত নিরাপদ। মাপ কমালে ফাইল ছোট হয়, কিন্তু বাড়ালে মান বাড়ে না।","en":"Choosing settings: choose Fit to keep the whole picture, Fill to cover the frame — Fill may trim the edges. 720p is usually safe when an upload limit applies. Shrinking reduces file size; enlarging never adds quality.","hi":"सेटिंग चुनना: पूरी तस्वीर रखनी हो तो Fit, फ़्रेम भरना हो तो Fill चुनें — Fill में किनारे कुछ कट सकते हैं। अपलोड सीमा हो तो 720p आम तौर पर सुरक्षित है। आकार घटाने से फ़ाइल छोटी होती है; बढ़ाने से क्वालिटी नहीं बढ़ती।"},"mute":{"bn":"সেটিং বাছাই: পেছনের আওয়াজ বা কথা সরাতে মিউটই সবচেয়ে দ্রুত উপায় — ছবি হুবহু থাকে। পরে নিজের গান বসাতে চাইলে Add Music টুল ব্যবহার করুন। মিউট করা ফাইল আকারেও একটু ছোট হয়।","en":"Choosing settings: muting is the fastest way to remove background noise or speech — the picture stays identical. To add your own music afterwards, use the Add Music tool. A muted file is also slightly smaller.","hi":"सेटिंग चुनना: पीछे की आवाज़ या बातचीत हटाने का सबसे तेज़ तरीक़ा म्यूट है — तस्वीर वैसी ही रहती है। बाद में अपना गाना लगाना हो तो Add Music टूल इस्तेमाल करें। म्यूट फ़ाइल आकार में भी थोड़ी छोटी होती है।"},"text":{"bn":"সেটিং বাছাই: বড়, ঘন লেখা মোবাইলের ছোট পর্দায়ও পড়া যায় — পাতলা ফন্ট এড়িয়ে চলুন। লেখা নিচের দিকে রাখলে মুখ ঢাকা পড়ে না। বাংলা বা হিন্দি লেখা সরাসরি টাইপ করুন, যুক্তাক্ষরসহ ঠিকমতো বসবে। কখন দেখা যাবে, সেই সময়টাও ঠিক করে দিন।","en":"Choosing settings: big, bold text stays readable on small phone screens — avoid thin fonts. Placing text low keeps faces uncovered. Type Bengali or Hindi directly; conjuncts render correctly. Set the timing for when the text appears.","hi":"सेटिंग चुनना: बड़ा, गाढ़ा लिखा छोटे फ़ोन पर भी पढ़ा जाता है — पतला फ़ॉन्ट न लें। लिखा नीचे रखने से चेहरा नहीं ढकता। बांग्ला या हिंदी सीधे टाइप करें, संयुक्ताक्षर सही बैठेंगे। लिखा कब दिखे, वह समय भी तय कर दें।"},"thumbnail":{"bn":"সেটিং বাছাই: YouTube-এর জন্য ১২৮০×৭২০ আর Shorts-এর জন্য ১০৮০×১৯২০ নিন। মুখ বড় আর ভাব স্পষ্ট হলে ক্লিক বেশি পড়ে — ছোট লেখা এড়িয়ে চলুন। JPG হালকা, PNG পরিষ্কার; আপলোডের সীমা দেখে বেছে নিন।","en":"Choosing settings: use 1280×720 for YouTube and 1080×1920 for Shorts. A large face with a clear expression earns more clicks — avoid small text. JPG is light, PNG is cleaner; choose by the upload limit.","hi":"सेटिंग चुनना: YouTube के लिए 1280×720 और Shorts के लिए 1080×1920 लें। बड़ा चेहरा और साफ़ भाव ज़्यादा क्लिक लाता है — छोटा लिखा न रखें। JPG हल्का है, PNG साफ़; अपलोड सीमा देखकर चुनें।"},"slideshow":{"bn":"সেটিং বাছাই: প্রতি ছবি ২–৩ সেকেন্ড রাখলে দেখতে আরাম লাগে; বেশি ছবি হলে সময় কমান। একই মাপের ছবি দিলে ধারে কালো জায়গা কম আসে। গান যোগ করলে মোট দৈর্ঘ্যের কাছাকাছি গান বেছে নিন।","en":"Choosing settings: 2–3 seconds per photo feels comfortable; shorten it when there are many photos. Similar-sized photos leave fewer black edges. If you add music, pick a track close to the total length.","hi":"सेटिंग चुनना: हर तस्वीर 2–3 सेकंड रखना आरामदायक लगता है; तस्वीरें ज़्यादा हों तो समय घटाएँ। एक जैसे आकार की तस्वीरों से काले किनारे कम आते हैं। गाना जोड़ें तो कुल लंबाई के क़रीब का गाना चुनें।"},"screen":{"bn":"সেটিং বাছাই: টিউটোরিয়ালের জন্য মাইক চালু রাখুন, শুধু পর্দা দেখাতে চাইলে বন্ধ রাখুন। রেকর্ড শুরুর আগে অপ্রয়োজনীয় ট্যাব আর নোটিফিকেশন বন্ধ করে নিন। লম্বা রেকর্ডিং ফাইল বড় করে — অংশে অংশে রেকর্ড করা নিরাপদ।","en":"Choosing settings: keep the mic on for tutorials, off when only the screen matters. Close extra tabs and notifications before recording. Long recordings make big files — recording in parts is safer.","hi":"सेटिंग चुनना: ट्यूटोरियल के लिए माइक चालू रखें, सिर्फ़ स्क्रीन दिखानी हो तो बंद रखें। रिकॉर्ड से पहले बेकार टैब और नोटिफ़िकेशन बंद कर लें। लंबी रिकॉर्डिंग की फ़ाइल बड़ी होती है — हिस्सों में रिकॉर्ड करना सुरक्षित है।"},"webcam":{"bn":"সেটিং বাছাই: জানালার দিকে মুখ করে বসলে আলো সবচেয়ে ভালো পাওয়া যায়। সাধারণ ভিডিওর জন্য ৭২০p যথেষ্ট, ফাইলও হালকা থাকে। রেকর্ডের আগে একবার প্রিভিউতে ফ্রেম আর পেছনের জায়গাটা দেখে নিন।","en":"Choosing settings: facing a window gives the best light. 720p is enough for most videos and keeps the file light. Check the frame and background in the preview before recording.","hi":"सेटिंग चुनना: खिड़की की ओर मुँह करके बैठने से रोशनी सबसे अच्छी मिलती है। आम वीडियो के लिए 720p काफ़ी है और फ़ाइल हल्की रहती है। रिकॉर्ड से पहले प्रीव्यू में फ़्रेम और पीछे की जगह देख लें।"},"voice":{"bn":"সেটিং বাছাই: মজার ভিডিওতে চিপমাঙ্ক বা রোবট, গল্পের চরিত্রে গভীর গলা ভালো লাগে। আগে ছোট অংশে পরীক্ষা করে শুনুন — পুরো ক্লিপে দেওয়ার আগে। শব্দ খুব বিকৃত হলে কথা বোঝা কঠিন হয়ে যায়।","en":"Choosing settings: chipmunk or robot suits fun videos; a deep voice fits story characters. Test on a short part and listen before applying to the whole clip. Too much effect makes speech hard to understand.","hi":"सेटिंग चुनना: मज़ेदार वीडियो में चिपमंक या रोबोट, कहानी के किरदार में गहरी आवाज़ अच्छी लगती है। पहले छोटे हिस्से पर आज़माकर सुन लें। असर ज़्यादा हो तो बात समझना मुश्किल हो जाता है।"},"mp4mp3":{"bn":"সেটিং বাছাই: গান সংরক্ষণে ৩২০ kbps, সাধারণ শোনায় ১৯২ kbps, আর কথা বা লেকচারে ১২৮ kbps-ই যথেষ্ট। বিটরেট বাড়ালে ফাইল বড় হয়, কিন্তু মূল শব্দের চেয়ে ভালো হয় না। ভিডিওর ছবি বাদ যাবে, শুধু শব্দটাই থাকবে।","en":"Choosing settings: 320 kbps for keeping music, 192 kbps for everyday listening, 128 kbps is enough for speech. Higher bitrate means a bigger file, never better than the source. Only the sound is kept; the picture is dropped.","hi":"सेटिंग चुनना: गाना संभालने के लिए 320 kbps, आम सुनने के लिए 192 kbps और बातचीत के लिए 128 kbps काफ़ी है। बिटरेट बढ़ाने से फ़ाइल बड़ी होती है, मूल से अच्छी नहीं होती। सिर्फ़ आवाज़ रहेगी, तस्वीर हट जाएगी।"},"movmp4":{"bn":"সেটিং বাছাই: iPhone-এর MOV সাধারণত দ্রুত কপিতেই MP4 হয়ে যায় — মান হুবহু থাকে, সময়ও লাগে কম। কোনো প্লেয়ারে না চললে তখন আবার এনকোড করে নিন। ফাইল বড় হলে কমপ্রেস টুল দিয়ে পরে ছোট করা যায়।","en":"Choosing settings: iPhone MOV files usually become MP4 by fast copy — identical quality, done quickly. If a player still refuses it, re-encode instead. A large result can be shrunk afterwards with the Compress tool.","hi":"सेटिंग चुनना: iPhone की MOV आम तौर पर फ़ास्ट कॉपी से MP4 बन जाती है — क्वालिटी वैसी ही, समय भी कम। कोई प्लेयर फिर भी न चलाए तो फिर से एनकोड कर लें। फ़ाइल बड़ी हो तो बाद में Compress टूल से छोटी कर सकते हैं।"},"webmmp4":{"bn":"সেটিং বাছাই: স্ক্রিন রেকর্ডিংয়ের WebM MP4 করলে প্রায় সব ফোন আর প্লেয়ারে চলবে। মান মাঝারি রাখলেই সাধারণত চোখে পার্থক্য বোঝা যায় না। শব্দ না থাকলেও রূপান্তর হয়ে যায়, চিন্তা নেই।","en":"Choosing settings: turning a screen-recording WebM into MP4 makes it play on almost every phone and player. Balanced quality usually shows no visible difference. Silent files convert fine too.","hi":"सेटिंग चुनना: स्क्रीन रिकॉर्डिंग की WebM को MP4 करने से वह लगभग हर फ़ोन और प्लेयर में चलेगी। संतुलित क्वालिटी में आम तौर पर फ़र्क़ नहीं दिखता। बिना आवाज़ वाली फ़ाइल भी ठीक से बदल जाती है।"},"gifmp4":{"bn":"সেটিং বাছাই: GIF একবার ঘোরালেই ছোট ভিডিও হয়; স্ট্যাটাসের জন্য ৩–৫ বার ঘোরালে দৈর্ঘ্য বাড়ে। MP4 GIF-এর চেয়ে অনেক হালকা, তাই পাঠানোও সহজ। মূল GIF ঝাপসা হলে ভিডিওও তেমনই থাকবে।","en":"Choosing settings: one loop makes a short video; 3–5 loops give a longer status clip. MP4 is far lighter than GIF, so it sends easily. A blurry source GIF stays blurry as video.","hi":"सेटिंग चुनना: एक लूप से छोटा वीडियो बनता है; स्टेटस के लिए 3–5 लूप से लंबाई बढ़ती है। MP4, GIF से बहुत हल्का होता है, भेजना भी आसान। मूल GIF धुंधला हो तो वीडियो भी वैसा ही रहेगा।"},"compressmp4":{"bn":"সেটিং বাছাই: আগে মাঝারি মান দিয়ে দেখুন — আগে-পরের আকার দেখেই সিদ্ধান্ত নেওয়া যায়। ইমেইল বা ফর্মে আপলোডের সীমা থাকলে মাপ ৭২০p বা ৪৮০p করে দিন। মূল ফাইলটা রেখে দিন, যাতে দরকার হলে আবার করা যায়।","en":"Choosing settings: try balanced quality first — the before/after sizes tell you if it is enough. For email or form upload limits, drop to 720p or 480p. Keep the original so you can redo it if needed.","hi":"सेटिंग चुनना: पहले संतुलित क्वालिटी आज़माएँ — पहले-बाद के आकार से ही फ़ैसला हो जाता है। ईमेल या फ़ॉर्म की सीमा हो तो 720p या 480p कर दें। मूल फ़ाइल रख लें ताकि ज़रूरत पर फिर कर सकें।"},"speed":{"bn":"সেটিং বাছাই: পড়াশোনার ভিডিও ১.৫×–২× গতিতে সময় বাঁচে, গলা তবু স্বাভাবিক থাকে। ধীর গতিতে (০.৫×) খেলার মুহূর্ত বা কৌশল ভালো বোঝা যায়। খুব বেশি গতি বাড়ালে কথা বোঝা কঠিন — ধাপে ধাপে বাড়ান।","en":"Choosing settings: study videos at 1.5×–2× save time while voices stay natural. Slow motion at 0.5× reveals sports moments and techniques. Too much speed makes speech hard to follow — increase step by step.","hi":"सेटिंग चुनना: पढ़ाई के वीडियो 1.5×–2× गति पर समय बचाते हैं और आवाज़ स्वाभाविक रहती है। धीमी गति (0.5×) में खेल के पल और तरकीब अच्छी समझ आती है। गति बहुत बढ़ाने से बात समझना मुश्किल होता है — धीरे-धीरे बढ़ाएँ।"},"addmusic":{"bn":"সেটিং বাছাই: কথা থাকলে গানের ভলিউম কমিয়ে পেছনে রাখুন, শুধু দৃশ্য হলে গানই প্রধান হোক। গান ছোট হলে লুপ চালু করুন, লম্বা হলে ভিডিওর সঙ্গে কেটে যাবে। কপিরাইটযুক্ত গান পোস্টে আপত্তি আনতে পারে — ফ্রি গান নিরাপদ।","en":"Choosing settings: with speech, keep music low in the background; for pure visuals, let the music lead. Loop a short song, or let a long one trim to the video. Copyrighted music can draw claims — free music is safer.","hi":"सेटिंग चुनना: बातचीत हो तो गाना धीमा पीछे रखें; सिर्फ़ दृश्य हो तो गाना ही आगे रहे। छोटा गाना लूप करें, लंबा गाना वीडियो के साथ कट जाएगा। कॉपीराइट वाला गाना आपत्ति ला सकता है — फ़्री गाना सुरक्षित है।"},"subtitles":{"bn":"সেটিং বাছাই: মোবাইলে দেখার জন্য বড় সাবটাইটেল আর হলুদ রঙ সাধারণত সবচেয়ে পড়তে সুবিধা। SRT ফাইলে সময় ঠিক থাকলেই লেখা ঠিক মুহূর্তে আসবে। বাংলা বা হিন্দি সাবটাইটেলও ঠিকমতো বসে। ২৫০ লাইনের বেশি হলে ফাইল ভাগ করে নিন।","en":"Choosing settings: large subtitles in yellow are usually easiest to read on phones. Correct timings in the SRT make lines appear at the right moment. Bengali and Hindi subtitles render properly. Split files longer than 250 cues.","hi":"सेटिंग चुनना: फ़ोन पर पढ़ने के लिए बड़े सबटाइटल और पीला रंग आम तौर पर सबसे आसान है। SRT में समय ठीक हो तो लाइन ठीक पल पर आएगी। बांग्ला या हिंदी सबटाइटल भी सही बैठते हैं। 250 लाइन से ज़्यादा हो तो फ़ाइल बाँट लें।"},"imgcompress":{"bn":"সেটিং বাছাই: ওয়েব বা ফর্মের জন্য মান ৭০–৮০ রাখলেই ছবি প্রায় একই দেখায়, ফাইল অনেক ছোট হয়। WebP সাধারণত JPG-এর চেয়েও হালকা। প্রস্থ কমালে আকার আরও কমে — পর্দায় দেখার ছবির জন্য ১৬০০px-ই যথেষ্ট।","en":"Choosing settings: quality 70–80 looks almost identical for web or forms with a much smaller file. WebP is usually lighter than JPG. Reducing width shrinks it further — 1600px is plenty for screen viewing.","hi":"सेटिंग चुनना: वेब या फ़ॉर्म के लिए क्वालिटी 70–80 पर तस्वीर लगभग वैसी ही दिखती है और फ़ाइल बहुत छोटी हो जाती है। WebP आम तौर पर JPG से हल्का होता है। चौड़ाई घटाने से आकार और कम होता है — स्क्रीन के लिए 1600px काफ़ी है।"}};
+function landGuide(id){ var g=LAND_GUIDE[id]; return g ? (g[LANG]||g.bn) : ""; }
+var DEMO_FILE={split:"class-video.mp4",trim:"class-video.mp4",merge:"clip-1.mp4",
+ compress:"big-video.mp4",compressmp4:"big-video.mp4",gif:"fun-moment.mp4",
+ audio:"song.mp4",mp4mp3:"song.mp4",convert:"video.mkv",movmp4:"IMG_2041.mov",
+ webmmp4:"recording.webm",gifmp4:"fun.gif",vertical:"landscape.mp4",
+ soundtrack:"reel.mp4",addmusic:"reel.mp4",watermark:"my-video.mp4",text:"reel.mp4",
+ subtitles:"class-video.mp4",rotate:"phone-video.mp4",volume:"class-video.mp4",
+ mute:"noisy-clip.mp4",voice:"my-voice.mp3",loop:"short-clip.mp4",
+ reverse:"splash.mp4",fade:"intro.mp4",speed:"lecture.mp4",frames:"match.mp4",
+ crop:"wide-video.mp4",resize:"video-4k.mp4",thumbnail:"video.mp4",
+ slideshow:"photos.zip",screen:"my-screen",webcam:"my-camera",imgcompress:"photo.jpg"};
+var DEMO_VARIANT={crop:"frame",resize:"frame",vertical:"frame",thumbnail:"frame",
+ imgcompress:"frame",text:"frame",watermark:"frame",subtitles:"frame",
+ audio:"wave",mp4mp3:"wave",voice:"wave",soundtrack:"wave",addmusic:"wave",
+ mute:"wave",fade:"wave",compress:"size",compressmp4:"size",convert:"size",
+ movmp4:"size",webmmp4:"size",gifmp4:"size",screen:"rec",webcam:"rec",
+ slideshow:"rec",rotate:"spin",loop:"spin",reverse:"spin",speed:"spin",
+ gif:"spin",frames:"spin"};
+function heroWords(text, n){
+  return text.split(/\s+/).filter(Boolean).map(function(w){
+    return '<span class="h-word" style="--d:'+((n.v++)*0.14).toFixed(2)+'s">'+esc(w)+'</span>';
+  }).join(" ");
+}
+function toolDemo(id, def, chip1, chip2){
   var heights=[35,62,45,80,55,92,48,70,38,84,58,96,66,42,78,52,88,46,72,60,94,50,76,40,86,57,68,44,82,54,74,48];
   var wave=heights.map(function(h,i){
     return '<i style="--h:'+h+'%;animation-delay:'+(i*0.07).toFixed(2)+'s"></i>'; }).join("");
-  var speaker='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18 7a7.2 7.2 0 0 1 0 10"/></svg>';
-  return seoCrumb("volume")+
-   '<section class="landing-hero vol-hero" id="hero-volume" data-tool="volume" data-cat="sound">'+
-   '<div class="vol-orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
+  var check='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+  var icon=TOOL_ICONS[id]||"";
+  var tags=(def.tags&&def.tags.length?def.tags:["MP4","FREE"]).slice(0,5);
+  while(tags.length<5) tags.push(tags[tags.length-1]);
+  var screen;
+  if(id==="volume"){
+    var speaker='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18 7a7.2 7.2 0 0 1 0 10"/></svg>';
+    screen='<div class="demo-screen vol-screen">'+
+     '<span class="vol-speaker">'+speaker+'</span>'+
+     '<span class="vol-arcs"><i></i><i></i><i></i></span>'+
+     '<span class="vol-pct" data-vol-pct="1">200%</span>'+
+     '<div class="vol-slider"><span class="vol-fill"></span><span class="vol-knob"></span></div>'+
+     '<div class="vol-scale"><span>50%</span><span>100%</span><span>200%</span><span>300%</span></div>'+
+     '<span class="demo-badge">1080p</span></div>';
+  }else{
+    var v=DEMO_VARIANT[id]||"cut";
+    var center="";
+    if(v==="frame") center='<span class="demo-frame"><i></i><i></i><i></i><i></i><b>'+icon+'</b></span>';
+    else if(v==="wave") center='<span class="demo-bigwave">'+wave+'</span><span class="demo-ic">'+icon+'</span>';
+    else if(v==="size") center='<span class="demo-size"><span class="bar-a"><i></i></span><span class="bar-b"><i></i></span></span><span class="demo-ic">'+icon+'</span>';
+    else if(v==="rec") center='<span class="demo-rec"><i></i></span><span class="demo-ic">'+icon+'</span>';
+    else if(v==="spin") center='<span class="demo-spin">'+icon+'</span><span class="demo-arcs"><i></i><i></i><i></i></span>';
+    else center='<span class="demo-ic">'+icon+'</span><span class="demo-arcs"><i></i><i></i><i></i></span>';
+    screen='<div class="demo-screen home-screen variant-'+v+'">'+center+
+     '<span class="demo-progress"><i></i></span>'+
+     '<span class="demo-badge">'+esc(tags[0])+'</span></div>';
+  }
+  return '<div class="demo-wrap home-demo-wrap'+(id==="volume"?" vol-demo-wrap":"")+'" aria-hidden="true">'+
+   '<span class="float-chip a">'+icon+'<span>'+esc(chip1)+'</span></span>'+
+   '<div class="demo home-demo'+(id==="volume"?" vol-demo":"")+'">'+
+   '<div class="demo-top"><span class="dots"><i></i><i></i><i></i></span>'+
+   '<b>'+esc(DEMO_FILE[id]||"video.mp4")+'</b><span class="tc" data-tc="1">00:00:00</span></div>'+
+   screen+
+   '<div class="demo-timeline">'+
+   '<div class="demo-playhead"><span>'+icon+'</span></div>'+
+   '<div class="demo-ruler"></div>'+
+   '<div class="demo-track">'+tags.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>'+
+   '<div class="demo-wave">'+wave+'</div>'+
+   '</div></div>'+
+   '<span class="float-chip b">'+check+'<span>'+esc(chip2)+'</span></span>'+
+   '</div>';
+}
+function toolHero(id){
+  var lu=landUi(), hu=heroUi(), vu=volUi(), s=(SEO[LANG]||SEO.bn)[id];
+  var def=toolDef(id)||{tags:[]};
+  var h1=s ? s[0] : tt(id+"Name");
+  var sub=s ? s[1] : tt(id+"Sub");
+  var parts=h1.split("—");
+  var n={v:0};
+  var h1Html;
+  if(parts.length>1){
+    h1Html=heroWords(parts[0].trim(),n)+' <span class="cut">— '+
+      heroWords(parts.slice(1).join("—").trim(),n)+'</span>';
+  }else{
+    var words=h1.trim().split(/\s+/);
+    if(words.length>2){
+      var cutAt=words.length-2;
+      h1Html=heroWords(words.slice(0,cutAt).join(" "),n)+' <span class="cut">'+
+        heroWords(words.slice(cutAt).join(" "),n)+'</span>';
+    }else h1Html=heroWords(h1,n);
+  }
+  var check='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+  var isRec=id==="screen"||id==="webcam";
+  var pickLabel=isRec?hu.rec:(id==="imgcompress"?hu.pickImg:
+    (id==="merge"||id==="slideshow")?hu.pickMany:
+    id==="volume"?vu.pick:hu.pick);
+  var chip1=id==="volume"?vu.chip1:((def.tags&&def.tags[0])||"FREE");
+  var chip2=id==="volume"?vu.chip2:hu.chip2;
+  return seoCrumb(id)+
+   '<section class="landing-hero home-hero'+(id==="volume"?" vol-hero":"")+
+   '" id="hero-'+id+'" data-tool="'+id+'" data-cat="'+toolCat(id).id+'">'+
+   '<div class="home-orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
    '<div class="hero hero-copy">'+
-   '<span class="hero-pill"><i></i><span>'+esc(vu.pill)+'</span></span>'+
+   '<span class="hero-pill"><i></i><span>'+esc(hu.pill)+'</span></span>'+
    '<h1>'+h1Html+'</h1>'+
-   '<p>'+esc(s ? s[1] : tt("volumeSub"))+'</p>'+
+   '<p>'+esc(sub)+'</p>'+
    '<div class="hero-ctas">'+
-   '<button class="btn btn-primary" data-pick="1">'+speaker.replace('width="34" height="34"','width="18" height="18"')+
-   '<span>'+esc(vu.pick)+'</span></button>'+
-   '<button class="btn btn-ghost" data-vol-how="1">'+esc(vu.how)+'</button></div>'+
+   '<button class="btn btn-primary" '+(isRec?'data-rec="1"':'data-pick="1"')+'>'+
+   (TOOL_ICONS[id]||"")+'<span>'+esc(pickLabel)+'</span></button>'+
+   '<button class="btn btn-ghost" data-how="1">'+esc(hu.how)+'</button></div>'+
    '<ul class="trust">'+lu.trust.map(function(b){
       return '<li>'+check+'<span>'+esc(b)+'</span></li>'; }).join("")+'</ul>'+
    '</div>'+
-   '<div class="demo-wrap vol-demo-wrap" aria-hidden="true">'+
-   '<span class="float-chip a">'+speaker.replace('width="34" height="34"','width="15" height="15"')+
-   '<span>'+esc(vu.chip1)+'</span></span>'+
-   '<div class="demo vol-demo">'+
-   '<div class="demo-top"><span class="dots"><i></i><i></i><i></i></span>'+
-   '<b>class-video.mp4</b><span class="tc" data-vol-tc="1">00:00:00</span></div>'+
-   '<div class="demo-screen vol-screen">'+
-   '<span class="vol-speaker">'+speaker+'</span>'+
-   '<span class="vol-arcs"><i></i><i></i><i></i></span>'+
-   '<span class="vol-pct" data-vol-pct="1">200%</span>'+
-   '<div class="vol-slider"><span class="vol-fill"></span><span class="vol-knob"></span></div>'+
-   '<div class="vol-scale"><span>50%</span><span>100%</span><span>200%</span><span>300%</span></div>'+
-   '<span class="demo-badge">1080p</span></div>'+
-   '<div class="demo-timeline">'+
-   '<div class="demo-playhead"><span>'+speaker.replace('width="34" height="34"','width="13" height="13"')+'</span></div>'+
-   '<div class="demo-ruler"></div>'+
-   '<div class="demo-track"><span>50%</span><span>75%</span><span>150%</span><span>200%</span><span>300%</span></div>'+
-   '<div class="demo-wave">'+wave+'</div>'+
-   '</div></div>'+
-   '<span class="float-chip b">'+check+'<span>'+esc(vu.chip2)+'</span></span>'+
-   '</div></section>';
+   toolDemo(id, def, chip1, chip2)+
+   '</section>';
 }
-function toolHero(id){
-  if(id==="volume") return volumeHero();
-  var u=seoUi(), lu=landUi(), s=(SEO[LANG]||SEO.bn)[id];
-  var def=toolDef(id)||{tags:[]};
-  var sub=tt(id+"Sub"); if(sub===id+"Sub") sub=tt(id+"Short");
-  var h1=s ? s[0] : tt(id+"Name");
-  var check='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
-  return seoCrumb(id)+
-   '<section class="tool-hero" id="hero-'+id+'" data-tool="'+id+'" data-cat="'+toolCat(id).id+'">'+
-   '<div class="hero-glow" aria-hidden="true"></div><div class="hero-orbs" aria-hidden="true"><i></i><i></i><i></i></div>'+
-   '<div class="hero-main"><span class="hero-ic" aria-hidden="true">'+TOOL_ICONS[id]+'</span><div class="hero-copy">'+
-   '<p class="hero-eyebrow">'+esc(u.cats[toolCat(id).id])+' · ClipForge</p>'+
-   '<h1>'+esc(h1)+'</h1><p class="hero-sub">'+esc(sub)+'</p>'+
-   '<ul class="trust-row">'+lu.trust.map(function(b){
-      return '<li>'+check+'<span>'+esc(b)+'</span></li>'; }).join("")+'</ul>'+
-   (def.tags && def.tags.length ? '<div class="hero-tags">'+def.tags.map(function(x){
-      return '<span>'+esc(x)+'</span>'; }).join("")+'</div>' : "")+
-   '</div></div></section>';
-}
+function volumeHero(){ return toolHero("volume"); }
 function landFaqs(id){
   var u=seoUi(), s=(SEO[LANG]||SEO.bn)[id], land=landFor(id);
   var def=toolDef(id)||{}, name=tt(id+"Name");
@@ -5850,14 +5940,14 @@ function seoToolInfo(id){
   var isRec=id==="screen"||id==="webcam";
   var localP=(isRec||id==="thumbnail")?tt("yLocalP"):tt("localP");
   var steps=landSteps(id), faqs=landFaqs(id);
-  var volW=["w2","w2","w2","w3","w3"];
+  var volW=["w2","w2","w2","w3","w3"]; var defTags=(toolDef(id)||{}).tags||[];
   var featCards=land ? land[0].map(function(f,i){
-      return '<article class="feat-card'+(id==="volume" ? " feat "+(volW[i]||"w2") : "")+'"><span class="ic" aria-hidden="true">'+landIcon(i)+'</span>'+
+      return '<article class="feat-card feat '+(volW[i]||"w2")+'"><span class="ic" aria-hidden="true">'+landIcon(i)+'</span>'+
         '<h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p></article>'; }).join("")
     : s[2].split("|").map(function(f,i){
       return '<article class="feat-card"><span class="ic" aria-hidden="true">'+landIcon(i)+'</span>'+
         '<h3>'+esc(f)+'</h3></article>'; }).join("");
-  featCards+='<article class="feat-card feat-priv'+(id==="volume" ? " feat w6" : "")+'"><span class="ic" aria-hidden="true">'+landIcon(1)+'</span>'+
+  featCards+='<article class="feat-card feat-priv feat w6"><span class="ic" aria-hidden="true">'+landIcon(1)+'</span>'+
     '<h3>'+esc(tt("localT"))+'</h3><p>'+esc(u.priv)+'</p></article>';
   var short=tt(id+"Short"), sub=tt(id+"Sub");
   var aboutParas=[];
@@ -5869,17 +5959,11 @@ function seoToolInfo(id){
   TOOL_DEFS.forEach(function(d){ if(rel.length<4 && d.id!==id && rel.indexOf(d.id)<0) rel.push(d.id); });
   var ucSec="", fmtSec="", tipsSec="";
   if(land2){
-    ucSec= id==="volume"
-      ? '<div class="land why vol-why"><div class="copy"><div class="land-head" style="margin-bottom:0">'+
+    ucSec='<div class="land why vol-why"><div class="copy"><div class="land-head" style="margin-bottom:0">'+
         '<h2>'+esc(l2u.ucT)+'</h2></div><p>'+esc(seoFill(l2u.ucSub,{name:name}))+'</p></div>'+
         '<div class="use-rows">'+land2.uc.map(function(x,i){
-          return '<div class="use-row"><span class="tag">'+["200%","300%","50%","MP3"][i]+'</span><div>'+
-            '<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></div>'; }).join("")+'</div></div>'
-      : '<div class="land-sec tint"><div class="land-head"><p class="sec-eyebrow">'+esc(l2u.eyebrowUc)+'</p>'+
-        '<h2>'+esc(l2u.ucT)+'</h2><p>'+esc(seoFill(l2u.ucSub,{name:name}))+'</p></div>'+
-        '<div class="uc-grid">'+land2.uc.map(function(x,i){
-          return '<article class="uc-card"><span class="ic" aria-hidden="true">'+landIcon(i+2)+'</span>'+
-            '<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>'; }).join("")+'</div></div>';
+          return '<div class="use-row"><span class="tag">'+esc(defTags[i]||("0"+(i+1)))+'</span><div>'+
+            '<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></div>'; }).join("")+'</div></div>';
     fmtSec='<div class="seo-block">'+landHead(l2u.eyebrowFmt,l2u.fmtT,"")+
       '<div class="fmt-grid">'+
       '<div class="fmt-card"><h3>'+esc(l2u.fmtIn)+'</h3><div class="fmt-chips">'+
@@ -5888,7 +5972,7 @@ function seoToolInfo(id){
         land2.fmt.out.split("·").map(function(x){return '<span>'+esc(x.trim())+'</span>';}).join("")+'</div></div>'+
       '<div class="fmt-card fmt-note"><h3>'+esc(l2u.fmtNote)+'</h3><p>'+esc(land2.fmt.note)+'</p></div>'+
       '</div></div>';
-    tipsSec='<div class="'+(id==="volume" ? "land" : "land-sec tint")+'">'+landHead(l2u.eyebrowTips,l2u.tipsT,l2u.tipsSub)+
+    tipsSec='<div class="land">'+landHead(l2u.eyebrowTips,l2u.tipsT,l2u.tipsSub)+
       '<ol class="tips-list">'+land2.tips.map(function(x,i){
         return '<li><span class="tip-no" aria-hidden="true">'+(i+1)+'</span><p>'+esc(x)+'</p></li>'; }).join("")+
       '</ol></div>';
@@ -5899,11 +5983,11 @@ function seoToolInfo(id){
     l2u.rows.map(function(r){
       return '<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td class="why-cf">'+esc(r[2])+'</td></tr>';
     }).join("")+'</tbody></table></div></div>';
-  return '<section class="seo-info'+(id==="volume" ? " vol-home" : "")+'" data-tool="'+id+'" data-cat="'+toolCat(id).id+'">' +
+  return '<section class="seo-info vol-home" data-tool="'+id+'" data-cat="'+toolCat(id).id+'">' +
     landHead(l2u.eyebrowFeat,seoFill(lu.why,{name:name}),lu.whySub)+
-    '<div class="'+(id==="volume" ? "bento vol-bento" : "feat-grid")+'">'+featCards+'</div>' +
+    '<div class="bento vol-bento">'+featCards+'</div>' +
     ucSec +
-    '<div class="seo-block">'+landHead(l2u.eyebrowHow,tt("howTitle"),"")+'<div class="how-grid'+(id==="volume" ? "" : " land-how")+'">' +
+    '<div class="seo-block">'+landHead(l2u.eyebrowHow,tt("howTitle"),"")+'<div class="how-grid">' +
       steps.map(function(st,i){
         return '<div class="how-step"><span class="no">0'+(i+1)+'</span><h3>'+esc(st[0])+'</h3><p>'+esc(st[1])+'</p></div>';
       }).join("")+'</div></div>' +
@@ -5911,6 +5995,7 @@ function seoToolInfo(id){
     '<div class="seo-about"><div class="copy"><p class="sec-eyebrow">'+esc(l2u.eyebrowAbout)+'</p>'+
       '<h2>'+esc(seoFill(u.about,{name:name}))+'</h2>' +
       aboutParas.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join("") +
+      (landGuide(id) ? '<h3 class="guide-h">'+esc(heroUi().guideT)+'</h3><p>'+esc(landGuide(id))+'</p>' : "") +
       '<div class="tool-local"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.6 7 9.3 4.1-1.7 7-4.9 7-9.3V5.8Z"/><path d="m9 11.8 2.2 2.2L15.5 9.7"/></svg></span>' +
       '<p><b>'+esc(tt("localT"))+'</b> '+esc(localP)+'</p></div></div>' +
       '<div><h2>'+esc(u.feats)+'</h2><ul class="seo-feats">'+s[2].split("|").concat([u.priv]).map(function(f){
@@ -5923,19 +6008,13 @@ function seoToolInfo(id){
       }).join("")+'</div></div>' +
     '<div class="seo-block">'+landHead(l2u.eyebrowRel,u.related,"")+'<div class="related-grid">' +
       rel.slice(0,4).map(function(r){ return toolCardHtml(toolDef(r)); }).join("")+'</div></div>' +
-    (id==="volume"
-      ? '<div class="cta-panel vol-cta"><div class="holes"></div><div class="in">'+
+    '<div class="cta-panel vol-cta"><div class="holes"></div><div class="in">'+
         '<h2>'+esc(seoFill(lu.ctaT,{n:num(TOOL_DEFS.length)}))+'</h2>'+
         '<p>'+esc(lu.ctaP)+'</p><div class="vol-cta-btns">'+
-        '<a class="btn btn-primary" href="#hero-volume">'+esc(l2u.ctaUse)+'</a>'+
+        '<a class="btn btn-primary" href="#hero-'+id+'">'+esc(l2u.ctaUse)+'</a>'+
         '<a class="btn vol-cta-ghost" href="'+pageUrl("all-tools")+'">'+esc(lu.ctaB)+
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
-        '</div></div><div class="holes"></div></div>'
-      : '<div class="cta-band"><div class="cta-copy"><h2>'+esc(seoFill(lu.ctaT,{n:num(TOOL_DEFS.length)}))+'</h2>'+
-        '<p>'+esc(lu.ctaP)+'</p></div><div class="cta-actions">'+
-        '<a class="cta-btn cta-btn-main" href="#hero-'+id+'">'+esc(l2u.ctaUse)+'</a>'+
-        '<a class="cta-btn cta-btn-ghost" href="'+pageUrl("all-tools")+'">'+esc(lu.ctaB)+
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>') +
+        '</div></div><div class="holes"></div></div>' +
     '</section>';
 }
 function xToolInfo(id){ return ""; }
@@ -6725,6 +6804,7 @@ function loadImgCompressFile(file){
 }
 function bindImgCompressPage(){
   var st=toolState.imgcompress, page=$("page-imgcompress"), input=$("imgcompress-file");
+  initToolAnim(page, "imgcompress", !!st.file);
   if(!input) return;
   $$("[data-pick]",page).forEach(function(b){
     b.addEventListener("click",function(){ input.click(); });
