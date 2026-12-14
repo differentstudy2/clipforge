@@ -128,6 +128,25 @@ not deployed).
 
 ## What's new in this update
 
+- **Richer, colour-graded landing pages** (2026-12-15): each of the 34 tool
+  pages now carries its category's colour palette (cut = violet→blue,
+  size/format = teal→green, Reels/social = magenta→violet, sound =
+  pink→orange, effects = blue→cyan, create = amber→red) across the animated
+  gradient hero (glass trust badges, floating orbs, gradient headline),
+  section eyebrows with gradient underlines, tinted alternating sections and
+  the closing CTA band — light and dark, `prefers-reduced-motion` respected.
+  New per-tool content in bn/en/hi: 4 use-case cards, supported formats &
+  limits (input/output chips + honest note), 4 practical tips, 2 deeper about
+  paragraphs, a "Why ClipForge?" comparison table (upload / watermark /
+  account / free limits / language vs typical online tools, no named
+  competitors), FAQs raised 6 → 10 per tool, and a bigger two-button CTA
+  (use this tool / see all tools). JSON-LD FAQPage updated to 10 questions
+  (static English + re-emitted per language), richer `<noscript>` summaries,
+  titles/descriptions unchanged, sitemap `lastmod` 2026-12-15. Counts
+  unchanged: 34 live tools, 1,681 directory cards, 1,667 planned. Generated
+  by `tools-build/build_landing2.py`; checked by `tools-build/verify_render2.js`
+  (34 tools × 3 languages) and `tools-build/verify_landing.py`.
+
 - **Studio landing pages for all 34 tools** (2026-12-15): every tool page is now
   a full landing page — gradient hero with keyword H1, trust badges (free / no
   upload / no sign-up / runs in browser) and format tags, the work area right
