@@ -30,7 +30,7 @@
   
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation-duration:.01ms!important;transition-duration:.01ms!important} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *:not(#page-volume *){animation-duration:.01ms!important;transition-duration:.01ms!important} }
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Hind Siliguri","Hind",system-ui,-apple-system,"Noto Sans Bengali","Noto Sans Devanagari",sans-serif;
     font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -531,7 +531,7 @@
   .foot-col a:hover{color:var(--accent)}
   .foot-base{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
   @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
+    *:not(#page-volume *),*:not(#page-volume *)::before,*:not(#page-volume *)::after{animation:none!important;transition:none!important}
   }
 
   /* ---------- download page ---------- */
@@ -1599,10 +1599,7 @@
     .vol-arcs i:nth-child(3){width:196px;height:196px}
     .vol-hero .hero-ctas .btn{flex:1 1 100%}
   }
-  @media (prefers-reduced-motion: reduce){
-    .vol-arcs i,.vol-fill,.vol-knob,.vol-speaker::after{animation:none!important}
-    .vol-fill{width:62%}.vol-knob{left:62%}
-  }
+  /* volume demo animation plays even under prefers-reduced-motion (owner request) */
 
   /* ===== Volume Adjust: premium animation layer (2026-12-15) =====
      Transform/opacity only. Everything scoped to the volume page;
@@ -1739,15 +1736,4 @@
   .vol-cta .holes{animation:volHoles 1.6s linear infinite}
   @keyframes volHoles{to{background-position-x:26px}}
 
-  @media (prefers-reduced-motion: reduce){
-    .vol-hero .hero-copy>*,.vol-hero .trust li,.vol-demo-wrap,
-    .vol-hero .float-chip,.vol-orbs i,.vol-speaker,.vol-pct,
-    .vol-demo .demo-wave i,.vol-cta .holes,
-    .seo-info.vol-home .seo-faq details[open] p{animation:none!important}
-    .vol-reveal{opacity:1!important;transform:none!important;transition:none!important}
-    .seo-info.vol-home .feat-card,.seo-info.vol-home .fmt-card,
-    .seo-info.vol-home .tips-list li,.seo-info.vol-home .how-step,
-    .seo-info.vol-home .use-row,.seo-info.vol-home .related-grid .tool-card,
-    .vol-formats span,#page-volume .btn-primary{transition:none!important}
-    #page-volume .btn-primary::after{display:none}
-  }
+  /* volume animation layer plays even under prefers-reduced-motion (owner request 2026-12-15) */

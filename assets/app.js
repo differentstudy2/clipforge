@@ -5681,12 +5681,8 @@ function initVolumeAnim(page, skipEnter){
   if(volAnimObs){ volAnimObs.disconnect(); volAnimObs=null; }
   page.classList.toggle("vol-noenter", !!skipEnter);
   var pct=page.querySelector("[data-vol-pct]"), tc=page.querySelector("[data-vol-tc]");
-  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduce){
-    if(pct){ pct.textContent="200%"; pct.style.left="59.8%"; }
-    if(tc) tc.textContent="00:01:07";
-    return;
-  }
+  /* Animation plays even under prefers-reduced-motion (owner request
+     2026-12-15: his Windows has animation effects off, which froze the demo). */
   /* % label + timecode follow the CSS slider (5s alternate, 22%->88% fill
      mapped to 50%->300%) and playhead (7s cycle, 88% travel of 107s). */
   var start=Date.now();
