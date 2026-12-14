@@ -383,5 +383,9 @@ and New tools (the Batch 3 ten, with a নতুন/New badge) — all in বা
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-rows5`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-footer`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
+- 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
+  drifting orbs, top accent line, larger brand lockup + tagline, glass trust
+  badges with icons and a data-derived tool count, Popular tools column,
+  contact mailto, back-to-top button); category widget rows unchanged (5/row).

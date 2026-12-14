@@ -2125,3 +2125,66 @@
     .widget-cats{grid-template-columns:repeat(5,minmax(0,1fr))}
     .widget-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
   }
+
+  /* ===== main footer panel: studio upgrade (2026-12-15) ===== */
+  .foot-main{position:relative;
+    background:linear-gradient(150deg,var(--surface2),var(--surface) 55%,var(--accent-soft));
+    box-shadow:var(--shadow)}
+  .foot-main::before{content:"";position:absolute;inset:0 0 auto;height:4px;z-index:2;
+    background:linear-gradient(92deg,#6d28d9,#db2777,#ea580c,#16a34a,#0891b2)}
+  .foot-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .foot-orbs i{position:absolute;border-radius:50%;filter:blur(52px);opacity:.45}
+  .foot-orbs i:nth-child(1){width:320px;height:320px;left:-90px;top:-130px;
+    background:radial-gradient(circle,rgba(219,39,119,.5),transparent 68%);
+    animation:footOrb 15s ease-in-out infinite alternate}
+  .foot-orbs i:nth-child(2){width:280px;height:280px;right:16%;bottom:-150px;
+    background:radial-gradient(circle,rgba(37,99,235,.45),transparent 68%);
+    animation:footOrb 18s ease-in-out infinite alternate-reverse}
+  .foot-orbs i:nth-child(3){width:220px;height:220px;right:-70px;top:-90px;
+    background:radial-gradient(circle,rgba(234,88,12,.5),transparent 68%);
+    animation:footOrb 13s ease-in-out infinite alternate}
+  @keyframes footOrb{from{transform:translate(0,0) scale(1)}
+    to{transform:translate(42px,26px) scale(1.13)}}
+  :root[data-theme="dark"] .foot-orbs i{opacity:.55}
+  .foot-main-in{position:relative;z-index:1;padding:34px clamp(20px,3vw,42px) 22px}
+  @media(min-width:840px){
+    .foot-main-grid{grid-template-columns:minmax(0,1.55fr) minmax(190px,.85fr) minmax(130px,.55fr) minmax(160px,.7fr)}
+  }
+  .foot-brand .brand{gap:12px}
+  .foot-brand .brand .mark{width:46px;height:46px;border-radius:14px;
+    background:linear-gradient(135deg,#db2777,#ea580c);color:#fff;
+    box-shadow:0 10px 22px -8px rgba(219,39,119,.7)}
+  .foot-brand b{font-size:27px;letter-spacing:-.01em}
+  .foot-tag{margin-top:14px;font-size:16.5px;font-weight:800;color:var(--ink)}
+  .foot-brand p[data-i18n="footDesc"]{margin-top:6px}
+  .foot-badges span{display:inline-flex;align-items:center;gap:7px;
+    padding:7px 13px;font-size:12.5px;color:var(--ink);
+    background:color-mix(in srgb,var(--surface) 72%,transparent);
+    backdrop-filter:blur(6px);transition:transform .2s ease,border-color .2s ease}
+  .foot-badges span svg{color:var(--accent);flex:none}
+  .foot-badges span:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .foot-mail{display:inline-flex;margin-top:16px;font-weight:700;color:var(--accent);
+    text-decoration:none}
+  .foot-mail:hover{text-decoration:underline}
+  .foot-col h3{position:relative;padding-bottom:8px;margin-bottom:12px;font-size:15.5px}
+  .foot-col h3::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;
+    border-radius:99px;background:linear-gradient(92deg,#db2777,#ea580c)}
+  .foot-col a{transition:color .15s ease,transform .15s ease}
+  .foot-col a:hover{transform:translateX(3px)}
+  .foot-pop a{gap:9px;width:100%}
+  .foot-pop a .tic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;
+    place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--accent)}
+  .foot-pop a .tic svg{width:15px;height:15px}
+  .foot-pop a .arr{margin-left:auto;flex:none;opacity:0;display:grid;place-items:center;
+    transition:opacity .15s ease,transform .15s ease}
+  .foot-pop a:hover .arr{opacity:1;transform:translateX(2px)}
+  .foot-base{position:relative}
+  .foot-top{display:inline-flex;align-items:center;gap:7px;margin-left:6px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer;
+    transition:transform .2s ease,border-color .2s ease,color .2s ease}
+  .foot-top:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+  @media(max-width:839px){.foot-pop{grid-column:1/-1}.foot-pop ul{display:grid;
+    grid-template-columns:1fr 1fr;gap:2px 18px}}
+  @media(max-width:560px){.foot-pop ul{grid-template-columns:1fr}
+    .foot-base .langs{margin-left:0}}

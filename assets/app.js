@@ -431,7 +431,7 @@ pageContact:"Contact", pageDisclaimer:"Disclaimer", pageCookies:"Cookie Policy",
 updated:"Last updated: 14 December 2026",
 footDesc:"44 free online tools — split, merge, compress, GIF, convert formats, 9:16 blur background and more. Everything runs in your browser; your file is never uploaded to a server.",
 footTool:"All tools", footToolsSub:"Arranged in seven sections by the job you need done — start straight from the one you want. All free, in your browser, with no upload.",
-footSite:"Site", footLegal:"Legal", footRights:"© 2026 ClipForge",
+footSite:"Site", footLegal:"Legal", footRights:"© 2026 ClipForge", footTag:"Free browser tools for creators", footPop:"Popular tools", footTop:"Back to top",
 aboutLead:"ClipForge is a free online tool that divides a long video into equal parts of a chosen duration — with no software to install and no account to open.",
 about1T:"Why it was made",
 about1P:"Videos for Reels, Shorts, status posts and classes need cutting to the same length again and again. Doing every part separately in a big editor takes time, and many online tools make you upload the file to a server. This tool is a simple answer to both problems.",
@@ -607,7 +607,7 @@ pageContact:"संपर्क", pageDisclaimer:"अस्वीकरण", pag
 updated:"अंतिम अपडेट: 14 दिसंबर 2026",
 footDesc:"44 फ़्री ऑनलाइन टूल — काटना, जोड़ना, कंप्रेस, GIF, फ़ॉर्मैट बदलना, 9:16 ब्लर बैकग्राउंड और बहुत कुछ। सब काम आपके ब्राउज़र में होता है, फ़ाइल सर्वर पर अपलोड नहीं होती।",
 footTool:"सभी टूल", footToolsSub:"काम के हिसाब से सात सेक्शन में सजाए गए — जो चाहिए, वहीं से सीधे शुरू करें। सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
-footSite:"साइट", footLegal:"कानूनी", footRights:"© 2026 ClipForge",
+footSite:"साइट", footLegal:"कानूनी", footRights:"© 2026 ClipForge", footTag:"क्रिएटर्स के लिए फ़्री ब्राउज़र टूल", footPop:"लोकप्रिय टूल", footTop:"ऊपर जाएँ",
 aboutLead:"ClipForge एक फ़्री ऑनलाइन टूल है, जिससे लंबे वीडियो को तय अवधि के बराबर हिस्सों में बाँटा जा सकता है — कोई सॉफ़्टवेयर लगाए या अकाउंट खोले बिना।",
 about1T:"क्यों बनाया गया",
 about1P:"Reels, Shorts, स्टेटस या क्लास के वीडियो के लिए बार-बार एक ही माप में वीडियो काटना पड़ता है। बड़े एडिटिंग सॉफ़्टवेयर में हर हिस्सा अलग काटना समय लेता है, और कई ऑनलाइन टूल में फ़ाइल सर्वर पर अपलोड करनी पड़ती है। इन्हीं दो समस्याओं के आसान हल के रूप में यह टूल बना है।",
@@ -5637,7 +5637,33 @@ function renderToolsLanding(){
       }).join("")+'</ul></section>';
   }).join("");
   var fb=$("foot-badges");
-  if(fb) fb.innerHTML=u.badges.map(function(b){ return '<span>'+esc(b)+'</span>'; }).join("");
+  if(fb){
+    var badgeIcons=[
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>',
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>'];
+    var badgeTexts=u.badges.concat([LANG==="hi"?"3 भाषाएँ":LANG==="en"?"3 languages":"৩টি ভাষা"]);
+    fb.innerHTML=badgeTexts.map(function(b,i){
+      var label=i===0 ? b.replace(/\d+|[০-৯]+/, num(TOOL_DEFS.length)) : b;
+      return '<span>'+badgeIcons[i]+esc(label)+'</span>';
+    }).join("");
+  }
+  var fp=$("foot-popular");
+  if(fp){
+    var popHead=LANG==="hi"?"लोकप्रिय टूल":LANG==="en"?"Popular tools":"জনপ্রিয় টুল";
+    fp.innerHTML='<h3>'+esc(popHead)+'</h3><ul>'+POPULAR_TOOLS.map(function(id){
+      return '<li><a href="'+pageUrl(id)+'" data-tool="'+id+'">' +
+        '<span class="tic" aria-hidden="true">'+TOOL_ICONS[id]+'</span>' +
+        '<span>'+esc(tt(id+"Name"))+'</span>' +
+        '<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>';
+    }).join("")+'</ul>';
+  }
+  var ftop=$("foot-top");
+  if(ftop && !ftop.dataset.bound){
+    ftop.dataset.bound="1";
+    ftop.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+  }
   var sh=$("split-head");
   if(sh){
     sh.innerHTML=toolHero("split")+toolFormatStrip("split");

@@ -26,7 +26,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-rows5" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-footer" />
 </head>
 <body>
 
@@ -1256,7 +1256,7 @@ document.documentElement.dataset.theme =
       <div class="foot-tools-grid" id="foot-tools-grid"></div>
     </nav>
     <!-- the main site's own widget, separate from the tool cards -->
-    <div class="foot-main">
+    <div class="foot-main"><div class="foot-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="foot-main-in">
         <div class="foot-main-grid">
           <div class="foot-brand">
@@ -1264,9 +1264,12 @@ document.documentElement.dataset.theme =
               <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
               <b data-i18n="appName">ClipForge</b>
             </span>
+            <p class="foot-tag" data-i18n="footTag">ক্রিয়েটরদের জন্য ফ্রি ব্রাউজার টুল</p>
             <p data-i18n="footDesc">৪৪টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
             <div class="foot-badges" id="foot-badges"></div>
+            <a class="foot-mail" href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a>
           </div>
+          <nav class="foot-col foot-pop" id="foot-popular" aria-label="জনপ্রিয় টুল"></nav>
           <nav class="foot-col" aria-label="সাইট">
             <h3 data-i18n="footSite">সাইট</h3>
             <ul>
@@ -1292,6 +1295,7 @@ document.documentElement.dataset.theme =
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
+          <button class="foot-top" id="foot-top" type="button" aria-label="ওপরে যান"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span data-i18n="footTop">ওপরে যান</span></button>
         </div>
       </div>
     </div>
@@ -1299,6 +1303,6 @@ document.documentElement.dataset.theme =
 </footer>
 
 <script>window.CLIPFORGE_PAGE="disclaimer";</script>
-<script src="../assets/app.js?v=20261215-rows5" defer></script>
+<script src="../assets/app.js?v=20261215-footer" defer></script>
 </body>
 </html>

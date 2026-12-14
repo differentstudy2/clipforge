@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-rows5" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-footer" />
 </head>
 <body>
 
@@ -1255,7 +1255,7 @@ document.documentElement.dataset.theme =
       <div class="foot-tools-grid" id="foot-tools-grid"></div>
     </nav>
     <!-- the main site's own widget, separate from the tool cards -->
-    <div class="foot-main">
+    <div class="foot-main"><div class="foot-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="foot-main-in">
         <div class="foot-main-grid">
           <div class="foot-brand">
@@ -1263,9 +1263,12 @@ document.documentElement.dataset.theme =
               <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
               <b data-i18n="appName">ClipForge</b>
             </span>
+            <p class="foot-tag" data-i18n="footTag">ক্রিয়েটরদের জন্য ফ্রি ব্রাউজার টুল</p>
             <p data-i18n="footDesc">৪৪টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
             <div class="foot-badges" id="foot-badges"></div>
+            <a class="foot-mail" href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a>
           </div>
+          <nav class="foot-col foot-pop" id="foot-popular" aria-label="জনপ্রিয় টুল"></nav>
           <nav class="foot-col" aria-label="সাইট">
             <h3 data-i18n="footSite">সাইট</h3>
             <ul>
@@ -1291,6 +1294,7 @@ document.documentElement.dataset.theme =
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
+          <button class="foot-top" id="foot-top" type="button" aria-label="ওপরে যান"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span data-i18n="footTop">ওপরে যান</span></button>
         </div>
       </div>
     </div>
@@ -1299,6 +1303,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Video Speed Changer — ClipForge</h2><p>Slow a video down or speed it up — 0.25x to 4x, with the pitch kept.</p><p>A sporting moment in slow motion, a long process as a time-lapse — change the speed from 0.25x to 4x. The sound keeps its pitch, so voices do not go deep or squeaky, or drop the sound entirely.</p><p>Learning dance steps slowly, studying a moment from a match, or squeezing a long cooking, drawing or building process into a short clip — that is where this tool fits. Doubling the speed roughly halves the length, and half speed roughly doubles it.</p><p>Changing speed is not just a party trick — it is a way to learn, to save time and to tell a story. Here you can set anything from 0.25x to 4x with presets or a slider, and because everything happens in your browser, a class recording or personal video is never uploaded anywhere. It is free, needs no sign-up, and the result carries no watermark.</p><p>The most useful detail is that voice pitch stays natural — faster does not mean squeaky, slower does not mean a deep rumble. That is why a lecture at 1.5x still sounds like the same teacher. Use the mute option for picture-only clips, and remember the length changes in proportion to the speed, so choose with your Reels time limit in mind.</p><h3>Features</h3><ul><li>0.25x to 4x speed range — From quarter speed to four times faster — the whole range is in your hands.</li><li>Preset buttons and a slider — Use the presets for speed, and the slider when you want an exact pace.</li><li>Sound with pitch preserved — Voices do not go deep or squeaky when the speed changes; the pitch stays put.</li><li>Or no sound at all — At very slow or very fast speeds, drop the sound and keep just the picture.</li><li>Slow motion and time-lapse — Stretch a sporting moment or squeeze a long process — both in one tool.</li></ul><h3>Who uses it</h3><ul><li>Learning dance or exercise slowly — Watch dance steps or a yoga pose at 0.5x and every movement becomes clear enough to follow without rushing.</li><li>Cooking, drawing and making timelapses — Squeeze an hour of cooking or painting into a 2x–4x clip for Reels and viewers actually stay till the end.</li><li>Shortening a teacher&#x27;s long lecture — Students watching a recorded class at 1.5x save time, and because the voice pitch stays natural, speech remains easy to follow.</li><li>Studying a sporting moment — Slow down a cricket shot or a football goal and you can see exactly what happened, frame by moment.</li></ul><h3>Supported formats</h3><p>Input: Common video files (MP4, WebM, MOV). Output: MP4 (.mp4), 0.25x–4x speed. Faster means shorter, slower means longer — 2x is roughly half the length, 0.5x roughly double; long videos take time to re-encode.</p><h3>Tips</h3><ul><li>With speech, 1.25x–1.5x is the comfortable zone; beyond 2x, words get hard to follow.</li><li>Pick a nearby speed with a preset, then fine-tune with the slider — the two work together.</li><li>When only the picture matters, mute it and skip any odd stretched sounds altogether.</li><li>Very slow speeds like 0.25x depend on the original frame rate — high-frame-rate video makes the smoothest slow motion.</li></ul><h3>Frequently asked questions</h3><dl><dt>What happens to the sound?</dt><dd>Kept sound is time-stretched with its pitch preserved. At very slow or fast speeds it can sound artificial — muting is often better there.</dd><dt>How much will the length change?</dt><dd>Length moves opposite to speed: at 2x the video runs about half as long, and at 0.5x about twice as long.</dd><dt>Preset buttons or the slider — which should I use?</dt><dd>Presets are quicker for common speeds. Reach for the slider when you want a specific in-between pace, like 1.25x.</dd><dt>Will voices go squeaky at higher speeds?</dt><dd>No. Pitch is preserved, so voices sound natural — only the pace of speech changes, not its tone.</dd><dt>Why does 0.25x look jerky?</dt><dd>If the original video has few frames, very slow playback exposes each one. Video shot at a high frame rate slows down smoothly.</dd><dt>Can one part be slow and another part fast?</dt><dd>This tool applies one speed to the whole video. For mixed speeds, split the video first and treat each part separately.</dd><dt>Does muting make the file smaller?</dt><dd>Slightly, perhaps, but the real benefit is removing unwanted sound. If size is the goal, use the compress tool instead.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Video Speed Changer really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: study videos at 1.5×–2× save time while voices stay natural. Slow motion at 0.5× reveals sports moments and techniques. Too much speed makes speech hard to follow — increase step by step.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="speed";</script>
-<script src="../assets/app.js?v=20261215-rows5" defer></script>
+<script src="../assets/app.js?v=20261215-footer" defer></script>
 </body>
 </html>
