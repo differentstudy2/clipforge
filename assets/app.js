@@ -2495,7 +2495,8 @@ function renderToolPage(id){
   var def=toolDef(id), st=toolState[id], page=$("page-"+id);
   if(!page) return;
   var head=toolHero(id) +
-    '<input type="file" id="'+id+'-file" accept="'+toolAcceptAttr(def)+'" class="sr" aria-label="'+esc(tt(id+"Name"))+'" />';
+    '<input type="file" id="'+id+'-file" accept="'+toolAcceptAttr(def)+'" class="sr" aria-label="'+esc(tt(id+"Name"))+'" />' +
+    (id==="volume" ? volumeFormatStrip() : "");
   var body;
   if(!st.file){
     body='<div class="drop" id="'+id+'-drop">' +
@@ -2596,6 +2597,15 @@ function bindToolPage(id){
   $$("[data-pick]",page).forEach(function(b){
     b.addEventListener("click",function(){ if(!state.running) input.click(); });
   });
+  if(id==="volume"){
+    var volHow=page.querySelector("[data-vol-how]");
+    if(volHow) volHow.addEventListener("click",function(){
+      var steps=page.querySelector(".land-how, .how-grid");
+      if(steps) steps.scrollIntoView({behavior:
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block:"start"});
+    });
+  }
   input.addEventListener("change",function(){
     if(input.files && input.files[0]) loadToolFile(id, input.files[0]);
     input.value="";
@@ -5644,7 +5654,74 @@ function landHead(eyebrow,title,sub){
   return '<div class="land-head"><p class="sec-eyebrow">'+esc(eyebrow)+'</p><h2>'+esc(title)+'</h2>'+
     (sub?'<p>'+esc(sub)+'</p>':"")+'</div>';
 }
+
+/* ===== Volume Adjust in the home-page design language (2026-12-15) =====
+   Only this tool: two-column landing hero with pill badge, accent headline,
+   CTAs and trust list beside a dark editor demo (animated volume waveform,
+   slider and timeline), format strip, bento features, use-rows and the
+   filmstrip CTA panel -- the home page's own components, in the sound
+   category's pink-to-orange grading. Other tool pages are untouched. */
+var VOL_UI={
+bn:{pill:"সম্পূর্ণ ফ্রি · ব্রাউজারেই চলে",pick:"ভিডিও বা অডিও বেছে শুরু করুন",how:"কীভাবে কাজ করে",
+ chip1:"৩০০% পর্যন্ত",chip2:"ছবি হুবহু কপি",fmt:"সমর্থিত ফরম্যাট"},
+en:{pill:"Completely free · runs in your browser",pick:"Pick a video or audio to start",how:"How it works",
+ chip1:"Up to 300%",chip2:"Picture copied exactly",fmt:"Supported formats"},
+hi:{pill:"पूरी तरह फ़्री · ब्राउज़र में ही चलता है",pick:"वीडियो या ऑडियो चुनकर शुरू करें",how:"कैसे काम करता है",
+ chip1:"300% तक",chip2:"तस्वीर हूबहू कॉपी",fmt:"समर्थित फ़ॉर्मैट"}};
+function volUi(){ return VOL_UI[LANG]||VOL_UI.bn; }
+function volumeFormatStrip(){
+  var def=toolDef("volume")||{formats:""};
+  return '<div class="format-strip vol-formats"><b>'+esc(volUi().fmt)+'</b>'+
+    def.formats.split("·").map(function(x){ return '<span>'+esc(x.trim())+'</span>'; }).join("")+'</div>';
+}
+function volumeHero(){
+  var lu=landUi(), vu=volUi(), s=(SEO[LANG]||SEO.bn)["volume"];
+  var h1=s ? s[0] : tt("volumeName");
+  var parts=h1.split("—");
+  var h1Html=parts.length>1
+    ? esc(parts[0].trim())+' <span class="cut">— '+esc(parts.slice(1).join("—").trim())+'</span>'
+    : esc(h1);
+  var check='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+  var heights=[35,62,45,80,55,92,48,70,38,84,58,96,66,42,78,52,88,46,72,60,94,50,76,40,86,57,68,44,82,54,74,48];
+  var wave=heights.map(function(h,i){
+    return '<i style="--h:'+h+'%;animation-delay:'+(i*0.07).toFixed(2)+'s"></i>'; }).join("");
+  var speaker='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18 7a7.2 7.2 0 0 1 0 10"/></svg>';
+  return seoCrumb("volume")+
+   '<section class="landing-hero vol-hero" id="hero-volume" data-tool="volume" data-cat="sound">'+
+   '<div class="hero hero-copy">'+
+   '<span class="hero-pill"><i></i><span>'+esc(vu.pill)+'</span></span>'+
+   '<h1>'+h1Html+'</h1>'+
+   '<p>'+esc(s ? s[1] : tt("volumeSub"))+'</p>'+
+   '<div class="hero-ctas">'+
+   '<button class="btn btn-primary" data-pick="1">'+speaker.replace('width="34" height="34"','width="18" height="18"')+
+   '<span>'+esc(vu.pick)+'</span></button>'+
+   '<button class="btn btn-ghost" data-vol-how="1">'+esc(vu.how)+'</button></div>'+
+   '<ul class="trust">'+lu.trust.map(function(b){
+      return '<li>'+check+'<span>'+esc(b)+'</span></li>'; }).join("")+'</ul>'+
+   '</div>'+
+   '<div class="demo-wrap vol-demo-wrap" aria-hidden="true">'+
+   '<span class="float-chip a">'+speaker.replace('width="34" height="34"','width="15" height="15"')+
+   '<span>'+esc(vu.chip1)+'</span></span>'+
+   '<div class="demo vol-demo">'+
+   '<div class="demo-top"><span class="dots"><i></i><i></i><i></i></span>'+
+   '<b>class-video.mp4</b><span class="tc">00:01:07</span></div>'+
+   '<div class="demo-screen vol-screen">'+
+   '<span class="vol-speaker">'+speaker+'</span>'+
+   '<span class="vol-arcs"><i></i><i></i><i></i></span>'+
+   '<div class="vol-slider"><span class="vol-fill"></span><span class="vol-knob"></span></div>'+
+   '<div class="vol-scale"><span>50%</span><span>100%</span><span>200%</span><span>300%</span></div>'+
+   '<span class="demo-badge">1080p</span></div>'+
+   '<div class="demo-timeline">'+
+   '<div class="demo-playhead"><span>'+speaker.replace('width="34" height="34"','width="13" height="13"')+'</span></div>'+
+   '<div class="demo-ruler"></div>'+
+   '<div class="demo-track"><span>50%</span><span>75%</span><span>150%</span><span>200%</span><span>300%</span></div>'+
+   '<div class="demo-wave">'+wave+'</div>'+
+   '</div></div>'+
+   '<span class="float-chip b">'+check+'<span>'+esc(vu.chip2)+'</span></span>'+
+   '</div></section>';
+}
 function toolHero(id){
+  if(id==="volume") return volumeHero();
   var u=seoUi(), lu=landUi(), s=(SEO[LANG]||SEO.bn)[id];
   var def=toolDef(id)||{tags:[]};
   var sub=tt(id+"Sub"); if(sub===id+"Sub") sub=tt(id+"Short");
@@ -5694,13 +5771,14 @@ function seoToolInfo(id){
   var isRec=id==="screen"||id==="webcam";
   var localP=(isRec||id==="thumbnail")?tt("yLocalP"):tt("localP");
   var steps=landSteps(id), faqs=landFaqs(id);
+  var volW=["w2","w2","w2","w3","w3"];
   var featCards=land ? land[0].map(function(f,i){
-      return '<article class="feat-card"><span class="ic" aria-hidden="true">'+landIcon(i)+'</span>'+
+      return '<article class="feat-card'+(id==="volume" ? " feat "+(volW[i]||"w2") : "")+'"><span class="ic" aria-hidden="true">'+landIcon(i)+'</span>'+
         '<h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p></article>'; }).join("")
     : s[2].split("|").map(function(f,i){
       return '<article class="feat-card"><span class="ic" aria-hidden="true">'+landIcon(i)+'</span>'+
         '<h3>'+esc(f)+'</h3></article>'; }).join("");
-  featCards+='<article class="feat-card feat-priv"><span class="ic" aria-hidden="true">'+landIcon(1)+'</span>'+
+  featCards+='<article class="feat-card feat-priv'+(id==="volume" ? " feat w6" : "")+'"><span class="ic" aria-hidden="true">'+landIcon(1)+'</span>'+
     '<h3>'+esc(tt("localT"))+'</h3><p>'+esc(u.priv)+'</p></article>';
   var short=tt(id+"Short"), sub=tt(id+"Sub");
   var aboutParas=[];
@@ -5712,11 +5790,17 @@ function seoToolInfo(id){
   TOOL_DEFS.forEach(function(d){ if(rel.length<4 && d.id!==id && rel.indexOf(d.id)<0) rel.push(d.id); });
   var ucSec="", fmtSec="", tipsSec="";
   if(land2){
-    ucSec='<div class="land-sec tint"><div class="land-head"><p class="sec-eyebrow">'+esc(l2u.eyebrowUc)+'</p>'+
-      '<h2>'+esc(l2u.ucT)+'</h2><p>'+esc(seoFill(l2u.ucSub,{name:name}))+'</p></div>'+
-      '<div class="uc-grid">'+land2.uc.map(function(x,i){
-        return '<article class="uc-card"><span class="ic" aria-hidden="true">'+landIcon(i+2)+'</span>'+
-          '<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>'; }).join("")+'</div></div>';
+    ucSec= id==="volume"
+      ? '<div class="land why vol-why"><div class="copy"><div class="land-head" style="margin-bottom:0">'+
+        '<h2>'+esc(l2u.ucT)+'</h2></div><p>'+esc(seoFill(l2u.ucSub,{name:name}))+'</p></div>'+
+        '<div class="use-rows">'+land2.uc.map(function(x,i){
+          return '<div class="use-row"><span class="tag">'+["200%","300%","50%","MP3"][i]+'</span><div>'+
+            '<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></div>'; }).join("")+'</div></div>'
+      : '<div class="land-sec tint"><div class="land-head"><p class="sec-eyebrow">'+esc(l2u.eyebrowUc)+'</p>'+
+        '<h2>'+esc(l2u.ucT)+'</h2><p>'+esc(seoFill(l2u.ucSub,{name:name}))+'</p></div>'+
+        '<div class="uc-grid">'+land2.uc.map(function(x,i){
+          return '<article class="uc-card"><span class="ic" aria-hidden="true">'+landIcon(i+2)+'</span>'+
+            '<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>'; }).join("")+'</div></div>';
     fmtSec='<div class="seo-block">'+landHead(l2u.eyebrowFmt,l2u.fmtT,"")+
       '<div class="fmt-grid">'+
       '<div class="fmt-card"><h3>'+esc(l2u.fmtIn)+'</h3><div class="fmt-chips">'+
@@ -5725,7 +5809,7 @@ function seoToolInfo(id){
         land2.fmt.out.split("·").map(function(x){return '<span>'+esc(x.trim())+'</span>';}).join("")+'</div></div>'+
       '<div class="fmt-card fmt-note"><h3>'+esc(l2u.fmtNote)+'</h3><p>'+esc(land2.fmt.note)+'</p></div>'+
       '</div></div>';
-    tipsSec='<div class="land-sec tint">'+landHead(l2u.eyebrowTips,l2u.tipsT,l2u.tipsSub)+
+    tipsSec='<div class="'+(id==="volume" ? "land" : "land-sec tint")+'">'+landHead(l2u.eyebrowTips,l2u.tipsT,l2u.tipsSub)+
       '<ol class="tips-list">'+land2.tips.map(function(x,i){
         return '<li><span class="tip-no" aria-hidden="true">'+(i+1)+'</span><p>'+esc(x)+'</p></li>'; }).join("")+
       '</ol></div>';
@@ -5736,11 +5820,11 @@ function seoToolInfo(id){
     l2u.rows.map(function(r){
       return '<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td class="why-cf">'+esc(r[2])+'</td></tr>';
     }).join("")+'</tbody></table></div></div>';
-  return '<section class="seo-info" data-tool="'+id+'" data-cat="'+toolCat(id).id+'">' +
+  return '<section class="seo-info'+(id==="volume" ? " vol-home" : "")+'" data-tool="'+id+'" data-cat="'+toolCat(id).id+'">' +
     landHead(l2u.eyebrowFeat,seoFill(lu.why,{name:name}),lu.whySub)+
-    '<div class="feat-grid">'+featCards+'</div>' +
+    '<div class="'+(id==="volume" ? "bento vol-bento" : "feat-grid")+'">'+featCards+'</div>' +
     ucSec +
-    '<div class="seo-block">'+landHead(l2u.eyebrowHow,tt("howTitle"),"")+'<div class="how-grid land-how">' +
+    '<div class="seo-block">'+landHead(l2u.eyebrowHow,tt("howTitle"),"")+'<div class="how-grid'+(id==="volume" ? "" : " land-how")+'">' +
       steps.map(function(st,i){
         return '<div class="how-step"><span class="no">0'+(i+1)+'</span><h3>'+esc(st[0])+'</h3><p>'+esc(st[1])+'</p></div>';
       }).join("")+'</div></div>' +
@@ -5760,11 +5844,19 @@ function seoToolInfo(id){
       }).join("")+'</div></div>' +
     '<div class="seo-block">'+landHead(l2u.eyebrowRel,u.related,"")+'<div class="related-grid">' +
       rel.slice(0,4).map(function(r){ return toolCardHtml(toolDef(r)); }).join("")+'</div></div>' +
-    '<div class="cta-band"><div class="cta-copy"><h2>'+esc(seoFill(lu.ctaT,{n:num(TOOL_DEFS.length)}))+'</h2>'+
-    '<p>'+esc(lu.ctaP)+'</p></div><div class="cta-actions">'+
-    '<a class="cta-btn cta-btn-main" href="#hero-'+id+'">'+esc(l2u.ctaUse)+'</a>'+
-    '<a class="cta-btn cta-btn-ghost" href="'+pageUrl("all-tools")+'">'+esc(lu.ctaB)+
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>' +
+    (id==="volume"
+      ? '<div class="cta-panel vol-cta"><div class="holes"></div><div class="in">'+
+        '<h2>'+esc(seoFill(lu.ctaT,{n:num(TOOL_DEFS.length)}))+'</h2>'+
+        '<p>'+esc(lu.ctaP)+'</p><div class="vol-cta-btns">'+
+        '<a class="btn btn-primary" href="#hero-volume">'+esc(l2u.ctaUse)+'</a>'+
+        '<a class="btn vol-cta-ghost" href="'+pageUrl("all-tools")+'">'+esc(lu.ctaB)+
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+        '</div></div><div class="holes"></div></div>'
+      : '<div class="cta-band"><div class="cta-copy"><h2>'+esc(seoFill(lu.ctaT,{n:num(TOOL_DEFS.length)}))+'</h2>'+
+        '<p>'+esc(lu.ctaP)+'</p></div><div class="cta-actions">'+
+        '<a class="cta-btn cta-btn-main" href="#hero-'+id+'">'+esc(l2u.ctaUse)+'</a>'+
+        '<a class="cta-btn cta-btn-ghost" href="'+pageUrl("all-tools")+'">'+esc(lu.ctaB)+
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>') +
     '</section>';
 }
 function xToolInfo(id){ return ""; }
