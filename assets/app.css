@@ -2032,3 +2032,13 @@
   .w-flt-stage video{width:100%;display:block;max-height:340px;object-fit:contain}
   .y-swatch.w-theme{background:var(--sw)}
   .tool-page .clip-row .th img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* Selected-chip visibility fix (2026-12-15): tools without a [data-tool]
+     colour had no --tool, so the selected chip background vanished and its
+     text matched the page in both themes. Fallback colour + explicit
+     selected text colour for every tool page. */
+  :where(.tool-page){--tool:var(--accent);--tool-soft:var(--accent-soft)}
+  .tool-page .chip[aria-pressed="true"]{
+    background:linear-gradient(115deg,var(--cat-a,var(--tool)),var(--cat-b,var(--tool)));
+    border-color:transparent;color:#ffffff;font-weight:700}
+  :root[data-theme="dark"] .tool-page .chip[aria-pressed="true"]{color:#0d141b}
