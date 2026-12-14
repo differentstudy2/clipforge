@@ -2188,3 +2188,16 @@
     grid-template-columns:1fr 1fr;gap:2px 18px}}
   @media(max-width:560px){.foot-pop ul{grid-template-columns:1fr}
     .foot-base .langs{margin-left:0}}
+
+  /* ===== RTL (Arabic / Urdu) + language switcher (2026-12-15) ===== */
+  #lang{max-width:148px}
+  [dir="rtl"] body{text-align:right}
+  [dir="rtl"] .hero h1,[dir="rtl"] .land-head,[dir="rtl"] .widget-head{text-align:right}
+  [dir="rtl"] .demo,[dir="rtl"] .vol-demo,[dir="rtl"] .mono,[dir="rtl"] .fmt-chips,
+  [dir="rtl"] .format-strip,[dir="rtl"] .tl-track,[dir="rtl"] input[type="range"]{direction:ltr}
+  [dir="rtl"] .arr,[dir="rtl"] .wt-arr{transform:scaleX(-1)}
+  [dir="rtl"] .foot-cat ul a:hover,[dir="rtl"] .foot-col ul a:hover{transform:translateX(-3px)}
+  [dir="rtl"] .trust li,[dir="rtl"] .hero-ctas,[dir="rtl"] .chips{flex-direction:row}
+  [dir="rtl"] .mega-grid,[dir="rtl"] .foot-tools-grid,[dir="rtl"] .widget-cats,
+  [dir="rtl"] .widget-tiles,[dir="rtl"] .tool-grid{direction:rtl}
+  [dir="rtl"] .dir-card .tags,[dir="rtl"] .wc-chips{direction:rtl}

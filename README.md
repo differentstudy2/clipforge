@@ -1,7 +1,8 @@
 # ClipForge
 
 **44 free online tools that run entirely in the browser** — no upload, no account,
-no watermark. UI in বাংলা · English · हिन्दी, with a light/dark theme toggle (follows the
+no watermark. UI in 10 languages (English default; বাংলা · हिन्दी · Español · Português ·
+Français · Deutsch · العربية · Bahasa Indonesia · اردو), with a light/dark theme toggle (follows the
 device setting until the visitor switches it). Processing uses FFmpeg WebAssembly, loaded
 from CDN on first use (~31 MB, cached by the browser afterwards). Files never leave the
 visitor's device.
@@ -366,16 +367,25 @@ into the lists a second time, that caused duplicate entries):
 | ছবি ও PDF / Image & PDF | 6 |
 
 The home page also carries separate widgets above the full tool grid: a stats
-strip (44 free tools, 0 uploads, 0 accounts, 3 languages), a category showcase
+strip (44 free tools, 0 uploads, 0 accounts, 10 languages), a category showcase
 (gradient card per category with tool-name chips), Popular tools (8 hand-picked)
-and New tools (the Batch 3 ten, with a নতুন/New badge) — all in বাংলা · English ·
-हिन्दी, light/dark, category colour grading throughout.
+and New tools (the Batch 3 ten, with a নতুন/New badge) — all in the 10 UI
+languages, light/dark, category colour grading throughout.
 
 ## Notes
 
-- Default UI language is Bengali; visitors can switch to English or Hindi in the header.
-  To default to English for international traffic, change `var LANG="bn"` in
-  `assets/app.js` to `"en"`.
+- Languages (2026-12-15): 10 UI languages — English (default), বাংলা, हिन्दी,
+  Español, Português, Français, Deutsch, العربية (RTL), Bahasa Indonesia,
+  اردو (RTL). Core UI (header/home/widgets, all 44 tool names/descriptions,
+  work areas, download page, footer, legal text, All Tools labels) is fully
+  translated per language; per-tool landing SEO prose (about/use-cases/tips/
+  FAQ/guide) exists in bn/en/hi and falls back to English in the other seven,
+  with section headings/labels translated. First visit auto-detects from the
+  browser's language settings (`navigator.languages`, closest supported match,
+  e.g. es-MX→es, bn-IN→bn; no match → English). No IP geolocation, nothing
+  stored: a manual switcher choice overrides for the session only, reopening
+  re-detects (per the cookie policy). Per-language URLs/hreflang are a later
+  SEO step once the owner provides the domain.
 - The FFmpeg core is fetched from a public CDN (jsDelivr, with unpkg fallback) at
   runtime, so the first split/conversion needs an internet connection.
 - Reverse video is limited to clips up to 60 seconds (browser memory).
@@ -389,3 +399,7 @@ and New tools (the Batch 3 ten, with a নতুন/New badge) — all in বা
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
   badges with icons and a data-derived tool count, Popular tools column,
   contact mailto, back-to-top button); category widget rows unchanged (5/row).
+- 2026-12-15 language upgrade: English default + browser-language
+  auto-detection on first visit; 7 languages added (es/pt/fr/de/ar/id/ur,
+  ar/ur RTL) with full core-UI translation (1,432 strings each); landing SEO
+  prose falls back to English outside bn/en/hi. Cache `?v=20261215-lang10`.
