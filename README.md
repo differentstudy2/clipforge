@@ -348,6 +348,29 @@ Note: having About/Privacy/Terms/Contact/Disclaimer/Cookie pages helps, but AdSe
 approval is Google's decision on the whole site — a custom domain and some real
 traffic/content history improve the odds.
 
+## Categories and home widgets (2026-12-15)
+
+The 44 live tools are divided into **7 categories**, each tool in exactly one
+(canonical lists in `TOOL_CATS` in `assets/app.js`; counts in the footer, mega
+menu and home widgets are computed from those lists — never push batch tools
+into the lists a second time, that caused duplicate entries):
+
+| Category | Tools |
+| --- | --- |
+| কাটা ও জোড়া / Cut & Join | 5 |
+| মাপ ও ফরম্যাট / Size & Format | 9 |
+| Reels ও সোশ্যাল / Reels & Social | 5 |
+| শব্দ / Sound | 8 |
+| ইফেক্ট / Effects | 6 |
+| তৈরি ও রেকর্ড / Create & Record | 5 |
+| ছবি ও PDF / Image & PDF | 6 |
+
+The home page also carries separate widgets above the full tool grid: a stats
+strip (44 free tools, 0 uploads, 0 accounts, 3 languages), a category showcase
+(gradient card per category with tool-name chips), Popular tools (8 hand-picked)
+and New tools (the Batch 3 ten, with a নতুন/New badge) — all in বাংলা · English ·
+हिन्दी, light/dark, category colour grading throughout.
+
 ## Notes
 
 - Default UI language is Bengali; visitors can switch to English or Hindi in the header.
@@ -360,5 +383,5 @@ traffic/content history improve the odds.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-chipfix`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-catwidgets`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.

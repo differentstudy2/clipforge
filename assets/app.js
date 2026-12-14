@@ -5398,19 +5398,24 @@ function updateYUi(id){
 }
 
 /* ===== categories, mega menu, per-tool SEO content, footer ===== */
+/* Canonical category lists (2026-12-15 rebalance): 7 categories, all 44
+   live tools, each tool in exactly ONE category. Counts everywhere are
+   computed from these lists. Do NOT push batch tools in again elsewhere —
+   that caused the duplicate footer/menu entries the owner spotted. */
 var TOOL_CATS=[
   {id:"cut", tools:["split","trim","merge","audio","gif"]},
-  {id:"size", tools:["compress","convert","crop","resize","compressmp4","movmp4","webmmp4","gifmp4","imgcompress"]},
-  {id:"social", tools:["vertical","text","watermark","frames","subtitles"]},
-  {id:"sound", tools:["soundtrack","volume","mute","voice","mp4mp3","addmusic"]},
-  {id:"effects", tools:["rotate","loop","reverse","fade","speed"]},
-  {id:"create", tools:["thumbnail","slideshow","screen","webcam"]}
+  {id:"size", tools:["compress","compressmp4","convert","movmp4","webmmp4","gifmp4","crop","resize","mp4mp3"]},
+  {id:"social", tools:["vertical","text","watermark","subtitles","meme"]},
+  {id:"sound", tools:["soundtrack","addmusic","volume","mute","voice","ringtone","audiomerge","bass"]},
+  {id:"effects", tools:["rotate","loop","reverse","fade","speed","filters"]},
+  {id:"create", tools:["thumbnail","slideshow","screen","webcam","intro"]},
+  {id:"image", tools:["imgcompress","imgresize","frames","pdf2img","img2pdf","qr"]}
 ];
 /* the tool whose icon heads each footer section card */
-var CAT_ICON={cut:"split",size:"compress",social:"vertical",sound:"audio",effects:"fade",create:"slideshow"};
+var CAT_ICON={cut:"split",size:"compress",social:"vertical",sound:"audio",effects:"fade",create:"slideshow",image:"imgcompress"};
 var SEO_UI={
-bn:{brand:"ClipForge",home:"হোম",cats:{cut:"কাটা ও জোড়া",size:"মাপ ও ফরম্যাট",social:"Reels ও সোশ্যাল",sound:"শব্দ",effects:"ইফেক্ট",create:"তৈরি ও রেকর্ড"},
- catDesc:{cut:"ক্লিপ ভাগ করা, এক করা আর ছোট অংশ বের করা",size:"ফাইল ছোট, ক্রপ, রিসাইজ আর ফরম্যাট",social:"Reels, Shorts আর সোশ্যাল পোস্টের জন্য",sound:"গান, ভলিউম, মিউট আর ভয়েস",effects:"ঘোরানো, লুপ, রিভার্স আর ফেড",create:"থাম্বনেইল, স্লাইডশো আর রেকর্ডিং"},footCount:"{n}টি টুল",
+bn:{brand:"ClipForge",home:"হোম",cats:{cut:"কাটা ও জোড়া",size:"মাপ ও ফরম্যাট",social:"Reels ও সোশ্যাল",sound:"শব্দ",effects:"ইফেক্ট",create:"তৈরি ও রেকর্ড",image:"ছবি ও PDF"},
+ catDesc:{cut:"ক্লিপ ভাগ করা, এক করা আর ছোট অংশ বের করা",size:"ফাইল ছোট, ক্রপ, রিসাইজ আর ফরম্যাট",social:"Reels, Shorts আর সোশ্যাল পোস্টের জন্য",sound:"গান, ভলিউম, মিউট আর ভয়েস",effects:"ঘোরানো, লুপ, রিভার্স আর ফেড",create:"থাম্বনেইল, স্লাইডশো আর রেকর্ডিং",image:"ছবি ছোট, রিসাইজ, PDF আর QR কোড"},footCount:"{n}টি টুল",
  toolsN:"৪৪টি ফ্রি টুল",megaSub:"সব টুল ব্রাউজারেই চলে — আপলোড ছাড়া, অ্যাকাউন্ট ছাড়া",
  about:"{name} সম্পর্কে",feats:"যা যা পাবেন",faq:"সাধারণ প্রশ্ন",related:"আরও কাজের টুল",
  priv:"ফাইল সার্ভারে আপলোড হয় না — সব কাজ আপনার ডিভাইসের ব্রাউজারেই",
@@ -5419,8 +5424,8 @@ bn:{brand:"ClipForge",home:"হোম",cats:{cut:"কাটা ও জোড়�
  fmtQ:"কোন কোন ফরম্যাট চলবে?",fmtA:"{fmts} — এই ফরম্যাটগুলো সরাসরি চলবে। ফোনে তোলা MP4 বা MOV-ই সাধারণত সবচেয়ে দ্রুত কাজ করে।",
  splitStep2:"ডিউরেশন বা অংশের সংখ্যা, শব্দসহ নাকি শব্দ ছাড়া, দ্রুত কপি নাকি নির্ভুল কাট — সব ঠিক করে নিন।",
  badges:["৪৪টি ফ্রি টুল","আপলোড ছাড়া","অ্যাকাউন্ট লাগে না"]},
-en:{brand:"ClipForge",home:"Home",cats:{cut:"Cut & Join",size:"Size & Format",social:"Reels & Social",sound:"Sound",effects:"Effects",create:"Create & Record"},
- catDesc:{cut:"Split clips apart, join them, pull out short pieces",size:"Smaller files, crop, resize and formats",social:"For Reels, Shorts and social posts",sound:"Music, volume, mute and voices",effects:"Rotate, loop, reverse and fade",create:"Thumbnails, slideshows and recording"},footCount:"{n} tools",
+en:{brand:"ClipForge",home:"Home",cats:{cut:"Cut & Join",size:"Size & Format",social:"Reels & Social",sound:"Sound",effects:"Effects",create:"Create & Record",image:"Image & PDF"},
+ catDesc:{cut:"Split clips apart, join them, pull out short pieces",size:"Smaller files, crop, resize and formats",social:"For Reels, Shorts and social posts",sound:"Music, volume, mute and voices",effects:"Rotate, loop, reverse and fade",create:"Thumbnails, slideshows and recording",image:"Compress, resize, PDF and QR codes"},footCount:"{n} tools",
  toolsN:"44 free tools",megaSub:"Every tool runs in your browser — no upload, no account",
  about:"About the {name}",feats:"What you get",faq:"Frequently asked questions",related:"More useful tools",
  priv:"Nothing is uploaded — all processing happens in your browser",
@@ -5429,8 +5434,8 @@ en:{brand:"ClipForge",home:"Home",cats:{cut:"Cut & Join",size:"Size & Format",so
  fmtQ:"Which formats are supported?",fmtA:"{fmts} work directly. MP4 or MOV files straight from a phone are usually the fastest.",
  splitStep2:"Pick the part length or number of parts, sound or no sound, fast copy or exact cut.",
  badges:["44 free tools","No upload","No account"]},
-hi:{brand:"ClipForge",home:"होम",cats:{cut:"काटना और जोड़ना",size:"साइज़ और फ़ॉर्मैट",social:"Reels और सोशल",sound:"आवाज़",effects:"इफ़ेक्ट",create:"बनाएँ और रिकॉर्ड करें"},
- catDesc:{cut:"क्लिप बाँटना, जोड़ना और छोटे हिस्से निकालना",size:"फ़ाइल छोटी, क्रॉप, रीसाइज़ व फ़ॉर्मैट",social:"Reels, Shorts और सोशल पोस्ट के लिए",sound:"गाना, वॉल्यूम, म्यूट व आवाज़",effects:"घुमाना, लूप, रिवर्स और फ़ेड",create:"थंबनेल, स्लाइडशो और रिकॉर्डिंग"},footCount:"{n} टूल",
+hi:{brand:"ClipForge",home:"होम",cats:{cut:"काटना और जोड़ना",size:"साइज़ और फ़ॉर्मैट",social:"Reels और सोशल",sound:"आवाज़",effects:"इफ़ेक्ट",create:"बनाएँ और रिकॉर्ड करें",image:"तस्वीर और PDF"},
+ catDesc:{cut:"क्लिप बाँटना, जोड़ना और छोटे हिस्से निकालना",size:"फ़ाइल छोटी, क्रॉप, रीसाइज़ व फ़ॉर्मैट",social:"Reels, Shorts और सोशल पोस्ट के लिए",sound:"गाना, वॉल्यूम, म्यूट व आवाज़",effects:"घुमाना, लूप, रिवर्स और फ़ेड",create:"थंबनेल, स्लाइडशो और रिकॉर्डिंग",image:"तस्वीर छोटी, रीसाइज़, PDF व QR कोड"},footCount:"{n} टूल",
  toolsN:"44 फ़्री टूल",megaSub:"हर टूल ब्राउज़र में चलता है — अपलोड नहीं, अकाउंट नहीं",
  about:"{name} के बारे में",feats:"क्या-क्या मिलेगा",faq:"आम सवाल",related:"और काम के टूल",
  priv:"फ़ाइल सर्वर पर अपलोड नहीं होती — सब काम आपके ब्राउज़र में",
@@ -5558,13 +5563,64 @@ function renderToolsMenu(){
     '<a href="'+pageUrl("all-tools")+'">'+esc(dirUi().menuLink)+' →</a></div>';
   $$("a",$("tools-panel")).forEach(function(a){ a.addEventListener("click", closeToolsMenu); });
 }
+
+/* ===== home widgets (2026-12-15): stats strip, category showcase,
+   popular tools, new tools — visual richness, true numbers only ===== */
+var WIDGET_UI={
+bn:{stats:[["{n}","ফ্রি টুল"],["০","আপলোড"],["০","অ্যাকাউন্ট"],["৩","ভাষা — বাংলা · English · हिन्दी"]],
+ catT:"ক্যাটাগরি অনুযায়ী টুল",catSub:"কাজ অনুযায়ী সাজানো — যেটা দরকার, সেখান থেকে শুরু করুন",
+ popT:"জনপ্রিয় টুল",popSub:"সবচেয়ে বেশি কাজে লাগে যেগুলো",
+ newT:"নতুন টুল",newSub:"সদ্য যোগ হয়েছে — চেখে দেখুন",newBadge:"নতুন",allTools:"সব টুল দেখুন"},
+en:{stats:[["{n}","free tools"],["0","uploads"],["0","accounts"],["3","languages — বাংলা · English · हिन्दी"]],
+ catT:"Tools by category",catSub:"Sorted by the job — start where your work is",
+ popT:"Popular tools",popSub:"The ones people reach for most",
+ newT:"New tools",newSub:"Just added — give them a try",newBadge:"New",allTools:"See all tools"},
+hi:{stats:[["{n}","फ़्री टूल"],["0","अपलोड"],["0","अकाउंट"],["3","भाषाएँ — বাংলা · English · हिन्दी"]],
+ catT:"कैटेगरी के हिसाब से टूल",catSub:"काम के हिसाब से सजे — जहाँ ज़रूरत, वहाँ से शुरू करें",
+ popT:"लोकप्रिय टूल",popSub:"सबसे ज़्यादा काम आने वाले",
+ newT:"नए टूल",newSub:"अभी जुड़े हैं — आज़माकर देखें",newBadge:"नया",allTools:"सभी टूल देखें"}};
+function widgetUi(){ return WIDGET_UI[LANG]||WIDGET_UI.bn; }
+var POPULAR_TOOLS=["split","compress","mp4mp3","vertical","volume","gif","crop","qr"];
+var NEW_TOOLS=["ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro"];
+function widgetTile(id, badge){
+  var u=widgetUi();
+  return '<a class="widget-tile" href="'+pageUrl(id)+'" data-tool="'+id+'" data-cat="'+toolCat(id).id+'">' +
+    '<span class="wt-ic" aria-hidden="true">'+TOOL_ICONS[id]+'</span>' +
+    '<span class="wt-tx"><b>'+esc(tt(id+"Name"))+'</b><small>'+esc(tt(id+"Short"))+'</small></span>' +
+    (badge ? '<span class="wt-badge">'+esc(u.newBadge)+'</span>' : '') +
+    '<span class="wt-arr" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
+}
+function homeWidgetsHtml(){
+  var u=seoUi(), w=widgetUi();
+  var stats='<div class="widget-stats" role="list">'+w.stats.map(function(s){
+    return '<div class="wstat" role="listitem"><b>'+esc(seoFill(s[0],{n:num(TOOL_DEFS.length)}))+'</b><span>'+esc(s[1])+'</span></div>';
+  }).join("")+'</div>';
+  var cats='<div class="widget-head"><div><h3>'+esc(w.catT)+'</h3><p>'+esc(w.catSub)+'</p></div>' +
+    '<a class="widget-all" href="'+pageUrl("all-tools")+'">'+esc(w.allTools)+' →</a></div>' +
+    '<div class="widget-cats">'+TOOL_CATS.map(function(c){
+      return '<section class="widget-cat" data-cat="'+c.id+'">' +
+        '<div class="wc-head"><span class="wc-ic" aria-hidden="true">'+TOOL_ICONS[CAT_ICON[c.id]]+'</span>' +
+        '<div><h4>'+esc(u.cats[c.id])+'</h4>' +
+        '<small>'+esc(seoFill(u.footCount,{n:num(c.tools.length)}))+'</small></div></div>' +
+        '<p>'+esc(u.catDesc[c.id])+'</p>' +
+        '<div class="wc-chips">'+c.tools.map(function(id){
+          return '<a href="'+pageUrl(id)+'" data-tool="'+id+'">'+esc(tt(id+"Name"))+'</a>';
+        }).join("")+'</div></section>';
+    }).join("")+'</div>';
+  var pop='<div class="widget-head"><div><h3>'+esc(w.popT)+'</h3><p>'+esc(w.popSub)+'</p></div></div>' +
+    '<div class="widget-tiles">'+POPULAR_TOOLS.map(function(id){ return widgetTile(id,false); }).join("")+'</div>';
+  var fresh='<div class="widget-head"><div><h3>'+esc(w.newT)+'</h3><p>'+esc(w.newSub)+'</p></div></div>' +
+    '<div class="widget-tiles">'+NEW_TOOLS.map(function(id){ return widgetTile(id,true); }).join("")+'</div>';
+  return stats + cats + pop + fresh;
+}
 function renderToolsLanding(){
   var u=seoUi();
   $("tools-land").innerHTML=
     '<div class="land-head"><div><h2>'+esc(tt("toolsTitle"))+'</h2><p>'+esc(tt("toolsSub"))+'</p></div>' +
     '<span class="tools-count">'+esc(u.toolsN)+'</span></div>' +
+    homeWidgetsHtml() +
     '<div class="tool-grid">'+TOOL_DEFS.map(toolCardHtml).join("")+'</div>'+dirBannerHtml();
-  /* footer widget area: six section cards covering all 44 tools */
+  /* footer widget area: seven category cards covering all 44 tools, each once */
   var fc=$("foot-tools-count");
   if(fc) fc.textContent=u.toolsN;
   var ft=$("foot-tools-grid");
@@ -6369,13 +6425,8 @@ function zSpecial(id){ return id==="imgcompress"; }
     subFile:null, subCues:[], subBad:false, subSize:"m", subColor:"#ffffff",
     imgQuality:80, imgWidth:0, imgFmt:"jpg"};
 });
-/* categories for the mega menu / footer / breadcrumb */
-TOOL_CATS.forEach(function(c){
-  if(c.id==="size") c.tools.push("movmp4","webmmp4","gifmp4","compressmp4","imgcompress");
-  if(c.id==="sound") c.tools.push("mp4mp3","addmusic");
-  if(c.id==="effects") c.tools.push("speed");
-  if(c.id==="social") c.tools.push("subtitles");
-});
+/* Batch 2 tools live in the canonical TOOL_CATS lists above — no pushes
+   here (pushing again duplicated footer/menu entries). */
 
 function zQualityOpts(st, withCopy){
   var items=(withCopy ? [["copy","zQCopy"]] : [])
@@ -7139,13 +7190,8 @@ function wSpecial(id){
     introTitle:"", introSub:"", introTheme:"violet", introDur:5,
     introSize:"1920x1080", music:null};
 });
-TOOL_CATS.forEach(function(c){
-  if(c.id==="sound") c.tools.push("ringtone","audiomerge","bass");
-  if(c.id==="size") c.tools.push("imgresize","pdf2img","img2pdf");
-  if(c.id==="social") c.tools.push("meme");
-  if(c.id==="effects") c.tools.push("filters");
-  if(c.id==="create") c.tools.push("qr","intro");
-});
+/* Batch 3 tools live in the canonical TOOL_CATS lists above — no pushes
+   here (pushing again duplicated footer/menu entries). */
 Object.assign(DEMO_FILE,{ringtone:"song.mp3",audiomerge:"voice-1.mp3",bass:"song.mp3",
   imgresize:"photo.jpg",qr:"my-link",pdf2img:"notes.pdf",img2pdf:"photos",
   filters:"reel.mp4",meme:"funny.jpg",intro:"my-channel"});
