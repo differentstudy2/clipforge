@@ -1737,3 +1737,40 @@
   @keyframes volHoles{to{background-position-x:26px}}
 
   /* volume animation layer plays even under prefers-reduced-motion (owner request 2026-12-15) */
+
+  /* ===== Volume hero text: stronger, always-visible animation (2026-12-15) =====
+     Entrance is bigger and slower; the headline accent keeps a moving
+     gradient shine, the pill shimmers, the primary CTA pulses a ring and
+     the trust checks pop in turn, so the text feels alive after load too. */
+  .vol-hero .hero-copy>*{animation:volRiseBig 1s cubic-bezier(.16,.84,.24,1) both}
+  .vol-hero .hero-copy>*:nth-child(2){animation-delay:.16s}
+  .vol-hero .hero-copy>*:nth-child(3){animation-delay:.34s}
+  .vol-hero .hero-copy>*:nth-child(4){animation-delay:.52s}
+  .vol-hero .hero-copy>*:nth-child(5){animation-delay:.7s}
+  @keyframes volRiseBig{
+    from{opacity:0;transform:translateY(38px);filter:blur(6px)}
+    60%{filter:blur(0)}
+    to{opacity:1;transform:none;filter:none}}
+  .vol-hero .hero h1 .cut{
+    background:linear-gradient(92deg,#db2777,#ea580c,#f59e0b,#db2777);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:volShine 3.6s ease-in-out infinite}
+  @keyframes volShine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .vol-hero .hero-pill{position:relative;overflow:hidden}
+  .vol-hero .hero-pill::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+    transform:translateX(-120%);animation:volPillShine 3.2s ease-in-out infinite}
+  @keyframes volPillShine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+  .vol-hero .hero-ctas .btn-primary{position:relative;
+    animation:volCtaPulse 2.4s ease-in-out infinite}
+  @keyframes volCtaPulse{
+    0%,100%{box-shadow:0 10px 26px -10px rgba(219,39,119,.75),0 0 0 0 rgba(219,39,119,.45)}
+    50%{box-shadow:0 14px 32px -10px rgba(234,88,12,.85),0 0 0 9px rgba(219,39,119,0)}}
+  .vol-hero .trust li svg{animation:volCheckPop 3.6s ease-in-out infinite;transform-origin:center}
+  .vol-hero .trust li:nth-child(2) svg{animation-delay:.45s}
+  .vol-hero .trust li:nth-child(3) svg{animation-delay:.9s}
+  .vol-hero .trust li:nth-child(4) svg{animation-delay:1.35s}
+  @keyframes volCheckPop{0%,72%,100%{transform:scale(1)}82%{transform:scale(1.35)}92%{transform:scale(.94)}}
+  #page-volume.vol-noenter .vol-hero .hero-copy>*{animation:none}
