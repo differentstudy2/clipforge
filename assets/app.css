@@ -1774,3 +1774,16 @@
   .vol-hero .trust li:nth-child(4) svg{animation-delay:1.35s}
   @keyframes volCheckPop{0%,72%,100%{transform:scale(1)}82%{transform:scale(1.35)}92%{transform:scale(.94)}}
   #page-volume.vol-noenter .vol-hero .hero-copy>*{animation:none}
+
+  /* Headline word wave: every word of the volume hero H1 bobbing in a
+     loop, staggered, on top of the accent gradient shine. */
+  .vol-hero .hero h1 .vol-word{display:inline-block;
+    animation:volWordWave 2.8s ease-in-out infinite;will-change:transform}
+  @keyframes volWordWave{
+    0%,100%{transform:translateY(0)}
+    30%{transform:translateY(-7px)}
+    55%{transform:translateY(2px)}}
+  .vol-hero .hero h1{animation:volHeadGlow 4.2s ease-in-out infinite}
+  @keyframes volHeadGlow{
+    0%,100%{text-shadow:0 0 0 rgba(219,39,119,0)}
+    50%{text-shadow:0 6px 26px rgba(219,39,119,.28)}}

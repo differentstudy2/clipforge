@@ -5732,9 +5732,17 @@ function volumeHero(){
   var lu=landUi(), vu=volUi(), s=(SEO[LANG]||SEO.bn)["volume"];
   var h1=s ? s[0] : tt("volumeName");
   var parts=h1.split("—");
+  /* Headline words wrapped so each one waves in a loop (owner request:
+     the hero text animation must keep running, not play once). */
+  var volWordN=0;
+  function volWords(text){
+    return text.split(/\s+/).filter(Boolean).map(function(w){
+      return '<span class="vol-word" style="animation-delay:'+(volWordN++*0.14).toFixed(2)+'s">'+esc(w)+'</span>';
+    }).join(" ");
+  }
   var h1Html=parts.length>1
-    ? esc(parts[0].trim())+' <span class="cut">— '+esc(parts.slice(1).join("—").trim())+'</span>'
-    : esc(h1);
+    ? volWords(parts[0].trim())+' <span class="cut">— '+volWords(parts.slice(1).join("—").trim())+'</span>'
+    : volWords(h1);
   var check='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
   var heights=[35,62,45,80,55,92,48,70,38,84,58,96,66,42,78,52,88,46,72,60,94,50,76,40,86,57,68,44,82,54,74,48];
   var wave=heights.map(function(h,i){
