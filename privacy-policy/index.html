@@ -4,6 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>/* theme before first paint: the system setting, until the header toggle says otherwise */
+document.documentElement.dataset.theme =
+  (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+</script>
 <title>Privacy Policy | ClipForge</title>
 <meta name="description" content="ClipForge privacy policy: videos are processed locally in your browser and never uploaded. What data is collected, cookies, advertising and your rights." />
 <meta name="robots" content="index, follow" />
@@ -17,7 +21,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Privacy Policy | ClipForge" />
 <meta name="twitter:description" content="ClipForge privacy policy: videos are processed locally in your browser and never uploaded. What data is collected, cookies, advertising and your rights." />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ClipForge", "url": "https://clipforge.example.com/privacy-policy/", "description": "ClipForge privacy policy: videos are processed locally in your browser and never uploaded. What data is collected, cookies, advertising and your rights.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web browser", "inLanguage": ["en", "bn", "hi"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Online Video Splitter — Split Video into 10/30 Second Parts Free", "Online Video Compressor — Smaller Files, Quality Kept", "Video to GIF Maker Online — Free Animated GIFs", "Online Audio Cutter — Cut MP3 from Songs and Videos", "Online Video Converter — WebM, MKV, MOV to MP4 and MP3", "Merge Videos Online — Join Clips into One Video Free", "9:16 Blur Background — Landscape Video for Reels & Shorts", "Replace Video Audio Online — Add Your Own Music", "Add Text & Watermark to Video Online", "Rotate & Flip Video Online — 90°, 180°, Mirror", "Increase Video Volume Online — Up to 300%", "Loop Video Online — Make a Short Clip Longer", "Reverse Video Online — Play a Clip Backwards", "Video Fade In & Fade Out Online", "Extract Frames from Video — One Image per Second, in a ZIP"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy | ClipForge","url":"https://clipforge.example.com/privacy-policy/","description":"ClipForge privacy policy: videos are processed locally in your browser and never uploaded. What data is collected, cookies, advertising and your rights.","inLanguage":["en","bn","hi"]}</script>
 <script type="application/ld+json" id="seo-jsonld">{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,6 +29,7 @@
 <link rel="stylesheet" href="../assets/app.css" />
 </head>
 <body>
+
 <header>
   <nav class="nav" aria-label="পেজ">
     <button class="brand" data-go="home" aria-label="হোম">
@@ -35,6 +40,7 @@
       <button class="tab" data-page="home" role="tab"><span class="n">১</span>হোম</button>
       <button class="tab" data-page="split" role="tab" id="tab-split"><span class="n">২</span>স্প্লিট<span class="dot"></span></button>
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
+      <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
     </div>
     <div class="tools-menu">
@@ -58,6 +64,14 @@
         <option value="hi">हिन्दी</option>
       </select>
     </label>
+    <div class="theme" id="theme" role="group" aria-label="থিম">
+      <button type="button" data-theme-set="light" aria-pressed="true" aria-label="লাইট মোড" title="লাইট মোড">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+      </button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="ডার্ক মোড" title="ডার্ক মোড">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+      </button>
+    </div>
   </nav>
 </header>
 
@@ -549,6 +563,19 @@
   <section class="page tool-page" id="page-reverse" data-tool="reverse"></section>
   <section class="page tool-page" id="page-fade" data-tool="fade"></section>
   <section class="page tool-page" id="page-frames" data-tool="frames"></section>
+  <section class="page tool-page" id="page-trim" data-tool="trim"></section>
+  <section class="page tool-page" id="page-crop" data-tool="crop"></section>
+  <section class="page tool-page" id="page-resize" data-tool="resize"></section>
+  <section class="page tool-page" id="page-mute" data-tool="mute"></section>
+  <section class="page tool-page" id="page-text" data-tool="text"></section>
+  <section class="page tool-page" id="page-thumbnail" data-tool="thumbnail"></section>
+  <section class="page tool-page" id="page-slideshow" data-tool="slideshow"></section>
+  <section class="page tool-page" id="page-screen" data-tool="screen"></section>
+  <section class="page tool-page" id="page-webcam" data-tool="webcam"></section>
+  <section class="page tool-page" id="page-voice" data-tool="voice"></section>
+
+  <!-- ================= ALL TOOLS DIRECTORY (rendered by the script) ================= -->
+  <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
   <section class="page" id="page-results">
@@ -1194,47 +1221,64 @@
     </article>
   </section>
 
-  <footer>
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <span class="brand">
-          <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
-          <b data-i18n="appName">ClipForge</b>
-        </span>
-        <p data-i18n="footDesc">লম্বা ভিডিওকে নির্দিষ্ট ডিউরেশনের সমান অংশে ভাগ করুন — ফ্রি, ব্রাউজারেই, আপলোড ছাড়া।</p>
-        <div class="foot-badges" id="foot-badges"></div>
-      </div>
-      <nav class="foot-tools" aria-label="টুল">
-        <h3 data-i18n="footTool">টুল</h3>
-        <div class="foot-tools-grid" id="foot-tools-grid"></div>
-      </nav>
-      <nav class="foot-col" aria-label="সাইট">
-        <h3 data-i18n="footSite">সাইট</h3>
-        <ul>
-          <li><a href="../">হোম</a></li>
-          <li><a href="../guide/">গাইড</a></li>
-          <li><a href="#results">ফলাফল</a></li>
-          <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
-          <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
-        </ul>
-      </nav>
-      <nav class="foot-col" aria-label="আইনি">
-        <h3 data-i18n="footLegal">আইনি</h3>
-        <ul>
-          <li><a href="../privacy-policy/" data-i18n="pagePrivacy">গোপনীয়তা নীতি</a></li>
-          <li><a href="../terms-of-service/" data-i18n="pageTerms">ব্যবহারের শর্ত</a></li>
-          <li><a href="../disclaimer/" data-i18n="pageDisclaimer">দাবিত্যাগ</a></li>
-          <li><a href="../cookie-policy/" data-i18n="pageCookies">কুকি নীতি</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-base">
-      <span data-i18n="footRights">© ২০২৬ ClipForge</span>
-      <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
-      <span class="langs">বাংলা · English · हिन्दी</span>
-    </div>
-  </footer>
 </main>
+
+<footer>
+  <div class="foot-in">
+    <!-- extra footer widget area: every tool, in six section cards -->
+    <nav class="foot-tools" aria-label="টুল">
+      <div class="foot-tools-head">
+        <div>
+          <h2 data-i18n="footTool">সব টুল</h2>
+          <p data-i18n="footToolsSub">কাজ অনুযায়ী ছয়টি সেকশনে সাজানো — যেটা দরকার, সেখান থেকেই সরাসরি শুরু করুন। সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।</p>
+        </div>
+        <span class="tools-count" id="foot-tools-count"></span>
+      </div>
+      <div class="foot-tools-grid" id="foot-tools-grid"></div>
+    </nav>
+    <!-- the main site's own widget, separate from the tool cards -->
+    <div class="foot-main">
+      <div class="foot-main-in">
+        <div class="foot-main-grid">
+          <div class="foot-brand">
+            <span class="brand">
+              <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
+              <b data-i18n="appName">ClipForge</b>
+            </span>
+            <p data-i18n="footDesc">২৫টি ফ্রি অনলাইন ভিডিও টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
+            <div class="foot-badges" id="foot-badges"></div>
+          </div>
+          <nav class="foot-col" aria-label="সাইট">
+            <h3 data-i18n="footSite">সাইট</h3>
+            <ul>
+              <li><a href="../">হোম</a></li>
+              <li><a href="../all-tools/">সব টুল</a></li>
+              <li><a href="../guide/">গাইড</a></li>
+              <li><a href="#results">ফলাফল</a></li>
+              <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
+              <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
+            </ul>
+          </nav>
+          <nav class="foot-col" aria-label="আইনি">
+            <h3 data-i18n="footLegal">আইনি</h3>
+            <ul>
+              <li><a href="../privacy-policy/" data-i18n="pagePrivacy">গোপনীয়তা নীতি</a></li>
+              <li><a href="../terms-of-service/" data-i18n="pageTerms">ব্যবহারের শর্ত</a></li>
+              <li><a href="../disclaimer/" data-i18n="pageDisclaimer">দাবিত্যাগ</a></li>
+              <li><a href="../cookie-policy/" data-i18n="pageCookies">কুকি নীতি</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot-base">
+          <span data-i18n="footRights">© ২০২৬ ClipForge</span>
+          <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
+          <span class="langs">বাংলা · English · हिन्दी</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <script>window.CLIPFORGE_PAGE="privacy";</script>
 <script src="../assets/app.js" defer></script>
 </body>
