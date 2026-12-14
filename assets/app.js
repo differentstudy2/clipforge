@@ -820,6 +820,8 @@ function applyLanguage(lang){
   if(!state || !state.running) $("p-title").textContent=t("preparing");
   if(!state || !state.zipping) $("zip-label").textContent=t("zipAll");
   if(typeof TT!=="undefined" && TT) applyToolLanguage();
+  if(typeof updateToolBrand==="function")
+    updateToolBrand(typeof currentPage!=="undefined"?currentPage:"home");
   if(typeof pendingDl!=="undefined" && pendingDl) renderDownload();
   if(typeof updateSeo==="function") updateSeo(typeof currentPage!=="undefined"?currentPage:"home");
   if(typeof syncTheme==="function") syncTheme();
@@ -905,6 +907,7 @@ function go(page, push){
     }
   }
   if(typeof updateSeo==="function" && typeof TT!=="undefined" && TT) updateSeo(page);
+  if(typeof updateToolBrand==="function") updateToolBrand(page);
   if(typeof TOOL_DEFS!=="undefined" && TOOL_DEFS.some(function(d){return d.id===page;})){
     var tp=$("page-"+page);
     if(tp){
@@ -5578,7 +5581,7 @@ function renderToolsMenu(){
     '<div class="mega-head"><b>'+esc(tt("toolsTitle"))+'</b><span>'+esc(u.megaSub)+'</span>' +
     '<span class="tools-count">'+esc(u.toolsN)+'</span></div>' +
     '<div class="mega-grid">'+TOOL_CATS.map(function(c){
-      return '<div class="mega-cat"><h3>'+esc(u.cats[c.id])+'</h3>'+c.tools.map(function(id){
+      return '<div class="mega-cat" data-cat="' + c.id + '"><h3>'+esc(u.cats[c.id])+'</h3>'+c.tools.map(function(id){
         return '<a href="'+pageUrl(id)+'" data-tool="'+id+'"><span class="ic" aria-hidden="true">'+TOOL_ICONS[id]+'</span>' +
           '<span><b>'+esc(tt(id+"Name"))+'</b><small>'+esc(tt(id+"Short"))+'</small></span></a>';
       }).join("")+'</div>';
@@ -6138,6 +6141,74 @@ function seoToolInfo(id){
 }
 function xToolInfo(id){ return ""; }
 var currentPage="home";
+/* ===== per-tool header/footer branding (2026-12-15, owner-approved) =====
+   On a tool page the header shows the tool's icon + name in its category
+   colour beside the ClipForge brand, the mega-menu and footer links mark
+   the current tool, and the footer brand area becomes a
+   "ClipForge · <Tool>" lockup with the tool's one-line description.
+   Home/non-tool pages keep the generic branding; SPA navigation and
+   language switches re-run this, so nothing goes stale. */
+function updateToolBrand(page){
+  if(typeof TOOL_DEFS==="undefined" || !TOOL_DEFS) return;
+  var tool=null;
+  for(var i=0;i<TOOL_DEFS.length;i++) if(TOOL_DEFS[i].id===page) tool=TOOL_DEFS[i];
+  var cat=tool ? toolCat(tool.id) : null;
+  /* header chip beside the brand */
+  var brand=document.querySelector("header .brand");
+  if(brand){
+    var chip=$("tool-chip");
+    if(!chip){
+      chip=document.createElement("span");
+      chip.id="tool-chip"; chip.className="tool-chip"; chip.hidden=true;
+      brand.parentNode.insertBefore(chip, brand.nextSibling);
+    }
+    if(tool){
+      chip.hidden=false;
+      chip.setAttribute("data-cat", cat.id);
+      chip.setAttribute("data-tool", tool.id);
+      chip.innerHTML='<span class="tc-ic" aria-hidden="true">'+TOOL_ICONS[tool.id]+'</span>'+
+        '<span class="tc-name">'+esc(tt(tool.id+"Name"))+'</span>';
+      chip.title=tt(tool.id+"Name");
+    }else{
+      chip.hidden=true; chip.innerHTML="";
+      chip.removeAttribute("data-cat"); chip.removeAttribute("data-tool");
+    }
+  }
+  /* current-tool highlight: mega-menu, footer category + popular links */
+  $$("#tools-panel a[data-tool], #foot-tools-grid a[data-tool], #foot-popular a[data-tool]")
+    .forEach(function(a){
+      var on=!!tool && a.getAttribute("data-tool")===tool.id;
+      a.classList.toggle("current", on);
+      if(on) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+  /* footer brand area */
+  var fm=document.querySelector(".foot-main");
+  var fb=document.querySelector(".foot-brand");
+  if(fm && fb){
+    var lock=$("foot-tool-brand");
+    if(!lock){
+      lock=document.createElement("div");
+      lock.id="foot-tool-brand"; lock.className="foot-tool-brand"; lock.hidden=true;
+      var tag=fb.querySelector(".foot-tag");
+      if(tag) fb.insertBefore(lock, tag); else fb.appendChild(lock);
+    }
+    if(tool){
+      fm.setAttribute("data-cat", cat.id);
+      fm.classList.add("tool-branded");
+      lock.hidden=false;
+      lock.setAttribute("data-cat", cat.id);
+      lock.innerHTML='<span class="ftb-ic" aria-hidden="true">'+TOOL_ICONS[tool.id]+'</span>'+
+        '<span class="ftb-tx"><b>ClipForge <span class="ftb-dot" aria-hidden="true">·</span> '+
+        esc(tt(tool.id+"Name"))+'</b><small>'+esc(tt(tool.id+"Short"))+'</small></span>';
+    }else{
+      fm.removeAttribute("data-cat");
+      fm.classList.remove("tool-branded");
+      lock.hidden=true; lock.innerHTML="";
+      lock.removeAttribute("data-cat");
+    }
+  }
+}
 function updateSeo(page){
   currentPage=page;
   var u=seoUi(), s=(SEO[LANG]||SEO.en)[page];

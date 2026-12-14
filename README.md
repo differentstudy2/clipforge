@@ -393,7 +393,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-footer`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-toolbrand`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -403,3 +403,9 @@ languages, light/dark, category colour grading throughout.
   auto-detection on first visit; 7 languages added (es/pt/fr/de/ar/id/ur,
   ar/ur RTL) with full core-UI translation (1,432 strings each); landing SEO
   prose falls back to English outside bn/en/hi. Cache `?v=20261215-lang10`.
+- 2026-12-15 per-tool header/footer branding: on tool pages the header shows
+  a category-coloured tool icon+name chip beside the ClipForge brand, the
+  mega-menu and footer links mark the current tool, and the footer brand area
+  becomes a "ClipForge · <Tool>" lockup with the tool's one-line description.
+  Home/non-tool pages keep generic branding; updates on SPA navigation and
+  language switch, all 44 tools × 10 languages. Cache `?v=20261215-toolbrand`.

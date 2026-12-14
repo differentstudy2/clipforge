@@ -2201,3 +2201,46 @@
   [dir="rtl"] .mega-grid,[dir="rtl"] .foot-tools-grid,[dir="rtl"] .widget-cats,
   [dir="rtl"] .widget-tiles,[dir="rtl"] .tool-grid{direction:rtl}
   [dir="rtl"] .dir-card .tags,[dir="rtl"] .wc-chips{direction:rtl}
+
+  /* ===== per-tool header/footer branding (2026-12-15) ===== */
+  .tool-chip{display:inline-flex;align-items:center;gap:8px;min-width:0;flex:none;
+    padding:5px 13px 5px 6px;border-radius:999px;border:1px solid var(--line);
+    background:var(--cat-soft,var(--surface2));color:var(--ink);
+    font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap;
+    animation:toolChipIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+  .tool-chip[hidden]{display:none}
+  .tool-chip .tc-ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;
+    place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--cat-a,var(--accent)),var(--cat-b,var(--accent)))}
+  .tool-chip .tc-ic svg{width:15px;height:15px}
+  .tool-chip .tc-name{max-width:22ch;overflow:hidden;text-overflow:ellipsis}
+  @keyframes toolChipIn{from{opacity:0;transform:translateY(4px) scale(.94)}
+    to{opacity:1;transform:none}}
+  @media(max-width:900px){.tool-chip .tc-name{max-width:14ch}}
+  @media(max-width:640px){
+    .tool-chip{padding:4px}
+    .tool-chip .tc-name{display:none}
+  }
+  /* current tool in mega-menu + footer lists */
+  .tools-panel .mega-cat a.current{background:var(--cat-soft,var(--surface2));
+    outline:1.5px solid var(--cat-a,var(--accent));outline-offset:-1.5px}
+  .foot-cat a.current,.foot-pop a.current{background:var(--cat-soft,var(--surface2));
+    color:var(--ink);font-weight:700;border-radius:10px}
+  .foot-cat a.current .tic,.foot-pop a.current .tic{color:#fff;
+    background:linear-gradient(135deg,var(--cat-a,var(--accent)),var(--cat-b,var(--accent)))}
+  /* footer tool lockup */
+  .foot-tool-brand{display:flex;align-items:center;gap:13px;margin-top:16px;
+    padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+    background:linear-gradient(120deg,var(--cat-soft,var(--surface2)),transparent 78%)}
+  .foot-tool-brand[hidden]{display:none}
+  .foot-tool-brand .ftb-ic{flex:none;width:48px;height:48px;border-radius:14px;
+    display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--cat-a,var(--accent)),var(--cat-b,var(--accent)));
+    box-shadow:0 12px 26px -12px var(--cat-a,var(--accent))}
+  .foot-tool-brand .ftb-ic svg{width:25px;height:25px}
+  .foot-tool-brand .ftb-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .foot-tool-brand .ftb-tx b{color:var(--ink);font-size:17px;line-height:1.25}
+  .foot-tool-brand .ftb-dot{color:var(--cat-a,var(--accent))}
+  .foot-tool-brand .ftb-tx small{color:var(--muted);font-size:13.5px;line-height:1.5}
+  .foot-main.tool-branded .foot-tag{display:none}
+
