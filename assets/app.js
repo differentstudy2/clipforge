@@ -5703,6 +5703,23 @@ function initVolumeAnim(page, skipEnter){
     }
   }
   tick(); volAnimTimer=setInterval(tick,200);
+  /* Headline word wave driven by JS so it visibly loops on every machine,
+     including ones with animation effects turned off in the OS. */
+  var volWordsEls=page.querySelectorAll(".vol-hero .hero h1 .vol-word");
+  if(volWordsEls.length && window.requestAnimationFrame){
+    var volWaveStart=Date.now();
+    (function volWave(){
+      if(!page.isConnected) return;
+      if(!document.hidden){
+        var t=(Date.now()-volWaveStart)/1000;
+        for(var i=0;i<volWordsEls.length;i++){
+          var y=Math.sin(t*2.4-i*0.55)*7;
+          volWordsEls[i].style.transform="translateY("+y.toFixed(1)+"px)";
+        }
+      }
+      requestAnimationFrame(volWave);
+    })();
+  }
   if(!("IntersectionObserver" in window)) return;
   /* Scroll reveal, added by JS only: without JS (or without IO) every
      section stays visible. Demo animations pause while off screen. */
