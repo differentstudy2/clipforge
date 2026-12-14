@@ -2244,3 +2244,20 @@
   .foot-tool-brand .ftb-tx small{color:var(--muted);font-size:13.5px;line-height:1.5}
   .foot-main.tool-branded .foot-tag{display:none}
 
+
+  /* ===== per-tool branding REPLACEMENT (2026-12-15) =====
+     The brand lockup itself becomes the tool: category-gradient icon tile
+     + tool name, no ClipForge text, no side chip. */
+  .brand.tool-brand .mark{color:#fff;
+    background:linear-gradient(135deg,var(--cat-a,var(--accent)),var(--cat-b,var(--accent)));
+    box-shadow:0 8px 20px -8px var(--cat-a,var(--accent));
+    animation:toolChipIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+  .brand.tool-brand .mark svg{width:20px;height:20px}
+  .brand.tool-brand b{max-width:24ch;overflow:hidden;text-overflow:ellipsis}
+  .brand.tool-brand:hover b{color:var(--cat-a,var(--accent))}
+  @media(max-width:900px){.brand.tool-brand b{max-width:15ch;font-size:18px}}
+  @media(max-width:640px){.brand.tool-brand b{max-width:11ch;font-size:16.5px}}
+  .foot-brand .brand.tool-brand .mark{color:#fff;
+    background:linear-gradient(135deg,var(--cat-a,var(--accent)),var(--cat-b,var(--accent)))}
+  .foot-brand .brand.tool-brand .mark svg{width:24px;height:24px}
+  .foot-brand .brand.tool-brand b{max-width:26ch;overflow:hidden;text-overflow:ellipsis}

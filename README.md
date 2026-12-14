@@ -393,7 +393,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-toolbrand`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-toolreplace`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -409,3 +409,10 @@ languages, light/dark, category colour grading throughout.
   becomes a "ClipForge · <Tool>" lockup with the tool's one-line description.
   Home/non-tool pages keep generic branding; updates on SPA navigation and
   language switch, all 44 tools × 10 languages. Cache `?v=20261215-toolbrand`.
+- 2026-12-15 per-tool branding REPLACEMENT (owner correction, supersedes the
+  chip version above): on tool pages the ClipForge brand itself is replaced
+  by the tool's icon + name in header and footer (category gradient), footer
+  description becomes the tool's one-line description, so each tool feels
+  like its own separate site. No side chip, no "ClipForge · <Tool>" lockup;
+  copyright line keeps ClipForge. Home/non-tool pages keep generic brand;
+  current-tool menu/footer highlight unchanged. Cache `?v=20261215-toolreplace`.

@@ -6141,39 +6141,43 @@ function seoToolInfo(id){
 }
 function xToolInfo(id){ return ""; }
 var currentPage="home";
-/* ===== per-tool header/footer branding (2026-12-15, owner-approved) =====
-   On a tool page the header shows the tool's icon + name in its category
-   colour beside the ClipForge brand, the mega-menu and footer links mark
-   the current tool, and the footer brand area becomes a
-   "ClipForge · <Tool>" lockup with the tool's one-line description.
-   Home/non-tool pages keep the generic branding; SPA navigation and
-   language switches re-run this, so nothing goes stale. */
+/* ===== per-tool header/footer branding: REPLACEMENT (2026-12-15) =====
+   Owner correction: on a tool page the ClipForge brand itself is replaced
+   by the tool's icon + name (header and footer), so each tool feels like
+   its own separate site. No extra chip beside the brand. Home/non-tool
+   pages keep the ClipForge brand; SPA navigation and language switches
+   re-run this, so nothing goes stale. Copyright line keeps ClipForge. */
+function brandSwap(brandEl, tool, cat){
+  if(!brandEl) return;
+  var mark=brandEl.querySelector(".mark"), name=brandEl.querySelector("b");
+  if(!mark || !name) return;
+  if(!brandEl.dataset.origMark) brandEl.dataset.origMark=mark.innerHTML;
+  if(tool){
+    brandEl.classList.add("tool-brand");
+    brandEl.setAttribute("data-cat", cat.id);
+    brandEl.setAttribute("data-tool", tool.id);
+    mark.innerHTML=TOOL_ICONS[tool.id];
+    name.textContent=tt(tool.id+"Name");
+    brandEl.title=tt(tool.id+"Name");
+  }else{
+    brandEl.classList.remove("tool-brand");
+    brandEl.removeAttribute("data-cat");
+    brandEl.removeAttribute("data-tool");
+    mark.innerHTML=brandEl.dataset.origMark;
+    name.textContent="ClipForge";
+    brandEl.removeAttribute("title");
+  }
+}
 function updateToolBrand(page){
   if(typeof TOOL_DEFS==="undefined" || !TOOL_DEFS) return;
   var tool=null;
   for(var i=0;i<TOOL_DEFS.length;i++) if(TOOL_DEFS[i].id===page) tool=TOOL_DEFS[i];
   var cat=tool ? toolCat(tool.id) : null;
-  /* header chip beside the brand */
-  var brand=document.querySelector("header .brand");
-  if(brand){
-    var chip=$("tool-chip");
-    if(!chip){
-      chip=document.createElement("span");
-      chip.id="tool-chip"; chip.className="tool-chip"; chip.hidden=true;
-      brand.parentNode.insertBefore(chip, brand.nextSibling);
-    }
-    if(tool){
-      chip.hidden=false;
-      chip.setAttribute("data-cat", cat.id);
-      chip.setAttribute("data-tool", tool.id);
-      chip.innerHTML='<span class="tc-ic" aria-hidden="true">'+TOOL_ICONS[tool.id]+'</span>'+
-        '<span class="tc-name">'+esc(tt(tool.id+"Name"))+'</span>';
-      chip.title=tt(tool.id+"Name");
-    }else{
-      chip.hidden=true; chip.innerHTML="";
-      chip.removeAttribute("data-cat"); chip.removeAttribute("data-tool");
-    }
-  }
+  /* header brand becomes the tool (link still goes home) */
+  brandSwap(document.querySelector("header .brand"), tool, cat);
+  /* remove the old additive chip if a previous version created it */
+  var chip=$("tool-chip");
+  if(chip && chip.parentNode) chip.parentNode.removeChild(chip);
   /* current-tool highlight: mega-menu, footer category + popular links */
   $$("#tools-panel a[data-tool], #foot-tools-grid a[data-tool], #foot-popular a[data-tool]")
     .forEach(function(a){
@@ -6182,30 +6186,24 @@ function updateToolBrand(page){
       if(on) a.setAttribute("aria-current","page");
       else a.removeAttribute("aria-current");
     });
-  /* footer brand area */
+  /* footer brand becomes the tool; description becomes the tool's line */
   var fm=document.querySelector(".foot-main");
   var fb=document.querySelector(".foot-brand");
   if(fm && fb){
-    var lock=$("foot-tool-brand");
-    if(!lock){
-      lock=document.createElement("div");
-      lock.id="foot-tool-brand"; lock.className="foot-tool-brand"; lock.hidden=true;
-      var tag=fb.querySelector(".foot-tag");
-      if(tag) fb.insertBefore(lock, tag); else fb.appendChild(lock);
+    brandSwap(fb.querySelector(".brand"), tool, cat);
+    var desc=fb.querySelector('p[data-i18n="footDesc"]');
+    if(desc){
+      if(!desc.dataset.origDesc) desc.dataset.origDesc=desc.textContent;
+      desc.textContent=tool ? tt(tool.id+"Short") : t("footDesc");
     }
+    var lock=$("foot-tool-brand");
+    if(lock && lock.parentNode) lock.parentNode.removeChild(lock);
     if(tool){
       fm.setAttribute("data-cat", cat.id);
       fm.classList.add("tool-branded");
-      lock.hidden=false;
-      lock.setAttribute("data-cat", cat.id);
-      lock.innerHTML='<span class="ftb-ic" aria-hidden="true">'+TOOL_ICONS[tool.id]+'</span>'+
-        '<span class="ftb-tx"><b>ClipForge <span class="ftb-dot" aria-hidden="true">·</span> '+
-        esc(tt(tool.id+"Name"))+'</b><small>'+esc(tt(tool.id+"Short"))+'</small></span>';
     }else{
       fm.removeAttribute("data-cat");
       fm.classList.remove("tool-branded");
-      lock.hidden=true; lock.innerHTML="";
-      lock.removeAttribute("data-cat");
     }
   }
 }
