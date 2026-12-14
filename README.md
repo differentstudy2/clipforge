@@ -304,5 +304,5 @@ traffic/content history improve the odds.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-anim5`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-anim6`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.

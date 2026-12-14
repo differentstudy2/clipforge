@@ -5737,7 +5737,7 @@ function volumeHero(){
   var volWordN=0;
   function volWords(text){
     return text.split(/\s+/).filter(Boolean).map(function(w){
-      return '<span class="vol-word" style="animation-delay:'+(volWordN++*0.14).toFixed(2)+'s">'+esc(w)+'</span>';
+      return '<span class="vol-word" style="--d:'+(volWordN++*0.14).toFixed(2)+'s">'+esc(w)+'</span>';
     }).join(" ");
   }
   var h1Html=parts.length>1

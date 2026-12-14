@@ -1806,3 +1806,5 @@
     0%,100%{transform:translateY(0)}
     30%{transform:translateY(-11px)}
     55%{transform:translateY(3px)}}
+
+  .vol-hero .hero h1 .vol-word{animation-delay:var(--d,0s),var(--d,0s)!important}
