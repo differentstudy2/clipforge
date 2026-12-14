@@ -429,7 +429,7 @@ ctaBtn:"Choose a video",
 pageAbout:"About us", pagePrivacy:"Privacy Policy", pageTerms:"Terms of Service",
 pageContact:"Contact", pageDisclaimer:"Disclaimer", pageCookies:"Cookie Policy",
 updated:"Last updated: 14 December 2026",
-footDesc:"34 free online video tools — split, merge, compress, GIF, convert formats, 9:16 blur background and more. Everything runs in your browser; your file is never uploaded to a server.",
+footDesc:"44 free online tools — split, merge, compress, GIF, convert formats, 9:16 blur background and more. Everything runs in your browser; your file is never uploaded to a server.",
 footTool:"All tools", footToolsSub:"Arranged in six sections by the job you need done — start straight from the one you want. All free, in your browser, with no upload.",
 footSite:"Site", footLegal:"Legal", footRights:"© 2026 ClipForge",
 aboutLead:"ClipForge is a free online tool that divides a long video into equal parts of a chosen duration — with no software to install and no account to open.",
@@ -605,7 +605,7 @@ ctaBtn:"वीडियो चुनें",
 pageAbout:"हमारे बारे में", pagePrivacy:"गोपनीयता नीति", pageTerms:"उपयोग की शर्तें",
 pageContact:"संपर्क", pageDisclaimer:"अस्वीकरण", pageCookies:"कुकी नीति",
 updated:"अंतिम अपडेट: 14 दिसंबर 2026",
-footDesc:"34 फ़्री ऑनलाइन वीडियो टूल — काटना, जोड़ना, कंप्रेस, GIF, फ़ॉर्मैट बदलना, 9:16 ब्लर बैकग्राउंड और बहुत कुछ। सब काम आपके ब्राउज़र में होता है, फ़ाइल सर्वर पर अपलोड नहीं होती।",
+footDesc:"44 फ़्री ऑनलाइन टूल — काटना, जोड़ना, कंप्रेस, GIF, फ़ॉर्मैट बदलना, 9:16 ब्लर बैकग्राउंड और बहुत कुछ। सब काम आपके ब्राउज़र में होता है, फ़ाइल सर्वर पर अपलोड नहीं होती।",
 footTool:"सभी टूल", footToolsSub:"काम के हिसाब से छह सेक्शन में सजाए गए — जो चाहिए, वहीं से सीधे शुरू करें। सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
 footSite:"साइट", footLegal:"कानूनी", footRights:"© 2026 ClipForge",
 aboutLead:"ClipForge एक फ़्री ऑनलाइन टूल है, जिससे लंबे वीडियो को तय अवधि के बराबर हिस्सों में बाँटा जा सकता है — कोई सॉफ़्टवेयर लगाए या अकाउंट खोले बिना।",
@@ -857,8 +857,8 @@ var state={
 var ffmpeg=null, ffmpegReady=false, ffLogs=[];
 
 /* ---------- routing ---------- */
-var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","all-tools","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
-var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","all-tools":"all-tools","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
+var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro","all-tools","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
+var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","ringtone":"ringtone-maker","audiomerge":"audio-merger","bass":"bass-booster","imgresize":"image-resizer","qr":"qr-code-generator","pdf2img":"pdf-to-image","img2pdf":"image-to-pdf","filters":"video-filters","meme":"meme-maker","intro":"intro-maker","all-tools":"all-tools","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
 function siteRoot(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(!slug)continue;var suf="/"+slug+"/";if(p.slice(-suf.length)===suf)return p.slice(0,p.length-suf.length+1);var suf2="/"+slug;if(p.slice(-suf2.length)===suf2)return p.slice(0,p.length-suf2.length+1);}return p.charAt(p.length-1)==="/"?p:p.replace(/[^/]*$/,"");}
 function pageUrl(page){if(!(page in PAGE_SLUGS))return location.pathname+"#"+page;var slug=PAGE_SLUGS[page];return siteRoot()+(slug?slug+"/":"");}
 function pageFromPath(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(slug&&(p.slice(-slug.length-2)==="/"+slug+"/"||p.slice(-slug.length-1)==="/"+slug))return k;}return "home";}
@@ -2502,6 +2502,7 @@ function renderToolPage(id){
   if(id==="merge") return renderMergePage();
   if(typeof ySpecial==="function" && ySpecial(id)) return renderYPage(id);
   if(typeof zSpecial==="function" && zSpecial(id)) return renderImgCompressPage();
+  if(typeof wSpecial==="function" && wSpecial(id)) return wRender(id);
   var def=toolDef(id), st=toolState[id], page=$("page-"+id);
   if(!page) return;
   var head=toolHero(id) +
@@ -2566,6 +2567,7 @@ function updateToolUi(id){
   if(id==="merge") return updateMergeUi();
   if(typeof ySpecial==="function" && ySpecial(id)) return updateYUi(id);
   if(typeof zSpecial==="function" && zSpecial(id)) return updateImgCompressUi();
+  if(typeof wSpecial==="function" && wSpecial(id)) return wUpdate(id);
   var st=toolState[id];
   if(!st.file || !$(id+"-summary")) return;
   var r=toolRange(st), summary="";
@@ -2628,7 +2630,7 @@ function bindToolPage(id){
   $$("[data-setting]",page).forEach(function(b){
     b.addEventListener("click",function(){
       var k=b.dataset.setting;
-      st[k]=["res","gifWidth","fps","bitrate","vsize","blurAmt","musicVol","origVol","vol","loopTimes","loopTarget","revRes","fadeIn","fadeOut","frameEvery","frameWidth","resizeSize","voiceSpeed","gifLoop","speedVal","imgWidth"].indexOf(k)>=0 ? +b.dataset.value : b.dataset.value;
+      st[k]=["res","gifWidth","fps","bitrate","vsize","blurAmt","musicVol","origVol","vol","loopTimes","loopTarget","revRes","fadeIn","fadeOut","frameEvery","frameWidth","resizeSize","voiceSpeed","gifLoop","speedVal","imgWidth","ringFade","bassGain"].indexOf(k)>=0 ? +b.dataset.value : b.dataset.value;
       $$('[data-setting="'+k+'"]',page).forEach(function(x){
         x.setAttribute("aria-pressed", x.dataset.value===b.dataset.value ? "true" : "false");
       });
@@ -2877,11 +2879,12 @@ function runTool(id){
   if(id==="thumbnail") return runThumbnail();
   if(id==="slideshow") return runSlideshow();
   if(id==="imgcompress") return runImgCompress();
+  if(typeof wSpecial==="function" && wSpecial(id)) return wRun(id);
   var st=toolState[id];
   if(state.running || !st.file || toolValidation(id, st)) return;
   var inName="tool_in."+st.ext;
   var job=toolJob(id, st, inName, "tool_out."+
-    (id==="gif" ? "gif" : id==="audio" || id==="mp4mp3" || ((id==="volume" || id==="voice") && st.media==="audio") ? "mp3"
+    (id==="gif" ? "gif" : id==="audio" || id==="mp4mp3" || id==="ringtone" || ((id==="volume" || id==="voice" || id==="bass") && st.media==="audio") ? "mp3"
     : id==="convert" ? st.format : "mp4"));
   var outName="tool_out."+job.ext;
   st.running=true; state.running=true; progressTool=id;
@@ -3057,7 +3060,7 @@ function initTools(){
    makes Bengali and Hindi watermark text come out right. */
 var XT={
 bn:{
-  toolsSub:"স্প্লিটের পাশাপাশি কমপ্রেস, GIF, জোড়া দেওয়া, 9:16 ব্লার, গান বদল, ওয়াটারমার্ক, লুপ, রিভার্সসহ মোট ৩৪টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
+  toolsSub:"স্প্লিটের পাশাপাশি কমপ্রেস, GIF, জোড়া দেওয়া, 9:16 ব্লার, গান বদল, ওয়াটারমার্ক, লুপ, রিভার্সসহ মোট ৪৪টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
   mergeName:"ভিডিও জোড়া দেওয়া",
   mergeShort:"একাধিক ক্লিপ সাজিয়ে একসঙ্গে জুড়ে একটা ভিডিও বানান — মাপ আলাদা হলেও চলবে।",
   mergeSub:"যত খুশি ক্লিপ দিন, ওপরে-নিচে করে ক্রম ঠিক করুন, তারপর জুড়ে দিন। মাপ বা ফরম্যাট আলাদা হলে সবগুলো এক মাপে এনে জোড়া হবে, শব্দসহ।",
@@ -3191,7 +3194,7 @@ bn:{
   xSummaryMp4:"MP4 হয়ে বেরোবে"
 },
 en:{
-  toolsSub:"Alongside the splitter: compress, GIF, merge, 9:16 blur, replace audio, watermark, loop, reverse and more — 34 tools in all, free, in your browser, with no upload.",
+  toolsSub:"Alongside the splitter: compress, GIF, merge, 9:16 blur, replace audio, watermark, loop, reverse and more — 44 tools in all, free, in your browser, with no upload.",
   mergeName:"Video Merge",
   mergeShort:"Arrange several clips and join them into one video — different sizes are fine.",
   mergeSub:"Add as many clips as you like, move them up and down into order, then join them. Clips of different sizes or formats are brought to one size first, sound included.",
@@ -3325,7 +3328,7 @@ en:{
   xSummaryMp4:"Comes out as MP4"
 },
 hi:{
-  toolsSub:"स्प्लिटर के साथ कंप्रेस, GIF, जोड़ना, 9:16 ब्लर, गाना बदलना, वॉटरमार्क, लूप, रिवर्स समेत कुल 34 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+  toolsSub:"स्प्लिटर के साथ कंप्रेस, GIF, जोड़ना, 9:16 ब्लर, गाना बदलना, वॉटरमार्क, लूप, रिवर्स समेत कुल 44 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
   mergeName:"वीडियो जोड़ना",
   mergeShort:"कई क्लिप सजाकर एक साथ जोड़कर एक वीडियो बनाएँ — अलग-अलग साइज़ भी चलेंगे।",
   mergeSub:"जितनी चाहें क्लिप दें, ऊपर-नीचे करके क्रम ठीक करें, फिर जोड़ दें। साइज़ या फ़ॉर्मैट अलग हो तो सब एक साइज़ में आकर जुड़ेंगी, आवाज़ समेत।",
@@ -3535,6 +3538,7 @@ function xFrameCount(st){
 function xValidation(id, st){
   if(typeof yIs==="function" && yIs(id)) return yValidation(id, st);
   if(typeof zIs==="function" && zIs(id)) return zValidation(id, st);
+  if(typeof wIs==="function" && wIs(id)) return wValidation(id, st);
   if(id==="soundtrack" && !st.music) return tt("sndNeed");
   if(id==="watermark" && !st.wmText.trim()) return tt("wmNeed");
   if(id==="loop"){
@@ -3559,6 +3563,7 @@ function xValidation(id, st){
 function xSummary(id, st){
   if(typeof yIs==="function" && yIs(id)) return ySummary(id, st);
   if(typeof zIs==="function" && zIs(id)) return zSummary(id, st);
+  if(typeof wIs==="function" && wIs(id)) return wSummary(id, st);
   var bits=[];
   if(id==="vertical"){
     var d=xVerticalDims(st);
@@ -3599,6 +3604,7 @@ function xSummary(id, st){
 function xMeta(x){
   if(typeof yIs==="function" && yIs(x.tool)) return yMeta(x);
   if(typeof zIs==="function" && zIs(x.tool)) return zMeta(x);
+  if(typeof wIs==="function" && wIs(x.tool)) return wMeta(x);
   var size=sizeText(x.blob.size);
   if(x.tool==="merge")
     return tt("mergeClips",{n:num(x.clips)})+" · "+x.dims+" · "+size;
@@ -3761,6 +3767,7 @@ function wmRefresh(st){
 function xSync(id, st){
   if(typeof yIs==="function" && yIs(id)) return ySync(id, st);
   if(typeof zIs==="function" && zIs(id)) return zSync(id, st);
+  if(typeof wIs==="function" && wIs(id)) return wSync(id, st);
   if(id==="loop"){
     if($("loop-times-fld")) $("loop-times-fld").hidden=st.loopMode!=="times";
     if($("loop-target-fld")) $("loop-target-fld").hidden=st.loopMode!=="target";
@@ -3777,6 +3784,7 @@ function xSync(id, st){
 function xBind(id, page, st){
   if(typeof yIs==="function" && yIs(id)) return yBind(id, page, st);
   if(typeof zIs==="function" && zIs(id)) return zBind(id, page, st);
+  if(typeof wIs==="function" && wIs(id)) return wBind(id, page, st);
   if(id==="watermark" && $("wm-text"))
     $("wm-text").addEventListener("input",function(){
       st.wmText=this.value; updateToolUi(id);
@@ -3831,6 +3839,7 @@ function xDeleteExtras(ff, job){
 function xJob(id, st, inName, outName){
   if(typeof yIs==="function" && yIs(id)) return yJob(id, st, inName, outName);
   if(typeof zIs==="function" && zIs(id)) return zJob(id, st, inName, outName);
+  if(typeof wIs==="function" && wIs(id)) return wJob(id, st, inName, outName);
   if(!XCONTROLS[id] || id==="frames") return null;
   var job=xJobBase(id, st), base=xBase(st), dur=st.duration;
   if(id==="vertical"){
@@ -4387,7 +4396,7 @@ function renderFramesResult(){
    MediaRecorder directly; every result still goes through the download page. */
 var YT={
 bn:{
-  toolsSub:"স্প্লিট, ট্রিম, ক্রপ, রিসাইজ, কমপ্রেস, GIF, থাম্বনেইল, স্লাইডশো, স্ক্রিন ও ওয়েবক্যাম রেকর্ডারসহ মোট ৩৪টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
+  toolsSub:"স্প্লিট, ট্রিম, ক্রপ, রিসাইজ, কমপ্রেস, GIF, থাম্বনেইল, স্লাইডশো, স্ক্রিন ও ওয়েবক্যাম রেকর্ডারসহ মোট ৪৪টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
   trimName:"ভিডিও ট্রিমার",trimShort:"শুরু আর শেষ ঠিক করে ভিডিওর শুধু দরকারি অংশটুকু রাখুন।",
   trimSub:"অপ্রয়োজনীয় শুরু-শেষ বাদ দিয়ে পছন্দের অংশটুকু একটা পরিষ্কার MP4 হিসেবে নিন। নির্ভুল কাটে সময় একদম ঠিক থাকবে; দ্রুত কপিতে কোয়ালিটি হুবহু থাকবে।",
   trimStep2:"শুরু ও শেষের সময় দিন, তারপর নির্ভুল কাট নাকি দ্রুত কপি বেছে নিন।",
@@ -4484,7 +4493,7 @@ bn:{
   voiceHelp:"ভিডিওতে গতি বদলালে ছবি ও শব্দ একসঙ্গে বদলাবে, তাই সিঙ্ক থাকবে। অডিও ফাইল MP3 হয়ে বেরোবে।"
 },
 en:{
-  toolsSub:"34 tools in all — split, trim, crop, resize, compress, GIF, thumbnails, slideshows, screen and webcam recording and more. Free, in your browser, with no upload.",
+  toolsSub:"44 tools in all — split, trim, crop, resize, compress, GIF, thumbnails, slideshows, screen and webcam recording and more. Free, in your browser, with no upload.",
   trimName:"Video Trimmer",trimShort:"Keep only the part of a video you need, from a chosen start to end.",
   trimSub:"Remove an unwanted beginning or ending and save the useful piece as a clean MP4. Exact cut honours your times; fast copy keeps the quality untouched.",
   trimStep2:"Set the start and end, then choose an exact cut or a fast copy.",
@@ -4581,7 +4590,7 @@ en:{
   voiceHelp:"On video, picture and sound change speed together so they stay in sync. Audio files come out as MP3."
 },
 hi:{
-  toolsSub:"स्प्लिट, ट्रिम, क्रॉप, रीसाइज़, कंप्रेस, GIF, थंबनेल, स्लाइडशो, स्क्रीन व वेबकैम रिकॉर्डर समेत कुल 34 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+  toolsSub:"स्प्लिट, ट्रिम, क्रॉप, रीसाइज़, कंप्रेस, GIF, थंबनेल, स्लाइडशो, स्क्रीन व वेबकैम रिकॉर्डर समेत कुल 44 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
   trimName:"वीडियो ट्रिमर",trimShort:"शुरू और अंत तय करके वीडियो का सिर्फ़ ज़रूरी हिस्सा रखें।",
   trimSub:"बेकार शुरू-अंत हटाकर काम का हिस्सा साफ़ MP4 में लें। सटीक कट में समय बिल्कुल ठीक रहेगा; तेज़ कॉपी में क्वालिटी हूबहू रहेगी।",
   trimStep2:"शुरू व अंत का समय दें, फिर सटीक कट या तेज़ कॉपी चुनें।",
@@ -5402,34 +5411,34 @@ var CAT_ICON={cut:"split",size:"compress",social:"vertical",sound:"audio",effect
 var SEO_UI={
 bn:{brand:"ClipForge",home:"হোম",cats:{cut:"কাটা ও জোড়া",size:"মাপ ও ফরম্যাট",social:"Reels ও সোশ্যাল",sound:"শব্দ",effects:"ইফেক্ট",create:"তৈরি ও রেকর্ড"},
  catDesc:{cut:"ক্লিপ ভাগ করা, এক করা আর ছোট অংশ বের করা",size:"ফাইল ছোট, ক্রপ, রিসাইজ আর ফরম্যাট",social:"Reels, Shorts আর সোশ্যাল পোস্টের জন্য",sound:"গান, ভলিউম, মিউট আর ভয়েস",effects:"ঘোরানো, লুপ, রিভার্স আর ফেড",create:"থাম্বনেইল, স্লাইডশো আর রেকর্ডিং"},footCount:"{n}টি টুল",
- toolsN:"৩৪টি ফ্রি টুল",megaSub:"সব টুল ব্রাউজারেই চলে — আপলোড ছাড়া, অ্যাকাউন্ট ছাড়া",
+ toolsN:"৪৪টি ফ্রি টুল",megaSub:"সব টুল ব্রাউজারেই চলে — আপলোড ছাড়া, অ্যাকাউন্ট ছাড়া",
  about:"{name} সম্পর্কে",feats:"যা যা পাবেন",faq:"সাধারণ প্রশ্ন",related:"আরও কাজের টুল",
  priv:"ফাইল সার্ভারে আপলোড হয় না — সব কাজ আপনার ডিভাইসের ব্রাউজারেই",
  freeQ:"{name} কি সত্যিই ফ্রি?",freeA:"হ্যাঁ, সম্পূর্ণ ফ্রি। অ্যাকাউন্ট, সাইন-আপ বা ওয়াটারমার্ক নেই, আর কতবার ব্যবহার করবেন তারও সীমা নেই।",
  upQ:"আমার ফাইল কি সার্ভারে আপলোড হয়?",upA:"না। FFmpeg ইঞ্জিনটা WebAssembly হিসেবে আপনার ব্রাউজারেই চলে, তাই ভিডিও বা অডিও ডিভাইস ছেড়ে কোথাও যায় না। ব্যক্তিগত ফাইলেও নিশ্চিন্তে কাজ করা যায়।",
  fmtQ:"কোন কোন ফরম্যাট চলবে?",fmtA:"{fmts} — এই ফরম্যাটগুলো সরাসরি চলবে। ফোনে তোলা MP4 বা MOV-ই সাধারণত সবচেয়ে দ্রুত কাজ করে।",
  splitStep2:"ডিউরেশন বা অংশের সংখ্যা, শব্দসহ নাকি শব্দ ছাড়া, দ্রুত কপি নাকি নির্ভুল কাট — সব ঠিক করে নিন।",
- badges:["৩৪টি ফ্রি টুল","আপলোড ছাড়া","অ্যাকাউন্ট লাগে না"]},
+ badges:["৪৪টি ফ্রি টুল","আপলোড ছাড়া","অ্যাকাউন্ট লাগে না"]},
 en:{brand:"ClipForge",home:"Home",cats:{cut:"Cut & Join",size:"Size & Format",social:"Reels & Social",sound:"Sound",effects:"Effects",create:"Create & Record"},
  catDesc:{cut:"Split clips apart, join them, pull out short pieces",size:"Smaller files, crop, resize and formats",social:"For Reels, Shorts and social posts",sound:"Music, volume, mute and voices",effects:"Rotate, loop, reverse and fade",create:"Thumbnails, slideshows and recording"},footCount:"{n} tools",
- toolsN:"34 free tools",megaSub:"Every tool runs in your browser — no upload, no account",
+ toolsN:"44 free tools",megaSub:"Every tool runs in your browser — no upload, no account",
  about:"About the {name}",feats:"What you get",faq:"Frequently asked questions",related:"More useful tools",
  priv:"Nothing is uploaded — all processing happens in your browser",
  freeQ:"Is the {name} really free?",freeA:"Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.",
  upQ:"Is my file uploaded to a server?",upA:"No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.",
  fmtQ:"Which formats are supported?",fmtA:"{fmts} work directly. MP4 or MOV files straight from a phone are usually the fastest.",
  splitStep2:"Pick the part length or number of parts, sound or no sound, fast copy or exact cut.",
- badges:["34 free tools","No upload","No account"]},
+ badges:["44 free tools","No upload","No account"]},
 hi:{brand:"ClipForge",home:"होम",cats:{cut:"काटना और जोड़ना",size:"साइज़ और फ़ॉर्मैट",social:"Reels और सोशल",sound:"आवाज़",effects:"इफ़ेक्ट",create:"बनाएँ और रिकॉर्ड करें"},
  catDesc:{cut:"क्लिप बाँटना, जोड़ना और छोटे हिस्से निकालना",size:"फ़ाइल छोटी, क्रॉप, रीसाइज़ व फ़ॉर्मैट",social:"Reels, Shorts और सोशल पोस्ट के लिए",sound:"गाना, वॉल्यूम, म्यूट व आवाज़",effects:"घुमाना, लूप, रिवर्स और फ़ेड",create:"थंबनेल, स्लाइडशो और रिकॉर्डिंग"},footCount:"{n} टूल",
- toolsN:"34 फ़्री टूल",megaSub:"हर टूल ब्राउज़र में चलता है — अपलोड नहीं, अकाउंट नहीं",
+ toolsN:"44 फ़्री टूल",megaSub:"हर टूल ब्राउज़र में चलता है — अपलोड नहीं, अकाउंट नहीं",
  about:"{name} के बारे में",feats:"क्या-क्या मिलेगा",faq:"आम सवाल",related:"और काम के टूल",
  priv:"फ़ाइल सर्वर पर अपलोड नहीं होती — सब काम आपके ब्राउज़र में",
  freeQ:"क्या {name} सच में फ़्री है?",freeA:"हाँ, पूरी तरह फ़्री। अकाउंट, साइन-अप या वॉटरमार्क नहीं, और कितनी बार इस्तेमाल करें इसकी भी कोई सीमा नहीं।",
  upQ:"क्या मेरी फ़ाइल सर्वर पर अपलोड होती है?",upA:"नहीं। FFmpeg इंजन WebAssembly के रूप में आपके ब्राउज़र में चलता है, इसलिए वीडियो या ऑडियो डिवाइस से बाहर नहीं जाता।",
  fmtQ:"कौन-से फ़ॉर्मैट चलेंगे?",fmtA:"{fmts} सीधे चलेंगे। फ़ोन से लिया MP4 या MOV आम तौर पर सबसे तेज़ रहता है।",
  splitStep2:"हिस्से की लंबाई या संख्या, आवाज़ के साथ या बिना, तेज़ कॉपी या सटीक कट — सब तय कर लें।",
- badges:["34 फ़्री टूल","अपलोड नहीं","अकाउंट नहीं"]}
+ badges:["44 फ़्री टूल","अपलोड नहीं","अकाउंट नहीं"]}
 };
 /* per tool: [search title phrase, about, features | separated, faq q, faq a] */
 var SEO={
@@ -5555,7 +5564,7 @@ function renderToolsLanding(){
     '<div class="land-head"><div><h2>'+esc(tt("toolsTitle"))+'</h2><p>'+esc(tt("toolsSub"))+'</p></div>' +
     '<span class="tools-count">'+esc(u.toolsN)+'</span></div>' +
     '<div class="tool-grid">'+TOOL_DEFS.map(toolCardHtml).join("")+'</div>'+dirBannerHtml();
-  /* footer widget area: six section cards covering all 34 tools */
+  /* footer widget area: six section cards covering all 44 tools */
   var fc=$("foot-tools-count");
   if(fc) fc.textContent=u.toolsN;
   var ft=$("foot-tools-grid");
@@ -5884,8 +5893,9 @@ function toolHero(id){
   }
   var check='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
   var isRec=id==="screen"||id==="webcam";
-  var pickLabel=isRec?hu.rec:(id==="imgcompress"?hu.pickImg:
-    (id==="merge"||id==="slideshow")?hu.pickMany:
+  var pickLabel=isRec?hu.rec:(id==="imgcompress"||id==="imgresize"||id==="meme"?hu.pickImg:
+    (id==="merge"||id==="slideshow"||id==="audiomerge"||id==="img2pdf")?hu.pickMany:
+    (id==="qr"||id==="intro")?tt(id+"Pick"):
     id==="volume"?vu.pick:hu.pick);
   var chip1=id==="volume"?vu.chip1:((def.tags&&def.tags[0])||"FREE");
   var chip2=id==="volume"?vu.chip2:hu.chip2;
@@ -5917,10 +5927,12 @@ function landFaqs(id){
   if(land) faqs=faqs.concat(land[2]);
   var land2=land2For(id);
   if(land2) faqs=faqs.concat(land2.faq);
+  var wTool=typeof wIs==="function" && wIs(id);
   faqs.push([seoFill(u.fmtQ,{name:name}),
+             wTool?tt(id+"FmtA"):
              seoFill((isRec||id==="slideshow")?tt("yFmtA"):u.fmtA,{fmts:fmts})]);
   faqs.push([seoFill(u.freeQ,{name:name}),u.freeA]);
-  faqs.push([u.upQ,(isRec||id==="thumbnail")?tt("yLocalP"):u.upA]);
+  faqs.push([u.upQ,wTool?tt(id+"UpA"):(isRec||id==="thumbnail")?tt("yLocalP"):u.upA]);
   return faqs;
 }
 function landSteps(id){
@@ -5938,7 +5950,8 @@ function seoToolInfo(id){
   var u=seoUi(), lu=landUi(), l2u=land2Ui(), s=(SEO[LANG]||SEO.bn)[id]; if(!s) return "";
   var name=tt(id+"Name"), land=landFor(id), land2=land2For(id);
   var isRec=id==="screen"||id==="webcam";
-  var localP=(isRec||id==="thumbnail")?tt("yLocalP"):tt("localP");
+  var localP=(typeof wIs==="function" && wIs(id))?tt(id+"LocalP"):
+    (isRec||id==="thumbnail")?tt("yLocalP"):tt("localP");
   var steps=landSteps(id), faqs=landFaqs(id);
   var volW=["w2","w2","w2","w3","w3"]; var defTags=(toolDef(id)||{}).tags||[];
   var featCards=land ? land[0].map(function(f,i){
@@ -6921,7 +6934,1612 @@ imgcompress:["तस्वीर कंप्रेसर ऑनलाइन —
   for(var k in ZSEO[l]) SEO[l][k]=ZSEO[l][k];
 });
 
-/* ===== all-tools directory (#all-tools): the 34 live tools first, then the
+/* ===== Batch 3 (2026-12-15): ringtone maker, audio merger, bass booster,
+   image resizer, QR generator, PDF to image, image to PDF, video filters,
+   meme maker, intro maker. Same framework as the other 44 tools: menu,
+   landing shelf, home-style hero + demo, SEO sections, download page.
+   Ringtone/bass/filters ride the single-file FFmpeg path; the rest are
+   special pages (multi-file, canvas, or no file at all). QR encoding is
+   the bundled MIT qrcode-generator by Kazuhiko Arase (assets/qrcode.js,
+   loaded on demand, text never leaves the device); PDF rendering loads
+   pdf.js from CDN on first use, like the FFmpeg engine. ===== */
+var WT={
+bn:{
+  wDropAudio:"অডিও ফাইল এখানে টেনে আনুন", wDropImages:"ছবিগুলো এখানে টেনে আনুন",
+  wDropPdf:"PDF ফাইল এখানে টেনে আনুন", wAddMore:"আরও যোগ করুন",
+  wOrder:"তালিকার ক্রমেই জোড়া লাগবে — তীর চিহ্নে ক্রম বদলান।",
+  wFilesN:"{n}টি ফাইল", wImagesN:"{n}টি ছবি",
+  wNeed2:"কমপক্ষে ২টি ফাইল যোগ করুন।", wMaxFiles:"সর্বোচ্চ {n}টি ফাইল নেওয়া যায়।",
+  wBadFile:"এই ফাইলটা চলবে না — ঠিক ফরম্যাটের ফাইল দিন।",
+  ringLen:"রিংটোনের দৈর্ঘ্য", ringFade:"ফেড ইন / আউট", ringFadeNone:"ফেড ছাড়া",
+  ringHelp:"শুরু-শেষ নিজে বসান, বা দৈর্ঘ্যের বোতাম চাপুন। আউটপুট MP3 — Android ও বেশিরভাগ ফোনে সরাসরি রিংটোন হবে; iPhone-এ .m4r লাগে, সেটা GarageBand বা কম্পিউটার দিয়ে বসাতে হয়।",
+  bassGain:"বেস বাড়ানো", bassHelp:"বোতামে তৈরি মাত্রা, বা স্লাইডারে নিজের মতো।",
+  bassWarn:"খুব বেশি বেস বাড়ালে শব্দ ফেটে যেতে পারে (distortion), বিশেষ করে ফোনের ছোট স্পিকারে। +10 dB-এর বেশি হলে হেডফোনে শুনে যাচাই করুন।",
+  fltPreset:"ফিল্টার", fltOriginal:"আসল", fltGray:"সাদা-কালো", fltSepia:"সেপিয়া",
+  fltVintage:"ভিনটেজ", fltVivid:"ঝলমলে", fltWarm:"উষ্ণ", fltCool:"শীতল",
+  fltBlur:"ঝাপসা", fltSharp:"তীক্ষ্ণ", fltInvert:"উল্টো রঙ",
+  fltBright:"উজ্জ্বলতা", fltContrast:"কনট্রাস্ট", fltPreview:"প্রিভিউ (একটি ফ্রেম)",
+  fltHelp:"ফিল্টার বসালে পুরো ভিডিও আবার এনকোড হয়, তাই একটু সময় লাগে। প্রিভিউটা একটি ফ্রেমের — আসল ফল প্রায় একই হবে।",
+  imgW:"প্রস্থ (px)", imgH:"উচ্চতা (px)", imgLock:"অনুপাত আটকে রাখুন",
+  imgPreset:"তৈরি মাপ", imgPassport:"পাসপোর্ট ছবি", imgDimsBad:"প্রস্থ ও উচ্চতা ১ থেকে ১০০০০-এর মধ্যে দিন।",
+  imgResizeHelp:"অনুপাত আটকানো থাকলে একদিক বদলালে অন্যদিক নিজে বদলে যাবে। আসল ছবির চেয়ে বড় করলে ছবি নরম/ঝাপসা দেখাতে পারে। পাসপোর্ট মাপ আনুমানিক — ফর্মের নির্দিষ্ট মাপ আগে দেখে নিন।",
+  qrText:"লেখা বা লিংক", qrTextPh:"যেমন: https://example.com বা যেকোনো লেখা",
+  qrSize:"ছবির মাপ", qrLevel:"ভুল-সহন মাত্রা", qrFg:"কোডের রঙ", qrBg:"পেছনের রঙ",
+  qrHelp:"লেখা বদলালেই কোড বদলে যাবে। ছাপানোর জন্য 1024px আর বেশি ভুল-সহন মাত্রা ভালো; লেখা খুব লম্বা হলে কোড ঘন হয়ে স্ক্যান কঠিন হয়।",
+  qrNeed:"আগে লেখা বা লিংক দিন।", qrTooLong:"লেখাটা QR কোডের জন্য খুব লম্বা — ছোট করে দিন।",
+  qrPreview:"আপনার QR কোড",
+  pdfPages:"কোন পেজগুলো", pdfAll:"সব পেজ", pdfRange:"নির্দিষ্ট পেজ",
+  pdfRangePh:"যেমন: 1-3, 5", pdfScale:"ছবির মান (স্কেল)", pdfFmt:"ছবির ফরম্যাট",
+  pdfQuality:"JPG মান", pdfInfo:"মোট {n}টি পেজ",
+  pdfHelp:"প্রথমবার PDF ইঞ্জিনটা (pdf.js) ইন্টারনেট থেকে নামবে, তারপর পেজগুলো আপনার ডিভাইসেই ছবি হবে — PDF কোথাও আপলোড হয় না। এক পেজ হলে একটি ছবি, বেশি হলে ZIP পাবেন। পাসওয়ার্ড-দেওয়া PDF খোলা যাবে না।",
+  pdfBadRange:"পেজের নম্বর ঠিকমতো দিন — যেমন 1-3, 5।",
+  pdfPageWorking:"পেজ {i} / {n} তৈরি হচ্ছে", pdfEngine:"PDF ইঞ্জিন তৈরি হচ্ছে…",
+  pdfPassword:"এই PDF-এ পাসওয়ার্ড দেওয়া আছে — পাসওয়ার্ড ছাড়া খোলা যাবে না।",
+  img2pdfPage:"পেজের মাপ", img2pdfA4:"A4", img2pdfLetter:"Letter", img2pdfFit:"ছবির মাপেই",
+  img2pdfMargin:"ধারের ফাঁক (margin)", img2pdfNone:"ফাঁক ছাড়া",
+  img2pdfHelp:"তালিকার ক্রমেই পেজ হবে — তীর চিহ্নে ক্রম বদলান। ছবিগুলো PDF-এর ভেতরে JPEG হিসেবে থাকে, সব কাজ ব্রাউজারেই হয়।",
+  memeTop:"ওপরের লেখা", memeBottom:"নিচের লেখা", memeTopPh:"ওপরে যা লিখবেন",
+  memeBottomPh:"নিচে যা লিখবেন", memeSize:"লেখার মাপ", memeColor:"লেখার রঙ",
+  memeOutline:"লেখার ধার (outline)", memeHelp:"বাংলা ও হিন্দি লেখা ঠিকমতোই আসবে। লেখা বদলালেই প্রিভিউ বদলে যাবে।",
+  introTitle:"শিরোনাম / চ্যানেলের নাম", introTitlePh:"যেমন: আমার চ্যানেল",
+  introSub:"ছোট লেখা (সাবটাইটেল)", introSubPh:"যেমন: প্রতিদিন নতুন ভিডিও",
+  introTheme:"রঙের থিম", introDur:"দৈর্ঘ্য", introSize:"ভিডিওর মাপ",
+  introMusic:"পেছনের গান (ইচ্ছে হলে)", introMusicChoose:"গান বেছে নিন",
+  introMusicChange:"গান বদলান", introMusicNone:"গান ছাড়াই হবে — চাইলে MP3/WAV যোগ করুন, ইন্ট্রোর মাপে কেটে বসবে।",
+  introHelp:"লেখা নড়াচড়া করে আসবে (fade/slide)। তৈরি হতে একটু সময় লাগে, কারণ প্রতিটি ফ্রেম ব্রাউজারেই বানানো হয়। বাংলা ও হিন্দি লেখা ঠিকমতোই আসবে।",
+  introNeed:"আগে শিরোনাম লিখুন।", introPreview:"প্রিভিউ",
+  wSummaryMp3:"MP3 আউটপুট", wWorking:"কাজ চলছে…"
+},
+en:{
+  wDropAudio:"Drag your audio files here", wDropImages:"Drag your images here",
+  wDropPdf:"Drag your PDF file here", wAddMore:"Add more",
+  wOrder:"They join in list order — use the arrows to reorder.",
+  wFilesN:"{n} files", wImagesN:"{n} images",
+  wNeed2:"Add at least 2 files.", wMaxFiles:"Up to {n} files at a time.",
+  wBadFile:"That file will not work here — please pick the right format.",
+  ringLen:"Ringtone length", ringFade:"Fade in / out", ringFadeNone:"No fade",
+  ringHelp:"Set the start and end yourself, or tap a length. Output is MP3 — it works as a ringtone directly on Android and most phones; iPhone needs .m4r, set through GarageBand or a computer.",
+  bassGain:"Bass boost", bassHelp:"Tap a preset, or set your own with the slider.",
+  bassWarn:"Too much bass can distort and clip, especially on small phone speakers. Above +10 dB, check with headphones first.",
+  fltPreset:"Filter", fltOriginal:"Original", fltGray:"Black & white", fltSepia:"Sepia",
+  fltVintage:"Vintage", fltVivid:"Vivid", fltWarm:"Warm", fltCool:"Cool",
+  fltBlur:"Blur", fltSharp:"Sharpen", fltInvert:"Invert",
+  fltBright:"Brightness", fltContrast:"Contrast", fltPreview:"Preview (one frame)",
+  fltHelp:"A filter re-encodes the whole video, so it takes a little time. The preview is a single frame — the result will look much the same.",
+  imgW:"Width (px)", imgH:"Height (px)", imgLock:"Lock aspect ratio",
+  imgPreset:"Preset sizes", imgPassport:"Passport photo", imgDimsBad:"Give a width and height between 1 and 10000.",
+  imgResizeHelp:"With the ratio locked, changing one side adjusts the other. Enlarging past the original size can look soft. The passport size is approximate — check your form's exact requirement first.",
+  qrText:"Text or link", qrTextPh:"e.g. https://example.com or any text",
+  qrSize:"Image size", qrLevel:"Error correction", qrFg:"Code colour", qrBg:"Background",
+  qrHelp:"The code updates as you type. For print, 1024px and a higher correction level work best; very long text makes a dense code that is harder to scan.",
+  qrNeed:"Type some text or a link first.", qrTooLong:"That text is too long for a QR code — please shorten it.",
+  qrPreview:"Your QR code",
+  pdfPages:"Which pages", pdfAll:"All pages", pdfRange:"Specific pages",
+  pdfRangePh:"e.g. 1-3, 5", pdfScale:"Image quality (scale)", pdfFmt:"Image format",
+  pdfQuality:"JPG quality", pdfInfo:"{n} pages in total",
+  pdfHelp:"On first use the PDF engine (pdf.js) downloads from the internet, then pages render on your device — the PDF is never uploaded. One page gives one image, several give a ZIP. Password-protected PDFs cannot be opened.",
+  pdfBadRange:"Give page numbers like 1-3, 5.",
+  pdfPageWorking:"Rendering page {i} / {n}", pdfEngine:"Preparing the PDF engine…",
+  pdfPassword:"This PDF is password-protected — it cannot be opened without the password.",
+  img2pdfPage:"Page size", img2pdfA4:"A4", img2pdfLetter:"Letter", img2pdfFit:"Fit image",
+  img2pdfMargin:"Margin", img2pdfNone:"No margin",
+  img2pdfHelp:"Pages follow the list order — use the arrows to reorder. Images sit inside the PDF as JPEGs, and everything happens in your browser.",
+  memeTop:"Top text", memeBottom:"Bottom text", memeTopPh:"Text for the top",
+  memeBottomPh:"Text for the bottom", memeSize:"Text size", memeColor:"Text colour",
+  memeOutline:"Text outline", memeHelp:"Bengali and Hindi text render correctly. The preview updates as you type.",
+  introTitle:"Title / channel name", introTitlePh:"e.g. My Channel",
+  introSub:"Subtitle (small line)", introSubPh:"e.g. New videos every day",
+  introTheme:"Colour theme", introDur:"Duration", introSize:"Video size",
+  introMusic:"Background music (optional)", introMusicChoose:"Choose music",
+  introMusicChange:"Change music", introMusicNone:"Works without music — or add an MP3/WAV and it is trimmed to fit the intro.",
+  introHelp:"The text animates in with a fade and slide. Rendering takes a little time because every frame is made in your browser. Bengali and Hindi text render correctly.",
+  introNeed:"Type a title first.", introPreview:"Preview",
+  wSummaryMp3:"MP3 output", wWorking:"Working…"
+},
+hi:{
+  wDropAudio:"ऑडियो फ़ाइलें यहाँ खींचकर लाएँ", wDropImages:"तस्वीरें यहाँ खींचकर लाएँ",
+  wDropPdf:"PDF फ़ाइल यहाँ खींचकर लाएँ", wAddMore:"और जोड़ें",
+  wOrder:"सूची के क्रम में जुड़ेंगे — तीर से क्रम बदलें।",
+  wFilesN:"{n} फ़ाइलें", wImagesN:"{n} तस्वीरें",
+  wNeed2:"कम से कम 2 फ़ाइलें जोड़ें।", wMaxFiles:"एक बार में ज़्यादा से ज़्यादा {n} फ़ाइलें।",
+  wBadFile:"यह फ़ाइल यहाँ नहीं चलेगी — सही फ़ॉर्मैट की फ़ाइल दें।",
+  ringLen:"रिंगटोन की लंबाई", ringFade:"फ़ेड इन / आउट", ringFadeNone:"फ़ेड नहीं",
+  ringHelp:"शुरू-अंत खुद तय करें या लंबाई का बटन दबाएँ। आउटपुट MP3 है — Android और ज़्यादातर फ़ोन में सीधे रिंगटोन बनेगा; iPhone को .m4r चाहिए, जो GarageBand या कंप्यूटर से लगता है।",
+  bassGain:"बेस बढ़ाना", bassHelp:"तैयार मात्रा चुनें या स्लाइडर से अपनी तय करें।",
+  bassWarn:"बहुत ज़्यादा बेस से आवाज़ फट सकती है (distortion), ख़ासकर फ़ोन के छोटे स्पीकर पर। +10 dB से ऊपर हेडफ़ोन में सुनकर जाँच लें।",
+  fltPreset:"फ़िल्टर", fltOriginal:"असली", fltGray:"काला-सफ़ेद", fltSepia:"सेपिया",
+  fltVintage:"विंटेज", fltVivid:"चमकदार", fltWarm:"गर्म", fltCool:"ठंडा",
+  fltBlur:"धुंधला", fltSharp:"तीखा", fltInvert:"उल्टा रंग",
+  fltBright:"चमक", fltContrast:"कंट्रास्ट", fltPreview:"झलक (एक फ़्रेम)",
+  fltHelp:"फ़िल्टर से पूरा वीडियो फिर से एनकोड होता है, इसलिए थोड़ा समय लगता है। झलक एक फ़्रेम की है — नतीजा लगभग वैसा ही होगा।",
+  imgW:"चौड़ाई (px)", imgH:"ऊँचाई (px)", imgLock:"अनुपात बाँधकर रखें",
+  imgPreset:"तैयार माप", imgPassport:"पासपोर्ट फ़ोटो", imgDimsBad:"चौड़ाई और ऊँचाई 1 से 10000 के बीच दें।",
+  imgResizeHelp:"अनुपात बँधा हो तो एक तरफ़ बदलने से दूसरी अपने आप बदलती है। असली माप से बड़ा करने पर तस्वीर नरम दिख सकती है। पासपोर्ट माप अंदाज़न है — फ़ॉर्म की ठीक माँग पहले देख लें।",
+  qrText:"लेख या लिंक", qrTextPh:"जैसे: https://example.com या कोई भी लेख",
+  qrSize:"तस्वीर का माप", qrLevel:"ग़लती-सहन मात्रा", qrFg:"कोड का रंग", qrBg:"पीछे का रंग",
+  qrHelp:"लिखते ही कोड बदलता रहेगा। छपाई के लिए 1024px और ज़्यादा ग़लती-सहन मात्रा अच्छी रहती है; बहुत लंबा लेख कोड को घना कर देता है, स्कैन मुश्किल होता है।",
+  qrNeed:"पहले लेख या लिंक लिखें।", qrTooLong:"यह लेख QR कोड के लिए बहुत लंबा है — छोटा कर दें।",
+  qrPreview:"आपका QR कोड",
+  pdfPages:"कौन-से पेज", pdfAll:"सारे पेज", pdfRange:"तय पेज",
+  pdfRangePh:"जैसे: 1-3, 5", pdfScale:"तस्वीर की क्वालिटी (स्केल)", pdfFmt:"तस्वीर का फ़ॉर्मैट",
+  pdfQuality:"JPG क्वालिटी", pdfInfo:"कुल {n} पेज",
+  pdfHelp:"पहली बार PDF इंजन (pdf.js) इंटरनेट से उतरेगा, फिर पेज आपके डिवाइस पर ही तस्वीर बनेंगे — PDF कहीं अपलोड नहीं होती। एक पेज हो तो एक तस्वीर, ज़्यादा हों तो ZIP मिलेगा। पासवर्ड वाली PDF नहीं खुलेगी।",
+  pdfBadRange:"पेज नंबर ऐसे दें — जैसे 1-3, 5।",
+  pdfPageWorking:"पेज {i} / {n} बन रहा है", pdfEngine:"PDF इंजन तैयार हो रहा है…",
+  pdfPassword:"इस PDF पर पासवर्ड लगा है — बिना पासवर्ड नहीं खुलेगी।",
+  img2pdfPage:"पेज का माप", img2pdfA4:"A4", img2pdfLetter:"Letter", img2pdfFit:"तस्वीर के माप में",
+  img2pdfMargin:"किनारे की जगह (margin)", img2pdfNone:"जगह नहीं",
+  img2pdfHelp:"पेज सूची के क्रम में बनेंगे — तीर से क्रम बदलें। तस्वीरें PDF के अंदर JPEG रहती हैं, सब काम ब्राउज़र में होता है।",
+  memeTop:"ऊपर का लेख", memeBottom:"नीचे का लेख", memeTopPh:"ऊपर जो लिखना है",
+  memeBottomPh:"नीचे जो लिखना है", memeSize:"लेख का माप", memeColor:"लेख का रंग",
+  memeOutline:"लेख की किनारी (outline)", memeHelp:"बांग्ला और हिंदी लेख ठीक आएगा। लिखते ही झलक बदलती रहेगी।",
+  introTitle:"शीर्षक / चैनल का नाम", introTitlePh:"जैसे: मेरा चैनल",
+  introSub:"छोटी पंक्ति (सबटाइटल)", introSubPh:"जैसे: रोज़ नया वीडियो",
+  introTheme:"रंग की थीम", introDur:"लंबाई", introSize:"वीडियो का माप",
+  introMusic:"पीछे का गाना (चाहें तो)", introMusicChoose:"गाना चुनें",
+  introMusicChange:"गाना बदलें", introMusicNone:"बिना गाने भी बनेगा — चाहें तो MP3/WAV जोड़ें, इंट्रो के माप में कटकर लगेगा।",
+  introHelp:"लेख fade/slide के साथ आएगा। बनने में थोड़ा समय लगता है क्योंकि हर फ़्रेम ब्राउज़र में बनता है। बांग्ला और हिंदी लेख ठीक आएगा।",
+  introNeed:"पहले शीर्षक लिखें।", introPreview:"झलक",
+  wSummaryMp3:"MP3 आउटपुट", wWorking:"काम चल रहा है…"
+}};
+["bn","en","hi"].forEach(function(l){ for(var k in WT[l]) TT[l][k]=WT[l][k]; });
+
+TOOL_ICONS.ringtone=xIcon('<path d="M12 3a6 6 0 0 1 6 6c0 5 2 6.5 2 6.5H4S6 14 6 9a6 6 0 0 1 6-6Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/>');
+TOOL_ICONS.audiomerge=xIcon('<path d="M3.5 10v4M7.5 7v10M11.5 4.5v15"/><path d="M15 12h6M18.5 9.5 21 12l-2.5 2.5"/>');
+TOOL_ICONS.bass=xIcon('<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="14.5" r="4"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.6"/>');
+TOOL_ICONS.imgresize=xIcon('<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 3h6v6M21 3l-6.5 6.5"/><circle cx="7.5" cy="10.5" r="1.4"/><path d="m4 17 3.5-3.5 2.5 2.5"/>');
+TOOL_ICONS.qr=xIcon('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>');
+TOOL_ICONS.pdf2img=xIcon('<path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><circle cx="10" cy="13" r="1.5"/><path d="m7 19 3.5-3.5 2.5 2.5 2-2 2 2"/>');
+TOOL_ICONS.img2pdf=xIcon('<rect x="3" y="5" width="13" height="14" rx="2.5"/><circle cx="7.5" cy="9.5" r="1.5"/><path d="m4.5 17 3.5-3.5 2.5 2.5"/><path d="M18.5 12v9M15.5 18l3 3 3-3"/>');
+TOOL_ICONS.filters=xIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/><circle cx="8.2" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15" r="1.1"/>');
+TOOL_ICONS.meme=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 8.5h12M8 15.5h8"/><circle cx="9" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/>');
+TOOL_ICONS.intro=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10.4 9.4 4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/><path d="M5 2.8h14"/>');
+
+var W_IDS=["ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro"];
+function wIs(id){ return W_IDS.indexOf(id)>=0; }
+function wSpecial(id){
+  return ["audiomerge","imgresize","qr","pdf2img","img2pdf","meme","intro"].indexOf(id)>=0;
+}
+[
+  {id:"ringtone",tags:["15s","30s","MP3"],accept:"media",
+   formats:"MP3 · WAV · M4A · OGG · FLAC · MP4 · MOV · WEBM"},
+  {id:"audiomerge",tags:["MP3","2+","JOIN"],accept:"audio",
+   formats:"MP3 · WAV · M4A · OGG · FLAC · AAC"},
+  {id:"bass",tags:["+5dB","+10dB","+15dB"],accept:"media",
+   formats:"MP3 · WAV · M4A · OGG · FLAC · MP4 · MOV · WEBM"},
+  {id:"imgresize",tags:["1280×720","1080×1080","JPG"],accept:"image",
+   formats:"JPG · PNG · WEBP · GIF · BMP"},
+  {id:"qr",tags:["PNG","512px","FREE"],accept:"none",
+   formats:"PNG · TEXT · URL"},
+  {id:"pdf2img",tags:["PDF","JPG","ZIP"],accept:"pdf",
+   formats:"PDF"},
+  {id:"img2pdf",tags:["A4","PDF","2+"],accept:"image",
+   formats:"JPG · PNG · WEBP · GIF · BMP"},
+  {id:"filters",tags:["SEPIA","VINTAGE","MP4"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"meme",tags:["JPG","PNG","বাংলা"],accept:"image",
+   formats:"JPG · PNG · WEBP · GIF · BMP"},
+  {id:"intro",tags:["1080p","5s","MP4"],accept:"none",
+   formats:"MP4 · 1920×1080 · 1080×1920"}
+].forEach(function(d){
+  TOOL_DEFS.push(d); TOOL_IDS.push(d.id);
+  toolState[d.id]={file:null,url:null,ext:"",media:"video",duration:0,width:0,height:0,
+    preview:false,start:0,end:null,result:null,error:null,invalid:"",
+    running:false,progress:null,seq:0,quality:"balanced",res:0,gifWidth:480,fps:15,
+    bitrate:192,format:"mp4",
+    ringFade:1, bassGain:10,
+    fltPreset:"vivid", fltBright:0, fltContrast:0,
+    clips:[], images:[],
+    imgW:0, imgH:0, imgLock:true, imgFmt:"jpg", imgQuality:90,
+    qrText:"", qrSize:512, qrLevel:"M", qrFg:"#111111", qrBg:"#ffffff",
+    pdfPages:0, pdfMode:"all", pdfRange:"", pdfScale:2, pdfFmt:"jpg", pdfQuality:90,
+    pdfDoc:null,
+    pageSize:"a4", pageMargin:36,
+    memeTop:"", memeBottom:"", memeSize:"m", memeColor:"#ffffff",
+    memeOutline:true, memeFmt:"jpg",
+    introTitle:"", introSub:"", introTheme:"violet", introDur:5,
+    introSize:"1920x1080", music:null};
+});
+TOOL_CATS.forEach(function(c){
+  if(c.id==="sound") c.tools.push("ringtone","audiomerge","bass");
+  if(c.id==="size") c.tools.push("imgresize","pdf2img","img2pdf");
+  if(c.id==="social") c.tools.push("meme");
+  if(c.id==="effects") c.tools.push("filters");
+  if(c.id==="create") c.tools.push("qr","intro");
+});
+Object.assign(DEMO_FILE,{ringtone:"song.mp3",audiomerge:"voice-1.mp3",bass:"song.mp3",
+  imgresize:"photo.jpg",qr:"my-link",pdf2img:"notes.pdf",img2pdf:"photos",
+  filters:"reel.mp4",meme:"funny.jpg",intro:"my-channel"});
+Object.assign(DEMO_VARIANT,{ringtone:"wave",audiomerge:"wave",bass:"wave",
+  imgresize:"frame",qr:"frame",pdf2img:"frame",img2pdf:"frame",
+  filters:"spin",meme:"frame",intro:"rec"});
+TOOL_MIME.pdf="application/pdf"; TOOL_MIME.zip="application/zip";
+TOOL_MIME.webp="image/webp";
+
+/* ---- generic single-file tools: ringtone, bass, filters ---- */
+XCONTROLS.ringtone=function(st){
+  return toolRangeHtml("ringtone",st,"ringLen") +
+    '<div class="fld"><span class="lab">'+esc(tt("ringLen"))+'</span>' +
+    '<div class="chips">'+[15,30,40].map(function(n){
+      return '<button class="chip" data-ringlen="'+n+'">'+num(n)+'s</button>';
+    }).join("")+'</div></div>' +
+    xFld("ringFade", toolChips("ringFade",
+      [{v:0,label:tt("ringFadeNone")},{v:0.5,label:"0.5s"},{v:1,label:"1s"},{v:2,label:"2s"}],
+      st.ringFade)) +
+    xFld("bitrate", toolChips("bitrate",
+      [128,192,320].map(function(b){ return {v:b,label:b+" kbps"}; }), st.bitrate),
+      "ringHelp");
+};
+XCONTROLS.bass=function(st){
+  return xFld("bassGain",
+    toolChips("bassGain",[5,10,15].map(function(n){
+      return {v:n,label:"+"+num(n)+" dB"}; }), st.bassGain) +
+    '<div class="y-slider"><div><label for="bass-slider">'+esc(tt("bassGain"))+'</label>' +
+    '<b id="bass-slider-v">+'+num(st.bassGain)+' dB</b></div>' +
+    '<input type="range" id="bass-slider" min="0" max="20" step="1" value="'+st.bassGain+'" /></div>',
+    "bassHelp") +
+    '<p class="tool-warn on">'+esc(tt("bassWarn"))+'</p>';
+};
+var FLT_PRESETS=["original","gray","sepia","vintage","vivid","warm","cool","blur","sharp","invert"];
+function fltChain(st){
+  var base={
+    original:"", gray:"hue=s=0", sepia:"colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131",
+    vintage:"curves=vintage,eq=saturation=0.85", vivid:"eq=saturation=1.45:contrast=1.08",
+    warm:"colorbalance=rs=0.18:gs=0.05:bs=-0.18", cool:"colorbalance=rs=-0.18:gs=0.02:bs=0.2",
+    blur:"boxblur=6:2", sharp:"unsharp=5:5:1.2:5:5:0.6", invert:"negate"
+  }[st.fltPreset]||"";
+  var parts=[];
+  if(base) parts.push(base);
+  if(st.fltBright||st.fltContrast)
+    parts.push("eq=brightness="+(st.fltBright/200).toFixed(3)+
+               ":contrast="+(1+st.fltContrast/100).toFixed(3));
+  parts.push("scale=trunc(iw/2)*2:trunc(ih/2)*2");
+  return parts.join(",");
+}
+function fltCss(st){
+  var b=1+st.fltBright/100, c=1+st.fltContrast/100;
+  var p={
+    original:"", gray:"grayscale(1)", sepia:"sepia(0.85)",
+    vintage:"sepia(0.45) saturate(0.85) contrast(0.95)", vivid:"saturate(1.45) contrast(1.08)",
+    warm:"sepia(0.35) saturate(1.15) hue-rotate(-8deg)",
+    cool:"saturate(1.05) hue-rotate(12deg)", blur:"blur(3px)",
+    sharp:"contrast(1.12) saturate(1.05)", invert:"invert(1)"
+  }[st.fltPreset]||"";
+  return (p+" brightness("+b+") contrast("+c+")").trim();
+}
+XCONTROLS.filters=function(st){
+  var stage=st.preview
+    ? '<div class="fld"><span class="lab">'+esc(tt("fltPreview"))+'</span>' +
+      '<div class="w-flt-stage"><video id="filters-media2" muted playsinline preload="metadata" src="'+st.url+'#t=0.5" style="filter:'+fltCss(st)+'"></video></div></div>'
+    : "";
+  function slider(key,label,val){
+    return '<div class="y-slider"><div><label for="flt-'+key+'">'+esc(tt(label))+'</label>' +
+      '<b id="flt-'+key+'-v">'+(val>0?"+":"")+num(val)+'</b></div>' +
+      '<input type="range" id="flt-'+key+'" min="-50" max="50" step="1" value="'+val+'" /></div>';
+  }
+  return xFld("fltPreset", toolChips("fltPreset", FLT_PRESETS.map(function(p){
+      return {v:p, label:tt("flt"+p.charAt(0).toUpperCase()+p.slice(1))};
+    }), st.fltPreset), "fltHelp") + stage +
+    '<div class="fld">'+slider("bright","fltBright",st.fltBright)+
+    slider("contrast","fltContrast",st.fltContrast)+'</div>';
+};
+function wValidation(id, st){
+  if(id==="ringtone"){
+    var r=toolRange(st);
+    if(r.dur!=null && r.dur<=0.05) return tt("rangeBad");
+    if(r.dur!=null && st.ringFade*2>=r.dur) return tt("rangeBad");
+  }
+  return "";
+}
+function wSummary(id, st){
+  var bits=[], r=toolRange(st);
+  if(id==="ringtone") bits=["<b>"+esc(r.dur==null?"—":durText(Math.max(0,r.dur)))+"</b>",
+    "MP3 "+st.bitrate+" kbps"];
+  else if(id==="bass") bits=["<b>+"+num(st.bassGain)+" dB</b>",
+    st.media==="audio" ? "MP3" : tt("xSummaryMp4")];
+  else if(id==="filters") bits=["<b>"+esc(tt("flt"+st.fltPreset.charAt(0).toUpperCase()+
+    st.fltPreset.slice(1)))+"</b>", tt("xSummaryMp4")];
+  return bits.map(function(b,i){ return (i?"<span>·</span>":"")+"<span>"+b+"</span>"; }).join("");
+}
+function wMeta(x){
+  if(!wIs(x.tool)) return "";
+  var size=sizeText(x.blob.size);
+  if(x.dims) return x.dims+" · "+x.ext.toUpperCase()+" · "+size;
+  if(x.tool==="audiomerge") return tt("wFilesN",{n:num(x.clips)})+
+    (x.dur?" · "+durText(x.dur):"")+" · MP3 · "+size;
+  if(x.tool==="img2pdf") return tt("wImagesN",{n:num(x.images)})+" · PDF · "+size;
+  if(x.tool==="pdf2img") return tt("pdfInfo",{n:num(x.pages)})+" · "+
+    x.ext.toUpperCase()+" · "+size;
+  return (x.dur?durText(x.dur)+" · ":"")+x.ext.toUpperCase()+" · "+size;
+}
+function wSync(id, st){
+  if(id==="bass" && $("bass-slider")){
+    $("bass-slider").value=st.bassGain;
+    $("bass-slider-v").textContent="+"+num(st.bassGain)+" dB";
+  }
+  if(id==="filters"){
+    var v=$("filters-media2");
+    if(v) v.style.filter=fltCss(st);
+    if($("flt-bright-v")) $("flt-bright-v").textContent=
+      (st.fltBright>0?"+":"")+num(st.fltBright);
+    if($("flt-contrast-v")) $("flt-contrast-v").textContent=
+      (st.fltContrast>0?"+":"")+num(st.fltContrast);
+  }
+}
+function wBind(id, page, st){
+  if(id==="ringtone"){
+    $$("[data-ringlen]",page).forEach(function(b){
+      b.addEventListener("click",function(){
+        st.end=toolRange(st).start + (+b.dataset.ringlen);
+        var r=toolRange(st); st.end=r.end;
+        syncToolRangeInputs(id); updateToolUi(id);
+      });
+    });
+  }
+  if(id==="bass" && $("bass-slider"))
+    $("bass-slider").addEventListener("input",function(){
+      st.bassGain=+this.value;
+      $$('[data-setting="bassGain"]',page).forEach(function(x){
+        x.setAttribute("aria-pressed", +x.dataset.value===st.bassGain ? "true" : "false");
+      });
+      updateToolUi(id);
+    });
+  if(id==="filters"){
+    [["flt-bright","fltBright"],["flt-contrast","fltContrast"]].forEach(function(p){
+      if($(p[0])) $(p[0]).addEventListener("input",function(){
+        st[p[1]]=+this.value; updateToolUi(id);
+      });
+    });
+  }
+}
+function wJob(id, st, inName, outName){
+  var job=xJobBase(id, st), base=xBase(st), r=toolRange(st);
+  if(id==="ringtone"){
+    job.ext="mp3"; job.name=base+"_ringtone.mp3"; job.audioOut=true;
+    job.dur=r.dur; job.start=r.start; job.end=r.end;
+    var af=[];
+    if(st.ringFade>0 && r.dur!=null){
+      af.push("afade=t=in:st=0:d="+st.ringFade);
+      af.push("afade=t=out:st="+Math.max(0,r.dur-st.ringFade).toFixed(3)+":d="+st.ringFade);
+    }
+    var a=["-y","-ss",r.start.toFixed(3)];
+    if(r.dur!=null) a=a.concat(["-t",r.dur.toFixed(3)]);
+    a=a.concat(["-i",inName,"-vn","-sn","-dn"]);
+    if(af.length) a=a.concat(["-af",af.join(",")]);
+    job.attempts=[a.concat(audioCodecArgs("mp3", st.bitrate),[outName])];
+  }else if(id==="bass"){
+    var chain="bass=g="+st.bassGain+":f=110:w=0.6";
+    if(st.media==="audio"){
+      job.ext="mp3"; job.name=base+"_bass.mp3"; job.audioOut=true;
+      job.attempts=[
+        ["-y","-i",inName,"-vn","-sn","-dn","-af",chain+",alimiter=limit=0.95"]
+          .concat(audioCodecArgs("mp3",192),[outName]),
+        ["-y","-i",inName,"-vn","-sn","-dn","-af",chain]
+          .concat(audioCodecArgs("mp3",192),[outName])];
+    }else{
+      job.ext="mp4"; job.name=base+"_bass.mp4";
+      job.attempts=[
+        ["-y","-i",inName,"-sn","-dn","-c:v","copy","-af",chain+",alimiter=limit=0.95",
+         "-c:a","aac","-b:a","160k","-movflags","+faststart",outName],
+        ["-y","-i",inName,"-sn","-dn","-vf","scale=trunc(iw/2)*2:trunc(ih/2)*2",
+         "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
+         "-af",chain,"-c:a","aac","-b:a","160k","-movflags","+faststart",outName],
+        ["-y","-i",inName,"-sn","-dn","-vf","scale=trunc(iw/2)*2:trunc(ih/2)*2",
+         "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
+         "-an","-movflags","+faststart",outName]];
+    }
+  }else if(id==="filters"){
+    job.ext="mp4"; job.name=base+"_"+st.fltPreset+".mp4";
+    if(st.width && st.height) job.dims=(st.width-st.width%2)+"×"+(st.height-st.height%2);
+    job.attempts=[
+      ["-y","-i",inName,"-sn","-dn","-vf",fltChain(st)].concat(xEnc(),[outName]),
+      ["-y","-i",inName,"-sn","-dn","-vf",fltChain(st),
+       "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
+       "-an","-movflags","+faststart",outName]];
+  }else return null;
+  job.kind=toolKind(job.ext);
+  return job;
+}
+
+/* ---- special pages: audiomerge, imgresize, qr, pdf2img, img2pdf, meme, intro ---- */
+function wProgressHtml(id){
+  return '<div class="card progress" id="'+id+'-progress" aria-live="polite">' +
+    '<h2><span class="spin"></span><span id="'+id+'-p-title"></span></h2>' +
+    '<div class="bar" id="'+id+'-p-bar"><i id="'+id+'-p-fill"></i></div>' +
+    '<div class="st"><span id="'+id+'-p-status"></span><span><b id="'+id+'-p-pct"></b></span></div>' +
+    '<button class="btn btn-ghost btn-sm" id="'+id+'-cancel" style="margin-top:15px">'+esc(tt("cancel"))+'</button></div>' +
+    '<div id="'+id+'-error"></div><div id="'+id+'-result"></div>';
+}
+function wDropHtml(id, st, labelKey, slim){
+  return '<div class="drop'+(slim?" slim":"")+'" id="'+id+'-drop">' +
+    '<div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m7 9.5 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>' +
+    '<h2>'+esc(tt(labelKey))+'</h2><p>'+esc(tt("dropSub"))+'</p>' +
+    '<button class="btn btn-primary" data-pick="1">'+esc(tt(slim?"wAddMore":"chooseFile"))+'</button>' +
+    '<div class="fmts">'+esc(toolDef(id).formats)+'</div></div>' +
+    (st.invalid ? '<div class="err on"><h3>'+esc(tt(id+"Error"))+'</h3><p>'+esc(tt(st.invalid))+'</p></div>' : "");
+}
+function wListHtml(id, items, thumb){
+  return '<ol class="clip-list">'+items.map(function(c,i){
+    return '<li class="clip-row"><span class="no">'+num(i+1)+'</span>' +
+      '<span class="th">'+thumb(c)+'</span>' +
+      '<span class="nm"><b>'+esc(c.file.name)+'</b><small>'+
+        (c.duration ? tcDec(c.duration)+" · " : "")+
+        (c.width ? c.width+"×"+c.height+" · " : "")+sizeText(c.file.size)+'</small></span>' +
+      '<span class="mv">' +
+        '<button data-move="-1" data-i="'+i+'" '+(i===0?"disabled ":"")+
+          'aria-label="'+esc(tt("moveUp"))+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>' +
+        '<button data-move="1" data-i="'+i+'" '+(i===items.length-1?"disabled ":"")+
+          'aria-label="'+esc(tt("moveDown"))+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>' +
+        '<button class="rm" data-remove="'+i+'" aria-label="'+esc(tt("removeClip"))+
+          '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+      '</span></li>';
+  }).join("")+'</ol>';
+}
+function wGoHtml(id, noteKey){
+  return '<div class="tool-summary" id="'+id+'-summary"></div>' +
+    '<p class="hint bad" id="'+id+'-valid" style="margin-top:9px"></p>' +
+    '<div class="tool-go"><button class="btn btn-primary" id="'+id+'-run">'+TOOL_ICONS[id] +
+    '<span id="'+id+'-run-label">'+esc(tt(id+"Run"))+'</span></button>' +
+    '<p class="note">'+esc(tt(noteKey||"freeLocal"))+'</p></div>';
+}
+function wFinish(id, result){
+  var st=toolState[id];
+  if(st.result && st.result.url) URL.revokeObjectURL(st.result.url);
+  st.result=result; st.error=null;
+  finishToolRun(id);
+  renderToolError(id);
+  renderToolResult(id);
+  var another=$(id+"-another");
+  if(another && (id==="qr"||id==="intro")){
+    var fresh=another.cloneNode(true);
+    another.parentNode.replaceChild(fresh, another);
+    fresh.addEventListener("click",function(){
+      var el=$(id==="qr" ? "qr-text" : "intro-title");
+      if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus(); }
+    });
+  }
+  var box=$(id+"-result");
+  if(box) box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function wFail(id, err){
+  var st=toolState[id];
+  finishToolRun(id);
+  if(err && err._cancelled) return;
+  st.error={msg:(err && err.message) ? err.message : tt(id+"Failed"),
+            log:(typeof ffLogs!=="undefined" ? ffLogs.slice(-25).join("\n") : "")};
+  renderToolError(id);
+  var box=$(id+"-error");
+  if(box) box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function wStart(id){
+  var st=toolState[id];
+  st.running=true; state.running=true; progressTool=id;
+  st.error=null; renderToolError(id);
+  return ++st.seq;
+}
+function wBindCommon(id, page, st, onFiles, onSetting){
+  initToolAnim(page, id, !!(st.file||st.clips.length||st.images.length||st.result));
+  var input=$(id+"-file");
+  $$("[data-pick]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(state.running) return;
+      if(input) input.click();
+      else{
+        var el=$(id==="qr" ? "qr-text" : "intro-title");
+        if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus(); }
+      }
+    });
+  });
+  if(input) input.addEventListener("change",function(){
+    var files=Array.prototype.slice.call(input.files||[]);
+    input.value="";
+    if(files.length && onFiles) onFiles(files);
+  });
+  var drop=$(id+"-drop");
+  if(drop && onFiles){
+    ["dragenter","dragover"].forEach(function(e){
+      drop.addEventListener(e,function(ev){ ev.preventDefault(); drop.classList.add("over"); });
+    });
+    ["dragleave","drop"].forEach(function(e){
+      drop.addEventListener(e,function(ev){ ev.preventDefault(); drop.classList.remove("over"); });
+    });
+    drop.addEventListener("drop",function(ev){
+      var files=Array.prototype.slice.call((ev.dataTransfer&&ev.dataTransfer.files)||[]);
+      if(files.length && !state.running) onFiles(files);
+    });
+  }
+  $$("[data-setting]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.dataset.setting;
+      var numeric=["qrSize","pdfScale","pdfQuality","pageMargin","introDur","imgQuality"];
+      st[k]=numeric.indexOf(k)>=0 ? +b.dataset.value : b.dataset.value;
+      $$('[data-setting="'+k+'"]',page).forEach(function(x){
+        x.setAttribute("aria-pressed", x.dataset.value===b.dataset.value ? "true" : "false");
+      });
+      if(onSetting) onSetting(k);
+      wUpdate(id);
+    });
+  });
+  $$("[data-move]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(state.running) return;
+      var list=st.clips.length ? st.clips : st.images;
+      var i=+b.dataset.i, j=i+(+b.dataset.move);
+      if(j<0 || j>=list.length) return;
+      var t=list[i]; list[i]=list[j]; list[j]=t;
+      wRender(id);
+    });
+  });
+  $$("[data-remove]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      if(state.running) return;
+      var list=st.clips.length ? st.clips : st.images;
+      var c=list.splice(+b.dataset.remove,1)[0];
+      if(c && c.url) URL.revokeObjectURL(c.url);
+      wRender(id);
+    });
+  });
+  if($(id+"-cancel")) $(id+"-cancel").addEventListener("click",function(){
+    st.seq++; finishToolRun(id);
+  });
+}
+function wRender(id){
+  var st=toolState[id], page=$("page-"+id);
+  if(!page) return;
+  var body="", inputHtml="";
+  if(id==="audiomerge"){
+    inputHtml='<input type="file" id="audiomerge-file" multiple class="sr" aria-label="'+
+      esc(tt("audiomergeName"))+'" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus,.wma" />';
+    body=wDropHtml(id, st, "wDropAudio", st.clips.length>0);
+    if(st.clips.length){
+      body+='<div class="card merge-card"><div class="merge-top"><h2 id="audiomerge-count"></h2></div>' +
+        '<p class="hint">'+esc(tt("wOrder"))+'</p>' +
+        wListHtml(id, st.clips, function(c){
+          return '<span class="ext">'+esc(c.ext.toUpperCase())+'</span>'; }) + '</div>' +
+        '<div class="card controls merge-controls">' +
+        xFld("bitrate", toolChips("bitrate",
+          [128,192,320].map(function(b){ return {v:b,label:b+" kbps"}; }), st.bitrate)) +
+        wGoHtml(id) + '</div>' + wProgressHtml(id);
+    }
+  }else if(id==="imgresize" || id==="meme"){
+    inputHtml='<input type="file" id="'+id+'-file" class="sr" aria-label="'+
+      esc(tt(id+"Name"))+'" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" />';
+    if(!st.file) body=wDropHtml(id, st, "dropImage", false);
+    else{
+      var rows='<div><span>'+esc(tt("imgDims"))+'</span><b class="mono">'+st.width+"×"+st.height+'</b></div>' +
+        '<div><span>'+esc(tt("fileSize"))+'</span><b>'+sizeText(st.file.size)+'</b></div>' +
+        '<div><span>'+esc(tt("format"))+'</span><b class="mono">'+esc(st.ext.toUpperCase())+'</b></div>';
+      var src='<div class="card src"><div class="tool-src-media">' +
+        (id==="meme" ? '<canvas id="meme-canvas" class="w-meme-canvas"></canvas>'
+                     : '<img src="'+st.url+'" alt="" />') +
+        '</div><div class="in"><h3>'+esc(st.file.name)+'</h3><div class="rows">'+rows+'</div>' +
+        '<button class="btn btn-ghost btn-sm" data-pick="1" style="margin-top:14px">'+
+        esc(tt("changeFile"))+'</button></div></div>';
+      var controls="";
+      if(id==="imgresize"){
+        controls=
+        '<div class="fld"><span class="lab">'+esc(tt("imgPreset"))+'</span>' +
+        '<div class="chips">'+[[1280,720],[1080,1080],[1080,1920],[413,531]].map(function(p){
+          return '<button class="chip" data-preset="'+p[0]+"x"+p[1]+'">'+
+            (p[0]===413 ? esc(tt("imgPassport"))+" " : "")+p[0]+"×"+p[1]+'</button>';
+        }).join("")+'</div></div>' +
+        '<div class="fld"><div class="trimrow">' +
+          '<div class="timefld"><label for="imgresize-w">'+esc(tt("imgW"))+'</label>' +
+          '<div class="timein"><input type="number" id="imgresize-w" min="1" max="10000" value="'+st.imgW+'" /></div></div>' +
+          '<div class="timefld"><label for="imgresize-h">'+esc(tt("imgH"))+'</label>' +
+          '<div class="timein"><input type="number" id="imgresize-h" min="1" max="10000" value="'+st.imgH+'" /></div></div>' +
+        '</div>' +
+        '<label class="w-check"><input type="checkbox" id="imgresize-lock"'+
+          (st.imgLock?" checked":"")+' /> '+esc(tt("imgLock"))+'</label>' +
+        '<p class="hint">'+esc(tt("imgResizeHelp"))+'</p></div>' +
+        xFld("imgFormat", toolChips("imgFmt",
+          [{v:"jpg",label:"JPG"},{v:"png",label:"PNG"},{v:"webp",label:"WebP"}],
+          st.imgFmt, "fmt"));
+      }else{
+        var colors=[["#ffffff","colorWhite"],["#ffd23f","colorYellow"],["#111111","colorBlack"]];
+        controls=
+        '<div class="fld"><span class="lab">'+esc(tt("memeTop"))+'</span>' +
+          '<input type="text" id="meme-top" class="w-text" value="'+esc(st.memeTop)+
+          '" placeholder="'+esc(tt("memeTopPh"))+'" /></div>' +
+        '<div class="fld"><span class="lab">'+esc(tt("memeBottom"))+'</span>' +
+          '<input type="text" id="meme-bottom" class="w-text" value="'+esc(st.memeBottom)+
+          '" placeholder="'+esc(tt("memeBottomPh"))+'" /></div>' +
+        xFld("memeSize", toolChips("memeSize",
+          [["s","sizeS"],["m","sizeM"],["l","sizeL"]].map(function(o){
+            return {v:o[0],label:tt(o[1])}; }), st.memeSize)) +
+        xFld("memeColor", '<div class="y-swatches">'+colors.map(function(c){
+          return '<button class="y-swatch" data-setting="memeColor" data-value="'+c[0]+
+            '" aria-pressed="'+(st.memeColor===c[0])+'" aria-label="'+esc(tt(c[1]))+
+            '" title="'+esc(tt(c[1]))+'" style="--sw:'+c[0]+'"></button>';
+        }).join("")+'</div>') +
+        '<div class="fld"><label class="w-check"><input type="checkbox" id="meme-outline"'+
+          (st.memeOutline?" checked":"")+' /> '+esc(tt("memeOutline"))+'</label>' +
+        '<p class="hint">'+esc(tt("memeHelp"))+'</p></div>' +
+        xFld("imgFormat", toolChips("memeFmt",
+          [{v:"jpg",label:"JPG"},{v:"png",label:"PNG"}], st.memeFmt, "fmt"));
+      }
+      body='<div class="split-grid">'+src+
+        '<div class="card controls">'+controls+wGoHtml(id)+'</div></div>' +
+        wProgressHtml(id);
+    }
+  }else if(id==="qr"){
+    body='<div class="split-grid">' +
+      '<div class="card controls">' +
+      '<div class="fld"><span class="lab">'+esc(tt("qrText"))+'</span>' +
+      '<textarea id="qr-text" class="w-text" rows="3" placeholder="'+esc(tt("qrTextPh"))+'">'+
+      esc(st.qrText)+'</textarea></div>' +
+      xFld("qrSize", toolChips("qrSize",
+        [256,512,1024].map(function(n){ return {v:n,label:n+"px"}; }), st.qrSize)) +
+      xFld("qrLevel", toolChips("qrLevel",
+        ["L","M","Q","H"].map(function(v){ return {v:v,label:v}; }), st.qrLevel),
+        "qrHelp") +
+      '<div class="fld"><div class="trimrow">' +
+        '<div class="timefld"><label for="qr-fg">'+esc(tt("qrFg"))+'</label>' +
+        '<input type="color" id="qr-fg" class="w-color" value="'+st.qrFg+'" /></div>' +
+        '<div class="timefld"><label for="qr-bg">'+esc(tt("qrBg"))+'</label>' +
+        '<input type="color" id="qr-bg" class="w-color" value="'+st.qrBg+'" /></div>' +
+      '</div></div>' + wGoHtml(id) + '</div>' +
+      '<div class="card src"><div class="tool-src-media w-qr-stage">' +
+      '<canvas id="qr-canvas" width="512" height="512"></canvas></div>' +
+      '<div class="in"><h3>'+esc(tt("qrPreview"))+'</h3></div></div>' +
+      '</div>' + wProgressHtml(id);
+  }else if(id==="pdf2img"){
+    inputHtml='<input type="file" id="pdf2img-file" class="sr" aria-label="'+
+      esc(tt("pdf2imgName"))+'" accept="application/pdf,.pdf" />';
+    if(!st.file) body=wDropHtml(id, st, "wDropPdf", false);
+    else{
+      body='<div class="split-grid">' +
+        '<div class="card src"><div class="tool-src-media"><div class="no-preview"><b>PDF</b>'+
+        esc(st.pdfPages ? tt("pdfInfo",{n:num(st.pdfPages)}) : "")+'</div></div>' +
+        '<div class="in"><h3>'+esc(st.file.name)+'</h3><div class="rows">' +
+        '<div><span>'+esc(tt("fileSize"))+'</span><b>'+sizeText(st.file.size)+'</b></div>' +
+        (st.pdfPages ? '<div><span>'+esc(tt("pdfPages"))+'</span><b class="mono">'+
+          num(st.pdfPages)+'</b></div>' : "") + '</div>' +
+        '<button class="btn btn-ghost btn-sm" data-pick="1" style="margin-top:14px">'+
+        esc(tt("changeFile"))+'</button></div></div>' +
+        '<div class="card controls">' +
+        xFld("pdfPages", toolChips("pdfMode",
+          [{v:"all",label:tt("pdfAll")},{v:"range",label:tt("pdfRange")}], st.pdfMode)) +
+        '<div class="fld" id="pdf2img-range-fld"><input type="text" id="pdf2img-range" class="w-text" value="'+
+          esc(st.pdfRange)+'" placeholder="'+esc(tt("pdfRangePh"))+'" /></div>' +
+        xFld("pdfScale", toolChips("pdfScale",
+          [{v:1,label:"1×"},{v:2,label:"2×"},{v:3,label:"3×"}], st.pdfScale)) +
+        xFld("pdfFmt", toolChips("pdfFmt",
+          [{v:"jpg",label:"JPG"},{v:"png",label:"PNG"}], st.pdfFmt, "fmt"), "pdfHelp") +
+        wGoHtml(id) + '</div></div>' + wProgressHtml(id);
+    }
+  }else if(id==="img2pdf"){
+    inputHtml='<input type="file" id="img2pdf-file" multiple class="sr" aria-label="'+
+      esc(tt("img2pdfName"))+'" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" />';
+    body=wDropHtml(id, st, "wDropImages", st.images.length>0);
+    if(st.images.length){
+      body+='<div class="card merge-card"><div class="merge-top"><h2 id="img2pdf-count"></h2></div>' +
+        '<p class="hint">'+esc(tt("wOrder"))+'</p>' +
+        wListHtml(id, st.images, function(c){
+          return '<img src="'+c.url+'" alt="" />'; }) + '</div>' +
+        '<div class="card controls merge-controls">' +
+        xFld("img2pdfPage", toolChips("pageSize",
+          [{v:"a4",label:tt("img2pdfA4")},{v:"letter",label:tt("img2pdfLetter")},
+           {v:"fit",label:tt("img2pdfFit")}], st.pageSize)) +
+        xFld("img2pdfMargin", toolChips("pageMargin",
+          [{v:0,label:tt("img2pdfNone")},{v:24,label:"24pt"},{v:36,label:"36pt"},
+           {v:54,label:"54pt"}], st.pageMargin), "img2pdfHelp") +
+        wGoHtml(id) + '</div>' + wProgressHtml(id);
+    }
+  }else if(id==="intro"){
+    inputHtml='<input type="file" id="intro-file" class="sr" aria-label="'+
+      esc(tt("introMusic"))+'" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" />';
+    var themes=[["violet","#3a0fce","#9333ea"],["teal","#0f766e","#22c55e"],
+                ["sunset","#db2777","#ea580c"],["night","#0b1220","#2563eb"]];
+    body='<div class="split-grid">' +
+      '<div class="card controls">' +
+      '<div class="fld"><span class="lab">'+esc(tt("introTitle"))+'</span>' +
+      '<input type="text" id="intro-title" class="w-text" value="'+esc(st.introTitle)+
+      '" placeholder="'+esc(tt("introTitlePh"))+'" /></div>' +
+      '<div class="fld"><span class="lab">'+esc(tt("introSub"))+'</span>' +
+      '<input type="text" id="intro-sub" class="w-text" value="'+esc(st.introSub)+
+      '" placeholder="'+esc(tt("introSubPh"))+'" /></div>' +
+      xFld("introTheme", '<div class="y-swatches">'+themes.map(function(t){
+        return '<button class="y-swatch w-theme" data-setting="introTheme" data-value="'+t[0]+
+          '" aria-pressed="'+(st.introTheme===t[0])+'" aria-label="'+t[0]+
+          '" style="--sw:linear-gradient(135deg,'+t[1]+','+t[2]+')"></button>';
+      }).join("")+'</div>') +
+      xFld("introDur", toolChips("introDur",
+        [3,5,8].map(function(n){ return {v:n,label:num(n)+"s"}; }), st.introDur)) +
+      xFld("introSize", toolChips("introSize",
+        [{v:"1920x1080",label:"1920×1080"},{v:"1080x1920",label:"1080×1920"}],
+        st.introSize)) +
+      '<div class="fld"><span class="lab">'+esc(tt("introMusic"))+'</span>' +
+      (st.music
+        ? '<div class="snd-picked"><span class="ic" aria-hidden="true">'+TOOL_ICONS.intro+'</span>' +
+          '<span class="nm"><b>'+esc(st.music.file.name)+'</b><small>'+sizeText(st.music.file.size)+'</small></span>' +
+          '<button class="btn btn-ghost btn-sm" data-music="1">'+esc(tt("introMusicChange"))+'</button></div>'
+        : '<button class="btn btn-ghost" data-music="1">'+esc(tt("introMusicChoose"))+'</button>' +
+          '<p class="hint">'+esc(tt("introMusicNone"))+'</p>') +
+      '<p class="hint">'+esc(tt("introHelp"))+'</p></div>' +
+      wGoHtml(id) + '</div>' +
+      '<div class="card src"><div class="tool-src-media">' +
+      '<canvas id="intro-canvas" class="w-intro-canvas"></canvas></div>' +
+      '<div class="in"><h3>'+esc(tt("introPreview"))+'</h3></div></div>' +
+      '</div>' + wProgressHtml(id);
+  }
+  page.innerHTML=xToolHead(id, inputHtml)+body+seoToolInfo(id);
+  wBindSpecial(id, page, st);
+  wUpdate(id);
+  renderToolError(id);
+  renderToolResult(id);
+  if(st.running && st.progress)
+    toolSetProgress(id, st.progress.title, st.progress.status, st.progress.frac);
+}
+
+function wUpdate(id){
+  var st=toolState[id], sum=$(id+"-summary");
+  if(!sum) return;
+  var bad="", bits=[];
+  if(id==="audiomerge"){
+    var total=st.clips.reduce(function(a,c){ return a+(c.duration||0); },0);
+    if($("audiomerge-count")) $("audiomerge-count").textContent=
+      tt("wFilesN",{n:num(st.clips.length)});
+    bits=["<b>"+esc(tt("wFilesN",{n:num(st.clips.length)}))+"</b>"];
+    if(total) bits.push(durText(total));
+    bits.push("MP3 "+st.bitrate+" kbps");
+    if(st.clips.length<2) bad=tt("wNeed2");
+  }else if(id==="imgresize"){
+    bits=["<b>"+st.imgW+"×"+st.imgH+"</b>", st.imgFmt.toUpperCase()];
+    if(!(st.imgW>=1&&st.imgW<=10000&&st.imgH>=1&&st.imgH<=10000)) bad=tt("imgDimsBad");
+  }else if(id==="qr"){
+    bits=["<b>"+st.qrSize+"×"+st.qrSize+"</b>", "PNG", tt("qrLevel")+" "+st.qrLevel];
+    if(!st.qrText.trim()) bad=tt("qrNeed");
+    wQrPreview();
+  }else if(id==="pdf2img"){
+    var pages=wPdfPages(st);
+    bits=["<b>"+esc(tt("pdfInfo",{n:num(pages?pages.length:0)}))+"</b>",
+          st.pdfFmt.toUpperCase(), st.pdfScale+"×"];
+    if(!pages || !pages.length) bad=tt("pdfBadRange");
+    if($("pdf2img-range-fld")) $("pdf2img-range-fld").hidden=st.pdfMode!=="range";
+  }else if(id==="img2pdf"){
+    if($("img2pdf-count")) $("img2pdf-count").textContent=
+      tt("wImagesN",{n:num(st.images.length)});
+    bits=["<b>"+esc(tt("wImagesN",{n:num(st.images.length)}))+"</b>","PDF",
+          tt(st.pageSize==="a4"?"img2pdfA4":st.pageSize==="letter"?"img2pdfLetter":"img2pdfFit")];
+    if(!st.images.length) bad=tt("wNeed2");
+  }else if(id==="meme"){
+    bits=["<b>"+st.width+"×"+st.height+"</b>", st.memeFmt.toUpperCase()];
+    wMemeDraw();
+  }else if(id==="intro"){
+    bits=["<b>"+st.introSize.replace("x","×")+"</b>", num(st.introDur)+"s", "MP4"];
+    if(!st.introTitle.trim()) bad=tt("introNeed");
+    wIntroDraw($("intro-canvas"), 1);
+  }
+  sum.innerHTML=bits.map(function(b,i){
+    return (i?"<span>·</span>":"")+"<span>"+b+"</span>"; }).join("");
+  if($(id+"-valid")) $(id+"-valid").textContent=bad;
+  if($(id+"-run")) $(id+"-run").disabled=!!bad || state.running;
+  if($(id+"-run-label")) $(id+"-run-label").textContent=tt(id+"Run");
+}
+function wBindSpecial(id, page, st){
+  var onFiles=null;
+  if(id==="audiomerge") onFiles=function(f){ wAddAudio(f); };
+  else if(id==="img2pdf") onFiles=function(f){ wAddImages(f); };
+  else if(id==="imgresize"||id==="meme") onFiles=function(f){ wLoadImage(id, f[0]); };
+  else if(id==="pdf2img") onFiles=function(f){ wLoadPdf(f[0]); };
+  else if(id==="intro") onFiles=function(f){
+    var m=/\.([a-z0-9]+)$/i.exec(f[0].name);
+    st.music={file:f[0], ext:m?m[1].toLowerCase():"mp3"};
+    wRender(id);
+  };
+  wBindCommon(id, page, st, onFiles, function(k){
+    if(id==="meme") wMemeDraw();
+    if(id==="intro") wIntroDraw($("intro-canvas"), 1);
+  });
+  if(id==="intro"){
+    $$("[data-music]",page).forEach(function(b){
+      b.addEventListener("click",function(){
+        if(!state.running && $("intro-file")) $("intro-file").click();
+      });
+    });
+    [["intro-title","introTitle"],["intro-sub","introSub"]].forEach(function(p){
+      if($(p[0])) $(p[0]).addEventListener("input",function(){
+        st[p[1]]=this.value; wUpdate(id);
+      });
+    });
+  }
+  if(id==="qr"){
+    if($("qr-text")) $("qr-text").addEventListener("input",function(){
+      st.qrText=this.value; wUpdate(id);
+    });
+    [["qr-fg","qrFg"],["qr-bg","qrBg"]].forEach(function(p){
+      if($(p[0])) $(p[0]).addEventListener("input",function(){
+        st[p[1]]=this.value; wQrPreview();
+      });
+    });
+  }
+  if(id==="imgresize"){
+    $$("[data-preset]",page).forEach(function(b){
+      b.addEventListener("click",function(){
+        var p=b.dataset.preset.split("x");
+        st.imgW=+p[0]; st.imgH=+p[1];
+        if($("imgresize-w")) $("imgresize-w").value=st.imgW;
+        if($("imgresize-h")) $("imgresize-h").value=st.imgH;
+        wUpdate(id);
+      });
+    });
+    if($("imgresize-lock")) $("imgresize-lock").addEventListener("change",function(){
+      st.imgLock=this.checked;
+    });
+    [["imgresize-w","imgW","imgH"],["imgresize-h","imgH","imgW"]].forEach(function(p){
+      if($(p[0])) $(p[0]).addEventListener("input",function(){
+        st[p[1]]=Math.max(0, Math.round(+this.value)||0);
+        if(st.imgLock && st.width && st.height && st[p[1]]>0){
+          st[p[2]]=Math.max(1, Math.round(p[1]==="imgW"
+            ? st.imgW*st.height/st.width : st.imgH*st.width/st.height));
+          var other=$(p[2]==="imgW" ? "imgresize-w" : "imgresize-h");
+          if(other) other.value=st[p[2]];
+        }
+        wUpdate(id);
+      });
+    });
+  }
+  if(id==="meme"){
+    [["meme-top","memeTop"],["meme-bottom","memeBottom"]].forEach(function(p){
+      if($(p[0])) $(p[0]).addEventListener("input",function(){
+        st[p[1]]=this.value; wMemeDraw();
+      });
+    });
+    if($("meme-outline")) $("meme-outline").addEventListener("change",function(){
+      st.memeOutline=this.checked; wMemeDraw();
+    });
+  }
+  if(id==="pdf2img" && $("pdf2img-range"))
+    $("pdf2img-range").addEventListener("input",function(){
+      st.pdfRange=this.value; wUpdate(id);
+    });
+  if($(id+"-run")) $(id+"-run").addEventListener("click",function(){ wRun(id); });
+}
+function wProbeAudio(file, done){
+  var url=URL.createObjectURL(file), probe=document.createElement("audio");
+  probe.preload="metadata";
+  var finished=false;
+  function fin(dur){ if(finished) return; finished=true;
+    URL.revokeObjectURL(url); done(dur||0); }
+  probe.addEventListener("loadedmetadata",function(){
+    fin(isFinite(probe.duration)?probe.duration:0); });
+  probe.addEventListener("error",function(){ fin(0); });
+  setTimeout(function(){ fin(0); }, 4000);
+  probe.src=url;
+}
+function wAddAudio(files){
+  var st=toolState.audiomerge, bad=false;
+  files.forEach(function(file){
+    var m=/\.([a-z0-9]+)$/i.exec(file.name);
+    var ext=m ? m[1].toLowerCase() : "";
+    if(AUDIO_EXTS.indexOf(ext)<0 && !/^audio\//.test(file.type||"")){ bad=true; return; }
+    if(st.clips.length>=20){ bad=true; return; }
+    var clip={file:file, ext:ext||"mp3", duration:0, url:""};
+    st.clips.push(clip);
+    wProbeAudio(file, function(dur){
+      clip.duration=dur;
+      if(currentPage==="audiomerge") wRender("audiomerge");
+    });
+  });
+  st.invalid=bad ? (st.clips.length>=20 ? "wMaxFiles" : "wBadFile") : "";
+  if(st.invalid==="wMaxFiles") st.invalid="wBadFile";
+  wRender("audiomerge");
+}
+function wAddImages(files){
+  var st=toolState.img2pdf, bad=false, pending=0;
+  files.forEach(function(file){
+    var m=/\.([a-z0-9]+)$/i.exec(file.name);
+    var ext=m ? m[1].toLowerCase() : "";
+    if(!/^image\//.test(file.type||"") &&
+       ["jpg","jpeg","png","webp","gif","bmp"].indexOf(ext)<0){ bad=true; return; }
+    if(st.images.length+pending>=50){ bad=true; return; }
+    pending++;
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      st.images.push({file:file, ext:ext||"jpg", url:url,
+        width:img.naturalWidth, height:img.naturalHeight, duration:0});
+      if(--pending===0) wRender("img2pdf");
+    };
+    img.onerror=function(){
+      URL.revokeObjectURL(url); bad=true;
+      if(--pending===0){ st.invalid="wBadFile"; wRender("img2pdf"); }
+    };
+    img.src=url;
+  });
+  st.invalid=bad ? "wBadFile" : "";
+  if(!pending) wRender("img2pdf");
+}
+function wLoadImage(id, file){
+  if(!file) return;
+  var st=toolState[id];
+  var m=/\.([a-z0-9]+)$/i.exec(file.name);
+  var ext=m ? m[1].toLowerCase() : "";
+  if(!/^image\//.test(file.type||"") &&
+     ["jpg","jpeg","png","webp","gif","bmp"].indexOf(ext)<0){
+    st.invalid="wBadFile";
+    if(!st.file) wRender(id);
+    else{ st.error={msg:tt("wBadFile"),log:""}; renderToolError(id); }
+    return;
+  }
+  var url=URL.createObjectURL(file), img=new Image();
+  img.onload=function(){
+    if(st.url) URL.revokeObjectURL(st.url);
+    if(st.result) URL.revokeObjectURL(st.result.url);
+    st.file=file; st.url=url; st.ext=ext||"jpg"; st.media="image";
+    st.width=img.naturalWidth; st.height=img.naturalHeight;
+    st.preview=true; st.result=null; st.error=null; st.invalid="";
+    if(id==="imgresize"){ st.imgW=st.width; st.imgH=st.height; }
+    wRender(id);
+  };
+  img.onerror=function(){
+    URL.revokeObjectURL(url);
+    st.invalid="wBadFile";
+    if(!st.file) wRender(id);
+    else{ st.error={msg:tt("wBadFile"),log:""}; renderToolError(id); }
+  };
+  img.src=url;
+}
+function wRun(id){
+  if(state.running) return;
+  if(id==="audiomerge") return wRunAudioMerge();
+  if(id==="imgresize") return wRunImgResize();
+  if(id==="qr") return wRunQr();
+  if(id==="pdf2img") return wRunPdf2Img();
+  if(id==="img2pdf") return wRunImg2Pdf();
+  if(id==="meme") return wRunMeme();
+  if(id==="intro") return wRunIntro();
+}
+/* ---- audio merger: normalize each file, then concat ---- */
+function wRunAudioMerge(){
+  var st=toolState.audiomerge;
+  if(st.clips.length<2) return;
+  var clips=st.clips.slice();
+  var total=clips.reduce(function(a,c){ return a+(c.duration||0); },0);
+  var my=wStart("audiomerge");
+  function alive(){ return my===st.seq; }
+  ffLogs=[];
+  var made=[];
+  loadEngine().then(function(ff){
+    if(!alive()) throw cancelledError();
+    function step(i){
+      if(!alive()) throw cancelledError();
+      if(i>=clips.length) return join(ff);
+      var c=clips[i], inName="am_in."+c.ext, out="am_"+i+".mp3";
+      var label=tt("mergeClipWorking",{i:num(i+1), n:num(clips.length)});
+      setProgress(tt("audiomergeWorking"), label+"  ·  "+c.file.name,
+        i/(clips.length+0.4));
+      state._onProgress=function(p){
+        if(isFinite(p) && alive())
+          setProgress(tt("audiomergeWorking"), label+"  ·  "+c.file.name,
+            (i+Math.min(1,Math.max(0,p)))/(clips.length+0.4));
+      };
+      return fileBytes(c.file).then(function(data){
+        return ff.writeFile(inName, data);
+      }).then(function(){
+        return ff.deleteFile(out).catch(function(){}).then(function(){
+          return ff.exec(["-y","-i",inName,"-vn","-sn","-dn",
+            "-af","aresample=44100","-ac","2","-c:a","libmp3lame",
+            "-b:a",st.bitrate+"k",out]);
+        });
+      }).then(function(code){
+        state._onProgress=null;
+        if(code!==0) throw new Error(tt("audiomergeFailed"));
+        made.push(out);
+        return ff.deleteFile(inName).catch(function(){});
+      }).then(function(){ return step(i+1); });
+    }
+    function join(ff){
+      if(!alive()) throw cancelledError();
+      setProgress(tt("audiomergeWorking"), tt("mergeJoining"),
+        clips.length/(clips.length+0.4));
+      var list=made.map(function(n){ return "file '"+n+"'"; }).join("\n")+"\n";
+      return ff.writeFile("am_list.txt", new TextEncoder().encode(list))
+        .then(function(){
+          return ff.exec(["-y","-f","concat","-safe","0","-i","am_list.txt",
+            "-c","copy","am_out.mp3"]);
+        }).then(function(code){
+          if(code===0) return null;
+          return ff.exec(["-y","-f","concat","-safe","0","-i","am_list.txt",
+            "-c:a","libmp3lame","-b:a",st.bitrate+"k","am_out.mp3"]);
+        }).then(function(){ return ff.readFile("am_out.mp3"); })
+        .then(function(data){
+          if(!data || !data.length) throw new Error(tt("audiomergeFailed"));
+          return new Blob([data],{type:"audio/mpeg"});
+        });
+    }
+    return step(0).then(function(blob){
+      return Promise.all(made.concat(["am_list.txt","am_out.mp3"]).map(function(n){
+        return ff.deleteFile(n).catch(function(){});
+      })).then(function(){ return blob; });
+    },function(e){
+      return Promise.all(made.concat(["am_list.txt","am_out.mp3"]).map(function(n){
+        return ff.deleteFile(n).catch(function(){});
+      })).then(function(){ throw e; });
+    });
+  }).then(function(blob){
+    if(!alive()) return;
+    wFinish("audiomerge",{tool:"audiomerge",kind:"audio",ext:"mp3",blob:blob,
+      url:URL.createObjectURL(blob),name:"clipforge_merged.mp3",
+      clips:clips.length,dur:total||null,
+      srcSize:clips.reduce(function(a,c){ return a+c.file.size; },0),srcExt:"mp3"});
+  }).catch(function(err){ if(alive()) wFail("audiomerge",err); });
+}
+/* ---- image resizer / meme: canvas ---- */
+function wCanvasBlob(canvas, fmt, quality){
+  return new Promise(function(resolve){
+    var mime=fmt==="png" ? "image/png" : fmt==="webp" ? "image/webp" : "image/jpeg";
+    canvas.toBlob(function(blob){ resolve(blob); }, mime, quality);
+  });
+}
+function wRunImgResize(){
+  var st=toolState.imgresize;
+  if(!st.file) return;
+  var my=wStart("imgresize");
+  var img=new Image();
+  img.onload=function(){
+    var c=document.createElement("canvas");
+    c.width=st.imgW; c.height=st.imgH;
+    var g=c.getContext("2d");
+    if(st.imgFmt==="jpg"){ g.fillStyle="#ffffff"; g.fillRect(0,0,c.width,c.height); }
+    g.imageSmoothingEnabled=true; g.imageSmoothingQuality="high";
+    g.drawImage(img,0,0,c.width,c.height);
+    wCanvasBlob(c, st.imgFmt, 0.92).then(function(blob){
+      if(my!==st.seq) return;
+      if(!blob) return wFail("imgresize", new Error(tt("imgresizeFailed")));
+      var ext=blob.type==="image/webp" ? "webp" : blob.type==="image/png" ? "png" : "jpg";
+      wFinish("imgresize",{tool:"imgresize",kind:"image",ext:ext,blob:blob,
+        url:URL.createObjectURL(blob),
+        name:xBase(st)+"_"+st.imgW+"x"+st.imgH+"."+ext,
+        dims:st.imgW+"×"+st.imgH,srcSize:st.file.size,srcExt:st.ext,dur:null});
+    });
+  };
+  img.onerror=function(){ wFail("imgresize", new Error(tt("imgresizeFailed"))); };
+  img.src=st.url;
+}
+function wMemeDraw(){
+  var st=toolState.meme, c=$("meme-canvas");
+  if(!c || !st.file) return;
+  var img=new Image();
+  img.onload=function(){
+    c.width=st.width; c.height=st.height;
+    var g=c.getContext("2d");
+    g.drawImage(img,0,0,c.width,c.height);
+    var fs=Math.max(16, Math.round(c.width*{s:.055,m:.08,l:.11}[st.memeSize]));
+    function draw(text, top){
+      text=(text||"").trim();
+      if(!text) return;
+      var size=fs;
+      function setFont(){
+        g.font='700 '+size+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif';
+      }
+      setFont();
+      while(g.measureText(text).width>c.width*0.94 && size>12){
+        size=Math.floor(size*0.92); setFont();
+      }
+      g.textAlign="center";
+      g.textBaseline=top ? "top" : "bottom";
+      var y=top ? c.height*0.03 : c.height*0.97;
+      if(st.memeOutline){
+        g.lineJoin="round";
+        g.strokeStyle=st.memeColor==="#111111" ? "#ffffff" : "#111111";
+        g.lineWidth=Math.max(2, size*0.16);
+        g.strokeText(text, c.width/2, y);
+      }
+      g.fillStyle=st.memeColor;
+      g.fillText(text, c.width/2, y);
+    }
+    draw(st.memeTop, true);
+    draw(st.memeBottom, false);
+  };
+  img.src=st.url;
+}
+function wRunMeme(){
+  var st=toolState.meme;
+  if(!st.file) return;
+  var my=wStart("meme");
+  wMemeDraw();
+  setTimeout(function(){
+    var c=$("meme-canvas");
+    if(!c || my!==st.seq) return;
+    wCanvasBlob(c, st.memeFmt, 0.92).then(function(blob){
+      if(my!==st.seq) return;
+      if(!blob) return wFail("meme", new Error(tt("memeFailed")));
+      var ext=blob.type==="image/png" ? "png" : "jpg";
+      wFinish("meme",{tool:"meme",kind:"image",ext:ext,blob:blob,
+        url:URL.createObjectURL(blob),name:xBase(st)+"_meme."+ext,
+        dims:st.width+"×"+st.height,srcSize:st.file.size,srcExt:st.ext,dur:null});
+    });
+  }, 60);
+}
+
+/* ---- QR code: bundled MIT library, loaded on demand, text stays local ---- */
+var qrLibPromise=null;
+function wLoadQrLib(){
+  if(window.qrcode) return Promise.resolve(window.qrcode);
+  if(qrLibPromise) return qrLibPromise;
+  qrLibPromise=new Promise(function(resolve,reject){
+    var s=document.createElement("script");
+    s.src=siteRoot()+"assets/qrcode.js?v=20261215-batch3";
+    s.onload=function(){
+      if(window.qrcode){
+        if(window.qrcode.stringToBytesFuncs)
+          window.qrcode.stringToBytes=window.qrcode.stringToBytesFuncs["UTF-8"];
+        resolve(window.qrcode);
+      }else reject(new Error(tt("qrFailed")));
+    };
+    s.onerror=function(){ qrLibPromise=null; reject(new Error(tt("qrFailed"))); };
+    document.head.appendChild(s);
+  });
+  return qrLibPromise;
+}
+function wQrDraw(canvas, st){
+  return wLoadQrLib().then(function(qrcode){
+    var q=qrcode(0, st.qrLevel);
+    q.addData(st.qrText.trim());
+    q.make();
+    var n=q.getModuleCount(), size=st.qrSize;
+    canvas.width=size; canvas.height=size;
+    var g=canvas.getContext("2d");
+    g.fillStyle=st.qrBg; g.fillRect(0,0,size,size);
+    var quiet=4, cell=size/(n+quiet*2);
+    g.fillStyle=st.qrFg;
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++)
+      if(q.isDark(r,c))
+        g.fillRect(Math.floor((c+quiet)*cell), Math.floor((r+quiet)*cell),
+                   Math.ceil(cell), Math.ceil(cell));
+    return true;
+  });
+}
+function wQrPreview(){
+  var st=toolState.qr, c=$("qr-canvas");
+  if(!c) return;
+  if(!st.qrText.trim()){
+    var g=c.getContext("2d");
+    c.width=512; c.height=512;
+    g.fillStyle=st.qrBg; g.fillRect(0,0,512,512);
+    g.fillStyle=st.qrFg; g.globalAlpha=0.25;
+    [[70,70],[330,70],[70,330]].forEach(function(p){
+      g.fillRect(p[0],p[1],112,112);
+      g.clearRect(p[0]+24,p[1]+24,64,64);
+      g.fillRect(p[0]+40,p[1]+40,32,32);
+    });
+    g.globalAlpha=1;
+    return;
+  }
+  wQrDraw(c, st).catch(function(){
+    if($("qr-valid")) $("qr-valid").textContent=tt("qrTooLong");
+    if($("qr-run")) $("qr-run").disabled=true;
+  });
+}
+function wRunQr(){
+  var st=toolState.qr;
+  if(!st.qrText.trim()) return;
+  var my=wStart("qr");
+  var c=document.createElement("canvas");
+  wQrDraw(c, st).then(function(){
+    return wCanvasBlob(c, "png");
+  }).then(function(blob){
+    if(my!==st.seq) return;
+    if(!blob) throw new Error(tt("qrFailed"));
+    wFinish("qr",{tool:"qr",kind:"image",ext:"png",blob:blob,
+      url:URL.createObjectURL(blob),name:"clipforge_qr.png",
+      dims:st.qrSize+"×"+st.qrSize,srcSize:blob.size,srcExt:"png",dur:null});
+  }).catch(function(err){
+    if(my!==st.seq) return;
+    wFail("qr", new Error(tt("qrTooLong")));
+  });
+}
+/* ---- PDF to image: pdf.js from CDN on first use, PDF stays on device ---- */
+var PDFJS_BASES=[
+  "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build",
+  "https://unpkg.com/pdfjs-dist@3.11.174/build"
+];
+var pdfLibPromise=null;
+function wLoadPdfLib(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(pdfLibPromise) return pdfLibPromise;
+  function tryBase(i){
+    if(i>=PDFJS_BASES.length) throw new Error(tt("pdf2imgFailed"));
+    return new Promise(function(resolve,reject){
+      var s=document.createElement("script");
+      s.src=PDFJS_BASES[i]+"/pdf.min.js";
+      s.onload=function(){
+        if(window.pdfjsLib){
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc=
+            PDFJS_BASES[i]+"/pdf.worker.min.js";
+          resolve(window.pdfjsLib);
+        }else reject(new Error("pdfjs"));
+      };
+      s.onerror=function(){ reject(new Error("pdfjs")); };
+      document.head.appendChild(s);
+    }).catch(function(){ return tryBase(i+1); });
+  }
+  pdfLibPromise=tryBase(0).catch(function(e){ pdfLibPromise=null; throw e; });
+  return pdfLibPromise;
+}
+function wPdfPages(st){
+  if(st.pdfMode==="all"){
+    if(!st.pdfPages) return [1];
+    var all=[]; for(var i=1;i<=st.pdfPages;i++) all.push(i);
+    return all;
+  }
+  var out=[], seen={}, ok=true;
+  st.pdfRange.split(",").forEach(function(part){
+    part=part.trim(); if(!part) return;
+    var m=/^(\d+)\s*-\s*(\d+)$/.exec(part), one=/^(\d+)$/.exec(part);
+    if(m){
+      var a=+m[1], b=+m[2];
+      if(a<1||b<a||(st.pdfPages&&b>st.pdfPages)) ok=false;
+      for(var i=a;i<=b && i<=1000;i++) if(!seen[i]){ seen[i]=1; out.push(i); }
+    }else if(one){
+      var n=+one[1];
+      if(n<1||(st.pdfPages&&n>st.pdfPages)) ok=false;
+      if(!seen[n]){ seen[n]=1; out.push(n); }
+    }else ok=false;
+  });
+  out.sort(function(a,b){ return a-b; });
+  return ok ? out : null;
+}
+function wLoadPdf(file){
+  if(!file) return;
+  var st=toolState.pdf2img;
+  if(!/\.pdf$/i.test(file.name) && file.type!=="application/pdf"){
+    st.invalid="wBadFile";
+    if(!st.file) wRender("pdf2img");
+    else{ st.error={msg:tt("wBadFile"),log:""}; renderToolError("pdf2img"); }
+    return;
+  }
+  if(st.result) URL.revokeObjectURL(st.result.url);
+  st.file=file; st.ext="pdf"; st.media="file"; st.preview=false;
+  st.result=null; st.error=null; st.invalid=""; st.pdfPages=0; st.pdfDoc=null;
+  wRender("pdf2img");
+  /* probe page count in the background once the engine arrives */
+  wLoadPdfLib().then(function(pdfjs){
+    return file.arrayBuffer().then(function(buf){
+      return pdfjs.getDocument({data:buf}).promise;
+    });
+  }).then(function(doc){
+    if(st.file!==file) return;
+    st.pdfDoc=doc; st.pdfPages=doc.numPages;
+    if(currentPage==="pdf2img") wRender("pdf2img");
+  }).catch(function(err){
+    if(st.file!==file) return;
+    st.error={msg:(err && err.name==="PasswordException")
+      ? tt("pdfPassword") : tt("pdf2imgFailed"), log:""};
+    renderToolError("pdf2img");
+  });
+}
+function wRunPdf2Img(){
+  var st=toolState.pdf2img;
+  if(!st.file) return;
+  var my=wStart("pdf2img");
+  function alive(){ return my===st.seq; }
+  setProgress(tt("pdf2imgWorking"), tt("pdfEngine"), null);
+  wLoadPdfLib().then(function(pdfjs){
+    if(!alive()) throw cancelledError();
+    if(st.pdfDoc) return st.pdfDoc;
+    return st.file.arrayBuffer().then(function(buf){
+      return pdfjs.getDocument({data:buf}).promise;
+    }).then(function(doc){ st.pdfDoc=doc; st.pdfPages=doc.numPages; return doc; });
+  }).then(function(doc){
+    if(!alive()) throw cancelledError();
+    var pages=wPdfPages(st);
+    if(!pages || !pages.length) throw new Error(tt("pdfBadRange"));
+    var items=[];
+    function step(i){
+      if(!alive()) throw cancelledError();
+      if(i>=pages.length) return items;
+      setProgress(tt("pdf2imgWorking"),
+        tt("pdfPageWorking",{i:num(i+1),n:num(pages.length)}), i/pages.length);
+      return doc.getPage(pages[i]).then(function(page){
+        var viewport=page.getViewport({scale:st.pdfScale});
+        var c=document.createElement("canvas");
+        c.width=Math.ceil(viewport.width); c.height=Math.ceil(viewport.height);
+        var g=c.getContext("2d");
+        g.fillStyle="#ffffff"; g.fillRect(0,0,c.width,c.height);
+        return page.render({canvasContext:g, viewport:viewport}).promise
+          .then(function(){ return wCanvasBlob(c, st.pdfFmt, 0.9); })
+          .then(function(blob){
+            if(!blob) throw new Error(tt("pdf2imgFailed"));
+            items.push({name:xBase(st)+"_page-"+pages[i]+"."+st.pdfFmt, blob:blob,
+                        w:c.width, h:c.height});
+            return step(i+1);
+          });
+      });
+    }
+    return step(0).then(function(list){
+      if(list.length===1)
+        return {blob:list[0].blob, name:list[0].name, ext:st.pdfFmt,
+                dims:list[0].w+"×"+list[0].h, pages:1};
+      setProgress(tt("pdf2imgWorking"), tt("wWorking"), 0.95);
+      return makeZip(list).then(function(blob){
+        return {blob:blob, name:xBase(st)+"_pages.zip", ext:"zip",
+                dims:null, pages:list.length};
+      });
+    });
+  }).then(function(out){
+    if(!alive()) return;
+    wFinish("pdf2img",{tool:"pdf2img",
+      kind:out.ext==="zip" ? "file" : "image", ext:out.ext, blob:out.blob,
+      url:URL.createObjectURL(out.blob), name:out.name, dims:out.dims,
+      pages:out.pages, srcSize:st.file.size, srcExt:"pdf", dur:null});
+  }).catch(function(err){
+    if(!alive()) return;
+    if(err && err.name==="PasswordException")
+      err=new Error(tt("pdfPassword"));
+    wFail("pdf2img", err);
+  });
+}
+/* ---- image to PDF: hand-rolled minimal PDF writer, JPEGs embedded ---- */
+function wPdfBytes(pages){
+  /* pages: [{w,h,imgW,imgH,jpeg:Uint8Array}] page size in points */
+  var enc=new TextEncoder(), chunks=[], offsets=[], pos=0, objNo=0;
+  function push(data){
+    var b=typeof data==="string" ? enc.encode(data) : data;
+    chunks.push(b); pos+=b.length;
+  }
+  function obj(body){
+    objNo++;
+    offsets[objNo]=pos;
+    push(objNo+" 0 obj\n");
+    if(typeof body==="function") body(); else push(body);
+    push("\nendobj\n");
+    return objNo;
+  }
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  var catalogNo=1, pagesNo=2;
+  var pageNos=[], contentNos=[], imageNos=[];
+  var next=3;
+  pages.forEach(function(){ pageNos.push(next++); contentNos.push(next++);
+                            imageNos.push(next++); });
+  objNo=0;
+  obj("<< /Type /Catalog /Pages 2 0 R >>");
+  obj("<< /Type /Pages /Kids ["+pageNos.map(function(n){ return n+" 0 R"; }).join(" ")+
+      "] /Count "+pages.length+" >>");
+  pages.forEach(function(p,i){
+    obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+p.w.toFixed(2)+" "+p.h.toFixed(2)+
+        "] /Resources << /XObject << /Im"+i+" "+imageNos[i]+" 0 R >> >> /Contents "+
+        contentNos[i]+" 0 R >>");
+    var content="q "+p.dw.toFixed(2)+" 0 0 "+p.dh.toFixed(2)+" "+
+      p.dx.toFixed(2)+" "+p.dy.toFixed(2)+" cm /Im"+i+" Do Q";
+    obj("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+    obj(function(){
+      push("<< /Type /XObject /Subtype /Image /Width "+p.imgW+" /Height "+p.imgH+
+           " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+
+           p.jpeg.length+" >>\nstream\n");
+      push(p.jpeg);
+      push("\nendstream");
+    });
+  });
+  var xrefPos=pos, total=objNo+1;
+  var xref="xref\n0 "+total+"\n0000000000 65535 f \n";
+  for(var i=1;i<total;i++)
+    xref+=("0000000000"+offsets[i]).slice(-10)+" 00000 n \n";
+  push(xref+"trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xrefPos+"\n%%EOF");
+  var out=new Uint8Array(pos), at=0;
+  chunks.forEach(function(c){ out.set(c, at); at+=c.length; });
+  return out;
+}
+function wRunImg2Pdf(){
+  var st=toolState.img2pdf;
+  if(!st.images.length) return;
+  var my=wStart("img2pdf");
+  function alive(){ return my===st.seq; }
+  var sizes={a4:[595.28,841.89], letter:[612,792]};
+  var pages=[];
+  function step(i){
+    if(!alive()) throw cancelledError();
+    if(i>=st.images.length) return pages;
+    setProgress(tt("img2pdfWorking"),
+      tt("pdfPageWorking",{i:num(i+1),n:num(st.images.length)}),
+      i/st.images.length);
+    var item=st.images[i];
+    return new Promise(function(resolve,reject){
+      var img=new Image();
+      img.onload=function(){ resolve(img); };
+      img.onerror=function(){ reject(new Error(tt("img2pdfFailed"))); };
+      img.src=item.url;
+    }).then(function(img){
+      var maxSide=2480, scale=Math.min(1, maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+      var iw=Math.max(1,Math.round(img.naturalWidth*scale));
+      var ih=Math.max(1,Math.round(img.naturalHeight*scale));
+      var c=document.createElement("canvas");
+      c.width=iw; c.height=ih;
+      var g=c.getContext("2d");
+      g.fillStyle="#ffffff"; g.fillRect(0,0,iw,ih);
+      g.drawImage(img,0,0,iw,ih);
+      return wCanvasBlob(c,"jpg",0.9).then(function(blob){
+        return blob.arrayBuffer();
+      }).then(function(buf){
+        var pw, ph, dw, dh, dx, dy;
+        if(st.pageSize==="fit"){
+          pw=iw*72/150; ph=ih*72/150; dw=pw; dh=ph; dx=0; dy=0;
+        }else{
+          var s=sizes[st.pageSize]||sizes.a4;
+          pw=s[0]; ph=s[1];
+          var m=st.pageMargin, aw=pw-m*2, ah=ph-m*2;
+          var r=Math.min(aw/iw, ah/ih);
+          dw=iw*r; dh=ih*r; dx=(pw-dw)/2; dy=(ph-dh)/2;
+        }
+        pages.push({w:pw,h:ph,dw:dw,dh:dh,dx:dx,dy:dy,imgW:iw,imgH:ih,
+                    jpeg:new Uint8Array(buf)});
+        return step(i+1);
+      });
+    });
+  }
+  Promise.resolve().then(function(){ return step(0); }).then(function(list){
+    if(!alive()) return;
+    var bytes=wPdfBytes(list);
+    var blob=new Blob([bytes],{type:"application/pdf"});
+    wFinish("img2pdf",{tool:"img2pdf",kind:"file",ext:"pdf",blob:blob,
+      url:URL.createObjectURL(blob),name:"clipforge_images.pdf",
+      images:list.length,
+      srcSize:st.images.reduce(function(a,c){ return a+c.file.size; },0),
+      srcExt:"jpg",dur:null});
+  }).catch(function(err){ if(alive()) wFail("img2pdf",err); });
+}
+/* ---- intro maker: canvas frames (Bengali-safe) encoded with FFmpeg ---- */
+var INTRO_THEMES={
+  violet:["#3a0fce","#9333ea"], teal:["#0f766e","#22c55e"],
+  sunset:["#db2777","#ea580c"], night:["#0b1220","#2563eb"]
+};
+function wIntroDraw(canvas, t){
+  var st=toolState.intro;
+  if(!canvas) return;
+  var dims=st.introSize.split("x"), W=+dims[0], H=+dims[1];
+  if(canvas.width!==W) canvas.width=W;
+  if(canvas.height!==H) canvas.height=H;
+  var g=canvas.getContext("2d");
+  var cols=INTRO_THEMES[st.introTheme]||INTRO_THEMES.violet;
+  var grad=g.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,cols[0]); grad.addColorStop(1,cols[1]);
+  g.fillStyle=grad; g.fillRect(0,0,W,H);
+  /* soft drifting circles */
+  g.globalAlpha=0.16; g.fillStyle="#ffffff";
+  for(var i=0;i<5;i++){
+    var cx=W*(0.15+0.18*i)+Math.sin(t*1.4+i)*W*0.02;
+    var cy=H*(0.22+0.13*((i*2)%3))+Math.cos(t*1.1+i)*H*0.03;
+    g.beginPath(); g.arc(cx,cy,H*(0.10+0.03*i),0,Math.PI*2); g.fill();
+  }
+  g.globalAlpha=1;
+  var title=st.introTitle.trim()||tt("introTitlePh");
+  var sub=st.introSub.trim();
+  var ease=Math.min(1, Math.max(0, t/0.9));
+  ease=1-Math.pow(1-ease,3);
+  var subEase=Math.min(1, Math.max(0, (t-0.45)/0.8));
+  subEase=1-Math.pow(1-subEase,3);
+  var base=Math.min(W,H);
+  var fs=Math.round(base*0.11);
+  function setFont(size,weight){
+    g.font=weight+" "+size+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif';
+  }
+  setFont(fs,"700");
+  while(g.measureText(title).width>W*0.88 && fs>24){ fs=Math.floor(fs*0.92); setFont(fs,"700"); }
+  g.textAlign="center"; g.textBaseline="middle";
+  g.save();
+  g.globalAlpha=ease;
+  g.shadowColor="rgba(0,0,0,.35)"; g.shadowBlur=base*0.02; g.shadowOffsetY=base*0.006;
+  g.fillStyle="#ffffff";
+  g.fillText(title, W/2, H/2-(sub?base*0.055:0)+(1-ease)*base*0.06);
+  g.restore();
+  /* accent line grows under the title */
+  var lineW=W*0.22*ease;
+  g.fillStyle="rgba(255,255,255,.9)";
+  g.fillRect(W/2-lineW/2, H/2+base*0.035, lineW, Math.max(3,base*0.008));
+  if(sub){
+    var sfs=Math.round(base*0.045);
+    setFont(sfs,"600");
+    while(g.measureText(sub).width>W*0.86 && sfs>16){ sfs=Math.floor(sfs*0.92); setFont(sfs,"600"); }
+    g.save();
+    g.globalAlpha=subEase;
+    g.fillStyle="rgba(255,255,255,.92)";
+    g.fillText(sub, W/2, H/2+base*0.105+(1-subEase)*base*0.04);
+    g.restore();
+  }
+  /* fade out at the very end */
+  var dur=st.introDur;
+  if(t>dur-0.5){
+    g.fillStyle="rgba(0,0,0,"+Math.min(1,(t-(dur-0.5))/0.5).toFixed(3)+")";
+    g.fillRect(0,0,W,H);
+  }
+}
+function wRunIntro(){
+  var st=toolState.intro;
+  if(!st.introTitle.trim()) return;
+  var my=wStart("intro");
+  function alive(){ return my===st.seq; }
+  ffLogs=[];
+  var fps=30, frames=Math.round(st.introDur*fps);
+  var canvas=document.createElement("canvas");
+  var made=[];
+  loadEngine().then(function(ff){
+    if(!alive()) throw cancelledError();
+    function frame(i){
+      if(!alive()) throw cancelledError();
+      if(i>=frames) return encode(ff);
+      setProgress(tt("introWorking"), tt("wWorking"), (i/frames)*0.6);
+      wIntroDraw(canvas, i/fps);
+      return wCanvasBlob(canvas,"jpg",0.9).then(function(blob){
+        return blob.arrayBuffer();
+      }).then(function(buf){
+        var name="intro_"+("000"+i).slice(-3)+".jpg";
+        made.push(name);
+        return ff.writeFile(name, new Uint8Array(buf));
+      }).then(function(){ return frame(i+1); });
+    }
+    function encode(ff){
+      if(!alive()) throw cancelledError();
+      setProgress(tt("introWorking"), tt("wWorking"), 0.65);
+      state._onProgress=function(p){
+        if(isFinite(p) && alive())
+          setProgress(tt("introWorking"), tt("wWorking"), 0.65+Math.min(1,p)*0.35);
+      };
+      var base=["-y","-framerate",String(fps),"-i","intro_%03d.jpg"];
+      var tail=["-c:v","libx264","-preset","veryfast","-crf","20",
+        "-pix_fmt","yuv420p","-r",String(fps),"-movflags","+faststart"];
+      var writeMusic=st.music
+        ? fileBytes(st.music.file).then(function(d){
+            return ff.writeFile("intro_music."+st.music.ext, d); })
+        : Promise.resolve();
+      return writeMusic.then(function(){
+        var attempts=st.music ? [
+          base.concat(["-i","intro_music."+st.music.ext,"-map","0:v","-map","1:a",
+            "-t",String(st.introDur),"-af","afade=t=out:st="+(st.introDur-0.8)+":d=0.8"],
+            tail,["-c:a","aac","-b:a","160k","-shortest","intro_out.mp4"]),
+          base.concat(tail,["-an","intro_out.mp4"])
+        ] : [base.concat(tail,["-an","intro_out.mp4"])];
+        var a=0;
+        function attempt(){
+          if(!alive()) throw cancelledError();
+          if(a>=attempts.length) throw new Error(tt("introFailed"));
+          return ff.deleteFile("intro_out.mp4").catch(function(){}).then(function(){
+            return ff.exec(attempts[a++]);
+          }).then(function(code){
+            return code===0 ? null : attempt();
+          });
+        }
+        return attempt();
+      }).then(function(){
+        state._onProgress=null;
+        return ff.readFile("intro_out.mp4");
+      }).then(function(data){
+        if(!data || !data.length) throw new Error(tt("introFailed"));
+        return new Blob([data],{type:"video/mp4"});
+      });
+    }
+    return frame(0).then(function(blob){
+      var names=made.concat(["intro_out.mp4"]);
+      if(st.music) names.push("intro_music."+st.music.ext);
+      return Promise.all(names.map(function(n){
+        return ff.deleteFile(n).catch(function(){});
+      })).then(function(){ return blob; });
+    },function(e){
+      var names=made.concat(["intro_out.mp4"]);
+      if(st.music) names.push("intro_music."+st.music.ext);
+      return Promise.all(names.map(function(n){
+        return ff.deleteFile(n).catch(function(){});
+      })).then(function(){ throw e; });
+    });
+  }).then(function(blob){
+    if(!alive()) return;
+    wFinish("intro",{tool:"intro",kind:"video",ext:"mp4",blob:blob,
+      url:URL.createObjectURL(blob),name:"clipforge_intro.mp4",
+      dims:st.introSize.replace("x","×"),dur:st.introDur,
+      srcSize:blob.size,srcExt:"mp4"});
+  }).catch(function(err){ if(alive()) wFail("intro",err); });
+}
+
+/* Batch 3 UI strings + SEO/landing content (bn/en/hi), generated from
+   tools-build/batch3_content_{a,b}.json by build_batch3.py. */
+var WTT={"bn":{"ringtoneError":"রিংটোন তৈরি করা যায়নি","ringtoneFmtA":"MP3, WAV, M4A, OGG ও AAC-এর মতো সাধারণ অডিও ফাইল থেকে, কিংবা ভিডিও ফাইলের শব্দ থেকে শুরু করতে পারবেন। ডাউনলোড করা রিংটোনটি হবে 192 kbps মানের MP3।","ringtoneLocalP":"কাটার কাজটি সার্ভারে নয়, আপনার ব্রাউজারেই হয় বলে আপনার গান সম্পূর্ণ ব্যক্তিগত থাকে।","ringtoneName":"রিংটোন মেকার","ringtoneRun":"রিংটোন বানান","ringtoneShort":"গান বা ভিডিও কেটে ফ্রি MP3 রিংটোন বানান কয়েক সেকেন্ডে।","ringtoneStep2":"শুরু ও শেষের সময় বাছুন, অথবা 15, 30 বা 40 সেকেন্ডের প্রিসেট নিন, চাইলে ফেড ইন বা ফেড আউট চালু করুন।","ringtoneSub":"প্রিয় গান বা ভিডিওর সেরা অংশটুকু বেছে রিংটোনের মাপে কেটে MP3 হিসেবে সেভ করুন। সব কাজ ব্রাউজারেই হয়, তাই আপলোড বা অ্যাকাউন্ট লাগে না।","ringtoneUpA":"না। ফাইলটি আপনার ডিভাইসের ব্রাউজারের ভিতরেই প্রসেস হয়, ডিভাইস ছেড়ে কোথাও যায় না। ClipForge আপনার গান বা ভিডিও আপলোড, সংরক্ষণ বা দেখে না।","ringtoneWorking":"রিংটোন তৈরি হচ্ছে...","audiomergeError":"অডিও জোড়া যায়নি","audiomergeFmtA":"MP3, WAV, M4A, OGG, FLAC ও AAC ফাইল যোগ করতে পারবেন, মিশিয়েও। জোড়া ফলাফল একটি MP3 ফাইল হিসেবে ডাউনলোড হবে।","audiomergeLocalP":"জোড়ার কাজটি সার্ভারে নয়, আপনার ব্রাউজারেই হয় বলে রেকর্ডিং সম্পূর্ণ ব্যক্তিগত থাকে।","audiomergeName":"অডিও মার্জার","audiomergeRun":"অডিও জুড়ুন","audiomergeShort":"একাধিক অডিও ফাইল নিজের পছন্দের ক্রমে জুড়ে এক MP3 বানান।","audiomergeStep2":"অডিও ফাইলগুলো যোগ করুন, তারপর উপরে-নিচে বোতাম দিয়ে সঠিক ক্রমে সাজিয়ে মার্জ করুন।","audiomergeSub":"কয়েকটি অডিও ফাইল যোগ করুন, পছন্দমতো ক্রমে সাজান, আর একটি MP3-তে জুড়ে ফেলুন। সবই ব্রাউজারে হয়, আপলোড বা অ্যাকাউন্ট ছাড়াই।","audiomergeUpA":"না। ফাইলগুলো আপনার ডিভাইসের ব্রাউজারের ভিতরেই জোড়া হয়, ডিভাইস ছেড়ে কোথাও যায় না। ClipForge আপনার অডিও আপলোড, সংরক্ষণ বা শোনে না।","audiomergeWorking":"অডিও জোড়া হচ্ছে...","bassError":"ব্যাস বাড়ানো যায়নি","bassFmtA":"MP3, WAV, M4A, OGG ও AAC-এর মতো সাধারণ অডিও ফাইল থেকে, কিংবা ভিডিও ফাইল থেকে শুরু করতে পারবেন। অডিও MP3 হিসেবে এবং ভিডিও ব্যাস-বাড়ানো শব্দসহ MP4 হিসেবে ডাউনলোড হয়।","bassLocalP":"ব্যাস বাড়ানোর কাজটি সার্ভারে নয়, আপনার ব্রাউজারেই হয় বলে গান সম্পূর্ণ ব্যক্তিগত থাকে।","bassName":"ব্যাস বুস্টার","bassRun":"ব্যাস বাড়ান","bassShort":"সহজ dB প্রিসেটে গান ও ভিডিওর ব্যাস বাড়িয়ে তুলুন।","bassStep2":"+5, +10 বা +15 dB ব্যাস প্রিসেট বাছুন, অথবা স্লাইডার 0 থেকে 20 dB-এর মধ্যে যেকোনো জায়গায় নিন।","bassSub":"সহজ প্রিসেট বা স্লাইডার দিয়ে গান বা ভিডিওতে গভীর, জোরালো ব্যাস যোগ করুন। অডিও MP3 ও ভিডিও ব্যাস-বাড়ানো শব্দসহ MP4 হিসেবে ডাউনলোড হয়, সবই ব্রাউজারে প্রসেস হয়।","bassUpA":"না। ফাইলটি আপনার ডিভাইসের ব্রাউজারের ভিতরেই প্রসেস হয়, ডিভাইস ছেড়ে কোথাও যায় না। ClipForge আপনার গান বা ভিডিও আপলোড, সংরক্ষণ বা শোনে না।","bassWorking":"ব্যাস বাড়ানো হচ্ছে...","imgresizeName":"ছবি রিসাইজার","imgresizeShort":"ছবিকে ঠিক পিক্সেল মাপে বদলান, ব্রাউজারেই ফ্রি।","imgresizeSub":"প্রস্থ ও উচ্চতা পিক্সেলে বসান, তৈরি প্রিসেট ব্যবহার করুন, তারপর JPG, PNG বা WebP হিসেবে ডাউনলোড করুন। সব কাজ আপনার ডিভাইসেই হয় — আপলোড নেই, অ্যাকাউন্ট নেই।","imgresizeStep2":"প্রস্থ ও উচ্চতা বাছুন, ছবি টেনে লম্বা না হতে অ্যাসপেক্ট-রেশিও লক চালু রাখুন, অথবা Reels-এর জন্য 1080×1920-এর মতো প্রিসেট বাছুন।","imgresizeRun":"ছবি রিসাইজ করুন","imgresizeWorking":"ছবি রিসাইজ হচ্ছে…","imgresizeError":"এই ছবিটি রিসাইজ করা গেল না","imgresizeFmtA":"JPG, PNG ও WebP-এর মতো সাধারণ ছবি খুলতে পারবেন, আর রিসাইজ করা কপি JPG, PNG বা WebP হিসেবে সেভ করতে পারবেন।","imgresizeUpA":"না। ব্রাউজারের ক্যানভাস দিয়ে এই ডিভাইসেই ছবি রিসাইজ হয়, কোনো সার্ভারে আপলোড হয় না।","imgresizeLocalP":"আপনার ছবি ফোন বা কম্পিউটারেই থাকে — রিসাইজ ব্রাউজারে লোকালি হয়।","qrName":"QR কোড জেনারেটর","qrShort":"লেখা বা লিংক থেকে QR কোড বানিয়ে PNG ডাউনলোড করুন।","qrSub":"লেখা, URL, ফোন নম্বর বা Wi-Fi-এর তথ্য লিখুন, মাপ ও রং বাছুন, তারপর PNG ডাউনলোড করুন। কোডটি পুরোপুরি আপনার ব্রাউজারেই তৈরি হয় — আপনার লেখা কোনো সার্ভারে পাঠানো হয় না।","qrStep2":"PNG-এর মাপ (256, 512 বা 1024 px), এরর-কারেকশন লেভেল, আর জোরালো কনট্রাস্টসহ সামনের ও পেছনের রং বাছুন।","qrRun":"QR কোড তৈরি করুন","qrWorking":"QR কোড তৈরি হচ্ছে…","qrError":"এই QR কোডটি তৈরি করা গেল না","qrFmtA":"সাধারণ লেখা, ওয়েবসাইটের URL, ফোন নম্বর, বা লেখা হিসেবে Wi-Fi-এর তথ্য কোডে রাখতে পারবেন। সহজে স্ক্যানের জন্য ছোট রাখুন।","qrUpA":"না। বান্ডল করা QR লাইব্রেরি দিয়ে ব্রাউজারেই QR কোড তৈরি হয়, তাই আপনার লেখা কোনো সার্ভারে পাঠানো হয় না।","qrLocalP":"আপনার লেখা এই ডিভাইসেই থাকে — QR কোড লোকালি তৈরি হয়, কিছুই আপলোড হয় না।","qrPick":"আপনার QR কোড বানান","pdf2imgName":"PDF থেকে ছবি","pdf2imgShort":"PDF-এর পেজকে JPG বা PNG ছবি বানান, ব্রাউজারেই।","pdf2imgSub":"একটি PDF বেছে তার পেজগুলো JPG বা PNG হিসেবে রেন্ডার করুন — সব পেজ বা শুধু একটি রেঞ্জ। PDF নিজে কখনো আপলোড হয় না; পেজ আপনার ডিভাইসেই রেন্ডার হয়।","pdf2imgStep2":"JPG বা PNG, সব পেজ বা পেজের রেঞ্জ, আর ছবির স্কেল ও মান বাছুন।","pdf2imgRun":"PDF থেকে ছবি বানান","pdf2imgWorking":"PDF-এর পেজ রেন্ডার হচ্ছে…","pdf2imgError":"এই PDFটি পড়া গেল না","pdf2imgFmtA":"PDF ফাইল খুলে তার পেজগুলো JPG বা PNG ছবি হিসেবে সেভ করতে পারবেন। একাধিক পেজ একসঙ্গে ZIP ফাইলে ডাউনলোড হয়।","pdf2imgUpA":"না। PDF ইঞ্জিন (pdf.js) প্রথম ব্যবহারে CDN থেকে ডাউনলোড হয়, সাইটের FFmpeg ইঞ্জিনের মতোই, কিন্তু আপনার PDF নিজে কখনো আপলোড হয় না — পেজ আপনার ডিভাইসেই রেন্ডার হয়।","pdf2imgLocalP":"আপনার PDF এই ডিভাইসেই থাকে — প্রথম ব্যবহারে শুধু pdf.js ইঞ্জিন ডাউনলোড হয়, তারপর পেজ লোকালি রেন্ডার হয়।","img2pdfName":"ছবি থেকে PDF","img2pdfShort":"ছবি ও স্ক্যান মিলিয়ে একটি PDF বানান, ব্রাউজারেই ফ্রি।","img2pdfSub":"একাধিক ছবি যোগ করুন, ক্রমে সাজান, একটি PDF ডাউনলোড করুন। পেজের মাপ A4, Letter বা ছবি অনুযায়ী হতে পারে, মার্জিনের অপশনসহ — সব ব্রাউজারেই তৈরি, আপলোড নেই।","img2pdfStep2":"ছবিগুলো ক্রমে সাজান, তারপর A4, Letter বা ছবি অনুযায়ী পেজের মাপ এবং মার্জিন দেবেন কি না বাছুন।","img2pdfRun":"PDF তৈরি করুন","img2pdfWorking":"PDF তৈরি হচ্ছে…","img2pdfError":"এই PDFটি তৈরি করা গেল না","img2pdfFmtA":"JPG, PNG ও WebP-এর মতো সাধারণ ছবি সর্বোচ্চ 50টি পর্যন্ত যোগ করে একটি PDF ফাইল পেতে পারবেন।","img2pdfUpA":"না। এই ডিভাইসের ছবি থেকে ব্রাউজারেই PDF তৈরি হয়; কোনো সার্ভারে কিছু আপলোড হয় না।","img2pdfLocalP":"আপনার ছবি ও স্ক্যান এই ডিভাইসেই থাকে — PDF ব্রাউজারে লোকালি তৈরি হয়।","filtersError":"ফিল্টার প্রয়োগ করা যায়নি","filtersFmtA":"MP4, WebM ও MOV-এর মতো সাধারণ ভিডিও ফাইল খুলতে পারবেন। ফিল্টার করা ভিডিও MP4 ফাইল হিসেবে ডাউনলোড হবে।","filtersLocalP":"ফিল্টারের কাজটি সার্ভারে নয়, আপনার ব্রাউজারেই হয় বলে ভিডিও সম্পূর্ণ ব্যক্তিগত থাকে।","filtersName":"ভিডিও ফিল্টার","filtersRun":"ফিল্টার প্রয়োগ করুন","filtersShort":"রঙের ফিল্টার দিন, উজ্জ্বলতা ও কনট্রাস্ট ঠিক করুন ফ্রিতে।","filtersStep2":"গ্রেস্কেল, সেপিয়া বা ভিভিডের মতো ফিল্টার বাছুন, তারপর পছন্দমতো উজ্জ্বলতা ও কনট্রাস্ট স্লাইডার ঠিক করুন।","filtersSub":"তৈরি ফিল্টার ও উজ্জ্বলতা-কনট্রাস্ট স্লাইডার দিয়ে যেকোনো ভিডিওকে নতুন রূপ দিন। আগে একটি ফ্রেম প্রিভিউ দেখুন, তারপর ফিল্টার করা ভিডিও MP4 হিসেবে ডাউনলোড করুন, সবই ব্রাউজারে।","filtersUpA":"না। ভিডিওটি আপনার ডিভাইসের ব্রাউজারের ভিতরেই প্রসেস হয়, ডিভাইস ছেড়ে কোথাও যায় না। ClipForge আপনার ভিডিও আপলোড, সংরক্ষণ বা দেখে না।","filtersWorking":"ফিল্টার প্রয়োগ হচ্ছে...","memeName":"মিম মেকার","memeShort":"ছবিতে ওপরে-নিচে লেখা বসিয়ে মিম ডাউনলোড করুন।","memeSub":"একটি ছবি বাছুন, বাংলা, হিন্দি বা ইংরেজিতে ওপরে ও নিচে লেখা লিখুন, মাপ, রং ও আউটলাইন ঠিক করুন, JPG বা PNG ডাউনলোড করুন। আপনার ছবি কখনো আপলোড হয় না।","memeStep2":"ওপরে ও নিচের লেখা লিখুন, তারপর লেখার মাপ, রং ও আউটলাইন এমনভাবে ঠিক করুন যাতে শব্দ পড়া যায়।","memeRun":"মিম ডাউনলোড করুন","memeWorking":"মিম তৈরি হচ্ছে…","memeError":"এই মিমটি তৈরি করা গেল না","memeFmtA":"JPG, PNG ও WebP-এর মতো সাধারণ ছবি খুলতে পারবেন, আর তৈরি মিম JPG বা PNG হিসেবে ডাউনলোড করতে পারবেন।","memeUpA":"না। ব্রাউজারের ক্যানভাস দিয়ে এই ডিভাইসেই মিম আঁকা হয় এবং আপনার ছবি কোনো সার্ভারে আপলোড হয় না।","memeLocalP":"আপনার ছবি এই ডিভাইসেই থাকে — মিম ব্রাউজারে লোকালি তৈরি হয়।","introError":"ইন্ট্রো তৈরি করা যায়নি","introFmtA":"লেখা আপনি নিজে টাইপ করেন এবং চাইলে MP3, WAV বা M4A-এর মতো পটভূমির গানের ফাইল যোগ করতে পারেন। তৈরি ইন্ট্রো MP4 ভিডিও হিসেবে ডাউনলোড হয়।","introLocalP":"শিরোনাম, উপশিরোনাম ও গান ব্যক্তিগত থাকে, কারণ ইন্ট্রো সার্ভারে নয়, আপনার ব্রাউজারেই রেন্ডার হয়।","introName":"ইন্ট্রো মেকার","introPick":"আপনার ইন্ট্রো বানান","introRun":"ইন্ট্রো তৈরি করুন","introShort":"YouTube বা Reels-এর জন্য স্টাইলিশ অ্যানিমেটেড ইন্ট্রো বানান।","introStep2":"শিরোনাম ও উপশিরোনাম লিখুন, ৪টি গ্রেডিয়েন্ট থিমের একটি, দৈর্ঘ্য ও আকার বাছুন, চাইলে পটভূমির গান যোগ করুন।","introSub":"চ্যানেল বা শিরোনাম লিখুন, রঙের থিম ও আকার বাছুন, আর অ্যানিমেটেড ইন্ট্রো ভিডিও ডাউনলোড করুন। বাংলা ও হিন্দি লেখা ঠিকভাবে আসে, আর সবই আপনার ব্রাউজারে তৈরি হয়।","introUpA":"না। আপনার লেখা ও যোগ করা গান ডিভাইসেই থাকে এবং ব্রাউজারের ভিতরে রেন্ডার হয়। ClipForge সেগুলো আপলোড, সংরক্ষণ বা দেখে না।","introWorking":"ইন্ট্রো রেন্ডার হচ্ছে..."},"en":{"ringtoneError":"Could not make the ringtone","ringtoneFmtA":"You can start from common audio files such as MP3, WAV, M4A, OGG and AAC, or from a video file and use its sound. The ringtone you download is an MP3 at 192 kbps.","ringtoneLocalP":"Your music stays private because the cutting happens locally in your browser, not on a server.","ringtoneName":"Ringtone Maker","ringtoneRun":"Make ringtone","ringtoneShort":"Cut any song or video into a free MP3 ringtone in seconds.","ringtoneStep2":"Choose the start and end points, or pick a 15, 30 or 40 second preset, and turn fade in or out on if you like.","ringtoneSub":"Pick the best part of a song or video, trim it to ringtone length and save it as MP3. Everything runs in your browser, so no upload and no account are needed.","ringtoneUpA":"No. Your file is processed inside your browser on your own device and never leaves it. ClipForge does not upload, store or see your song or video.","ringtoneWorking":"Making your ringtone...","audiomergeError":"Could not merge the audio","audiomergeFmtA":"You can add MP3, WAV, M4A, OGG, FLAC and AAC files, even mixed together. The merged result is downloaded as one MP3 file.","audiomergeLocalP":"Your recordings stay private because the merging happens locally in your browser, not on a server.","audiomergeName":"Audio Merger","audiomergeRun":"Merge audio","audiomergeShort":"Join multiple audio files into one MP3 in the order you choose.","audiomergeStep2":"Add your audio files, then use the up and down buttons to put them in the right order before merging.","audiomergeSub":"Add several audio files, arrange them in the order you want, and join them into a single MP3. It all happens in your browser, with no upload and no account.","audiomergeUpA":"No. Your files are joined inside your browser on your own device and never leave it. ClipForge does not upload, store or listen to your audio.","audiomergeWorking":"Merging your audio...","bassError":"Could not boost the bass","bassFmtA":"You can start from common audio files such as MP3, WAV, M4A, OGG and AAC, or from a video file. Audio is downloaded as MP3, and video as MP4 with the boosted sound.","bassLocalP":"Your music stays private because the bass boost happens locally in your browser, not on a server.","bassName":"Bass Booster","bassRun":"Boost bass","bassShort":"Boost the bass in songs and videos with easy dB presets.","bassStep2":"Choose a bass preset of +5, +10 or +15 dB, or move the slider anywhere from 0 to 20 dB.","bassSub":"Add deep, punchy bass to a song or a video with simple presets or a slider. Audio downloads as MP3 and video as MP4 with boosted sound, all processed in your browser.","bassUpA":"No. Your file is processed inside your browser on your own device and never leaves it. ClipForge does not upload, store or listen to your music or video.","bassWorking":"Boosting the bass...","imgresizeName":"Image Resizer","imgresizeShort":"Resize any image to exact pixels, free in your browser.","imgresizeSub":"Set width and height in pixels, use a ready preset, and download as JPG, PNG or WebP. Everything happens on your device — no upload, no account.","imgresizeStep2":"Choose the width and height, keep the aspect-ratio lock on to avoid stretching, or tap a preset such as 1080×1920 for Reels.","imgresizeRun":"Resize Image","imgresizeWorking":"Resizing your image…","imgresizeError":"Could not resize this image","imgresizeFmtA":"You can open common images such as JPG, PNG and WebP, and save the resized copy as JPG, PNG or WebP.","imgresizeUpA":"No. Your image is resized with the browser canvas on this device and is never uploaded to a server.","imgresizeLocalP":"Your photo stays on your phone or computer — resizing is done locally in the browser.","qrName":"QR Code Generator","qrShort":"Make a QR code from text or a link and download it as PNG.","qrSub":"Type text, a URL, a phone number or Wi-Fi details, choose size and colours, and download a PNG. The code is generated entirely in your browser — your text is never sent to a server.","qrStep2":"Choose the PNG size (256, 512 or 1024 px), an error-correction level, and foreground and background colours with strong contrast.","qrRun":"Generate QR Code","qrWorking":"Generating your QR code…","qrError":"Could not generate this QR code","qrFmtA":"You can encode plain text, a website URL, a phone number, or Wi-Fi details written as text. Keep it short for an easy-to-scan code.","qrUpA":"No. The QR code is made in your browser with a bundled QR library, so the text you type is never sent to any server.","qrLocalP":"Your text stays on this device — the QR code is generated locally, with nothing uploaded.","qrPick":"Make your QR code","pdf2imgName":"PDF to Image","pdf2imgShort":"Turn PDF pages into JPG or PNG images, right in your browser.","pdf2imgSub":"Pick a PDF and render its pages as JPG or PNG — all pages or just a range. The PDF itself is never uploaded; pages are rendered on your device.","pdf2imgStep2":"Choose JPG or PNG, all pages or a page range, and the scale and quality for the images.","pdf2imgRun":"Convert PDF to Images","pdf2imgWorking":"Rendering PDF pages…","pdf2imgError":"Could not read this PDF","pdf2imgFmtA":"You can open a PDF file and save its pages as JPG or PNG images. Several pages download together as a ZIP file.","pdf2imgUpA":"No. The PDF engine (pdf.js) downloads from a CDN on first use, like the site's FFmpeg engine, but your PDF itself is never uploaded — pages render on your device.","pdf2imgLocalP":"Your PDF stays on this device — only the pdf.js engine downloads on first use, then pages render locally.","img2pdfName":"Image to PDF","img2pdfShort":"Combine photos and scans into one PDF, free in your browser.","img2pdfSub":"Add several images, arrange them in order, and download one PDF. Page size can be A4, Letter or fit-to-image, with a margin option — all made in your browser, no upload.","img2pdfStep2":"Reorder the images, then choose A4, Letter or fit-to-image page size and whether to add a margin.","img2pdfRun":"Create PDF","img2pdfWorking":"Building your PDF…","img2pdfError":"Could not create this PDF","img2pdfFmtA":"You can add common images such as JPG, PNG and WebP, up to 50 images, and get one PDF file out.","img2pdfUpA":"No. The PDF is generated in your browser from the images on this device; nothing is uploaded to a server.","img2pdfLocalP":"Your photos and scans stay on this device — the PDF is built locally in the browser.","filtersError":"Could not apply the filter","filtersFmtA":"You can open common video files such as MP4, WebM and MOV. The filtered video is downloaded as an MP4 file.","filtersLocalP":"Your video stays private because the filtering happens locally in your browser, not on a server.","filtersName":"Video Filters","filtersRun":"Apply filter","filtersShort":"Add colour filters and adjust brightness and contrast free.","filtersStep2":"Pick a filter such as grayscale, sepia or vivid, then adjust the brightness and contrast sliders to taste.","filtersSub":"Give any video a new look with ready filters plus brightness and contrast sliders. Preview a frame first, then download the filtered video as MP4, all in your browser.","filtersUpA":"No. Your video is processed inside your browser on your own device and never leaves it. ClipForge does not upload, store or watch your video.","filtersWorking":"Applying the filter...","memeName":"Meme Maker","memeShort":"Add top and bottom text to a photo and download your meme.","memeSub":"Pick an image, write top and bottom text in Bengali, Hindi or English, set size, colour and outline, and download JPG or PNG. Your image is never uploaded.","memeStep2":"Write the top and bottom text, then adjust text size, colour and outline so the words stay readable.","memeRun":"Download Meme","memeWorking":"Making your meme…","memeError":"Could not make this meme","memeFmtA":"You can open common images such as JPG, PNG and WebP, and download the finished meme as JPG or PNG.","memeUpA":"No. The meme is drawn with the browser canvas on this device and your image is never uploaded to a server.","memeLocalP":"Your photo stays on this device — the meme is made locally in the browser.","introError":"Could not create the intro","introFmtA":"You type the text yourself and can optionally upload a background music file such as MP3, WAV or M4A. The finished intro is downloaded as an MP4 video.","introLocalP":"Your title, subtitle and music stay private because the intro is rendered locally in your browser, not on a server.","introName":"Intro Maker","introPick":"Make your intro","introRun":"Create intro","introShort":"Make a stylish animated intro for YouTube or Reels in minutes.","introStep2":"Enter your title and subtitle, choose one of 4 gradient themes, a duration and a size, and add background music if you like.","introSub":"Type your channel or title, pick a colour theme and size, and download an animated intro video. Bengali and Hindi text render correctly, and everything is made in your browser.","introUpA":"No. Your text and any music you add stay on your device and are rendered inside your browser. ClipForge does not upload, store or see them.","introWorking":"Rendering your intro..."},"hi":{"ringtoneError":"रिंगटोन नहीं बन सकी","ringtoneFmtA":"आप MP3, WAV, M4A, OGG और AAC जैसी आम ऑडियो फ़ाइलों से, या किसी वीडियो फ़ाइल की आवाज़ से शुरू कर सकते हैं। डाउनलोड होने वाली रिंगटोन 192 kbps की MP3 होती है।","ringtoneLocalP":"काटने का काम सर्वर पर नहीं, आपके ब्राउज़र में होता है, इसलिए आपका संगीत पूरी तरह निजी रहता है।","ringtoneName":"रिंगटोन मेकर","ringtoneRun":"रिंगटोन बनाएँ","ringtoneShort":"किसी गाने या वीडियो को काटकर मुफ़्त MP3 रिंगटोन बनाएँ।","ringtoneStep2":"शुरू और अंत का समय चुनें, या 15, 30 या 40 सेकंड का प्रीसेट लें, चाहें तो फ़ेड इन या फ़ेड आउट चालू करें।","ringtoneSub":"पसंदीदा गाने या वीडियो का सबसे अच्छा हिस्सा चुनें, रिंगटोन की लंबाई में काटें और MP3 के रूप में सेव करें। सब कुछ ब्राउज़र में होता है, इसलिए अपलोड या अकाउंट की ज़रूरत नहीं।","ringtoneUpA":"नहीं। आपकी फ़ाइल आपके अपने डिवाइस पर ब्राउज़र के अंदर प्रोसेस होती है और डिवाइस से बाहर कभी नहीं जाती। ClipForge आपका गाना या वीडियो अपलोड, स्टोर या देखता नहीं है।","ringtoneWorking":"रिंगटोन बन रही है...","audiomergeError":"ऑडियो नहीं जुड़ सकी","audiomergeFmtA":"आप MP3, WAV, M4A, OGG, FLAC और AAC फ़ाइलें जोड़ सकते हैं, मिलाकर भी। जुड़ा हुआ नतीजा एक MP3 फ़ाइल के रूप में डाउनलोड होगा।","audiomergeLocalP":"जोड़ने का काम सर्वर पर नहीं, आपके ब्राउज़र में होता है, इसलिए आपकी रिकॉर्डिंग पूरी तरह निजी रहती है।","audiomergeName":"ऑडियो मर्जर","audiomergeRun":"ऑडियो जोड़ें","audiomergeShort":"कई ऑडियो फ़ाइलों को अपने चुने क्रम में जोड़कर एक MP3 बनाएँ।","audiomergeStep2":"अपनी ऑडियो फ़ाइलें जोड़ें, फिर ऊपर-नीचे बटनों से उन्हें सही क्रम में लगाकर मर्ज करें।","audiomergeSub":"कई ऑडियो फ़ाइलें जोड़ें, मनचाहे क्रम में लगाएँ और उन्हें एक ही MP3 में जोड़ दें। सब कुछ ब्राउज़र में होता है, बिना अपलोड और बिना अकाउंट के।","audiomergeUpA":"नहीं। आपकी फ़ाइलें आपके अपने डिवाइस पर ब्राउज़र के अंदर जुड़ती हैं और डिवाइस से बाहर कभी नहीं जातीं। ClipForge आपकी ऑडियो अपलोड, स्टोर या सुनता नहीं है।","audiomergeWorking":"ऑडियो जुड़ रही है...","bassError":"बास नहीं बढ़ सका","bassFmtA":"आप MP3, WAV, M4A, OGG और AAC जैसी आम ऑडियो फ़ाइलों से, या वीडियो फ़ाइल से शुरू कर सकते हैं। ऑडियो MP3 के रूप में और वीडियो बढ़ी हुई आवाज़ के साथ MP4 के रूप में डाउनलोड होता है।","bassLocalP":"बास बढ़ाने का काम सर्वर पर नहीं, आपके ब्राउज़र में होता है, इसलिए आपका संगीत पूरी तरह निजी रहता है।","bassName":"बास बूस्टर","bassRun":"बास बढ़ाएँ","bassShort":"आसान dB प्रीसेट से गानों और वीडियो का बास बढ़ाएँ।","bassStep2":"+5, +10 या +15 dB का बास प्रीसेट चुनें, या स्लाइडर को 0 से 20 dB के बीच कहीं भी ले जाएँ।","bassSub":"आसान प्रीसेट या स्लाइडर से गाने या वीडियो में गहरा, दमदार बास जोड़ें। ऑडियो MP3 और वीडियो बढ़ी हुई आवाज़ के साथ MP4 के रूप में डाउनलोड होता है, सब ब्राउज़र में प्रोसेस होता है।","bassUpA":"नहीं। आपकी फ़ाइल आपके अपने डिवाइस पर ब्राउज़र के अंदर प्रोसेस होती है और डिवाइस से बाहर कभी नहीं जाती। ClipForge आपका संगीत या वीडियो अपलोड, स्टोर या सुनता नहीं है।","bassWorking":"बास बढ़ रही है...","imgresizeName":"इमेज रीसाइज़र","imgresizeShort":"इमेज को ठीक पिक्सेल आकार में बदलें, ब्राउज़र में मुफ़्त।","imgresizeSub":"चौड़ाई और ऊँचाई पिक्सेल में डालें, तैयार प्रीसेट इस्तेमाल करें और JPG, PNG या WebP में डाउनलोड करें। सब कुछ आपके डिवाइस पर होता है — कोई अपलोड नहीं, कोई अकाउंट नहीं।","imgresizeStep2":"चौड़ाई और ऊँचाई चुनें, इमेज खिंची हुई न लगे इसलिए एस्पेक्ट-रेशियो लॉक चालू रखें, या Reels के लिए 1080×1920 जैसा प्रीसेट चुनें।","imgresizeRun":"इमेज रीसाइज़ करें","imgresizeWorking":"इमेज रीसाइज़ हो रही है…","imgresizeError":"यह इमेज रीसाइज़ नहीं हो सकी","imgresizeFmtA":"आप JPG, PNG और WebP जैसी आम इमेज खोल सकते हैं और रीसाइज़ की हुई कॉपी JPG, PNG या WebP में सेव कर सकते हैं।","imgresizeUpA":"नहीं। आपकी इमेज इस डिवाइस पर ब्राउज़र कैनवस से रीसाइज़ होती है और किसी सर्वर पर अपलोड नहीं होती।","imgresizeLocalP":"आपकी फ़ोटो आपके फ़ोन या कंप्यूटर पर ही रहती है — रीसाइज़ ब्राउज़र में लोकली होता है।","qrName":"QR कोड जेनरेटर","qrShort":"टेक्स्ट या लिंक से QR कोड बनाकर PNG डाउनलोड करें।","qrSub":"टेक्स्ट, URL, फ़ोन नंबर या Wi-Fi की जानकारी लिखें, आकार और रंग चुनें और PNG डाउनलोड करें। कोड पूरी तरह आपके ब्राउज़र में बनता है — आपका टेक्स्ट किसी सर्वर पर नहीं भेजा जाता।","qrStep2":"PNG आकार (256, 512 या 1024 px), एरर-करेक्शन लेवल, और तेज़ कंट्रास्ट वाले आगे-पीछे के रंग चुनें।","qrRun":"QR कोड बनाएँ","qrWorking":"QR कोड बन रहा है…","qrError":"यह QR कोड नहीं बन सका","qrFmtA":"आप साधारण टेक्स्ट, वेबसाइट URL, फ़ोन नंबर, या टेक्स्ट के रूप में Wi-Fi की जानकारी कोड में रख सकते हैं। आसान स्कैन के लिए छोटा रखें।","qrUpA":"नहीं। बंडल की हुई QR लाइब्रेरी से ब्राउज़र में ही QR कोड बनता है, इसलिए आपका लिखा टेक्स्ट किसी सर्वर पर नहीं भेजा जाता।","qrLocalP":"आपका टेक्स्ट इसी डिवाइस पर रहता है — QR कोड लोकली बनता है, कुछ अपलोड नहीं होता।","qrPick":"अपना QR कोड बनाएँ","pdf2imgName":"PDF से इमेज","pdf2imgShort":"PDF पेजों को JPG या PNG इमेज बनाएँ, ब्राउज़र में ही।","pdf2imgSub":"एक PDF चुनें और उसके पेज JPG या PNG के रूप में रेंडर करें — सभी पेज या सिर्फ़ एक रेंज। PDF खुद कभी अपलोड नहीं होती; पेज आपके डिवाइस पर रेंडर होते हैं।","pdf2imgStep2":"JPG या PNG, सभी पेज या पेज रेंज, और इमेज का स्केल व गुणवत्ता चुनें।","pdf2imgRun":"PDF से इमेज बनाएँ","pdf2imgWorking":"PDF पेज रेंडर हो रहे हैं…","pdf2imgError":"यह PDF नहीं पढ़ी जा सकी","pdf2imgFmtA":"आप PDF फ़ाइल खोलकर उसके पेज JPG या PNG इमेज के रूप में सेव कर सकते हैं। कई पेज एक साथ ZIP फ़ाइल में डाउनलोड होते हैं।","pdf2imgUpA":"नहीं। PDF इंजन (pdf.js) पहले इस्तेमाल पर CDN से डाउनलोड होता है, साइट के FFmpeg इंजन की तरह, लेकिन आपकी PDF खुद कभी अपलोड नहीं होती — पेज आपके डिवाइस पर रेंडर होते हैं।","pdf2imgLocalP":"आपकी PDF इसी डिवाइस पर रहती है — पहले इस्तेमाल पर सिर्फ़ pdf.js इंजन डाउनलोड होता है, फिर पेज लोकली रेंडर होते हैं।","img2pdfName":"इमेज से PDF","img2pdfShort":"फ़ोटो और स्कैन मिलाकर एक PDF बनाएँ, ब्राउज़र में मुफ़्त।","img2pdfSub":"कई इमेज जोड़ें, क्रम में लगाएँ और एक PDF डाउनलोड करें। पेज आकार A4, Letter या इमेज के अनुसार हो सकता है, मार्जिन विकल्प के साथ — सब ब्राउज़र में बनता है, कोई अपलोड नहीं।","img2pdfStep2":"इमेजों को क्रम में लगाएँ, फिर A4, Letter या इमेज-अनुसार पेज आकार और मार्जिन देना है या नहीं, चुनें।","img2pdfRun":"PDF बनाएँ","img2pdfWorking":"PDF बन रही है…","img2pdfError":"यह PDF नहीं बन सकी","img2pdfFmtA":"आप JPG, PNG और WebP जैसी आम इमेज, अधिकतम 50 तक, जोड़कर एक PDF फ़ाइल पा सकते हैं।","img2pdfUpA":"नहीं। इस डिवाइस की इमेज से ब्राउज़र में ही PDF बनती है; किसी सर्वर पर कुछ अपलोड नहीं होता।","img2pdfLocalP":"आपकी फ़ोटो और स्कैन इसी डिवाइस पर रहते हैं — PDF ब्राउज़र में लोकली बनती है।","filtersError":"फ़िल्टर नहीं लग सका","filtersFmtA":"आप MP4, WebM और MOV जैसी आम वीडियो फ़ाइलें खोल सकते हैं। फ़िल्टर किया वीडियो MP4 फ़ाइल के रूप में डाउनलोड होगा।","filtersLocalP":"फ़िल्टर का काम सर्वर पर नहीं, आपके ब्राउज़र में होता है, इसलिए आपका वीडियो पूरी तरह निजी रहता है।","filtersName":"वीडियो फ़िल्टर","filtersRun":"फ़िल्टर लगाएँ","filtersShort":"रंग फ़िल्टर लगाएँ और चमक व कंट्रास्ट मुफ़्त में ठीक करें।","filtersStep2":"ग्रेस्केल, सेपिया या विविड जैसा फ़िल्टर चुनें, फिर पसंद के अनुसार चमक और कंट्रास्ट स्लाइडर ठीक करें।","filtersSub":"तैयार फ़िल्टर और चमक-कंट्रास्ट स्लाइडर से किसी भी वीडियो को नया रूप दें। पहले एक फ़्रेम का प्रीव्यू देखें, फिर फ़िल्टर किया वीडियो MP4 के रूप में डाउनलोड करें, सब ब्राउज़र में।","filtersUpA":"नहीं। आपका वीडियो आपके अपने डिवाइस पर ब्राउज़र के अंदर प्रोसेस होता है और डिवाइस से बाहर कभी नहीं जाता। ClipForge आपका वीडियो अपलोड, स्टोर या देखता नहीं है।","filtersWorking":"फ़िल्टर लग रहा है...","memeName":"मीम मेकर","memeShort":"फ़ोटो पर ऊपर-नीचे टेक्स्ट लगाकर मीम डाउनलोड करें।","memeSub":"एक इमेज चुनें, हिंदी, बांग्ला या अंग्रेज़ी में ऊपर व नीचे टेक्स्ट लिखें, आकार, रंग व आउटलाइन तय करें और JPG या PNG डाउनलोड करें। आपकी इमेज कभी अपलोड नहीं होती।","memeStep2":"ऊपर व नीचे का टेक्स्ट लिखें, फिर टेक्स्ट आकार, रंग व आउटलाइन ऐसे तय करें कि शब्द पढ़े जा सकें।","memeRun":"मीम डाउनलोड करें","memeWorking":"मीम बन रहा है…","memeError":"यह मीम नहीं बन सका","memeFmtA":"आप JPG, PNG और WebP जैसी आम इमेज खोल सकते हैं और तैयार मीम JPG या PNG के रूप में डाउनलोड कर सकते हैं।","memeUpA":"नहीं। ब्राउज़र कैनवस से इसी डिवाइस पर मीम बनता है और आपकी इमेज किसी सर्वर पर अपलोड नहीं होती।","memeLocalP":"आपकी फ़ोटो इसी डिवाइस पर रहती है — मीम ब्राउज़र में लोकली बनता है।","introError":"इंट्रो नहीं बन सका","introFmtA":"पाठ आप खुद टाइप करते हैं और चाहें तो MP3, WAV या M4A जैसी पृष्ठभूमि संगीत फ़ाइल जोड़ सकते हैं। तैयार इंट्रो MP4 वीडियो के रूप में डाउनलोड होता है।","introLocalP":"आपका शीर्षक, उपशीर्षक और संगीत निजी रहता है क्योंकि इंट्रो सर्वर पर नहीं, आपके ब्राउज़र में रेंडर होता है।","introName":"इंट्रो मेकर","introPick":"अपना इंट्रो बनाएँ","introRun":"इंट्रो बनाएँ","introShort":"YouTube या Reels के लिए स्टाइलिश एनिमेटेड इंट्रो बनाएँ।","introStep2":"शीर्षक और उपशीर्षक लिखें, 4 ग्रेडिएंट थीम में से एक, अवधि और आकार चुनें, चाहें तो पृष्ठभूमि संगीत जोड़ें।","introSub":"अपना चैनल या शीर्षक लिखें, रंग थीम और आकार चुनें, और एनिमेटेड इंट्रो वीडियो डाउनलोड करें। बांग्ला और हिंदी पाठ सही ढंग से आता है, और सब कुछ आपके ब्राउज़र में बनता है।","introUpA":"नहीं। आपका पाठ और जोड़ा गया संगीत डिवाइस पर ही रहता है और ब्राउज़र के अंदर रेंडर होता है। ClipForge उन्हें अपलोड, स्टोर या देखता नहीं है।","introWorking":"इंट्रो रेंडर हो रहा है..."}};
+["bn","en","hi"].forEach(function(l){ for(var k in WTT[l]) TT[l][k]=WTT[l][k]; });
+var WSEO={"bn":{"ringtone":["রিংটোন মেকার অনলাইন — ফ্রি MP3 রিংটোন কাটুন","প্রিয় গান, সিনেমার সংলাপ বা ভিডিও ক্লিপ থেকে নিজের রিংটোন বানান। ঠিক যেই সেকেন্ডগুলো চান বেছে নিন, হালকা ফেড যোগ করুন, আর ফোনের জন্য তৈরি পরিষ্কার MP3 ডাউনলোড করুন। এটি ফ্রি, ব্রাউজারেই চলে এবং সাইন-আপ লাগে না।","15, 30 ও 40 সেকেন্ডের প্রিসেট|ফেড ইন ও ফেড আউটের সুবিধা|আপলোড নেই, সম্পূর্ণ ব্যক্তিগত","এই রিংটোন কি আমার iPhone-এ চলবে?","MP3 সরাসরি Android ও বেশিরভাগ ফোনে রিংটোন হিসেবে চলে। iPhone-এ .m4r ফরম্যাট লাগে, তাই আগে GarageBand বা কম্পিউটার দিয়ে MP3-টি বদলে নিতে হবে; ClipForge M4R ফাইল দেওয়ার প্রতিশ্রুতি দেয় না।"],"audiomerge":["অডিও মার্জার অনলাইন — ফ্রি MP3 ফাইল জুড়ুন","গান, ভয়েস নোট, লেকচারের অংশ বা পডকাস্টের টুকরো জুড়ে একটানা একটি MP3 বানান। সহজ উপরে-নিচে বোতামে ফাইলের ক্রম বদলান, আর আলাদা ফরম্যাট সামলানোর কাজ টুলের উপর ছেড়ে দিন। ফ্রি, ব্যক্তিগত এবং সাইন-আপ লাগে না।","সর্বোচ্চ ২০টি অডিও ফাইল জুড়ুন|মিশ্র ফরম্যাট স্বয়ংক্রিয়ভাবে বদলায়|আপলোড নেই, সম্পূর্ণ ব্যক্তিগত","আলাদা ফরম্যাটের ফাইল একসঙ্গে জোড়া যাবে?","হ্যাঁ। MP3, WAV, M4A, OGG, FLAC ও AAC এক মার্জেই মেশানো যায়, আর আলাদা স্যাম্পল রেট স্বয়ংক্রিয়ভাবে বদলে যায় যাতে জোড়া MP3 মসৃণভাবে বাজে।"],"bass":["ব্যাস বুস্টার অনলাইন — ফ্রি গানের ব্যাস বাড়ান","নিজের নিয়ন্ত্রণে ব্যাস বাড়িয়ে গান ও ভিডিওকে আরও গভীর ও পূর্ণ শোনান। তৈরি প্রিসেট বাছুন বা স্লাইডারে ঠিক মাত্রা বসান, তারপর ফোন, ইয়ারফোন বা স্পিকারের জন্য ফলাফল ডাউনলোড করুন। ফ্রি, ব্যক্তিগত এবং সাইন-আপ লাগে না।","+5, +10 ও +15 dB প্রিসেট|0 থেকে 20 dB সূক্ষ্ম স্লাইডার|অডিও ও ভিডিও দুটোতেই চলে","কতটা ব্যাস বাড়ানো উচিত?","বেশিরভাগ গানের জন্য +5 বা +10 dB দিয়ে শুরু করুন। +15 থেকে 20 dB-এর কাছাকাছি বেশি মাত্রায় শব্দ বিকৃত বা ক্লিপ হতে পারে, বিশেষ করে ছোট ফোন স্পিকারে, তাই বাড়ানোর আগে শুনে নিন।"],"imgresize":["ছবি রিসাইজ অনলাইন — ফ্রি, আপলোড ছাড়া","ফর্ম, থাম্বনেইল বা সোশ্যাল পোস্টে যে পিক্সেল মাপ চায়, অ্যাপ না বসিয়েই ছবিকে সেই মাপে বদলান। 1280×720, 1080×1080, 1080×1920 বা পাসপোর্ট ছবির প্রিসেট বাছুন, অথবা নিজের প্রস্থ-উচ্চতা লিখুন। রিসাইজ করা JPG, PNG বা WebP আপনার ডিভাইসেই সঙ্গে সঙ্গে তৈরি হয়।","পিক্সেলে ঠিক প্রস্থ ও উচ্চতা|YouTube, পোস্ট ও Reels-এর প্রিসেট|JPG, PNG ও WebP আউটপুট","ছোট ছবি বড় করলে কি তা আরও স্পষ্ট হবে?","না। আসল মাপের চেয়ে বড় করলে একই পিক্সেল বড় জায়গায় ছড়িয়ে যায়, তাই ছবি নরম বা ঝাপসা দেখায়। স্পষ্ট ফলের জন্য সবচেয়ে বড় আসল ছবি থেকে ছোট করুন।"],"qr":["QR কোড জেনারেটর অনলাইন — ফ্রি PNG ডাউনলোড","লিংক, ফোন নম্বর, Wi-Fi-এর তথ্য বা যেকোনো ছোট লেখাকে QR কোডে বদলান, ছাপান বা WhatsApp-এ পাঠান। 256, 512 বা 1024 px বাছুন, রং ও এরর কারেকশন ঠিক করুন, পরিষ্কার PNG ডাউনলোড করুন। সবকিছু ব্রাউজারেই তৈরি হয়, তাই আপনার লেখা গোপন থাকে।","লেখা, URL, ফোন ও Wi-Fi কোড|256, 512 ও 1024 px PNG মাপ|গোপন — ব্রাউজারেই তৈরি","এখানে বানানো QR কোডের কি মেয়াদ শেষ হয়?","না। কোডের ভেতরেই আপনার লেখা বা লিংক থাকে, তাই সেই লিংক বা তথ্য যতদিন ঠিক থাকবে কোড ততদিন কাজ করবে। ডাউনলোড করা PNG-র সঙ্গে কোনো অ্যাকাউন্ট বা মেয়াদের তারিখ জড়িত নয়।"],"pdf2img":["PDF থেকে ছবি অনলাইন — JPG ও PNG, আপলোড ছাড়া","PDF-এর পেজকে JPG বা PNG ছবিতে বদলান, WhatsApp-এ পাঠান, ফর্মে জুড়ুন বা যেকোনো জায়গায় পোস্ট করুন। স্কেল ও মানের অপশনসহ সব পেজ বা শুধু একটি পেজ-রেঞ্জ বদলান। আপনার PDF ডিভাইসেই রেন্ডার হয়, কখনো আপলোড হয় না।","সব পেজ বা পেজের রেঞ্জ|স্কেল অপশনসহ JPG ও PNG|একাধিক পেজ এক ZIP-এ","পাসওয়ার্ড-সুরক্ষিত PDF খুলতে পারবে কি?","না। পাসওয়ার্ড দিয়ে লক করা PDF এখানে খোলা যায় না। যে অ্যাপ বা অফিস ফাইলটি দিয়েছে সেখান থেকে পাসওয়ার্ড তুলে নিন, অথবা প্রেরকের কাছে আনলক করা কপি চান, তারপর বদলান।"],"img2pdf":["ছবি থেকে PDF অনলাইন — ফ্রি, আপলোড ছাড়া","বাড়ির কাজের ছবি, স্ক্যান করা নথি বা রসিদ মিলিয়ে একটি PDF বানান যা পাঠানো ও ছাপানো সহজ। সর্বোচ্চ 50টি ছবি যোগ করুন, ক্রম সাজান, A4, Letter বা ছবি অনুযায়ী পেজ বাছুন, ডাউনলোড করুন। PDF ব্রাউজারেই তৈরি হয়, তাই আপনার নথি গোপন থাকে।","এক PDF-এ সর্বোচ্চ 50টি ছবি|A4, Letter বা ছবি অনুযায়ী পেজ|তৈরির আগে পেজের ক্রম সাজান","কয়টি ছবি যোগ করতে পারি?","একটি PDF-এ সর্বোচ্চ 50টি ছবি যোগ করতে পারবেন। লম্বা অ্যাসাইনমেন্ট বা নথির সেট হলে দুটি PDF বানান, অথবা সবচেয়ে জরুরি পেজগুলো আগে মিলিয়ে বাকিগুলো আলাদা পাঠান।"],"filters":["ভিডিও ফিল্টার অনলাইন — গ্রেস্কেল, সেপিয়া, ভিভিড","গ্রেস্কেল, সেপিয়া, ভিনটেজ ও ভিভিডের মতো ফিল্টারে কয়েক সেকেন্ডে ভিডিওর মেজাজ বদলে ফেলুন। উজ্জ্বলতা ও কনট্রাস্ট সূক্ষ্মভাবে ঠিক করুন, প্রিভিউ ফ্রেম দেখুন, আর Reels, YouTube বা WhatsApp-এর জন্য তৈরি MP4 ডাউনলোড করুন। ফ্রি, ব্যক্তিগত এবং সাইন-আপ লাগে না।","৯টি তৈরি ফিল্টার প্রিসেট|উজ্জ্বলতা ও কনট্রাস্ট স্লাইডার|এক্সপোর্টের আগে প্রিভিউ ফ্রেম","পুরনো ছবির রূপের জন্য কোন ফিল্টার ভালো?","সেপিয়া উষ্ণ বাদামি পুরনো-ছবির অনুভূতি দেয়, আর ভিনটেজ দেয় ম্লান, স্মৃতিময় সুর। প্রিভিউ ফ্রেমে দুটোই দেখে ক্লিপের সঙ্গে মানানসইটি রাখুন।"],"meme":["মিম মেকার অনলাইন — ফ্রি, আপলোড ছাড়া","যেকোনো ছবিতে বড় ওপরে-নিচের লেখা বসিয়ে WhatsApp, Facebook বা Reels কভারের জন্য মিম ডাউনলোড করুন। বাংলা ও হিন্দি লেখা ঠিকভাবে দেখায়, পড়ার সুবিধার জন্য মাপ, রং ও আউটলাইন নিয়ন্ত্রণসহ। সব ব্রাউজারেই হয়, তাই আপনার ছবি গোপন থাকে।","ওপরে ও নিচে মিমের লেখা|বাংলা ও হিন্দি লেখার সাপোর্ট|JPG ও PNG ডাউনলোড","বাংলা বা হিন্দি লেখা কি ঠিকভাবে দেখায়?","হ্যাঁ। লেখা আপনার ব্রাউজারের ক্যানভাসে আঁকা হয়, তাই যুক্তাক্ষরসহ বাংলা ও হিন্দি শব্দ ডিভাইসে যেভাবে দেখায় সেভাবেই আসে। ডাউনলোডের আগে প্রিভিউ দেখে নিন, বিশেষ করে লম্বা লাইনে।"],"intro":["ইন্ট্রো মেকার অনলাইন — ফ্রি YouTube ইন্ট্রো ভিডিও","YouTube চ্যানেল, Reels, ক্লাসের ভিডিও বা স্কুল প্রজেক্টের জন্য পরিষ্কার অ্যানিমেটেড ইন্ট্রো তৈরি করুন। ইংরেজি, বাংলা বা হিন্দিতে শিরোনাম ও উপশিরোনাম দিন, গ্রেডিয়েন্ট থিম বাছুন, আর MP4 ডাউনলোড করুন। ফ্রি, ব্যক্তিগত এবং সাইন-আপ লাগে না।","৪টি গ্রেডিয়েন্ট রঙের থিম|1920×1080 ও 1080×1920 আকার|ঐচ্ছিক পটভূমির গান","চ্যানেলের নাম বাংলায় বা হিন্দিতে লেখা যাবে?","হ্যাঁ। ইন্ট্রোতে বাংলা ও হিন্দি লেখা ঠিকভাবে আসে, তাই দর্শক যেই লিপি পড়েন সেই লিপিতেই চ্যানেলের নাম বা শিরোনাম ব্যবহার করতে পারবেন।"]},"en":{"ringtone":["Ringtone Maker Online — Cut MP3 Ringtones Free","Turn a favourite song, a film dialogue or a video clip into your own ringtone. Choose the exact seconds you want, add a gentle fade, and download a clear MP3 ready for your phone. It is free, works in the browser and needs no sign-up.","15, 30 and 40 second presets|Fade in and fade out options|No upload, fully private","Will this ringtone work on my iPhone?","The MP3 works directly as a ringtone on Android and most other phones. iPhones need the .m4r format, so you would need to convert the MP3 with GarageBand or a computer first; ClipForge does not promise an M4R file."],"audiomerge":["Audio Merger Online — Join MP3 Files Free","Combine songs, voice notes, lecture parts or podcast segments into one continuous MP3. Reorder the files with simple up and down buttons, and let the tool handle different formats automatically. Free, private and no sign-up needed.","Join up to 20 audio files|Mixed formats converted automatically|No upload, fully private","Can I merge files of different formats together?","Yes. MP3, WAV, M4A, OGG, FLAC and AAC can be mixed in one merge, and differing sample rates are converted automatically so the joined MP3 plays smoothly."],"bass":["Bass Booster Online — Boost Song Bass Free","Make songs and videos sound deeper and fuller with a bass boost you control. Pick a ready preset or set the exact level with a slider, then download the result for your phone, earphones or speaker. Free, private and no sign-up needed.","+5, +10 and +15 dB presets|Fine slider from 0 to 20 dB|Works for audio and video","How much bass boost should I use?","Start with +5 or +10 dB for most songs. Higher settings near +15 to 20 dB can distort or clip the sound, especially on small phone speakers, so listen before going higher."],"imgresize":["Image Resizer Online — Free, No Upload","Resize a photo to the exact pixel size a form, thumbnail or social post asks for, without installing an app. Pick 1280×720, 1080×1080, 1080×1920 or the passport-photo preset, or type your own width and height. The resized JPG, PNG or WebP is made instantly on your device.","Exact width and height in pixels|Presets for YouTube, posts and Reels|JPG, PNG and WebP output","Will enlarging a small photo make it sharper?","No. Making an image bigger than its original size stretches the same pixels over a larger area, so it will look soft or blurry. For a sharp result, start from the largest original you have and resize down."],"qr":["QR Code Generator Online — Free PNG Download","Turn a link, phone number, Wi-Fi details or any short text into a QR code you can print or share on WhatsApp. Choose 256, 512 or 1024 px, set colours and error correction, and download a clean PNG. Everything is generated in your browser, so your text stays private.","Text, URL, phone and Wi-Fi codes|256, 512 and 1024 px PNG sizes|Private — generated in your browser","Does a QR code made here expire?","No. The code itself contains your text or link, so it keeps working as long as that link or information stays valid. There is no account and no expiry date attached to the PNG you download."],"pdf2img":["PDF to Image Online — JPG & PNG, No Upload","Convert PDF pages into JPG or PNG pictures you can share on WhatsApp, attach to a form, or post anywhere. Convert every page or only a page range, with scale and quality options. Your PDF is rendered on your device and never uploaded.","All pages or a page range|JPG and PNG with scale options|Multiple pages as one ZIP","Can it open a password-protected PDF?","No. A PDF locked with a password cannot be opened here. Remove the password with the app or office that issued the file, or ask the sender for an unlocked copy, then convert it."],"img2pdf":["Image to PDF Online — Free, No Upload","Combine homework photos, scanned documents or receipts into a single PDF that is easy to send and print. Add up to 50 images, reorder them, choose A4, Letter or fit-to-image pages, and download. The PDF is made in your browser, so your documents stay private.","Up to 50 images in one PDF|A4, Letter or fit-to-image pages|Reorder pages before creating","How many images can I add?","You can add up to 50 images in one PDF. For a longer assignment or document set, make two PDFs, or combine the most important pages first and send the rest separately."],"filters":["Video Filters Online — Grayscale, Sepia & Vivid","Change the mood of a video in seconds with filters like grayscale, sepia, vintage and vivid. Fine-tune brightness and contrast, check the preview frame, and download an MP4 ready for Reels, YouTube or WhatsApp. Free, private and no sign-up needed.","9 ready-made filter presets|Brightness and contrast sliders|Preview frame before export","Which filter is best for an old-photo look?","Sepia gives a warm brown old-photo feel, while vintage adds a faded, nostalgic tone. Try both on the preview frame and keep the one that suits your clip."],"meme":["Meme Maker Online — Free, No Upload","Add bold top and bottom text to any photo and download a meme ready for WhatsApp, Facebook or Reels covers. Bengali and Hindi text render correctly, with size, colour and outline controls for readability. It all happens in your browser, so your photo stays private.","Top and bottom meme text|Bengali and Hindi text support|JPG and PNG download","Does Bengali or Hindi text render correctly?","Yes. Text is drawn by your browser canvas, so Bengali and Hindi words, including joined letters, appear as your device normally renders them. Check the preview before downloading, especially for long lines."],"intro":["Intro Maker Online — Free YouTube Intro Video","Create a clean animated intro for your YouTube channel, Reels, class videos or school projects. Add your title and subtitle in English, Bengali or Hindi, choose a gradient theme, and download the MP4. Free, private and no sign-up needed.","4 gradient colour themes|1920×1080 and 1080×1920 sizes|Optional background music","Can I write my channel name in Bengali or Hindi?","Yes. Bengali and Hindi text render correctly in the intro, so you can use your channel name or title in the script your viewers read."]},"hi":{"ringtone":["रिंगटोन मेकर ऑनलाइन — मुफ़्त MP3 रिंगटोन काटें","पसंदीदा गाने, फ़िल्म के संवाद या वीडियो क्लिप को अपनी रिंगटोन बनाएँ। ठीक वही सेकंड चुनें जो आप चाहते हैं, हल्का फ़ेड जोड़ें और फ़ोन के लिए तैयार साफ़ MP3 डाउनलोड करें। यह मुफ़्त है, ब्राउज़र में चलता है और साइन-अप नहीं चाहिए।","15, 30 और 40 सेकंड के प्रीसेट|फ़ेड इन और फ़ेड आउट विकल्प|कोई अपलोड नहीं, पूरी तरह निजी","क्या यह रिंगटोन मेरे iPhone पर चलेगी?","MP3 Android और ज़्यादातर फ़ोनों पर सीधे रिंगटोन के रूप में चलती है। iPhone को .m4r फ़ॉर्मेट चाहिए, इसलिए पहले GarageBand या कंप्यूटर से MP3 बदलनी होगी; ClipForge M4R फ़ाइल का वादा नहीं करता।"],"audiomerge":["ऑडियो मर्जर ऑनलाइन — मुफ़्त MP3 फ़ाइलें जोड़ें","गाने, वॉइस नोट, लेक्चर के हिस्से या पॉडकास्ट के टुकड़े जोड़कर एक लगातार MP3 बनाएँ। आसान ऊपर-नीचे बटनों से फ़ाइलों का क्रम बदलें और अलग-अलग फ़ॉर्मेट का काम टूल पर छोड़ दें। मुफ़्त, निजी और साइन-अप की ज़रूरत नहीं।","20 ऑडियो फ़ाइलों तक जोड़ें|मिश्रित फ़ॉर्मेट अपने आप बदलते हैं|कोई अपलोड नहीं, पूरी तरह निजी","क्या अलग-अलग फ़ॉर्मेट की फ़ाइलें एक साथ जुड़ सकती हैं?","हाँ। MP3, WAV, M4A, OGG, FLAC और AAC एक ही मर्ज में मिलाए जा सकते हैं, और अलग सैंपल रेट अपने आप बदल जाते हैं ताकि जुड़ी MP3 सुचारू रूप से बजे।"],"bass":["बास बूस्टर ऑनलाइन — मुफ़्त गाने का बास बढ़ाएँ","अपने नियंत्रण में बास बढ़ाकर गानों और वीडियो को और गहरा व भरा हुआ सुनाएँ। तैयार प्रीसेट चुनें या स्लाइडर से ठीक स्तर तय करें, फिर फ़ोन, ईयरफ़ोन या स्पीकर के लिए नतीजा डाउनलोड करें। मुफ़्त, निजी और साइन-अप की ज़रूरत नहीं।","+5, +10 और +15 dB प्रीसेट|0 से 20 dB तक बारीक स्लाइडर|ऑडियो और वीडियो दोनों पर काम करता है","कितना बास बढ़ाना चाहिए?","ज़्यादातर गानों के लिए +5 या +10 dB से शुरू करें। +15 से 20 dB के आस-पास ऊँचे स्तर पर आवाज़ बिगड़ या क्लिप हो सकती है, ख़ासकर छोटे फ़ोन स्पीकर पर, इसलिए बढ़ाने से पहले सुन लें।"],"imgresize":["इमेज रीसाइज़ ऑनलाइन — मुफ़्त, बिना अपलोड","फ़ॉर्म, थंबनेल या सोशल पोस्ट में जो पिक्सेल आकार चाहिए, बिना ऐप लगाए इमेज को उसी आकार में बदलें। 1280×720, 1080×1080, 1080×1920 या पासपोर्ट-फ़ोटो प्रीसेट चुनें, या अपनी चौड़ाई-ऊँचाई लिखें। रीसाइज़ की हुई JPG, PNG या WebP आपके डिवाइस पर तुरंत बन जाती है।","पिक्सेल में ठीक चौड़ाई और ऊँचाई|YouTube, पोस्ट और Reels के प्रीसेट|JPG, PNG और WebP आउटपुट","छोटी फ़ोटो को बड़ा करने से क्या वह साफ़ होगी?","नहीं। असली आकार से बड़ा करने पर वही पिक्सेल बड़े क्षेत्र में फैल जाते हैं, इसलिए इमेज नरम या धुंधली दिखती है। साफ़ नतीजे के लिए सबसे बड़ी असली इमेज से छोटा करें।"],"qr":["QR कोड जेनरेटर ऑनलाइन — मुफ़्त PNG डाउनलोड","लिंक, फ़ोन नंबर, Wi-Fi जानकारी या किसी छोटे टेक्स्ट को QR कोड में बदलें, छापें या WhatsApp पर भेजें। 256, 512 या 1024 px चुनें, रंग और एरर करेक्शन तय करें और साफ़ PNG डाउनलोड करें। सब कुछ ब्राउज़र में बनता है, इसलिए आपका टेक्स्ट निजी रहता है।","टेक्स्ट, URL, फ़ोन और Wi-Fi कोड|256, 512 और 1024 px PNG आकार|निजी — ब्राउज़र में ही बनता है","क्या यहाँ बना QR कोड ख़त्म हो जाता है?","नहीं। कोड के अंदर ही आपका टेक्स्ट या लिंक होता है, इसलिए वह लिंक या जानकारी जब तक सही है कोड काम करता रहेगा। डाउनलोड किए PNG के साथ कोई अकाउंट या समाप्ति तारीख़ नहीं जुड़ी है।"],"pdf2img":["PDF से इमेज ऑनलाइन — JPG व PNG, बिना अपलोड","PDF पेजों को JPG या PNG तस्वीरों में बदलें, WhatsApp पर भेजें, फ़ॉर्म में लगाएँ या कहीं भी पोस्ट करें। स्केल व गुणवत्ता विकल्पों के साथ हर पेज या सिर्फ़ पेज रेंज बदलें। आपकी PDF डिवाइस पर रेंडर होती है, कभी अपलोड नहीं होती।","सभी पेज या पेज रेंज|स्केल विकल्पों सहित JPG व PNG|कई पेज एक ZIP में","क्या पासवर्ड-सुरक्षित PDF खुल सकती है?","नहीं। पासवर्ड से लॉक PDF यहाँ नहीं खुल सकती। जिस ऐप या दफ़्तर ने फ़ाइल दी है वहाँ से पासवर्ड हटाएँ, या भेजने वाले से अनलॉक कॉपी मांगें, फिर बदलें।"],"img2pdf":["इमेज से PDF ऑनलाइन — मुफ़्त, बिना अपलोड","होमवर्क की फ़ोटो, स्कैन दस्तावेज़ या रसीदें मिलाकर एक PDF बनाएँ जिसे भेजना व छापना आसान हो। अधिकतम 50 इमेज जोड़ें, क्रम लगाएँ, A4, Letter या इमेज-अनुसार पेज चुनें और डाउनलोड करें। PDF ब्राउज़र में बनती है, इसलिए आपके दस्तावेज़ निजी रहते हैं।","एक PDF में अधिकतम 50 इमेज|A4, Letter या इमेज-अनुसार पेज|बनाने से पहले पेज क्रम लगाएँ","कितनी इमेज जोड़ सकता हूँ?","एक PDF में अधिकतम 50 इमेज जोड़ सकते हैं। लंबा असाइनमेंट या दस्तावेज़ सेट हो तो दो PDF बनाएँ, या सबसे ज़रूरी पेज पहले मिलाकर बाक़ी अलग भेजें।"],"filters":["वीडियो फ़िल्टर ऑनलाइन — ग्रेस्केल, सेपिया, विविड","ग्रेस्केल, सेपिया, विंटेज और विविड जैसे फ़िल्टर से कुछ सेकंड में वीडियो का माहौल बदलें। चमक और कंट्रास्ट बारीकी से ठीक करें, प्रीव्यू फ़्रेम देखें और Reels, YouTube या WhatsApp के लिए तैयार MP4 डाउनलोड करें। मुफ़्त, निजी और साइन-अप की ज़रूरत नहीं।","9 तैयार फ़िल्टर प्रीसेट|चमक और कंट्रास्ट स्लाइडर|एक्सपोर्ट से पहले प्रीव्यू फ़्रेम","पुरानी तस्वीर वाले रूप के लिए कौन-सा फ़िल्टर अच्छा है?","सेपिया गर्म भूरे रंग की पुरानी-तस्वीर जैसी अनुभूति देता है, जबकि विंटेज फीका, यादों भरा सुर देता है। प्रीव्यू फ़्रेम पर दोनों आज़माकर क्लिप के अनुकूल वाला रखें।"],"meme":["मीम मेकर ऑनलाइन — मुफ़्त, बिना अपलोड","किसी भी फ़ोटो पर बड़े ऊपर-नीचे टेक्स्ट लगाकर WhatsApp, Facebook या Reels कवर के लिए मीम डाउनलोड करें। हिंदी व बांग्ला टेक्स्ट सही दिखता है, पढ़ने की सुविधा के लिए आकार, रंग व आउटलाइन नियंत्रण सहित। सब ब्राउज़र में होता है, इसलिए आपकी फ़ोटो निजी रहती है।","ऊपर व नीचे मीम टेक्स्ट|हिंदी व बांग्ला टेक्स्ट समर्थन|JPG व PNG डाउनलोड","क्या हिंदी या बांग्ला टेक्स्ट सही दिखता है?","हाँ। टेक्स्ट आपके ब्राउज़र कैनवस पर बनता है, इसलिए संयुक्त अक्षरों सहित हिंदी व बांग्ला शब्द डिवाइस पर जैसे दिखते हैं वैसे ही आते हैं। डाउनलोड से पहले प्रीव्यू देख लें, ख़ासकर लंबी लाइनों में।"],"intro":["इंट्रो मेकर ऑनलाइन — मुफ़्त YouTube इंट्रो वीडियो","अपने YouTube चैनल, Reels, कक्षा वीडियो या स्कूल प्रोजेक्ट के लिए साफ़ एनिमेटेड इंट्रो बनाएँ। अंग्रेज़ी, बांग्ला या हिंदी में शीर्षक व उपशीर्षक दें, ग्रेडिएंट थीम चुनें और MP4 डाउनलोड करें। मुफ़्त, निजी और साइन-अप की ज़रूरत नहीं।","4 ग्रेडिएंट रंग थीम|1920×1080 और 1080×1920 आकार|वैकल्पिक पृष्ठभूमि संगीत","क्या चैनल का नाम बांग्ला या हिंदी में लिख सकते हैं?","हाँ। इंट्रो में बांग्ला और हिंदी पाठ सही ढंग से आता है, इसलिए आप चैनल का नाम या शीर्षक उसी लिपि में इस्तेमाल कर सकते हैं जो आपके दर्शक पढ़ते हैं।"]}};
+["bn","en","hi"].forEach(function(l){ for(var k in WSEO[l]) SEO[l][k]=WSEO[l][k]; });
+Object.assign(LANDING,{"ringtone":{"bn":[[["ঠিক শুরু ও শেষ","শুধু সেই হুক, কোরাস বা সংলাপের লাইনটুকু রাখুন যেটা শুনতে চান।"],["ঝটপট দৈর্ঘ্যের প্রিসেট","এক ট্যাপে 15, 30 বা 40 সেকেন্ড, বেশিরভাগ ফোনের জন্য উপযুক্ত মাপ।"],["মসৃণ ফেড","চাইলে ফেড ইন ও ফেড আউট, যাতে রিংটোন হঠাৎ শুরু বা শেষ না হয়।"],["ভিডিও থেকেও হয়","শুধু গানের ফাইল নয়, ভিডিও ক্লিপের শব্দ থেকেও রিংটোন বানান।"],["পরিষ্কার MP3 আউটপুট","192 kbps মানে ডাউনলোড, ফোনের স্পিকারের জন্য যথেষ্ট জোরালো ও পরিষ্কার।"]],"ভালো রিংটোন মানেই ব্যক্তিগত পছন্দ: প্রিয় বাংলা বা হিন্দি গানের প্রথম লাইন, মজার কোনো সংলাপ, কিংবা পরিবারের সবাই চেনে এমন সুর। বিজ্ঞাপনে ভরা তৈরি রিংটোন ডাউনলোড না করে এই টুলে সেই মুহূর্তটুকু নিজেই কেটে নিন। ফাইল বাছুন, অংশটুকু চিহ্নিত করুন, এক মিনিটের কম সময়ে সেভ করুন।",[["রিংটোন কত লম্বা হওয়া উচিত?","প্রায় 30 সেকেন্ড বেশিরভাগ ফোনের জন্য ঠিক, কারণ ভয়েসমেইলে যাওয়ার আগে কল সাধারণত ওই সময়ই বাজে। মেসেজ অ্যালার্টের জন্য 15 সেকেন্ডের ছোট টোন ভালো।"],["WhatsApp ভয়েস নোট থেকে রিংটোন বানানো যাবে?","হ্যাঁ, ভয়েস নোটটি অডিও ফাইল হিসেবে ডিভাইসে সেভ করতে পারলে এখানে খুলে পছন্দের অংশটুকু কেটে নিতে পারবেন।"]]],"en":[[["Exact start and end","Keep only the hook, chorus or dialogue line you actually want to hear."],["Quick length presets","One tap sets 15, 30 or 40 seconds, a good length for most phones."],["Smooth fades","Optional fade in and fade out stop the ringtone starting or ending abruptly."],["Works from video too","Use the sound from a video clip, not only from a music file."],["Clear MP3 output","Download at 192 kbps, loud and clear enough for a phone speaker."]],"A good ringtone is personal: the first line of a favourite Bangla or Hindi song, a funny dialogue, or the tune everyone in the family recognises. This maker lets you cut that exact moment yourself instead of downloading ready-made tones full of ads. Pick the file, mark the part, and save it in under a minute.",[["How long should a ringtone be?","Around 30 seconds suits most phones, because calls usually ring for about that long before going to voicemail. Shorter tones of 15 seconds work well for message alerts."],["Can I make a ringtone from a WhatsApp voice note?","Yes, if you can save the voice note as an audio file on your device, you can open it here and trim the part you want."]]],"hi":[[["सटीक शुरू और अंत","केवल वही हुक, कोरस या संवाद की लाइन रखें जो आप सुनना चाहते हैं।"],["झटपट लंबाई प्रीसेट","एक टैप में 15, 30 या 40 सेकंड, ज़्यादातर फ़ोनों के लिए सही लंबाई।"],["स्मूद फ़ेड","वैकल्पिक फ़ेड इन और फ़ेड आउट से रिंगटोन अचानक शुरू या ख़त्म नहीं होती।"],["वीडियो से भी बनती है","सिर्फ़ संगीत फ़ाइल नहीं, वीडियो क्लिप की आवाज़ से भी रिंगटोन बनाएँ।"],["साफ़ MP3 आउटपुट","192 kbps में डाउनलोड, फ़ोन स्पीकर के लिए काफ़ी तेज़ और साफ़।"]],"अच्छी रिंगटोन निजी पसंद होती है: पसंदीदा बांग्ला या हिंदी गाने की पहली लाइन, कोई मज़ेदार संवाद, या वह धुन जिसे पूरा परिवार पहचानता है। विज्ञापनों से भरी तैयार रिंगटोन डाउनलोड करने के बजाय इस मेकर से वह ख़ास पल खुद काटें। फ़ाइल चुनें, हिस्सा तय करें और एक मिनट से कम में सेव करें।",[["रिंगटोन कितनी लंबी होनी चाहिए?","लगभग 30 सेकंड ज़्यादातर फ़ोनों के लिए ठीक है, क्योंकि वॉइसमेल पर जाने से पहले कॉल आम तौर पर उतनी ही देर बजती है। मैसेज अलर्ट के लिए 15 सेकंड की छोटी टोन अच्छी रहती है।"],["क्या WhatsApp वॉइस नोट से रिंगटोन बन सकती है?","हाँ, अगर वॉइस नोट को ऑडियो फ़ाइल के रूप में डिवाइस पर सेव कर सकें, तो उसे यहाँ खोलकर पसंद का हिस्सा काट सकते हैं।"]]]},"audiomerge":{"bn":[[["সর্বোচ্চ ২০টি ফাইল","একবারের মার্জে সর্বোচ্চ ২০টি অডিও ফাইল যোগ করুন।"],["সহজে ক্রম বদল","যেকোনো ফাইল উপরে বা নিচে সরান, যতক্ষণ না বাজার ক্রম ঠিক হয়।"],["মিশ্র ফরম্যাট চলবে","MP3, WAV, M4A, OGG, FLAC ও AAC একই তালিকায় থাকতে পারে।"],["স্বয়ংক্রিয় রূপান্তর","আলাদা ফরম্যাট ও স্যাম্পল রেট মার্জের সময়ই আপনার জন্য বদলে যায়।"],["একটি পরিষ্কার MP3","শুরু থেকে শেষ পর্যন্ত একটানা বাজে এমন একটি MP3 ডাউনলোড করুন।"]],"রেকর্ডিং খুব কমই এক টুকরোয় আসে: ভয়েস নোটে ভাগ করা ক্লাসের লেকচার, অংশে অংশে রেকর্ড করা গান, কিংবা স্কুল প্রজেক্টের কয়েকটি ছোট ক্লিপ। অডিও মার্জার সেগুলো জুড়ে একটি ফাইল বানায়, যা WhatsApp-এ পাঠানো বা বারবার পরেরটিতে না টিপে বাজানো যায়। ক্রম সাজান, মার্জ করুন, ডাউনলোড করুন।",[["একবারে কয়টি ফাইল জোড়া যাবে?","এক মার্জে সর্বোচ্চ ২০টি অডিও ফাইল যোগ করা যায়। বড় প্রজেক্টের জন্য ব্যাচে ব্যাচে জুড়ে তারপর ফলাফলগুলো আবার জুড়ুন।"],["আমার সাজানো ক্রম ঠিক থাকবে তো?","হ্যাঁ। ফাইলগুলো তালিকায় দেখানো ঠিক সেই ক্রমেই জোড়া হয়, তাই মার্জের আগে উপরে-নিচে সাজানোটা দেখে নিন।"]]],"en":[[["Up to 20 files","Add as many as 20 audio files to a single merge."],["Easy reordering","Move any file up or down until the playing order is exactly right."],["Mixed formats welcome","MP3, WAV, M4A, OGG, FLAC and AAC can sit in the same list."],["Automatic conversion","Different formats and sample rates are converted for you during the merge."],["One clean MP3","Download a single MP3 that plays from start to finish without gaps in the file list."]],"Recordings rarely come in one piece: a class lecture split across voice notes, a song recorded in parts, or several short clips for a school project. Audio Merger stitches them into one file you can share on WhatsApp or play without tapping next again and again. Arrange the order, merge, and download.",[["How many files can I merge at once?","You can add up to 20 audio files in one merge. For a longer project, merge in batches and then merge the results."],["Will the order I set be kept?","Yes. Files are joined in exactly the order shown in your list, so check the up and down arrangement before merging."]]],"hi":[[["20 फ़ाइलों तक","एक मर्ज में 20 ऑडियो फ़ाइलों तक जोड़ें।"],["आसान क्रम बदलाव","किसी भी फ़ाइल को ऊपर या नीचे ले जाएँ जब तक बजने का क्रम बिल्कुल सही न हो।"],["मिश्रित फ़ॉर्मेट चलेंगे","MP3, WAV, M4A, OGG, FLAC और AAC एक ही सूची में रह सकते हैं।"],["अपने आप रूपांतरण","अलग फ़ॉर्मेट और सैंपल रेट मर्ज के दौरान आपके लिए बदल जाते हैं।"],["एक साफ़ MP3","शुरू से अंत तक लगातार बजने वाली एक MP3 डाउनलोड करें।"]],"रिकॉर्डिंग शायद ही एक टुकड़े में आती है: वॉइस नोट में बँटा क्लास लेक्चर, हिस्सों में रिकॉर्ड किया गाना, या स्कूल प्रोजेक्ट की कई छोटी क्लिप। ऑडियो मर्जर उन्हें जोड़कर एक फ़ाइल बनाता है जिसे WhatsApp पर भेजा जा सके या बार-बार अगला दबाए बिना बजाया जा सके। क्रम लगाएँ, मर्ज करें और डाउनलोड करें।",[["एक बार में कितनी फ़ाइलें जोड़ सकते हैं?","एक मर्ज में 20 ऑडियो फ़ाइलों तक जोड़ सकते हैं। लंबे प्रोजेक्ट के लिए बैच में जोड़ें और फिर नतीजों को आपस में जोड़ें।"],["क्या मेरा तय किया क्रम बना रहेगा?","हाँ। फ़ाइलें ठीक उसी क्रम में जुड़ती हैं जो आपकी सूची में दिखता है, इसलिए मर्ज से पहले ऊपर-नीचे की व्यवस्था जाँच लें।"]]]},"bass":{"bn":[[["তিনটি তৈরি প্রিসেট","+5, +10 ও +15 dB সেটিং হালকা উষ্ণতা থেকে ভারী ধুম পর্যন্ত সামলায়।"],["নির্ভুল স্লাইডার","প্রিসেট ঠিক না লাগলে 0 থেকে 20 dB-এর মধ্যে যেকোনো মাত্রা বসান।"],["লো-শেল্ফ বুস্ট","নিচু ফ্রিকোয়েন্সিগুলো একসঙ্গে ওঠে, শব্দ হয় আরও পূর্ণ ও গভীর।"],["অডিও ও ভিডিও","গান বাড়িয়ে MP3 নিন, অথবা ছবি রেখে শক্তিশালী শব্দসহ MP4 পান।"],["নকশাতেই ব্যক্তিগত","প্রসেসিং ব্রাউজারেই থাকে, ফাইল কখনো আপলোড হয় না।"]],"ফোনে অনেক গানই পাতলা শোনায়, আর একটু বাড়তি ব্যাস বিটটাকে আবার জীবন্ত করে তোলে। ব্যাস বুস্টার আপনার অডিও বা ভিডিওর নিচু অংশ বাড়িয়ে দেয়, যাতে ইয়ারফোন, Bluetooth স্পিকার ও গাড়ির সিস্টেমে ড্রাম ও ব্যাস লাইন আরও জোরে লাগে। প্রিসেট বাছুন, ডাউনলোড করুন, মূলের সঙ্গে তুলনা করুন।",[["ব্যাস বুস্টে স্পিকার নষ্ট হবে কি?","খুব বেশি ভলিউমে বাজালে বাড়ানো ফাইল ছোট স্পিকারে চাপ ফেলতে ও বিকৃত শোনাতে পারে। বিশেষ করে +15 dB বা তার বেশি হলে ভলিউম যুক্তিসংগত রাখুন।"],["ভিডিওর শব্দ বাড়ানো যাবে?","হ্যাঁ। ভিডিও ফাইল বাছুন, একই ছবি ও বাড়ানো শব্দসহ MP4 ডাউনলোড পাবেন।"]]],"en":[[["Three ready presets","+5, +10 and +15 dB settings cover gentle warmth to heavy thump."],["Precise slider","Set any level from 0 to 20 dB when a preset is not quite right."],["Low-shelf boost","The low frequencies are lifted together for a fuller, deeper sound."],["Audio and video","Boost a song to MP3, or keep the picture and get an MP4 with stronger sound."],["Private by design","Processing stays in your browser, so your files are never uploaded."]],"Many songs sound thin on a phone, and a little extra bass makes the beat feel alive again. Bass Booster lifts the low end of your audio or video so drums and bass lines hit harder on earphones, Bluetooth speakers and car systems. Choose a preset, download, and compare it with the original.",[["Will bass boost damage my speaker?","A boosted file played at very high volume can stress small speakers and sound distorted. Keep the volume sensible, especially with +15 dB or more."],["Can I boost the sound of a video?","Yes. Choose a video file and you will download an MP4 with the same picture and boosted sound."]]],"hi":[[["तीन तैयार प्रीसेट","+5, +10 और +15 dB सेटिंग हल्की गर्माहट से भारी धमक तक संभालती हैं।"],["सटीक स्लाइडर","प्रीसेट ठीक न लगे तो 0 से 20 dB के बीच कोई भी स्तर तय करें।"],["लो-शेल्फ़ बूस्ट","निचली फ़्रीक्वेंसी एक साथ उठती हैं, आवाज़ और भरी व गहरी होती है।"],["ऑडियो और वीडियो","गाना बढ़ाकर MP3 लें, या तस्वीर रखकर दमदार आवाज़ वाला MP4 पाएँ।"],["डिज़ाइन से निजी","प्रोसेसिंग ब्राउज़र में रहती है, फ़ाइलें कभी अपलोड नहीं होतीं।"]],"फ़ोन पर कई गाने पतले सुनाई देते हैं, और थोड़ा अतिरिक्त बास बीट को फिर ज़िंदा कर देता है। बास बूस्टर आपकी ऑडियो या वीडियो के निचले हिस्से को उठाता है ताकि ईयरफ़ोन, Bluetooth स्पीकर और कार सिस्टम पर ड्रम व बास लाइन ज़्यादा दम से लगें। प्रीसेट चुनें, डाउनलोड करें और मूल से तुलना करें।",[["क्या बास बूस्ट से स्पीकर ख़राब होगा?","बहुत ऊँचे वॉल्यूम पर बजाने से बढ़ी हुई फ़ाइल छोटे स्पीकर पर दबाव डाल सकती है और बिगड़ी सुनाई दे सकती है। ख़ासकर +15 dB या उससे ज़्यादा पर वॉल्यूम समझदारी से रखें।"],["क्या वीडियो की आवाज़ बढ़ा सकते हैं?","हाँ। वीडियो फ़ाइल चुनें, आपको वही तस्वीर और बढ़ी हुई आवाज़ वाला MP4 डाउनलोड मिलेगा।"]]]},"imgresize":{"bn":[[["ঠিক পিক্সেল মাপ","ফর্ম বা ওয়েবসাইট যে প্রস্থ-উচ্চতা চায় তা লিখুন।"],["অ্যাসপেক্ট-রেশিও লক","মুখ ও আকৃতি স্বাভাবিক থাকে, টেনে লম্বা হয় না।"],["তৈরি প্রিসেট","এক ট্যাপে 1280×720, 1080×1080 ও 1080×1920।"],["পাসপোর্ট ছবির প্রিসেট","প্রায় 413×531 px, 300 dpi-তে মোটামুটি 35×45 mm।"],["তিনটি আউটপুট ফরম্যাট","যেকোনো কাজে JPG, PNG বা WebP হিসেবে সেভ করুন।"]],"স্কুলের ফর্মে এক মাপ, YouTube থাম্বনেইলে আরেক মাপ, আবার Reel-এ লাগে লম্বা 1080×1920 ফ্রেম। এই রিসাইজার ব্রাউজারেই তিনটাই সামলায়: প্রিসেট বাছুন বা ঠিক পিক্সেল লিখুন, অনুপাত লক রাখুন যাতে কিছু টেনে লম্বা না দেখায়, তারপর দরকারি ফরম্যাটে ডাউনলোড করুন। কাজটা আপনার ডিভাইসের ক্যানভাসে হয় বলে ব্যক্তিগত ছবিও ফোন ছেড়ে যায় না।",[["YouTube, WhatsApp ও Reels-এর জন্য কোন প্রিসেট নেব?","YouTube থাম্বনেইল বা চওড়া পোস্টে 1280×720, বর্গাকার পোস্টে 1080×1080, আর Reels, Shorts ও WhatsApp Status-এ 1080×1920 ব্যবহার করুন। ওয়েবসাইট অন্য মাপ চাইলে সেই প্রস্থ-উচ্চতা নিজে লিখুন।"],["পাসপোর্ট প্রিসেট কি সব ফর্মে চলবে?","প্রিসেটটি প্রায় 413×531 px, 300 dpi-তে মোটামুটি 35×45 mm, যা অনেক ফর্মে চলে। পরীক্ষা ও অফিসভেদে শর্ত বদলায়, তাই জমা দেওয়ার আগে আপনার ফর্মে লেখা ঠিক মাপটি অবশ্যই মিলিয়ে নিন।"]]],"en":[[["Exact pixel size","Type the width and height a form or website asks for."],["Aspect-ratio lock","Keep faces and shapes natural, without stretching."],["Ready presets","1280×720, 1080×1080 and 1080×1920 in one tap."],["Passport-photo preset","About 413×531 px, roughly 35×45 mm at 300 dpi."],["Three output formats","Save as JPG, PNG or WebP for any use."]],"A school form wants one size, a YouTube thumbnail wants another, and a Reel wants a tall 1080×1920 frame. This resizer covers all three in the browser: choose a preset or type exact pixels, keep the proportions locked so nothing looks stretched, then download in the format you need. Because the work is done by the canvas on your own device, even a personal photo never leaves your phone.",[["Which preset should I use for YouTube, WhatsApp and Reels?","Use 1280×720 for a YouTube thumbnail or a wide post, 1080×1080 for a square post, and 1080×1920 for Reels, Shorts and WhatsApp Status. If a website asks for a different size, type that width and height yourself."],["Is the passport preset accepted for every form?","The preset is approximately 413×531 px, about 35×45 mm at 300 dpi, which suits many forms. Requirements differ between exams and offices, so always check the exact size stated on your form before submitting."]]],"hi":[[["ठीक पिक्सेल आकार","फ़ॉर्म या वेबसाइट जो चौड़ाई-ऊँचाई मांगे वह लिखें।"],["एस्पेक्ट-रेशियो लॉक","चेहरे और आकार स्वाभाविक रहते हैं, खिंचते नहीं।"],["तैयार प्रीसेट","एक टैप में 1280×720, 1080×1080 और 1080×1920।"],["पासपोर्ट-फ़ोटो प्रीसेट","लगभग 413×531 px, 300 dpi पर करीब 35×45 mm।"],["तीन आउटपुट फ़ॉर्मैट","किसी भी काम के लिए JPG, PNG या WebP में सेव करें।"]],"स्कूल के फ़ॉर्म में एक आकार, YouTube थंबनेल में दूसरा, और Reel में लंबा 1080×1920 फ़्रेम चाहिए। यह रीसाइज़र ब्राउज़र में ही तीनों संभालता है: प्रीसेट चुनें या ठीक पिक्सेल लिखें, अनुपात लॉक रखें ताकि कुछ खिंचा न लगे, फिर ज़रूरी फ़ॉर्मैट में डाउनलोड करें। काम आपके डिवाइस के कैनवस पर होता है, इसलिए निजी फ़ोटो भी फ़ोन से बाहर नहीं जाती।",[["YouTube, WhatsApp और Reels के लिए कौन-सा प्रीसेट लूँ?","YouTube थंबनेल या चौड़ी पोस्ट के लिए 1280×720, चौकोर पोस्ट के लिए 1080×1080, और Reels, Shorts व WhatsApp Status के लिए 1080×1920 इस्तेमाल करें। वेबसाइट कोई और आकार मांगे तो वह चौड़ाई-ऊँचाई खुद लिखें।"],["क्या पासपोर्ट प्रीसेट हर फ़ॉर्म में चलेगा?","प्रीसेट लगभग 413×531 px है, 300 dpi पर करीब 35×45 mm, जो कई फ़ॉर्मों में चलता है। परीक्षा और दफ़्तर के हिसाब से शर्तें बदलती हैं, इसलिए जमा करने से पहले अपने फ़ॉर्म में लिखा ठीक आकार ज़रूर मिलाएँ।"]]]},"qr":{"bn":[[["লেখা, লিংক ও আরও","URL, ফোন নম্বর বা লেখা হিসেবে Wi-Fi-এর তথ্য রাখুন।"],["তিনটি PNG মাপ","স্ক্রিনে 256 px, ছাপায় 512 বা 1024 px।"],["এরর কারেকশন","কতটা ক্ষতি সইতে পারবে তার জন্য L, M, Q বা H বাছুন।"],["আপনার রং","পোস্টারের সঙ্গে মিলিয়ে সামনের ও পেছনের রং ঠিক করুন।"],["পুরোপুরি গোপন","ব্রাউজারেই তৈরি; আপনার লেখা ডিভাইস ছেড়ে যায় না।"]],"দোকানের কাউন্টার, ক্লাসরুমের নোটিশ, বিয়ের নিমন্ত্রণ বা YouTube চ্যানেলের লিংক — QR কোড থাকলে টাইপ না করে এক স্ক্যানেই মানুষ সেখানে পৌঁছায়। লেখা বা লিংক লিখুন, সহজে স্ক্যান হয় এমন মাপ ও রং বাছুন, ছাপা বা পাঠানোর জন্য PNG ডাউনলোড করুন। বান্ডল করা QR লাইব্রেরি ব্রাউজারেই চলে বলে এখানে লেখা Wi-Fi পাসওয়ার্ডও কোথাও পাঠানো হয় না।",[["Wi-Fi বা ফোনের QR কোড বানাতে পারি কি?","হ্যাঁ। ফোন নম্বর, অথবা লেখা হিসেবে Wi-Fi-এর নাম ও পাসওয়ার্ড লিখুন, স্ক্যান করলেই সেই তথ্য পাওয়া যাবে। ছাপানো বা অনেককে পাঠানোর আগে নিজের ফোনে পরীক্ষা করে নিন।"],["কোন এরর-কারেকশন লেভেল বাছব?","বেশিরভাগ কাজে M যথেষ্ট। ছাপানো কোডে আঁচড়, ভাঁজ বা আংশিক ঢাকা পড়ার সম্ভাবনা থাকলে Q বা H নিন, আর পরিষ্কার স্ক্রিনে সবচেয়ে সরল প্যাটার্ন চাইলে L নিন। লেভেল বেশি হলে প্যাটার্ন ঘন হয়।"]]],"en":[[["Text, links and more","Encode a URL, phone number or Wi-Fi details as text."],["Three PNG sizes","256 px for screen, 512 or 1024 px for print."],["Error correction","Choose L, M, Q or H for how much damage it can survive."],["Your colours","Set foreground and background colours to match your poster."],["Fully private","Generated in the browser; your text never leaves the device."]],"A shop counter, a classroom notice, a wedding invitation or a YouTube channel link — a QR code lets people reach it with one scan instead of typing. Type the text or link, pick a size and colours that stay easy to scan, and download the PNG for print or sharing. Because the bundled QR library runs in your browser, even a Wi-Fi password typed here is never sent anywhere.",[["Can I make a Wi-Fi or phone QR code?","Yes. Type the phone number, or the Wi-Fi name and password as text, and the code will carry that information for anyone who scans it. Test it with your own phone before printing or sharing it widely."],["Which error-correction level should I choose?","M suits most uses. Choose Q or H when the printed code may get scratched, folded or partly covered, and L when you want the simplest, least dense pattern for a clean screen display. Higher levels make the pattern denser."]]],"hi":[[["टेक्स्ट, लिंक और बहुत कुछ","URL, फ़ोन नंबर या टेक्स्ट के रूप में Wi-Fi जानकारी रखें।"],["तीन PNG आकार","स्क्रीन के लिए 256 px, छपाई के लिए 512 या 1024 px।"],["एरर करेक्शन","कितना नुक़सान सह सके इसके लिए L, M, Q या H चुनें।"],["आपके रंग","पोस्टर से मिलते आगे और पीछे के रंग तय करें।"],["पूरी तरह निजी","ब्राउज़र में बनता है; आपका टेक्स्ट डिवाइस से बाहर नहीं जाता।"]],"दुकान का काउंटर, क्लासरूम का नोटिस, शादी का निमंत्रण या YouTube चैनल का लिंक — QR कोड हो तो टाइप किए बिना एक स्कैन में लोग वहाँ पहुँच जाते हैं। टेक्स्ट या लिंक लिखें, आसान स्कैन वाला आकार और रंग चुनें, छपाई या भेजने के लिए PNG डाउनलोड करें। बंडल की हुई QR लाइब्रेरी ब्राउज़र में चलती है, इसलिए यहाँ लिखा Wi-Fi पासवर्ड भी कहीं नहीं भेजा जाता।",[["क्या Wi-Fi या फ़ोन का QR कोड बना सकता हूँ?","हाँ। फ़ोन नंबर, या टेक्स्ट के रूप में Wi-Fi का नाम और पासवर्ड लिखें, स्कैन करने पर वही जानकारी मिलेगी। छापने या बहुत लोगों को भेजने से पहले अपने फ़ोन से जाँच लें।"],["कौन-सा एरर-करेक्शन लेवल चुनूँ?","ज़्यादातर कामों में M काफ़ी है। छपा कोड खरोंच, मुड़ने या आंशिक ढकने की संभावना हो तो Q या H लें, और साफ़ स्क्रीन पर सबसे सरल पैटर्न चाहिए तो L लें। लेवल ज़्यादा होने पर पैटर्न घना होता है।"]]]},"pdf2img":{"bn":[[["সব পেজ বা রেঞ্জ","পুরো PDF বা শুধু দরকারি পেজগুলো বদলান।"],["JPG বা PNG আউটপুট","ছোট ফাইলে JPG, স্পষ্ট লেখা ও রেখায় PNG।"],["স্কেল ও মান","বড় স্কেলে আরও স্পষ্ট, বড় পেজ-ছবি।"],["অনেক পেজে ZIP","একাধিক পেজ এক ZIP ডাউনলোডে একসঙ্গে আসে।"],["PDF গোপন থাকে","পেজ ডিভাইসেই রেন্ডার হয়; ফাইল কখনো আপলোড হয় না।"]],"নোট, অ্যাডমিট কার্ড, মার্কশিট ও অফিসের সার্কুলার প্রায়ই PDF হয়ে আসে, কিন্তু WhatsApp গ্রুপ, ফর্ম ও সোশ্যাল পোস্টে ছবিই সুবিধাজনক। এই টুল আপনার ডিভাইসেই প্রতিটি PDF পেজ JPG বা PNG হিসেবে রেন্ডার করে: সব পেজ বা রেঞ্জ বাছুন, স্কেল ও মান ঠিক করুন, একটি ছবি বা অনেকগুলোর ZIP ডাউনলোড করুন। pdf.js ইঞ্জিন প্রথমবার CDN থেকে ডাউনলোড হয়, সাইটের FFmpeg ইঞ্জিনের মতোই, আর আপনার নথি নিজে ফোন বা কম্পিউটার ছেড়ে যায় না।",[["একটি ছবি পাব, নাকি অনেকগুলো?","একটি পেজ একটি JPG বা PNG ছবি হিসেবে ডাউনলোড হয়। একাধিক পেজ বদলালে সেগুলো একটি ZIP ফাইলে গোছানো থাকে, যাতে পেজ ধরে ধরে ডাউনলোড না করে একসঙ্গে সেভ ও পাঠাতে পারেন।"],["পেজের জন্য JPG না PNG বাছব?","স্ক্যান করা পেজ ও ছবির জন্য JPG বাছুন, WhatsApp ও ফর্মের জন্য ফাইল ছোট থাকে। সূক্ষ্ম লেখা, টেবিল বা রেখাচিত্রওয়ালা পেজে স্পষ্ট ধারের জন্য PNG বাছুন, ফাইল বড় হবে মেনে নিয়ে।"]]],"en":[[["Every page or a range","Convert the whole PDF or only the pages you need."],["JPG or PNG output","JPG for small files, PNG for crisp text and lines."],["Scale and quality","Larger scale for sharper, bigger page images."],["ZIP for many pages","Several pages arrive together in one ZIP download."],["PDF stays private","Pages render on your device; the file is never uploaded."]],"Notes, admit cards, mark sheets and office circulars often arrive as PDFs, but WhatsApp groups, forms and social posts are happier with pictures. This tool renders each PDF page as a JPG or PNG on your own device: pick all pages or a range, set scale and quality, and download one image or a ZIP of many. The pdf.js engine downloads from a CDN the first time, just like the site's FFmpeg engine, while your document itself never leaves the phone or computer.",[["Do I get one image or many?","A single page downloads as one JPG or PNG image. When you convert several pages, they are packed into one ZIP file so you can save and share them together without downloading page by page."],["Should I choose JPG or PNG for pages?","Choose JPG for scanned pages and photos because the file stays small for WhatsApp and forms. Choose PNG for pages with fine text, tables or line diagrams where crisp edges matter, accepting a larger file."]]],"hi":[[["हर पेज या रेंज","पूरी PDF या सिर्फ़ ज़रूरी पेज बदलें।"],["JPG या PNG आउटपुट","छोटी फ़ाइल के लिए JPG, साफ़ टेक्स्ट व रेखाओं के लिए PNG।"],["स्केल और गुणवत्ता","बड़े स्केल पर ज़्यादा साफ़, बड़ी पेज इमेज।"],["कई पेजों के लिए ZIP","कई पेज एक ZIP डाउनलोड में साथ आते हैं।"],["PDF निजी रहती है","पेज डिवाइस पर रेंडर होते हैं; फ़ाइल कभी अपलोड नहीं होती।"]],"नोट्स, एडमिट कार्ड, मार्कशीट और दफ़्तर के सर्कुलर अक्सर PDF बनकर आते हैं, लेकिन WhatsApp ग्रुप, फ़ॉर्म और सोशल पोस्ट में तस्वीरें ज़्यादा आसान रहती हैं। यह टूल आपके डिवाइस पर ही हर PDF पेज को JPG या PNG के रूप में रेंडर करता है: सभी पेज या रेंज चुनें, स्केल व गुणवत्ता तय करें, एक इमेज या कई का ZIP डाउनलोड करें। pdf.js इंजन पहली बार CDN से डाउनलोड होता है, साइट के FFmpeg इंजन की तरह, जबकि आपका दस्तावेज़ खुद फ़ोन या कंप्यूटर से बाहर नहीं जाता।",[["एक इमेज मिलेगी या कई?","एक पेज एक JPG या PNG इमेज के रूप में डाउनलोड होता है। कई पेज बदलने पर वे एक ZIP फ़ाइल में पैक होते हैं, ताकि पेज-दर-पेज डाउनलोड किए बिना साथ सेव व भेज सकें।"],["पेजों के लिए JPG चुनूँ या PNG?","स्कैन किए पेजों और फ़ोटो के लिए JPG चुनें, WhatsApp व फ़ॉर्म के लिए फ़ाइल छोटी रहती है। बारीक टेक्स्ट, टेबल या रेखाचित्र वाले पेजों में साफ़ किनारों के लिए PNG चुनें, बड़ी फ़ाइल स्वीकार करके।"]]]},"img2pdf":{"bn":[[["অনেক ছবি, একটি PDF","সর্বোচ্চ 50টি ছবি বা স্ক্যান একটি ফাইলে মেলান।"],["স্বাধীনভাবে ক্রম সাজান","তৈরির আগে পেজগুলো ঠিক ক্রমে সাজান।"],["A4 বা Letter পেজ","স্কুল, অফিস ও ছাপার জন্য প্রমিত পেজের মাপ।"],["ছবি অনুযায়ী অপশন","প্রতিটি পেজ তার ছবির মাপের, ফাঁকা ধার ছাড়া।"],["মার্জিনের অপশন","স্ক্যান করা নথির চারপাশে ফাঁকা জায়গা দিন।"]],"WhatsApp-এ বাড়ির কাজের দশটি ছবি একে একে পাঠানো ঝামেলার, আর অনেক স্কুল ও অফিস পোর্টাল একটি PDF-ই চায়। এখানে ছবিগুলো যোগ করুন, পেজের ক্রমে সাজান, A4, Letter বা ছবি অনুযায়ী বাছুন, একটি গোছানো PDF ডাউনলোড করুন। ছবিগুলো PDF-এর ভেতরে JPEG হিসেবে থাকে এবং পুরো ফাইল ব্রাউজারেই তৈরি হয়, তাই মার্কশিট, পরিচয়পত্রের কপি ও রসিদ কোথাও আপলোড হয় না।",[["ছবি যোগ করার পর পেজের ক্রম বদলাতে পারি কি?","হ্যাঁ। PDF তৈরির আগে ছবিগুলো ক্রমে সাজান যাতে পেজ 1, পেজ 2 ইত্যাদি আপনার চাওয়া ধারাবাহিকতায় থাকে। ডাউনলোডের আগে একবার ক্রম মিলিয়ে নিন, বিশেষ করে অ্যাসাইনমেন্ট ও বহু-পেজ নথিতে।"],["A4, Letter ও ছবি অনুযায়ী — তফাত কী?","A4 ও Letter প্রতিটি ছবিকে প্রমিত কাগজের মাপে রাখে, যা ছাপা ও আনুষ্ঠানিক জমার জন্য উপযোগী। ছবি অনুযায়ী অপশনে প্রতিটি পেজ ঠিক তার ছবির আকৃতির হয়, যা ফাঁকা ধার ছাড়া ছবি ও স্ক্রিনশটের জন্য ভালো।"]]],"en":[[["Many images, one PDF","Combine up to 50 photos or scans into a single file."],["Reorder freely","Arrange pages in the right order before creating."],["A4 or Letter pages","Standard page sizes for school, office and printing."],["Fit-to-image option","Each page matches its image, with no empty borders."],["Margin option","Add breathing space around scanned documents."]],"Sending ten homework photos one by one on WhatsApp is messy, and many school and office portals ask for a single PDF instead. Add your images here, put them in page order, choose A4, Letter or fit-to-image, and download one tidy PDF. Images are embedded as JPEG inside the PDF and the whole file is generated in your browser, so mark sheets, ID copies and receipts never get uploaded anywhere.",[["Can I change the page order after adding images?","Yes. Reorder the images before creating the PDF so page 1, page 2 and so on follow the sequence you want. Check the order once before downloading, especially for assignments and multi-page documents."],["What is the difference between A4, Letter and fit-to-image?","A4 and Letter place each image on a standard paper size, which suits printing and official submissions. Fit-to-image makes each page exactly the shape of its image, which suits photos and screenshots with no empty border."]]],"hi":[[["कई इमेज, एक PDF","अधिकतम 50 फ़ोटो या स्कैन एक फ़ाइल में मिलाएँ।"],["आज़ादी से क्रम लगाएँ","बनाने से पहले पेज सही क्रम में लगाएँ।"],["A4 या Letter पेज","स्कूल, दफ़्तर व छपाई के लिए मानक पेज आकार।"],["इमेज-अनुसार विकल्प","हर पेज अपनी इमेज के आकार का, खाली किनारे बिना।"],["मार्जिन विकल्प","स्कैन दस्तावेज़ों के चारों ओर खाली जगह दें।"]],"WhatsApp पर होमवर्क की दस फ़ोटो एक-एक करके भेजना झंझट है, और कई स्कूल व दफ़्तर पोर्टल एक ही PDF मांगते हैं। यहाँ इमेज जोड़ें, पेज क्रम में लगाएँ, A4, Letter या इमेज-अनुसार चुनें और एक साफ़ PDF डाउनलोड करें। इमेज PDF के अंदर JPEG के रूप में रहती हैं और पूरी फ़ाइल ब्राउज़र में बनती है, इसलिए मार्कशीट, पहचान पत्र की कॉपी व रसीदें कहीं अपलोड नहीं होतीं।",[["इमेज जोड़ने के बाद पेज क्रम बदल सकता हूँ क्या?","हाँ। PDF बनाने से पहले इमेजों को क्रम में लगाएँ ताकि पेज 1, पेज 2 आदि आपके चाहे क्रम में रहें। डाउनलोड से पहले एक बार क्रम मिला लें, ख़ासकर असाइनमेंट व कई पेजों वाले दस्तावेज़ में।"],["A4, Letter और इमेज-अनुसार में अंतर क्या है?","A4 व Letter हर इमेज को मानक काग़ज़ आकार पर रखते हैं, जो छपाई व आधिकारिक जमा के लिए ठीक है। इमेज-अनुसार में हर पेज ठीक अपनी इमेज के आकार का होता है, जो खाली किनारे बिना फ़ोटो व स्क्रीनशॉट के लिए अच्छा है।"]]]},"filters":{"bn":[[["নয়টি প্রিসেট ফিল্টার","গ্রেস্কেল, সেপিয়া, ভিনটেজ, ভিভিড, ওয়ার্ম, কুল, ব্লার, শার্পেন ও ইনভার্ট।"],["উজ্জ্বলতা স্লাইডার","পাঠানোর আগে অন্ধকার ক্লিপ উজ্জ্বল করুন বা অতিরিক্ত উজ্জ্বলটি শান্ত করুন।"],["কনট্রাস্ট স্লাইডার","সমতল ফুটেজে জোর আনুন বা কড়া ছায়া ও হাইলাইট নরম করুন।"],["প্রিভিউ ফ্রেম","এক্সপোর্টের আগেই দেখুন ফিল্টারটি আপনার ভিডিওতে কেমন লাগছে।"],["MP4 ডাউনলোড","প্রায় সব জায়গায় বাজে ও আপলোড হয় এমন সাধারণ MP4 পান।"]],"একটি ফিল্টার সাধারণ ফোন ক্লিপকে মেজাজে বদলে দিতে পারে: গম্ভীর মুহূর্তের জন্য সাদা-কালো, পারিবারিক ভিডিওর জন্য উষ্ণ সুর, ভ্রমণের Reel-এর জন্য ঝকঝকে রঙ। ভিডিও ফিল্টার আপনাকে মানুষ সত্যিই ব্যবহার করে এমন রূপগুলো দেয়, সঙ্গে সহজ উজ্জ্বলতা ও কনট্রাস্ট নিয়ন্ত্রণ, ভারী এডিটর বসানো বা ভিডিও কোথাও আপলোড করা ছাড়াই।",[["ফিল্টারে ভিডিওর দৈর্ঘ্য বা শব্দ বদলাবে কি?","না। ফিল্টার ছবির রূপ বদলায়; দৈর্ঘ্য একই থাকে এবং শব্দ MP4-তে চলে যায়।"],["ফিল্টারের সঙ্গে উজ্জ্বলতা বদল মেলানো যাবে?","হ্যাঁ। আগে প্রিসেট বাছুন, তারপর তার উপর উজ্জ্বলতা ও কনট্রাস্ট ঠিক করুন যতক্ষণ না প্রিভিউ ঠিক লাগে।"]]],"en":[[["Nine preset filters","Grayscale, sepia, vintage, vivid, warm, cool, blur, sharpen and invert."],["Brightness slider","Lift a dark clip or calm down an over-bright one before sharing."],["Contrast slider","Add punch to flat footage or soften harsh shadows and highlights."],["Preview frame","See how the filter looks on your video before you export."],["MP4 download","Get a standard MP4 that plays and uploads almost anywhere."]],"A filter can turn an ordinary phone clip into a mood: black-and-white for a serious moment, warm tones for a family video, vivid colours for a travel Reel. Video Filters gives you the looks people actually use, plus simple brightness and contrast control, without installing a heavy editor or uploading your video anywhere.",[["Will the filter change my video length or sound?","No. The filter changes how the picture looks; the duration stays the same and the sound is carried into the MP4."],["Can I combine a filter with brightness changes?","Yes. Pick a preset first, then adjust brightness and contrast on top of it until the preview looks right."]]],"hi":[[["नौ प्रीसेट फ़िल्टर","ग्रेस्केल, सेपिया, विंटेज, विविड, वॉर्म, कूल, ब्लर, शार्पन और इनवर्ट।"],["चमक स्लाइडर","भेजने से पहले अंधेरी क्लिप को उजला करें या ज़्यादा चमकीली को शांत करें।"],["कंट्रास्ट स्लाइडर","सपाट फुटेज में दम लाएँ या कठोर छाया व हाइलाइट नरम करें।"],["प्रीव्यू फ़्रेम","एक्सपोर्ट से पहले देखें कि फ़िल्टर आपके वीडियो पर कैसा लगता है।"],["MP4 डाउनलोड","लगभग हर जगह चलने और अपलोड होने वाला सामान्य MP4 पाएँ।"]],"एक फ़िल्टर साधारण फ़ोन क्लिप को माहौल में बदल सकता है: गंभीर पल के लिए श्वेत-श्याम, पारिवारिक वीडियो के लिए गर्म सुर, यात्रा Reel के लिए चटख रंग। वीडियो फ़िल्टर आपको वही रूप देता है जो लोग सच में इस्तेमाल करते हैं, साथ में आसान चमक व कंट्रास्ट नियंत्रण, बिना भारी एडिटर लगाए या वीडियो कहीं अपलोड किए।",[["क्या फ़िल्टर से वीडियो की लंबाई या आवाज़ बदलेगी?","नहीं। फ़िल्टर तस्वीर का रूप बदलता है; लंबाई वही रहती है और आवाज़ MP4 में चली जाती है।"],["क्या फ़िल्टर के साथ चमक बदलाव मिला सकते हैं?","हाँ। पहले प्रीसेट चुनें, फिर उसके ऊपर चमक व कंट्रास्ट ठीक करें जब तक प्रीव्यू सही न लगे।"]]]},"meme":{"bn":[[["ওপরে ও নিচে লেখা","চিরচেনা মিমের সাজ, সেকেন্ডেই তৈরি।"],["বাংলা ও হিন্দি প্রস্তুত","নিজের ভাষা ও হরফে লিখুন।"],["মাপ নিয়ন্ত্রণ","পাঞ্চলাইন বড় করুন বা হালকা রাখুন।"],["রং ও আউটলাইন","ব্যস্ত ছবির ওপরেও শব্দ পড়া যায়।"],["JPG বা PNG","পাঠানোর ছোট ফাইল, বা স্পষ্ট PNG।"]],"মজার ক্লাসরুমের মুহূর্ত, ক্রিকেটের প্রতিক্রিয়া, মোচড়সহ উৎসবের শুভেচ্ছা — শব্দ বড়, পরিষ্কার ও বন্ধুদের আসল ভাষায় হলে মিম WhatsApp ও Facebook-এ সবচেয়ে দ্রুত ছড়ায়। ছবি বাছুন, বাংলা, হিন্দি বা ইংরেজিতে ওপরে-নিচে লেখা বসান, মাপ, রং ও আউটলাইন মেলান, ডাউনলোড করুন। ডিভাইসের ক্যানভাসই কাজ করে, তাই ব্যক্তিগত ছবিও কখনো আপলোড হয় না।",[["JPG না PNG ডাউনলোড করব?","JPG ছোট ফাইল দেয় যা WhatsApp-এ দ্রুত যায় এবং বেশিরভাগ ছবির জন্য যথেষ্ট। PNG লেখার ধার স্পষ্ট রাখে এবং স্ক্রিনশট বা সমতল গ্রাফিকের জন্য ভালো, কিন্তু ফাইল সাধারণত বড় হয়।"],["আমার লেখা কেটে যাচ্ছে। কী করব?","আগে লাইন ছোট করুন — কয়েকটি শব্দেই মিম সবচেয়ে ভালো পড়া যায়। তবু না ধরলে লেখার মাপ একটু কমিয়ে ডাউনলোডের আগে প্রিভিউ আবার দেখুন।"]]],"en":[[["Top and bottom text","The classic meme layout, ready in seconds."],["Bengali and Hindi ready","Write in your own language and script."],["Size control","Make the punchline big or keep it subtle."],["Colour and outline","Keep words readable over busy photos."],["JPG or PNG","Small file for sharing, or crisp PNG."]],"A funny classroom moment, a cricket reaction, a festival greeting with a twist — memes travel fastest on WhatsApp and Facebook when the words are big, clear and in the language your friends actually speak. Pick a photo, add top and bottom text in Bengali, Hindi or English, tune size, colour and outline, and download. The canvas on your device does the work, so even a personal photo is never uploaded.",[["Should I download JPG or PNG?","JPG gives a smaller file that sends quickly on WhatsApp and is fine for most photos. PNG keeps text edges crisper and suits screenshots or flat graphics, but the file is usually larger."],["My text is getting cut off. What should I do?","Shorten the line first — memes read best in a few words. If it still does not fit, reduce the text size a little and check the preview again before downloading."]]],"hi":[[["ऊपर व नीचे टेक्स्ट","पहचानी मीम सजावट, सेकंडों में तैयार।"],["हिंदी व बांग्ला तैयार","अपनी भाषा व लिपि में लिखें।"],["आकार नियंत्रण","पंचलाइन बड़ी करें या हल्की रखें।"],["रंग व आउटलाइन","व्यस्त फ़ोटो पर भी शब्द पढ़े जाते हैं।"],["JPG या PNG","भेजने के लिए छोटी फ़ाइल, या साफ़ PNG।"]],"मज़ेदार क्लासरूम पल, क्रिकेट प्रतिक्रिया, मोड़ सहित त्योहार शुभकामना — शब्द बड़े, साफ़ व दोस्तों की असली भाषा में हों तो मीम WhatsApp व Facebook पर सबसे तेज़ फैलता है। फ़ोटो चुनें, हिंदी, बांग्ला या अंग्रेज़ी में ऊपर-नीचे टेक्स्ट लगाएँ, आकार, रंग व आउटलाइन मिलाएँ और डाउनलोड करें। डिवाइस का कैनवस ही काम करता है, इसलिए निजी फ़ोटो भी कभी अपलोड नहीं होती।",[["JPG डाउनलोड करूँ या PNG?","JPG छोटी फ़ाइल देता है जो WhatsApp पर तेज़ जाती है और ज़्यादातर फ़ोटो के लिए काफ़ी है। PNG टेक्स्ट किनारे साफ़ रखता है और स्क्रीनशॉट या समतल ग्राफ़िक के लिए अच्छा है, लेकिन फ़ाइल आमतौर पर बड़ी होती है।"],["मेरा टेक्स्ट कट रहा है। क्या करूँ?","पहले लाइन छोटी करें — कुछ शब्दों में ही मीम सबसे अच्छा पढ़ा जाता है। फिर भी न समाए तो टेक्स्ट आकार थोड़ा घटाकर डाउनलोड से पहले प्रीव्यू फिर देखें।"]]]},"intro":{"bn":[[["অ্যানিমেটেড লেখা","শিরোনাম ফেড ও স্লাইড হয়ে আসে, শুরুটা হয় পরিপাটি।"],["চারটি গ্রেডিয়েন্ট থিম","চ্যানেল বা বিষয়ের সঙ্গে মেলা রঙের মেজাজ বাছুন।"],["দুটি আকার","YouTube-এর জন্য 1920×1080 ও Reels এবং Shorts-এর জন্য 1080×1920।"],["নমনীয় দৈর্ঘ্য","ভিডিওর ধরন অনুযায়ী 3, 5 বা 8 সেকেন্ড বাছুন।"],["নিজের গান","পটভূমির গান যোগ করুন, অথবা ইন্ট্রো নীরব রেখে পরে শব্দ দিন।"]],"প্রথম কয়েক সেকেন্ডেই দর্শক বোঝেন এটি কার ভিডিও। ইন্ট্রো মেকার ছোট চ্যানেল, শিক্ষক ও শিক্ষার্থীদের ভিডিও এডিটিং সফটওয়্যার না শিখেই পরিপাটি অ্যানিমেটেড শুরু দেয়। নাম লিখুন, রঙ ও আকার বাছুন, আর প্রতিটি ভিডিওর শুরুতে বসানোর মতো একটি MP4 পেয়ে যান একই পরিচিতির জন্য।",[["ইন্ট্রো কত লম্বা হওয়া উচিত?","Reels ও Shorts-এর জন্য 3 সেকেন্ড চটপটে, বেশিরভাগ YouTube ভিডিওর জন্য 5 সেকেন্ড মানানসই, আর উপশিরোনাম পড়ার সময় লাগলে 8 সেকেন্ড ভালো।"],["নিজের পটভূমির গান যোগ করা যাবে?","হ্যাঁ। গানের ফাইল যোগ করুন, ডাউনলোড করা MP4-তে অ্যানিমেটেড লেখার পেছনে তা বাজবে।"]]],"en":[[["Animated text","Your title fades and slides in for a polished opening feel."],["Four gradient themes","Pick a colour mood that matches your channel or topic."],["Two sizes","1920×1080 for YouTube and 1080×1920 for Reels and Shorts."],["Flexible duration","Choose 3, 5 or 8 seconds to fit your video style."],["Your own music","Upload background music, or keep the intro silent and add sound later."]],"The first few seconds tell viewers whose video this is. Intro Maker gives small channels, teachers and students a tidy animated opening without learning video editing software. Type the name, choose colours and size, and you have an MP4 you can place at the start of every video for a consistent identity.",[["How long should an intro be?","Three seconds is snappy for Reels and Shorts, 5 seconds suits most YouTube videos, and 8 seconds works when the subtitle needs reading time."],["Can I add my own background music?","Yes. Upload a music file and it will play behind the animated text in the downloaded MP4."]]],"hi":[[["एनिमेटेड पाठ","आपका शीर्षक फ़ेड और स्लाइड होकर आता है, शुरुआत साफ़-सुथरी लगती है।"],["चार ग्रेडिएंट थीम","अपने चैनल या विषय से मेल खाता रंग माहौल चुनें।"],["दो आकार","YouTube के लिए 1920×1080 और Reels व Shorts के लिए 1080×1920।"],["लचीली अवधि","वीडियो की शैली के अनुसार 3, 5 या 8 सेकंड चुनें।"],["आपका अपना संगीत","पृष्ठभूमि संगीत जोड़ें, या इंट्रो ख़ामोश रखकर बाद में आवाज़ दें।"]],"पहले कुछ सेकंड ही दर्शकों को बताते हैं कि यह किसका वीडियो है। इंट्रो मेकर छोटे चैनलों, शिक्षकों और छात्रों को वीडियो एडिटिंग सॉफ़्टवेयर सीखे बिना साफ़-सुथरी एनिमेटेड शुरुआत देता है। नाम लिखें, रंग व आकार चुनें, और हर वीडियो की शुरुआत में लगाने के लिए एक MP4 पाएँ, एक जैसी पहचान के लिए।",[["इंट्रो कितना लंबा होना चाहिए?","Reels और Shorts के लिए 3 सेकंड फुर्तीला है, ज़्यादातर YouTube वीडियो के लिए 5 सेकंड उपयुक्त है, और उपशीर्षक पढ़ने का समय चाहिए तो 8 सेकंड अच्छा है।"],["क्या अपना पृष्ठभूमि संगीत जोड़ सकते हैं?","हाँ। संगीत फ़ाइल जोड़ें, वह डाउनलोड किए MP4 में एनिमेटेड पाठ के पीछे बजेगा।"]]]}});
+Object.assign(LAND2,{"ringtone":{"bn":{"about":["টুলটি ব্রাউজারের নিজস্ব অডিও ইঞ্জিন দিয়ে আপনার ফাইল পড়ে, শব্দ ডিকোড করে, বেছে নেওয়া অংশটুকু কেটে ডিভাইসেই নতুন MP3 তৈরি করে। কিছুই আপলোড হয় না বলে বড় ভিডিও ফাইলও আপনার ফোন বা কম্পিউটারেই থাকে, আর ছোট ক্লিপের কাজ সাধারণত দ্রুত শেষ হয়। ভিডিও থেকে শুরু করলে শুধু তার অডিও ট্র্যাক ব্যবহৃত হয়, ছবি উপেক্ষা করা হয়।","সেরা ফলের জন্য এমন অংশ বাছুন যেখানে গান ইতিমধ্যেই জোরালো ও পরিষ্কার, যেমন ধীর ইন্ট্রোর বদলে কোরাস। ছোট ফেড বারবার বাজার শব্দকে নরম করে, আর টোন 40 সেকেন্ডের নিচে রাখলে ফোন মাঝলাইনে থামিয়ে দেয় না। ডাউনলোডের পর ফোনের সাউন্ড সেটিং থেকে টোনটি বসান; Android-এ সাধারণত রিংটোন তালিকা বা ফাইল ম্যানেজার থেকে সরাসরি বাছা যায়।"],"faq":[["ডাউনলোড করা রিংটোনের মান কেমন?","আউটপুট 192 kbps MP3, ফোনের স্পিকারের জন্য পরিষ্কার অথচ ফাইলের আকার ছোট।"],["গ্যালারির ভিডিও ব্যবহার করা যাবে?","হ্যাঁ। ভিডিও ফাইল বাছুন, টুলটি তার শব্দের ট্র্যাক দিয়ে রিংটোন বানাবে।"],["ফোনের রিংটোন তালিকায় MP3 দেখাচ্ছে না কেন?","কিছু ফোন শুধু Ringtones ফোল্ডারে রাখা টোন দেখায়। MP3-টি সেখানে সরান, অথবা সাউন্ড সেটিংয়ের ফাইল ম্যানেজার অপশন দিয়ে বাছুন।"],["কোনো ওয়াটারমার্ক বা সময়সীমা যোগ হয় কি?","না। MP3-তে শুধু আপনার বেছে নেওয়া অংশটুকুই থাকে, ওয়াটারমার্ক বা বাড়তি শব্দ ছাড়া।"]],"fmt":{"in":"MP3 · WAV · M4A · OGG · AAC · সাধারণ ভিডিও ফাইল","note":"MP3 Android ও বেশিরভাগ ফোনে রিংটোন হিসেবে চলে; iPhone-এ GarageBand বা কম্পিউটার দিয়ে .m4r লাগে, যা এই টুল তৈরি করে না।","out":"MP3 (192 kbps)"},"tips":["মূল লাইন শুরুর ঠিক আগে থেকে কাটুন, যাতে প্রথম শব্দটি কেটে না যায়।","বেছে নেওয়া শেষের পরেও গান জোরে চললে ফেড আউট ব্যবহার করুন।","মূল ফাইলের ভলিউম ভালো রাখুন; খুব আস্তে গান থেকে আস্তে রিংটোনই হবে।","iPhone-এর ক্ষেত্রে .m4r বানাতে GarageBand বা কম্পিউটারের বাড়তি ধাপটি মাথায় রাখুন।"],"uc":[["প্রিয় গানের হুক","ভালোবাসার গানের কোরাস কেটে নিন, প্রতিটি কল শুরু হোক সেটা দিয়ে।"],["সিনেমা বা সিরিয়ালের সংলাপ","ভিডিওর স্মরণীয় লাইন সেভ করুন মজার, চেনা টোন হিসেবে।"],["মানুষ অনুযায়ী আলাদা টোন","পরিবার, অফিস ও বন্ধুদের জন্য আলাদা টোন বানান, শুনেই বুঝুন কে কল করছে।"],["মেসেজ অ্যালার্টের শব্দ","WhatsApp বা SMS নোটিফিকেশনের জন্য 15 সেকেন্ডের ছোট সংস্করণ বানান।"]]},"en":{"about":["The tool reads your file with the browser's own audio engine, decodes the sound, cuts the range you selected and encodes a fresh MP3 on your device. Because nothing is uploaded, even a large video file stays on your phone or computer, and the job is usually quick for a short clip. If you start from a video, only its audio track is used and the picture is ignored.","For the best result, choose a part where the music is already loud and clear, such as the chorus rather than a quiet intro. A short fade makes repeated ringing less harsh, and keeping the tone under 40 seconds avoids the phone cutting it off mid-line. After downloading, set it from your phone's sound settings; on Android you can usually pick it directly from the ringtone list or file manager."],"faq":[["What quality is the downloaded ringtone?","The output is MP3 at 192 kbps, which is clear for a phone speaker while keeping the file small."],["Can I use a video from my gallery?","Yes. Choose a video file and the tool uses its sound track to build the ringtone."],["Why does my phone not show the MP3 in the ringtone list?","Some phones only list tones saved in a Ringtones folder. Move the MP3 there, or choose it through the file manager option in sound settings."],["Is there a watermark or time limit added?","No. The MP3 contains only the part you selected, with no watermark and no added voice or beep."]],"fmt":{"in":"MP3 · WAV · M4A · OGG · AAC · common video files","note":"MP3 works as a ringtone on Android and most phones; iPhone needs .m4r via GarageBand or a computer, which this tool does not create.","out":"MP3 (192 kbps)"},"tips":["Start the cut just before the main line so the first word is not clipped.","Use fade out if the song continues loudly past your chosen end point.","Keep the volume of the original file healthy; a very quiet source makes a quiet ringtone.","On iPhone, plan the extra GarageBand or computer step to create the .m4r file."],"uc":[["Favourite song hook","Cut the chorus of a song you love so every call starts with it."],["Film or serial dialogue","Save a memorable line from a video as a fun, recognisable tone."],["Different tone per person","Make separate tones for family, office and friends so you know who is calling."],["Message alert sound","Make a short 15 second version for WhatsApp or SMS notifications."]]},"hi":{"about":["यह टूल ब्राउज़र के अपने ऑडियो इंजन से आपकी फ़ाइल पढ़ता है, आवाज़ डिकोड करता है, चुना हुआ हिस्सा काटता है और डिवाइस पर ही नई MP3 बनाता है। कुछ भी अपलोड नहीं होता, इसलिए बड़ी वीडियो फ़ाइल भी आपके फ़ोन या कंप्यूटर पर ही रहती है और छोटी क्लिप का काम आम तौर पर जल्दी हो जाता है। वीडियो से शुरू करने पर केवल उसका ऑडियो ट्रैक इस्तेमाल होता है, तस्वीर छोड़ दी जाती है।","सबसे अच्छे नतीजे के लिए वह हिस्सा चुनें जहाँ संगीत पहले से तेज़ और साफ़ हो, जैसे धीमे इंट्रो की जगह कोरस। छोटा फ़ेड बार-बार बजने की आवाज़ को नरम करता है, और टोन 40 सेकंड से नीचे रखने से फ़ोन उसे बीच लाइन में नहीं रोकता। डाउनलोड के बाद फ़ोन की साउंड सेटिंग से टोन लगाएँ; Android पर आम तौर पर रिंगटोन सूची या फ़ाइल मैनेजर से सीधे चुना जा सकता है।"],"faq":[["डाउनलोड हुई रिंगटोन की क्वालिटी कैसी होती है?","आउटपुट 192 kbps MP3 है, फ़ोन स्पीकर के लिए साफ़ और फ़ाइल आकार में छोटी।"],["क्या गैलरी का वीडियो इस्तेमाल कर सकते हैं?","हाँ। वीडियो फ़ाइल चुनें, टूल उसके साउंड ट्रैक से रिंगटोन बनाएगा।"],["फ़ोन की रिंगटोन सूची में MP3 क्यों नहीं दिखती?","कुछ फ़ोन केवल Ringtones फ़ोल्डर में रखी टोन दिखाते हैं। MP3 वहाँ ले जाएँ, या साउंड सेटिंग के फ़ाइल मैनेजर विकल्प से चुनें।"],["क्या कोई वॉटरमार्क या समय सीमा जुड़ती है?","नहीं। MP3 में केवल आपका चुना हुआ हिस्सा होता है, बिना वॉटरमार्क या अतिरिक्त आवाज़ के।"]],"fmt":{"in":"MP3 · WAV · M4A · OGG · AAC · आम वीडियो फ़ाइलें","note":"MP3 Android और ज़्यादातर फ़ोनों पर रिंगटोन के रूप में चलती है; iPhone को GarageBand या कंप्यूटर से .m4r चाहिए, जो यह टूल नहीं बनाता।","out":"MP3 (192 kbps)"},"tips":["मुख्य लाइन शुरू होने से ठीक पहले से काटें ताकि पहला शब्द न कटे।","चुने हुए अंत के बाद भी गाना तेज़ चलता रहे तो फ़ेड आउट इस्तेमाल करें।","मूल फ़ाइल का वॉल्यूम अच्छा रखें; बहुत धीमे गाने से धीमी रिंगटोन ही बनेगी।","iPhone के लिए .m4r बनाने का GarageBand या कंप्यूटर वाला अतिरिक्त कदम ध्यान में रखें।"],"uc":[["पसंदीदा गाने का हुक","अपने पसंदीदा गाने का कोरस काटें ताकि हर कॉल उसी से शुरू हो।"],["फ़िल्म या सीरियल का संवाद","वीडियो की यादगार लाइन को मज़ेदार, पहचानी जाने वाली टोन बनाएँ।"],["हर व्यक्ति के लिए अलग टोन","परिवार, ऑफ़िस और दोस्तों के लिए अलग टोन बनाएँ ताकि सुनकर पता चले कौन कॉल कर रहा है।"],["मैसेज अलर्ट की आवाज़","WhatsApp या SMS नोटिफ़िकेशन के लिए 15 सेकंड का छोटा संस्करण बनाएँ।"]]}},"audiomerge":{"bn":{"about":["যোগ করা প্রতিটি ফাইল ব্রাউজারের অডিও ইঞ্জিন ডিকোড করে, একটি সাধারণ ফরম্যাট ও স্যাম্পল রেটে বদলে, তারপর একের পর এক আপনার ডিভাইসেই একটি MP3-তে লেখে। তাই রেকর্ডারের WAV, ফোনের M4A আর MP3 গান আগে থেকে কিছু বদলানো ছাড়াই একই তৈরি ফাইলে থাকতে পারে। কিছুই সার্ভারে পাঠানো হয় না বলে ব্যক্তিগত ভয়েস নোট ব্যক্তিগতই থাকে।","মসৃণ ফলের জন্য পারলে মার্জের আগে প্রতিটি ক্লিপের শুরু বা শেষের লম্বা নীরবতা কেটে নিন, আর অংশগুলোর ভলিউম মোটামুটি কাছাকাছি রাখুন যাতে এক অংশ হঠাৎ অনেক জোরে না শোনায়। মোট দৈর্ঘ্য খুব বেশি হলে ব্রাউজারে এনকোড করতে বেশি সময় লাগে, তাই ঘণ্টাখানেকের প্রজেক্ট ছোট ব্যাচে জোড়াই বুদ্ধিমানের কাজ।"],"faq":[["জোড়া ফাইলের ফরম্যাট কী?","ফলাফল একটি MP3 ফাইল, যা ফোন, কম্পিউটার ও বেশিরভাগ মিউজিক প্লেয়ারে বাজে।"],["মার্জে কি ফাইলের মান কমে?","ফাইল ডিকোড করে আবার MP3 হিসেবে এনকোড হয়, তাই মানের সামান্য বদল হতে পারে, আগে থেকেই কম মানের ফাইলে তা বেশি বোঝা যায়।"],["একই ফাইল দুবার জোড়া যাবে?","হ্যাঁ, চূড়ান্ত MP3-তে সেই অংশ আবার শুনতে চাইলে একই ফাইল একাধিকবার যোগ করতে পারবেন।"],["মার্জে এত সময় লাগছে কেন?","লম্বা ও অনেক ফাইলে ব্রাউজারে বেশি ডিকোড ও এনকোডের কাজ লাগে। ট্যাব খোলা রেখে শেষ হতে দিন, অথবা কাজটি ছোট ব্যাচে ভাগ করুন।"]],"fmt":{"in":"MP3 · WAV · M4A · OGG · FLAC · AAC","note":"প্রতি মার্জে সর্বোচ্চ ২০টি ফাইল; আলাদা ফরম্যাট ও স্যাম্পল রেট স্বয়ংক্রিয়ভাবে বদলে যায়।","out":"MP3"},"tips":["যোগ করার আগে ফাইলের ক্রম লিখে রাখুন বা নাম বদলে নিন, সাজানো দ্রুত হবে।","মোট দৈর্ঘ্য যুক্তিসংগত রাখুন; অতি লম্বা মার্জ ব্রাউজারের মেমোরিতে ধীর হয়।","মার্জের আগে প্রতিটি ক্লিপ ঠিক বাজে কিনা দেখুন, যাতে নীরব অংশ না থাকে।","২০টির বেশি অংশ থাকলে আগে ব্যাচে জুড়ুন, তারপর ব্যাচগুলো জুড়ুন।"],"uc":[["লেকচার বা ক্লাসের রেকর্ডিং","ক্লাসের ভাগ করা ভয়েস নোট জুড়ে রিভিশনের জন্য একটি ফাইল বানান।"],["গান জুড়ে একটি ট্র্যাক","যাত্রা বা অনুষ্ঠানের জন্য কয়েকটি প্রিয় গান একটি MP3-তে মেলান।"],["পডকাস্ট বা গল্পের অংশ","আলাদাভাবে রেকর্ড করা অংশ জুড়ে একটি পর্বের ফাইল বানান।"],["স্কুল বা অফিসের প্রেজেন্টেশন","প্রজেক্টে যোগ করার আগে ধারাভাষ্যের ক্লিপগুলো ক্রমে জুড়ে নিন।"]]},"en":{"about":["Each file you add is decoded by the browser's audio engine, converted to a common format and sample rate, and then written one after another into a single MP3 on your device. That is why a WAV from a recorder, an M4A from a phone and an MP3 song can end up in the same finished file without you converting anything first. Nothing is sent to a server, so private voice notes stay private.","For a smooth result, trim long silences from the start or end of each clip before merging if you can, and keep the volume of the parts roughly similar so one section does not suddenly sound much louder. Very long total durations take longer to encode in the browser, so for an hours-long project it is sensible to merge in smaller batches first."],"faq":[["What format is the merged file?","The result is a single MP3 file, which plays on phones, computers and most music players."],["Does merging reduce the quality of my files?","Files are decoded and re-encoded as MP3, so there can be a small quality change, most noticeable if a file was already low quality."],["Can I merge the same file twice?","Yes, you can add the same file more than once if you want that section to repeat in the final MP3."],["Why is merging taking a long time?","Long files and many files need more decoding and encoding work in the browser. Keep the tab open and let it finish, or split the job into smaller batches."]],"fmt":{"in":"MP3 · WAV · M4A · OGG · FLAC · AAC","note":"Maximum 20 files per merge; differing formats and sample rates are converted automatically.","out":"MP3"},"tips":["Rename or note the order of files before adding, so arranging them is faster.","Keep total length reasonable; extremely long merges are slower in browser memory.","Check each clip plays correctly before merging to avoid a silent section.","Merge in batches first if you have more than 20 parts, then merge the batches."],"uc":[["Lecture or class recordings","Join split voice notes from a class into one file for revision."],["Songs into one track","Combine a few favourite songs into a single MP3 for a journey or function."],["Podcast or story parts","Stitch separately recorded segments into one episode file."],["School or office presentation","Merge narration clips in order before adding them to your project."]]},"hi":{"about":["जोड़ी गई हर फ़ाइल को ब्राउज़र का ऑडियो इंजन डिकोड करता है, एक साझा फ़ॉर्मेट और सैंपल रेट में बदलता है, और फिर एक के बाद एक आपके डिवाइस पर ही एक MP3 में लिखता है। इसीलिए रिकॉर्डर की WAV, फ़ोन की M4A और MP3 गाना पहले कुछ बदले बिना एक ही तैयार फ़ाइल में आ सकते हैं। कुछ भी सर्वर पर नहीं भेजा जाता, इसलिए निजी वॉइस नोट निजी ही रहते हैं।","सुचारू नतीजे के लिए हो सके तो मर्ज से पहले हर क्लिप की शुरुआत या अंत की लंबी ख़ामोशी काट लें, और हिस्सों का वॉल्यूम लगभग बराबर रखें ताकि कोई हिस्सा अचानक बहुत तेज़ न लगे। कुल लंबाई बहुत ज़्यादा होने पर ब्राउज़र में एन्कोड करने में ज़्यादा समय लगता है, इसलिए घंटों लंबे प्रोजेक्ट को पहले छोटे बैच में जोड़ना समझदारी है।"],"faq":[["जुड़ी फ़ाइल का फ़ॉर्मेट क्या होता है?","नतीजा एक MP3 फ़ाइल होती है, जो फ़ोन, कंप्यूटर और ज़्यादातर म्यूज़िक प्लेयर पर बजती है।"],["क्या मर्ज से फ़ाइलों की क्वालिटी घटती है?","फ़ाइलें डिकोड होकर फिर MP3 के रूप में एन्कोड होती हैं, इसलिए क्वालिटी में हल्का बदलाव हो सकता है, पहले से कम क्वालिटी वाली फ़ाइल में यह ज़्यादा महसूस होता है।"],["क्या एक ही फ़ाइल दो बार जोड़ सकते हैं?","हाँ, अंतिम MP3 में वह हिस्सा दोहराना हो तो एक ही फ़ाइल कई बार जोड़ सकते हैं।"],["मर्ज में इतना समय क्यों लग रहा है?","लंबी और कई फ़ाइलों में ब्राउज़र को ज़्यादा डिकोड और एन्कोड काम करना पड़ता है। टैब खुला रखकर पूरा होने दें, या काम छोटे बैच में बाँट लें।"]],"fmt":{"in":"MP3 · WAV · M4A · OGG · FLAC · AAC","note":"प्रति मर्ज अधिकतम 20 फ़ाइलें; अलग फ़ॉर्मेट और सैंपल रेट अपने आप बदल जाते हैं।","out":"MP3"},"tips":["जोड़ने से पहले फ़ाइलों का क्रम नोट कर लें ताकि लगाना तेज़ हो।","कुल लंबाई उचित रखें; बहुत लंबे मर्ज ब्राउज़र मेमोरी में धीमे होते हैं।","मर्ज से पहले जाँचें कि हर क्लिप ठीक बजती है, ताकि ख़ामोश हिस्सा न आए।","20 से ज़्यादा हिस्से हों तो पहले बैच में जोड़ें, फिर बैचों को जोड़ें।"],"uc":[["लेक्चर या क्लास रिकॉर्डिंग","क्लास के बँटे वॉइस नोट जोड़कर दोहराव के लिए एक फ़ाइल बनाएँ।"],["गाने जोड़कर एक ट्रैक","यात्रा या कार्यक्रम के लिए कुछ पसंदीदा गाने एक MP3 में मिलाएँ।"],["पॉडकास्ट या कहानी के हिस्से","अलग-अलग रिकॉर्ड किए हिस्से जोड़कर एक एपिसोड फ़ाइल बनाएँ।"],["स्कूल या ऑफ़िस प्रस्तुति","प्रोजेक्ट में जोड़ने से पहले वर्णन क्लिप क्रम में जोड़ लें।"]]}},"bass":{"bn":{"about":["টুলটি ব্রাউজারে আপনার ফাইল ডিকোড করে, শব্দকে একটি লো-শেল্ফ ফিল্টারের মধ্য দিয়ে পাঠায় যা আপনার বেছে নেওয়া পরিমাণে ব্যাস ফ্রিকোয়েন্সি বাড়ায়, তারপর ফলাফল অডিওর জন্য MP3 বা ভিডিওর জন্য MP4 হিসেবে আবার এনকোড করে। বুস্ট পুরো ট্র্যাকে লাগে বলে যেই অংশে আগে থেকেই ব্যাস বেশি, তা আরও ভারী হয়, তাই মাঝারি মাত্রাই প্রায়ই সবচেয়ে ভালো শোনায়। ফাইলের কোনো অংশ সার্ভারে পাঠানো হয় না।","কানের সঙ্গে সৎ থাকুন: শব্দ কর্কশ, ফাটা বা ঘোলাটে হয়ে গেলে বুঝুন ওই গান বা স্পিকারের জন্য বুস্ট বেশি হয়ে গেছে। ফোনের স্পিকার খুব গভীর ব্যাস বাজাতে পারে না, তাই সেখানে বিশাল বুস্ট মূলত বিকৃতিই বাড়ায়, অথচ ভালো ইয়ারফোন বা বড় স্পিকারে উপকার স্পষ্ট বোঝা যায়। আগে +10 dB চেষ্টা করুন, তারপর ছোট ধাপে কমবেশি করুন।"],"faq":[["dB সংখ্যাটির মানে কী?","এটি ব্যাস ফ্রিকোয়েন্সি কতটা বাড়ানো হলো তা বোঝায়। +5 dB হালকা বৃদ্ধি, +10 dB স্পষ্টত শক্তিশালী, আর +15 থেকে 20 dB খুব ভারী ও বিকৃত হতে পারে।"],["বাড়ানো গান বিকৃত শোনাচ্ছে কেন?","মূল শব্দের চূড়া ও বড় বুস্ট মিলে ফাইল বা স্পিকারের সামর্থ্য ছাড়িয়ে ক্লিপিং ঘটাতে পারে। বুস্ট কমিয়ে আবার চেষ্টা করুন।"],["ভিডিওর মান বদলায় কি?","ভিডিও বাড়ানো শব্দসহ MP4 হিসেবে আবার এনকোড হয়, তাই প্রসেসিংয়ে কিছুটা সময় লাগে ও খুব লম্বা ভিডিও ব্রাউজারে ধীর হয়।"],["গানের শুধু অংশবিশেষ বাড়ানো যাবে?","এই টুল পুরো ফাইল বাড়ায়। শুধু একটি অংশ লাগলে আগে ট্রিমার দিয়ে কেটে নিয়ে এখানে বাড়ান।"]],"fmt":{"in":"MP3 · WAV · M4A · OGG · AAC · সাধারণ ভিডিও ফাইল","note":"বেশি বুস্টে শব্দ বিকৃত বা ক্লিপ হতে পারে, বিশেষ করে ফোন স্পিকারে; মাঝারি দিয়ে শুরু করে শুনুন।","out":"অডিওর জন্য MP3 · ভিডিওর জন্য MP4"},"tips":["+10 dB দিয়ে শুরু করে বেশি বাড়ানোর আগে মূলের সঙ্গে তুলনা করুন।","কণ্ঠ চাপা বা ঘোলাটে শোনালে বুস্ট কমিয়ে দিন।","ফোন স্পিকারের জন্য কম বুস্ট, ইয়ারফোন বা বড় স্পিকারের জন্য বেশি ব্যবহার করুন।","পরে মূলটাই পছন্দ হতে পারে ভেবে না-বাড়ানো কপি রেখে দিন।"],"uc":[["DJ ও নাচের গান","Bluetooth স্পিকারের জন্য পার্টির গানে বাড়তি ধুম দিন।"],["পাতলা শোনানো রেকর্ডিং","নিচু অংশের ওজন নেই এমন পুরনো বা সমতল রেকর্ডিং উষ্ণ করুন।"],["দুর্বল শব্দের ভিডিও","ছবি ঠিক রেখে Reels বা YouTube ক্লিপের অডিও বাড়ান।"],["গাড়ি ও ইয়ারফোনে শোনা","যেই সিস্টেমে সত্যিই শোনেন সেখানে ব্যাস লাইন পরিষ্কার করুন।"]]},"en":{"about":["The tool decodes your file in the browser, passes the sound through a low-shelf filter that raises the bass frequencies by the amount you chose, and encodes the result back to MP3 for audio or MP4 for video. Because the boost is applied to the whole track, parts that were already bass-heavy become heavier still, which is why a moderate setting often sounds best. No part of the file is sent to a server.","Be honest with your ears: if the sound turns harsh, crackly or muddy, the boost is too high for that song or speaker. Phone speakers cannot reproduce very deep bass, so a huge boost mostly adds distortion there, while good earphones or a larger speaker show the benefit clearly. Try +10 dB first, then adjust up or down in small steps."],"faq":[["What does the dB number mean?","It is how much the bass frequencies are raised. +5 dB is a gentle lift, +10 dB is clearly stronger, and +15 to 20 dB is very heavy and may distort."],["Why does the boosted song sound distorted?","The original peaks plus a large boost can exceed what the file or speaker can handle, causing clipping. Reduce the boost and try again."],["Does the video quality change?","The video is re-encoded into MP4 with the boosted sound, so processing takes a little time and very long videos are slower in the browser."],["Can I boost only part of a song?","This tool boosts the whole file. If you need only a section, cut that part first with a trimmer, then boost it here."]],"fmt":{"in":"MP3 · WAV · M4A · OGG · AAC · common video files","note":"High boost can distort or clip, especially on phone speakers; start moderate and listen.","out":"MP3 for audio · MP4 for video"},"tips":["Start at +10 dB and compare with the original before going higher.","Lower the boost if vocals start sounding buried or muddy.","Use less boost for phone speakers and more for earphones or big speakers.","Keep an unboosted copy of the original file in case you prefer it later."],"uc":[["DJ and dance tracks","Give party songs extra thump for a Bluetooth speaker."],["Thin-sounding recordings","Warm up old or flat recordings that lack low-end weight."],["Video with weak sound","Boost the audio of a Reels or YouTube clip while keeping the picture."],["Car and earphone listening","Make bass lines clearer on the systems you actually listen on."]]},"hi":{"about":["यह टूल ब्राउज़र में आपकी फ़ाइल डिकोड करता है, आवाज़ को एक लो-शेल्फ़ फ़िल्टर से गुज़ारता है जो आपके चुने स्तर तक बास फ़्रीक्वेंसी बढ़ाता है, और नतीजे को ऑडियो के लिए MP3 या वीडियो के लिए MP4 में फिर एन्कोड करता है। बूस्ट पूरे ट्रैक पर लगता है, इसलिए जहाँ पहले से बास ज़्यादा है वह हिस्सा और भारी हो जाता है, यही कारण है कि मध्यम स्तर अक्सर सबसे अच्छा लगता है। फ़ाइल का कोई हिस्सा सर्वर पर नहीं भेजा जाता।","अपने कानों से ईमानदार रहें: आवाज़ तीखी, फटी या धुंधली हो जाए तो समझें उस गाने या स्पीकर के लिए बूस्ट ज़्यादा है। फ़ोन स्पीकर बहुत गहरा बास बजा नहीं सकते, इसलिए वहाँ भारी बूस्ट ज़्यादातर बिगाड़ ही बढ़ाता है, जबकि अच्छे ईयरफ़ोन या बड़े स्पीकर पर फ़ायदा साफ़ दिखता है। पहले +10 dB आज़माएँ, फिर छोटे कदमों में घटाएँ-बढ़ाएँ।"],"faq":[["dB संख्या का मतलब क्या है?","यह बताती है कि बास फ़्रीक्वेंसी कितनी बढ़ाई गईं। +5 dB हल्की बढ़ोतरी है, +10 dB साफ़ तौर पर दमदार है, और +15 से 20 dB बहुत भारी है व बिगड़ सकता है।"],["बढ़ा हुआ गाना बिगड़ा क्यों सुनाई देता है?","मूल आवाज़ के ऊँचे बिंदु और बड़ा बूस्ट मिलकर फ़ाइल या स्पीकर की क्षमता से आगे जाकर क्लिपिंग कर सकते हैं। बूस्ट घटाकर फिर कोशिश करें।"],["क्या वीडियो की क्वालिटी बदलती है?","वीडियो बढ़ी हुई आवाज़ के साथ MP4 में फिर एन्कोड होता है, इसलिए प्रोसेसिंग में थोड़ा समय लगता है और बहुत लंबे वीडियो ब्राउज़र में धीमे होते हैं।"],["क्या गाने का केवल एक हिस्सा बढ़ा सकते हैं?","यह टूल पूरी फ़ाइल बढ़ाता है। केवल एक हिस्सा चाहिए तो पहले ट्रिमर से काटकर यहाँ बढ़ाएँ।"]],"fmt":{"in":"MP3 · WAV · M4A · OGG · AAC · आम वीडियो फ़ाइलें","note":"ज़्यादा बूस्ट से आवाज़ बिगड़ या क्लिप हो सकती है, ख़ासकर फ़ोन स्पीकर पर; मध्यम से शुरू करके सुनें।","out":"ऑडियो के लिए MP3 · वीडियो के लिए MP4"},"tips":["+10 dB से शुरू करें और ज़्यादा बढ़ाने से पहले मूल से तुलना करें।","आवाज़ दबी या धुंधली लगने लगे तो बूस्ट घटा दें।","फ़ोन स्पीकर के लिए कम और ईयरफ़ोन या बड़े स्पीकर के लिए ज़्यादा बूस्ट इस्तेमाल करें।","बाद में मूल ही पसंद आ सकता है, इसलिए बिना बढ़ाई कॉपी रख लें।"],"uc":[["DJ और डांस ट्रैक","Bluetooth स्पीकर के लिए पार्टी गानों में अतिरिक्त धमक दें।"],["पतली सुनाई देने वाली रिकॉर्डिंग","निचले हिस्से का वज़न न रखने वाली पुरानी या सपाट रिकॉर्डिंग को गर्म करें।"],["कमज़ोर आवाज़ वाला वीडियो","तस्वीर ठीक रखकर Reels या YouTube क्लिप की ऑडियो बढ़ाएँ।"],["कार और ईयरफ़ोन सुनना","जिन सिस्टम पर आप सच में सुनते हैं वहाँ बास लाइन साफ़ करें।"]]}},"imgresize":{"bn":{"about":["ছোট করার কাজেই এই টুল সবচেয়ে ভালো: বড় ফোনের ছবি এক সেকেন্ডে পরিষ্কার 1280×720 থাম্বনেইল বা ফর্মের উপযোগী ছবি হয়ে যায়, আর অ্যাসপেক্ট-রেশিও লক মানুষ ও বস্তুর স্বাভাবিক আকৃতি ধরে রাখে। লক খুলে খুব আলাদা প্রস্থ-উচ্চতা জোর করে বসালে ছবি টেনে লম্বা হবে, তাই ফর্ম সত্যিই সেই মাপ চাইলেই কেবল তা করুন।","মাপের মতো ফরম্যাট বাছাইও জরুরি। JPG ছবির জন্য সবচেয়ে ছোট ফাইল দেয় এবং বেশিরভাগ ফর্ম ও ওয়েবসাইট এটাই নেয়, PNG ধার ও লেখা স্পষ্ট রাখে কিন্তু সাধারণত অনেক বড় হয়, আর WebP ওয়েবের জন্য মান ও মাপের ভারসাম্য রাখে। মনে রাখুন, আসল মাপের চেয়ে বড় করলে নতুন খুঁটিনাটি তৈরি হয় না — সংখ্যা যত বড়ই হোক, ফল নরম দেখাবে।"],"uc":[["পরীক্ষা ও চাকরির ফর্ম","অনলাইন আবেদনে চাওয়া ছবির মাপ মেলান।"],["YouTube থাম্বনেইল","যেকোনো ছবি থেকে পরিষ্কার 1280×720 থাম্বনেইল বানান।"],["Reels ও Status","ভার্টিক্যাল ভিডিওর কভারের জন্য লম্বা 1080×1920 ছবি তৈরি করুন।"],["স্কুল ও অফিসের কাজ","বড় স্ক্যান ছোট করুন যাতে ইমেল বা WhatsApp-এ সহজে যায়।"]],"tips":["সবচেয়ে বড় আসল ছবি থেকে শুরু করুন; ছোট করলে স্পষ্ট থাকে, বড় করলে নরম দেখায়।","ফর্ম ঠিক প্রস্থ-উচ্চতা না চাইলে অ্যাসপেক্ট-রেশিও লক চালু রাখুন।","ছবি ও ফর্মের জন্য JPG, লেখা বা ধার স্পষ্ট রাখতে PNG বাছুন।","পাসপোর্ট ছবির ক্ষেত্রে জমা দেওয়ার আগে ফর্মের ঠিক মিলিমিটার বা পিক্সেল শর্ত মিলিয়ে নিন।"],"faq":[["রিসাইজ করা ছবি টেনে লম্বা দেখাচ্ছে কেন?","অ্যাসপেক্ট রেশিও আনলক থাকলে এবং নতুন প্রস্থ-উচ্চতার অনুপাত আসল ছবির থেকে আলাদা হলে এমন হয়। লক আবার চালু করে শুধু এক দিক বদলান; আকৃতি স্বাভাবিক রাখতে অন্য দিক নিজে মিলে যাবে।"],["JPG, PNG না WebP — কোনটা সেভ করব?","ছবি ও বেশিরভাগ ফর্ম আপলোডে JPG বাছুন, ফাইল ছোট থাকে। স্ক্রিনশট, লোগো বা লেখাওয়ালা ছবিতে স্পষ্ট ধারের জন্য PNG, আর ওয়েবসাইট হালকা আধুনিক ছবি পছন্দ করলে WebP নিন।"],["ছোট করলে কি মান কমে যায়?","ছোট কপিতে পিক্সেল কম থাকে, যা স্ক্রিন ও ফর্মের জন্য ঠিক আছে, কিন্তু ছাপা বা পরে এডিটের জন্য আসল ছবি যত্নে রাখুন। JPG সেভে ছবি আবার কমপ্রেস হয়, তাই একই JPG বারবার রিসাইজ করবেন না।"],["ফর্মে KB-তে ফাইলের মাপের সীমাও আছে। কী করব?","এই টুল পিক্সেল মাপ ও ফরম্যাট ঠিক করে; শেষ KB ছবির ওপর নির্ভর করে। একই মাপে JPG সাধারণত PNG-এর চেয়ে অনেক ছোট ফাইল দেয়, তাই আগে JPG চেষ্টা করে ডাউনলোড করা ফাইলটি মিলিয়ে দেখুন।"]],"fmt":{"in":"JPG · PNG · WebP","out":"JPG · PNG · WebP","note":"আসল মাপের চেয়ে বড় করলে ছবি নরম দেখায়। পাসপোর্ট প্রিসেট (প্রায় 413×531 px) আনুমানিক — ফর্মের ঠিক শর্ত মিলিয়ে নিন।"}},"en":{"about":["Resizing down is where this tool shines: a large phone photo becomes a neat 1280×720 thumbnail or a form-ready picture in a second, with the aspect-ratio lock keeping people and objects in their natural shape. If you unlock the ratio and force very different width and height values, the picture will stretch, so only do that when a form truly demands those exact dimensions.","Format choice matters as much as size. JPG gives the smallest file for photos and is what most forms and websites accept, PNG keeps edges and text crisp but is usually much larger, and WebP balances quality and size for web use. Remember that enlarging beyond the original size cannot invent detail — the result will look soft, however large the numbers are."],"uc":[["Exam and job forms","Match the photo size an online application asks for."],["YouTube thumbnails","Make a clean 1280×720 thumbnail from any photo."],["Reels and Status","Prepare a tall 1080×1920 image for vertical video covers."],["School and office work","Shrink big scans so they attach easily to email or WhatsApp."]],"tips":["Start from the largest original photo you have; resizing down stays sharp, enlarging looks soft.","Keep the aspect-ratio lock on unless a form demands exact width and height.","Choose JPG for photos and forms, PNG when text or sharp edges matter most.","For passport photos, confirm the form's exact millimetre or pixel requirement before you submit."],"faq":[["Why does my resized photo look stretched?","That happens when the aspect ratio is unlocked and the new width and height have different proportions from the original. Turn the lock back on and change only one side; the other side will follow to keep the shape natural."],["Should I save as JPG, PNG or WebP?","Pick JPG for photographs and most form uploads because the file stays small. Pick PNG for screenshots, logos or images with text where crisp edges matter, and WebP when a website prefers modern, lighter images."],["Does resizing smaller reduce quality?","A smaller copy has fewer pixels, which is fine for screens and forms, but keep your original photo safe for printing or future edits. Saving as JPG also re-compresses the image, so avoid resizing the same JPG again and again."],["The form also has a file-size limit in KB. What should I do?","This tool sets pixel size and format; the final KB depends on the picture itself. JPG usually gives a much smaller file than PNG at the same size, so try JPG first and check the downloaded file before uploading it to the form."]],"fmt":{"in":"JPG · PNG · WebP","out":"JPG · PNG · WebP","note":"Enlarging beyond the original size looks soft. The passport preset (about 413×531 px) is approximate — check your form's exact requirement."}},"hi":{"about":["छोटा करने में यह टूल सबसे अच्छा है: बड़ी फ़ोन फ़ोटो एक सेकंड में साफ़ 1280×720 थंबनेल या फ़ॉर्म के लायक इमेज बन जाती है, और एस्पेक्ट-रेशियो लॉक लोगों व चीज़ों का स्वाभाविक आकार बनाए रखता है। लॉक खोलकर बहुत अलग चौड़ाई-ऊँचाई ज़बरदस्ती डालेंगे तो इमेज खिंच जाएगी, इसलिए ऐसा तभी करें जब फ़ॉर्म सच में वही आकार मांगे।","आकार की तरह फ़ॉर्मैट चुनना भी ज़रूरी है। JPG फ़ोटो के लिए सबसे छोटी फ़ाइल देता है और ज़्यादातर फ़ॉर्म व वेबसाइट यही लेते हैं, PNG किनारे और टेक्स्ट साफ़ रखता है लेकिन आमतौर पर काफ़ी बड़ा होता है, और WebP वेब के लिए गुणवत्ता व आकार का संतुलन रखता है। याद रखें, असली आकार से बड़ा करने से नई बारीकी नहीं बनती — संख्या कितनी भी बड़ी हो, नतीजा नरम दिखेगा।"],"uc":[["परीक्षा और नौकरी के फ़ॉर्म","ऑनलाइन आवेदन में मांगा गया फ़ोटो आकार मिलाएँ।"],["YouTube थंबनेल","किसी भी फ़ोटो से साफ़ 1280×720 थंबनेल बनाएँ।"],["Reels और Status","वर्टिकल वीडियो कवर के लिए लंबी 1080×1920 इमेज तैयार करें।"],["स्कूल और दफ़्तर का काम","बड़े स्कैन छोटे करें ताकि ईमेल या WhatsApp पर आसानी से जाएँ।"]],"tips":["सबसे बड़ी असली फ़ोटो से शुरू करें; छोटा करने पर साफ़ रहती है, बड़ा करने पर नरम दिखती है।","फ़ॉर्म ठीक चौड़ाई-ऊँचाई न मांगे तो एस्पेक्ट-रेशियो लॉक चालू रखें।","फ़ोटो और फ़ॉर्म के लिए JPG, टेक्स्ट या साफ़ किनारों के लिए PNG चुनें।","पासपोर्ट फ़ोटो में जमा करने से पहले फ़ॉर्म की ठीक मिलीमीटर या पिक्सेल शर्त मिलाएँ।"],"faq":[["रीसाइज़ की हुई फ़ोटो खिंची हुई क्यों दिख रही है?","ऐसा तब होता है जब एस्पेक्ट रेशियो अनलॉक हो और नई चौड़ाई-ऊँचाई का अनुपात असली इमेज से अलग हो। लॉक फिर चालू करके सिर्फ़ एक तरफ़ बदलें; आकार स्वाभाविक रखने के लिए दूसरी तरफ़ खुद मिल जाएगी।"],["JPG, PNG या WebP — कौन-सा सेव करूँ?","फ़ोटो और ज़्यादातर फ़ॉर्म अपलोड के लिए JPG चुनें, फ़ाइल छोटी रहती है। स्क्रीनशॉट, लोगो या टेक्स्ट वाली इमेज में साफ़ किनारों के लिए PNG, और वेबसाइट हल्की आधुनिक इमेज पसंद करे तो WebP लें।"],["छोटा करने से क्या गुणवत्ता घटती है?","छोटी कॉपी में पिक्सेल कम होते हैं, जो स्क्रीन और फ़ॉर्म के लिए ठीक है, लेकिन छपाई या बाद के एडिट के लिए असली फ़ोटो संभालकर रखें। JPG सेव में इमेज फिर कंप्रेस होती है, इसलिए एक ही JPG को बार-बार रीसाइज़ न करें।"],["फ़ॉर्म में KB में फ़ाइल आकार की सीमा भी है। क्या करूँ?","यह टूल पिक्सेल आकार और फ़ॉर्मैट तय करता है; अंतिम KB इमेज पर निर्भर करता है। एक ही आकार पर JPG आमतौर पर PNG से काफ़ी छोटी फ़ाइल देता है, इसलिए पहले JPG आज़माएँ और डाउनलोड की हुई फ़ाइल जाँच लें।"]],"fmt":{"in":"JPG · PNG · WebP","out":"JPG · PNG · WebP","note":"असली आकार से बड़ा करने पर इमेज नरम दिखती है। पासपोर्ट प्रीसेट (लगभग 413×531 px) अनुमानित है — अपने फ़ॉर्म की ठीक शर्त मिलाएँ।"}}},"qr":{"bn":{"about":["ভালো QR কোডের মূল কথা কনট্রাস্ট আর মাপ। হালকা পেছনে গাঢ় ঘর সবচেয়ে দ্রুত স্ক্যান হয়, তাই রং বদলালে সামনের ও পেছনের রঙে স্পষ্ট তফাত রাখুন এবং ফ্যাকাশে জুটি এড়িয়ে চলুন। ফোনের স্ক্রিন বা WhatsApp-এ পাঠানোর জন্য 256 px যথেষ্ট; দোকানের পোস্টার, মেনু কার্ড বা স্কুলের নোটিশ ছাপাতে 512 বা 1024 px ডাউনলোড করুন যাতে ধার স্পষ্ট থাকে।","লেখার দৈর্ঘ্যও গুরুত্বপূর্ণ। ছোট লিংকে সরল প্যাটার্ন হয় যা দূর থেকে স্ক্যান হয়, আর লম্বা অনুচ্ছেদে অনেক ছোট ঘর ঠাসা হয়ে কোড ঘন ও স্ক্যানে কঠিন হয়ে যায়, এমনকি একটি কোডে কত লেখা ধরবে তার সীমাও আছে। বার্তা লম্বা হলে তা কোনো পেজে রেখে লিংকটি কোডে দিন, তারপর অনেক কপি ছাপানোর আগে শেষ PNG নিজে স্ক্যান করে পরীক্ষা করুন।"],"uc":[["দোকান ও স্টলের পোস্টার","এক স্ক্যানে ক্রেতা আপনার পেজ, মেনু বা যোগাযোগ খুলুক।"],["ক্লাসরুম ও টিউশন","টাইপ না করেই নোট, ভিডিও লিংক বা বাড়ির কাজের পেজ পাঠান।"],["অনুষ্ঠান ও নিমন্ত্রণ","কার্ডে জায়গার লোকেশন লিংক বা RSVP পেজ রাখুন।"],["অতিথিদের জন্য বাড়ির Wi-Fi","পাসওয়ার্ড না জিজ্ঞেস করে অতিথিরা কোড স্ক্যান করুন।"]],"tips":["লেখা বা লিংক ছোট রাখুন; লম্বা লেখায় কোড ঘন হয়ে স্ক্যান কঠিন হয়।","সবচেয়ে দ্রুত ও নির্ভরযোগ্য স্ক্যানের জন্য হালকা পেছনে গাঢ় রং ব্যবহার করুন।","ছাপার জন্য 1024 px, WhatsApp ও স্ক্রিনে পাঠাতে 256 বা 512 px ডাউনলোড করুন।","ছাপানো বা পোস্ট করার আগে ডাউনলোড করা PNG নিজের ফোনে স্ক্যান করে পরীক্ষা করুন।"],"faq":[["আমার QR কোড স্ক্যান হচ্ছে না কেন?","সাধারণ কারণ হলো কম কনট্রাস্টের রং, খুব ছোট ছাপা কোড, বা খুব লম্বা লেখায় প্যাটার্ন অতিরিক্ত ঘন হয়ে যাওয়া। হালকা পেছনে গাঢ় রং, বড় PNG মাপ ও ছোট লিংক চেষ্টা করে আবার পরীক্ষা করুন।"],["কোন মাপ ডাউনলোড করব?","WhatsApp-এ পাঠাতে বা স্ক্রিনে দেখাতে 256 px, ছোট ছাপানো কার্ডে 512 px, আর পোস্টার ও ব্যানারে 1024 px ব্যবহার করুন। বড় PNG বড় ছাপাতেও স্পষ্ট থাকে।"],["ছাপানোর পর কোড কোথায় যাবে তা বদলাতে পারি কি?","না। লেখা বা লিংক প্যাটার্নের ভেতরেই থাকে, তাই ছাপানো কোড সবসময় একই তথ্য বহন করে। লিংক বদলালে নতুন কোড তৈরি করে ছাপাতে হবে।"],["দোকানের পেমেন্টের জন্য এটি ব্যবহার করতে পারি কি?","টুলটি আপনার দেওয়া লেখা বা লিংক কোডে রাখে; এটি ব্যাংক বা পেমেন্ট অ্যাকাউন্ট তৈরি করে না। পেমেন্ট প্রদানকারীর দেওয়া পেমেন্ট লিংক বা ID দিলে আগে ছোট করে স্ক্যান পরীক্ষা করুন এবং ক্রেতাদের দেওয়ার আগে দেখানো নাম মিলিয়ে নিন।"]],"fmt":{"in":"লেখা · URL · ফোন নম্বর · লেখা হিসেবে Wi-Fi-এর তথ্য","out":"PNG · 256 px · 512 px · 1024 px","note":"খুব লম্বা লেখায় কোড ঘন হয়ে স্ক্যান কঠিন হয়, আর একটি QR কোডের ধারণক্ষমতার সীমা আছে। ছোট লিংক সবচেয়ে ভালো স্ক্যান হয়।"}},"en":{"about":["A good QR code is mostly about contrast and size. Dark squares on a light background scan fastest, so if you change colours, keep a clear difference between foreground and background and avoid pale combinations. For a phone screen or WhatsApp share, 256 px is plenty; for a shop poster, menu card or school notice that will be printed, download 512 or 1024 px so the edges stay sharp.","Length matters too. A short link makes a simple pattern that scans from a distance, while a long paragraph packs in many tiny squares and becomes dense and harder to scan, and there is a capacity limit to how much text one code can hold. If your message is long, put it on a page and encode the link instead, then always test-scan the final PNG before printing many copies."],"uc":[["Shop and stall posters","Let customers open your page, menu or contact with one scan."],["Classroom and tuition","Share notes, a video link or homework page without typing."],["Events and invitations","Put the venue location link or RSVP page on the card."],["Home Wi-Fi for guests","Guests scan the code instead of asking for the password."]],"tips":["Keep the text or link short; long text makes a dense code that is harder to scan.","Use dark foreground on a light background for the fastest, most reliable scans.","Download 1024 px for print and 256 or 512 px for WhatsApp and screen sharing.","Always test-scan the downloaded PNG with your own phone before printing or posting."],"faq":[["Why will my QR code not scan?","The usual causes are low contrast colours, a code printed too small, or very long text making the pattern too dense. Try dark-on-light colours, a larger PNG size, and a shorter link, then test again."],["What size should I download?","Use 256 px for sharing on WhatsApp or showing on a screen, 512 px for a small printed card, and 1024 px for posters and banners. A bigger PNG stays sharp when printed larger."],["Can I change where the code points after printing?","No. The text or link is baked into the pattern itself, so a printed code always carries the same information. If the link changes, generate and print a new code."],["Can I use this for shop payments?","The tool encodes the text or link you enter; it does not create a bank or payment account. If you enter a payment link or ID given by your payment provider, test it carefully with a small scan first and confirm the name shown before sharing it with customers."]],"fmt":{"in":"Text · URL · Phone number · Wi-Fi details as text","out":"PNG · 256 px · 512 px · 1024 px","note":"Very long text makes a dense code that is harder to scan, and one QR code has a capacity limit. Shorter links scan best."}},"hi":{"about":["अच्छा QR कोड ज़्यादातर कंट्रास्ट और आकार पर निर्भर करता है। हल्के पीछे गहरे खाने सबसे तेज़ स्कैन होते हैं, इसलिए रंग बदलें तो आगे-पीछे के रंग में साफ़ अंतर रखें और फीकी जोड़ियों से बचें। फ़ोन स्क्रीन या WhatsApp पर भेजने के लिए 256 px काफ़ी है; दुकान के पोस्टर, मेनू कार्ड या स्कूल नोटिस छापने के लिए 512 या 1024 px डाउनलोड करें ताकि किनारे साफ़ रहें।","टेक्स्ट की लंबाई भी मायने रखती है। छोटे लिंक से सरल पैटर्न बनता है जो दूर से स्कैन होता है, जबकि लंबे पैराग्राफ़ में बहुत से छोटे खाने ठसकर कोड घना और स्कैन में कठिन हो जाता है, और एक कोड में कितना टेक्स्ट आएगा इसकी सीमा भी है। संदेश लंबा हो तो उसे किसी पेज पर रखकर लिंक कोड में दें, फिर बहुत कॉपियाँ छापने से पहले अंतिम PNG खुद स्कैन करके जाँचें।"],"uc":[["दुकान और ठेले के पोस्टर","एक स्कैन में ग्राहक आपका पेज, मेनू या संपर्क खोलें।"],["क्लासरूम और ट्यूशन","बिना टाइप किए नोट्स, वीडियो लिंक या होमवर्क पेज भेजें।"],["कार्यक्रम और निमंत्रण","कार्ड पर जगह का लोकेशन लिंक या RSVP पेज रखें।"],["मेहमानों के लिए घर का Wi-Fi","पासवर्ड पूछे बिना मेहमान कोड स्कैन करें।"]],"tips":["टेक्स्ट या लिंक छोटा रखें; लंबे टेक्स्ट से कोड घना होकर स्कैन कठिन होता है।","सबसे तेज़ और भरोसेमंद स्कैन के लिए हल्के पीछे गहरा रंग इस्तेमाल करें।","छपाई के लिए 1024 px, WhatsApp और स्क्रीन पर भेजने के लिए 256 या 512 px डाउनलोड करें।","छापने या पोस्ट करने से पहले डाउनलोड किया PNG अपने फ़ोन से स्कैन करके जाँचें।"],"faq":[["मेरा QR कोड स्कैन क्यों नहीं हो रहा?","आम कारण हैं कम कंट्रास्ट के रंग, बहुत छोटा छपा कोड, या बहुत लंबे टेक्स्ट से पैटर्न का अत्यधिक घना होना। हल्के पीछे गहरा रंग, बड़ा PNG आकार और छोटा लिंक आज़माकर फिर जाँचें।"],["कौन-सा आकार डाउनलोड करूँ?","WhatsApp पर भेजने या स्क्रीन पर दिखाने के लिए 256 px, छोटे छपे कार्ड के लिए 512 px, और पोस्टर व बैनर के लिए 1024 px इस्तेमाल करें। बड़ा PNG बड़े छपने पर भी साफ़ रहता है।"],["छापने के बाद कोड कहाँ जाएगा, क्या बदल सकता हूँ?","नहीं। टेक्स्ट या लिंक पैटर्न के अंदर ही होता है, इसलिए छपा कोड हमेशा वही जानकारी देता है। लिंक बदले तो नया कोड बनाकर छापना होगा।"],["क्या दुकान के पेमेंट के लिए इसका इस्तेमाल कर सकता हूँ?","यह टूल आपके दिए टेक्स्ट या लिंक को कोड में रखता है; यह बैंक या पेमेंट अकाउंट नहीं बनाता। पेमेंट प्रदाता का दिया पेमेंट लिंक या ID डालें तो पहले छोटे तौर पर स्कैन जाँचें और ग्राहकों को देने से पहले दिखा नाम मिलाएँ।"]],"fmt":{"in":"टेक्स्ट · URL · फ़ोन नंबर · टेक्स्ट के रूप में Wi-Fi जानकारी","out":"PNG · 256 px · 512 px · 1024 px","note":"बहुत लंबे टेक्स्ट से कोड घना होकर स्कैन कठिन होता है, और एक QR कोड की क्षमता की सीमा है। छोटे लिंक सबसे अच्छे स्कैन होते हैं।"}}},"pdf2img":{"bn":{"about":["স্কেলকে রেন্ডার করা পেজের জুম ভাবুন। মাঝারি স্কেল ফোনে পড়ার জন্য যথেষ্ট এবং ফাইল হালকা রাখে, আর বেশি স্কেলে ছাপা বা ছোট টেবিল কাটার জন্য লেখা স্পষ্ট হয়, তবে ছবি বড় হয় ও ব্রাউজারের মেমরি বেশি লাগে। লম্বা বই বা প্রশ্নপত্রের মাত্র দুটি পেজ দরকার হলে সব না বদলে সেই পেজ-রেঞ্জ বাছুন।","বড় PDF-এ একটু ধৈর্য দরকার। অনেক পেজের ফাইল, বা প্রতিটি পেজে বেশি স্কেল, ব্রাউজারের অনেক মেমরি ব্যবহার করে ফোন ধীর করে দিতে পারে, তাই নথি বিশাল হলে ছোট ছোট রেঞ্জে বদলান। আর মনে রাখুন ফলাফল পেজের ছবি: ছবির লেখা সিলেক্ট বা সার্চ করা যায় না, আর পাসওয়ার্ড-সুরক্ষিত PDF একেবারেই খোলা যায় না।"],"uc":[["ক্লাসের নোট ও প্রশ্নপত্র","বাছাই করা পেজ ছবি হিসেবে পড়ার গ্রুপে পাঠান।"],["অ্যাডমিট কার্ড ও মার্কশিট","ছবি চাওয়া ফর্মের জন্য ছবির কপি বানান।"],["অফিসের সার্কুলার","ছবি প্রত্যাশিত জায়গায় নোটিশের একটি পেজ পোস্ট করুন।"],["স্লাইড ও রিপোর্ট","প্রেজেন্টেশন বা পোস্টে পেজকে ছবি হিসেবে ব্যবহার করুন।"]],"tips":["লম্বা PDF থেকে শুধু দরকারি পেজ-রেঞ্জ বদলান, সময় ও মেমরি বাঁচবে।","WhatsApp-এ পাঠাতে JPG, ছোট লেখা স্পষ্ট রাখতে PNG ব্যবহার করুন।","ছাপা বা কাটার জন্য স্কেল বাড়ান, ফোনে দ্রুত পড়তে কমান।","খুব বড় PDF হলে ছোট ছোট ব্যাচে বদলান যাতে ব্রাউজারের মেমরি শেষ না হয়।"],"faq":[["প্রথমবার বদলাতে একটু বেশি সময় লাগে কেন?","প্রথম ব্যবহারে PDF ইঞ্জিন pdf.js CDN থেকে ডাউনলোড হয়, ভিডিও টুলের জন্য সাইটের FFmpeg ইঞ্জিন যেভাবে লোড হয় সেভাবেই। তারপর আপনার PDF-এর পেজ ডিভাইসেই রেন্ডার হয়, আর PDF নিজে কখনো আপলোড হয় না।"],["শুধু কিছু পেজ বদলাতে পারি কি?","হ্যাঁ। পুরো নথি না বদলে দরকারি অধ্যায় বা টেবিলের পেজের মতো একটি পেজ-রেঞ্জ বাছুন। এতে দ্রুত হয় এবং ZIP-ও ছোট থাকে।"],["খুব বড় PDF হলে কী হবে?","বেশি স্কেলে অনেক পেজ ব্রাউজারের অনেক মেমরি ব্যবহার করে এবং ধীর হতে পারে, বিশেষ করে ফোনে। একবারে ছোট পেজ-রেঞ্জ বদলান বা স্কেল কমান, দরকারে ভারী ট্যাব বন্ধ করুন।"],["ছবির লেখা কি সিলেক্ট করা যাবে?","না। প্রতিটি পেজ JPG বা PNG ছবি হয়ে যায়, তাই শব্দগুলো ছবির অংশ থাকে এবং আসল PDF-এর লেখার মতো সিলেক্ট, সার্চ বা কপি করা যায় না।"]],"fmt":{"in":"PDF","out":"JPG · PNG · একাধিক পেজে ZIP","note":"পাসওয়ার্ড-সুরক্ষিত PDF খোলা যায় না। খুব বড় PDF বা অনেক পেজ ব্রাউজারের মেমরি ব্যবহার করে; pdf.js ইঞ্জিন প্রথম ব্যবহারে CDN থেকে ডাউনলোড হয়।"}},"en":{"about":["Think of scale as zoom for the rendered page. A modest scale is fine for reading on a phone and keeps files light, while a higher scale gives sharper text for printing or cropping a small table, at the cost of bigger images and more browser memory. If you only need two pages from a long book or question paper, choose that page range instead of converting everything.","Large PDFs deserve a little patience. A file with many pages, or a high scale on every page, uses a lot of browser memory and can slow a phone down, so convert in smaller ranges when a document is huge. And remember the result is a picture of the page: text in the image cannot be selected or searched, and a password-protected PDF cannot be opened at all."],"uc":[["Class notes and question papers","Share selected pages as pictures in a study group."],["Admit cards and mark sheets","Make an image copy for a form that asks for a photo."],["Office circulars","Post one page of a notice where images are expected."],["Slides and reports","Use a page as a picture in a presentation or post."]],"tips":["Convert only the page range you need from a long PDF to save time and memory.","Use JPG for WhatsApp sharing and PNG when small text must stay crisp.","Raise the scale for printing or cropping, lower it for quick phone reading.","For a very large PDF, convert in smaller batches so the browser does not run out of memory."],"faq":[["Why does the first conversion take a little longer?","On first use the PDF engine, pdf.js, downloads from a CDN, similar to how the site's FFmpeg engine loads for video tools. After that, your PDF pages render on your device, and the PDF itself is never uploaded."],["Can I convert only some pages?","Yes. Choose a page range, such as the pages with the chapter or table you need, instead of converting the whole document. This is faster and keeps the ZIP smaller."],["What happens with a very large PDF?","Many pages at a high scale use a lot of browser memory and may be slow, especially on a phone. Convert a smaller page range at a time, or lower the scale, and close heavy tabs if needed."],["Will the text in the image be selectable?","No. Each page becomes a JPG or PNG picture, so the words are part of the image and cannot be selected, searched or copied like text in the original PDF."]],"fmt":{"in":"PDF","out":"JPG · PNG · ZIP for several pages","note":"Password-protected PDFs cannot be opened. Very large PDFs or many pages use browser memory; the pdf.js engine downloads from a CDN on first use."}},"hi":{"about":["स्केल को रेंडर किए पेज का ज़ूम समझें। मध्यम स्केल फ़ोन पर पढ़ने के लिए काफ़ी है और फ़ाइल हल्की रखता है, जबकि ज़्यादा स्केल पर छपाई या छोटी टेबल काटने के लिए टेक्स्ट साफ़ होता है, बदले में इमेज बड़ी होती है और ब्राउज़र मेमोरी ज़्यादा लगती है। लंबी किताब या प्रश्नपत्र के सिर्फ़ दो पेज चाहिए हों तो सब बदलने के बजाय वही पेज रेंज चुनें।","बड़ी PDF में थोड़ा धैर्य चाहिए। कई पेजों वाली फ़ाइल, या हर पेज पर ऊँचा स्केल, ब्राउज़र की बहुत मेमोरी इस्तेमाल करके फ़ोन धीमा कर सकता है, इसलिए दस्तावेज़ विशाल हो तो छोटी-छोटी रेंज में बदलें। और याद रखें नतीजा पेज की तस्वीर है: इमेज का टेक्स्ट सेलेक्ट या सर्च नहीं होता, और पासवर्ड-सुरक्षित PDF बिल्कुल नहीं खुलती।"],"uc":[["क्लास नोट्स और प्रश्नपत्र","चुने पेज तस्वीर के रूप में स्टडी ग्रुप में भेजें।"],["एडमिट कार्ड और मार्कशीट","फ़ोटो मांगने वाले फ़ॉर्म के लिए इमेज कॉपी बनाएँ।"],["दफ़्तर के सर्कुलर","जहाँ इमेज अपेक्षित हो वहाँ नोटिस का एक पेज पोस्ट करें।"],["स्लाइड और रिपोर्ट","प्रेज़ेंटेशन या पोस्ट में पेज को तस्वीर के रूप में इस्तेमाल करें।"]],"tips":["लंबी PDF से सिर्फ़ ज़रूरी पेज रेंज बदलें, समय व मेमोरी बचेगी।","WhatsApp पर भेजने के लिए JPG, छोटा टेक्स्ट साफ़ रखने के लिए PNG इस्तेमाल करें।","छपाई या काटने के लिए स्केल बढ़ाएँ, फ़ोन पर तेज़ पढ़ने के लिए घटाएँ।","बहुत बड़ी PDF हो तो छोटे बैच में बदलें ताकि ब्राउज़र मेमोरी ख़त्म न हो।"],"faq":[["पहली बार बदलने में थोड़ा ज़्यादा समय क्यों लगता है?","पहले इस्तेमाल पर PDF इंजन pdf.js CDN से डाउनलोड होता है, जैसे वीडियो टूल्स के लिए साइट का FFmpeg इंजन लोड होता है। उसके बाद आपकी PDF के पेज डिवाइस पर रेंडर होते हैं, और PDF खुद कभी अपलोड नहीं होती।"],["क्या सिर्फ़ कुछ पेज बदल सकता हूँ?","हाँ। पूरा दस्तावेज़ बदलने के बजाय ज़रूरी अध्याय या टेबल वाले पेजों जैसी एक पेज रेंज चुनें। इससे तेज़ होता है और ZIP भी छोटा रहता है।"],["बहुत बड़ी PDF हो तो क्या होगा?","ऊँचे स्केल पर कई पेज ब्राउज़र की बहुत मेमोरी इस्तेमाल करते हैं और धीमे हो सकते हैं, ख़ासकर फ़ोन पर। एक बार में छोटी पेज रेंज बदलें या स्केल घटाएँ, ज़रूरत हो तो भारी टैब बंद करें।"],["क्या इमेज का टेक्स्ट सेलेक्ट होगा?","नहीं। हर पेज JPG या PNG तस्वीर बन जाता है, इसलिए शब्द इमेज का हिस्सा होते हैं और असली PDF के टेक्स्ट की तरह सेलेक्ट, सर्च या कॉपी नहीं होते।"]],"fmt":{"in":"PDF","out":"JPG · PNG · कई पेजों के लिए ZIP","note":"पासवर्ड-सुरक्षित PDF नहीं खुलती। बहुत बड़ी PDF या कई पेज ब्राउज़र मेमोरी इस्तेमाल करते हैं; pdf.js इंजन पहले इस्तेमाल पर CDN से डाउनलोड होता है।"}}},"img2pdf":{"bn":{"about":["স্কুল ও অফিসে জমার জন্য ছোট মার্জিনসহ A4 সাধারণত সবচেয়ে নিরাপদ: পেজ অনুমানযোগ্যভাবে ছাপা হয় এবং স্ক্যান করা লেখা কাগজের ধার ছোঁয় না। ছবি, পোস্টার বা স্ক্রিনশটের সেটে ছবি অনুযায়ী অপশন ভালো, যেখানে প্রতিটি ছবির নিজস্ব আকৃতি আছে এবং সাদা ধার শুধু জায়গা নষ্ট করবে। যে অফিস বা ফর্ম নাম ধরে সেই কাগজের মাপ চায়, তাদের জন্য Letter আছে।","PDF-এর ভেতরে ছবিগুলো JPEG হিসেবে থাকে, আর PNG ছবি তৈরির সময় JPEG-এ বদলে যায়। এতে PDF পাঠানোর মতো যুক্তিসংগত মাপের থাকে, কিন্তু PNG-র স্বচ্ছতা থাকে না এবং খুব সূক্ষ্ম খুঁটিনাটি ছবির মতো কমপ্রেস হয়। স্পষ্ট রেখাচিত্র বা লেখা-ভরা স্ক্রিনশটের জন্য সবচেয়ে বড়, পরিষ্কার ছবি থেকে শুরু করুন যাতে PDF-এর পেজ পড়া যায়।"],"uc":[["বাড়ির কাজ ও অ্যাসাইনমেন্ট","ছবি তোলা পেজ শিক্ষকের জন্য একটি PDF বানান।"],["ফর্মের নথি","পরিচয়পত্র, ছবি ও সার্টিফিকেট একটি ফাইলে মেলান।"],["রসিদ ও বিল","এক মাসের রসিদ একটি PDF-এ একসঙ্গে রাখুন।"],["ছবির সেট","পরিবার বা অনুষ্ঠানের ছবি সহজে খোলা একটি PDF হিসেবে পাঠান।"]],"tips":["পেজ সোজা করে ভালো আলোয় ছবি তুলুন; PDF ছবির মতোই পরিষ্কার হবে।","তৈরির আগে ছবিগুলো পেজের ক্রমে সাজান, আর পেজ 1 সত্যিই প্রথমে আছে কি না দেখুন।","ছাপতে হতে পারে এমন নথিতে মার্জিনসহ A4, ছবিতে ছবি অনুযায়ী অপশন ব্যবহার করুন।","প্রতিটি PDF 50টি বা তার কম ছবিতে রাখুন; লম্বা সেট দুটি ফাইলে ভাগ করুন।"],"faq":[["PDF-এর ভেতরে PNG ছবির কী হয়?","ছবিগুলো PDF-এর ভেতরে JPEG হিসেবে থাকে, তাই PDF তৈরির সময় PNG ফাইল JPEG-এ বদলে যায়। স্বচ্ছতা থাকে না, আর ফলাফল স্বচ্ছ গ্রাফিকের বদলে ছবির পেজের মতো আচরণ করে।"],["কখন মার্জিন দেব?","ছাপানো বা জমা দেওয়া হবে এমন স্ক্যান বা ছবি তোলা নথিতে মার্জিন দিন, যাতে লেখা পেজের ধার থেকে দূরে থাকে। ছবি নিজেই পেজ ভরাট করুক চাইলে মার্জিন বাদ দিন বা ছবি অনুযায়ী অপশন নিন।"],["আমার PDF ফাইল বড় কেন?","ছবিগুলো JPEG হিসেবে থাকলেও বড়, খুঁটিনাটিওয়ালা ছবিতে PDF বড় হয়। প্রতি PDF-এ কম পেজ, বা ছবির ছোট কপি থেকে শুরু করলে ধীর সংযোগের জন্য হালকা ফাইল পাওয়া যায়।"],["আগের কোনো PDF থেকে পেজ যোগ করতে পারি কি?","না। এই টুল শুধু ছবি থেকে PDF বানায়, সর্বোচ্চ 50টি পর্যন্ত। কোনো পেজ অন্য PDF-এর ভেতরে থাকলে আগে সেই পেজকে ছবি বানিয়ে তারপর এখানে যোগ করুন।"]],"fmt":{"in":"JPG · PNG · WebP · সর্বোচ্চ 50টি ছবি","out":"PDF","note":"ছবিগুলো PDF-এর ভেতরে JPEG হিসেবে থাকে (PNG বদলে যায়), তাই স্বচ্ছতা থাকে না। প্রতি PDF-এ সর্বোচ্চ 50টি ছবি।"}},"en":{"about":["For school and office submissions, A4 with a small margin is usually the safest choice: pages print predictably and scanned writing does not touch the paper edge. Fit-to-image is better for a set of photos, posters or screenshots where each picture has its own shape and a white border would only waste space. Letter is there for offices and forms that ask for that paper size by name.","Inside the PDF, images are embedded as JPEG, and PNG images are converted to JPEG during creation. That keeps the PDF a reasonable size for sending, but it also means PNG transparency is not preserved and very fine detail is compressed like a photo. For crisp line diagrams or text-heavy screenshots, start from the largest, clearest image you have so the PDF page stays readable."],"uc":[["Homework and assignments","Turn photographed pages into one PDF for the teacher."],["Documents for forms","Combine ID, photo and certificates into a single file."],["Receipts and bills","Keep a month of receipts together in one PDF."],["Photo sets","Send family or event photos as one easy-to-open PDF."]],"tips":["Photograph pages straight and in good light; the PDF can only be as clear as the images.","Reorder images into page sequence before creating, and check page 1 is really first.","Use A4 with a margin for documents you may print, fit-to-image for photos.","Keep each PDF to 50 images or fewer; split longer sets into two files."],"faq":[["What happens to PNG images inside the PDF?","Images are embedded as JPEG inside the PDF, so PNG files are converted to JPEG while the PDF is created. Transparency is not preserved, and the result behaves like a photo page rather than a transparent graphic."],["When should I add a margin?","Add a margin for scanned or photographed documents that will be printed or submitted, so writing stays away from the page edge. Skip the margin, or use fit-to-image, when the picture itself should fill the page."],["Why is my PDF file large?","Large, detailed photos make a larger PDF even though images are embedded as JPEG. Using fewer pages per PDF, or starting from smaller copies of the images, gives a lighter file for slow connections."],["Can I add pages from an existing PDF?","No. This tool builds a PDF from images only, up to 50 of them. If a page is inside another PDF, first turn that page into an image, then add the image here."]],"fmt":{"in":"JPG · PNG · WebP · up to 50 images","out":"PDF","note":"Images are embedded as JPEG inside the PDF (PNG is converted), so transparency is not preserved. Maximum 50 images per PDF."}},"hi":{"about":["स्कूल व दफ़्तर में जमा के लिए छोटे मार्जिन सहित A4 आमतौर पर सबसे सुरक्षित है: पेज अनुमानित ढंग से छपते हैं और स्कैन की लिखावट काग़ज़ के किनारे को नहीं छूती। फ़ोटो, पोस्टर या स्क्रीनशॉट के सेट में इमेज-अनुसार विकल्प बेहतर है, जहाँ हर तस्वीर का अपना आकार है और सफ़ेद किनारा सिर्फ़ जगह बर्बाद करेगा। जो दफ़्तर या फ़ॉर्म नाम लेकर वह काग़ज़ आकार मांगे, उनके लिए Letter है।","PDF के अंदर इमेज JPEG के रूप में रहती हैं, और PNG इमेज बनते समय JPEG में बदल जाती हैं। इससे PDF भेजने लायक उचित आकार की रहती है, लेकिन PNG की पारदर्शिता नहीं रहती और बहुत बारीक विवरण फ़ोटो की तरह कंप्रेस होता है। साफ़ रेखाचित्र या टेक्स्ट-भरे स्क्रीनशॉट के लिए सबसे बड़ी, साफ़ इमेज से शुरू करें ताकि PDF पेज पढ़ा जा सके।"],"uc":[["होमवर्क और असाइनमेंट","फ़ोटो लिए पेजों को शिक्षक के लिए एक PDF बनाएँ।"],["फ़ॉर्म के दस्तावेज़","पहचान पत्र, फ़ोटो व प्रमाणपत्र एक फ़ाइल में मिलाएँ।"],["रसीदें और बिल","एक महीने की रसीदें एक PDF में साथ रखें।"],["फ़ोटो सेट","परिवार या कार्यक्रम की फ़ोटो आसानी से खुलने वाली एक PDF के रूप में भेजें।"]],"tips":["पेज सीधे और अच्छी रोशनी में फ़ोटो लें; PDF इमेज जितनी ही साफ़ होगी।","बनाने से पहले इमेजों को पेज क्रम में लगाएँ और देखें पेज 1 सच में पहला है।","छप सकते दस्तावेज़ों में मार्जिन सहित A4, फ़ोटो में इमेज-अनुसार विकल्प इस्तेमाल करें।","हर PDF 50 या उससे कम इमेज में रखें; लंबे सेट दो फ़ाइलों में बाँटें।"],"faq":[["PDF के अंदर PNG इमेज का क्या होता है?","इमेज PDF के अंदर JPEG के रूप में रहती हैं, इसलिए PDF बनते समय PNG फ़ाइलें JPEG में बदल जाती हैं। पारदर्शिता नहीं रहती, और नतीजा पारदर्शी ग्राफ़िक के बजाय फ़ोटो पेज जैसा व्यवहार करता है।"],["मार्जिन कब दूँ?","छपने या जमा होने वाले स्कैन या फ़ोटो लिए दस्तावेज़ों में मार्जिन दें, ताकि लिखावट पेज किनारे से दूर रहे। तस्वीर खुद पेज भरे, ऐसा चाहें तो मार्जिन छोड़ें या इमेज-अनुसार विकल्प लें।"],["मेरी PDF फ़ाइल बड़ी क्यों है?","इमेज JPEG के रूप में रहने पर भी बड़ी, विवरण वाली फ़ोटो से PDF बड़ी होती है। प्रति PDF कम पेज, या इमेज की छोटी कॉपी से शुरू करने पर धीमे कनेक्शन के लिए हल्की फ़ाइल मिलती है।"],["क्या मौजूदा PDF से पेज जोड़ सकता हूँ?","नहीं। यह टूल सिर्फ़ इमेज से PDF बनाता है, अधिकतम 50 तक। कोई पेज दूसरी PDF के अंदर हो तो पहले उस पेज को इमेज बनाकर फिर यहाँ जोड़ें।"]],"fmt":{"in":"JPG · PNG · WebP · अधिकतम 50 इमेज","out":"PDF","note":"इमेज PDF के अंदर JPEG के रूप में रहती हैं (PNG बदल जाती है), इसलिए पारदर्शिता नहीं रहती। प्रति PDF अधिकतम 50 इमेज।"}}},"filters":{"bn":{"about":["টুলটি প্রতিটি ফ্রেমে ফিল্টার প্রয়োগ করে ব্রাউজারের ভিতরেই ভিডিওটি MP4 হিসেবে আবার এনকোড করে, তাই এক্সপোর্টে কিছুটা সময় লাগে, সঙ্গে সঙ্গে শেষ হয় না। Reels, স্ট্যাটাস ভিডিও ও স্কুল প্রজেক্টের ছোট ক্লিপই সবচেয়ে উপযুক্ত। খুব লম্বা বা বড় ভিডিওতে ব্রাউজারের অনেক মেমোরি লাগে ও ধীর হতে পারে, তাই লম্বা রেকর্ডিং আগে প্রয়োজনীয় অংশে কেটে নিলে কাজ অনেক সহজ হয়।","উদ্দেশ্য অনুযায়ী রূপ বাছুন: গ্রেস্কেল ও সেপিয়া স্মৃতি ও গম্ভীর বিষয়ে মানায়, ভিভিড ম্লান বাইরের ফুটেজকে সাহায্য করে, ওয়ার্ম ঘরের আলোয় ত্বকের রঙকে সুন্দর করে, আর কুল দেয় পরিষ্কার আধুনিক অনুভূতি। ব্লার এলোমেলো পটভূমি কিছুটা আড়াল করতে পারে, শার্পেন সামান্য নরম ফুটেজ বাঁচাতে পারে, আর ইনভার্ট মূলত মজার এফেক্ট। সবসময় প্রিভিউ ফ্রেমে বিচার করুন, কারণ এক দৃশ্যে মানানো ফিল্টার পরের দৃশ্যে নাও মানাতে পারে।"],"faq":[["এক্সপোর্টে সময় লাগে কেন?","প্রতিটি ফ্রেমে ফিল্টার লাগাতে হয় ও ভিডিও ব্রাউজারে MP4 হিসেবে আবার এনকোড হয়। লম্বা ও বেশি রেজোলিউশনের ভিডিওতে বেশি সময় লাগে।"],["ভিডিও খুব বড় হলে কী হবে?","বড় ও লম্বা ভিডিও ধীর হতে পারে বা ব্রাউজারের মেমোরি সীমায় আটকাতে পারে। আগে ভিডিও কাটুন বা কমপ্রেস করুন, তারপর ফিল্টার দিন।"],["ব্লারে মুখ পুরোপুরি লুকানো যায় কি?","ব্লার পুরো ছবি নরম করে, তাই মুখ লুকানোর নির্ভরযোগ্য উপায় নয়। গোপনীয়তার জন্য এর উপর ভরসা করবেন না।"],["পরে ফিল্টার সরানো যাবে?","ডাউনলোড করা MP4-তে ফিল্টার বসে থাকে। ফিল্টার ছাড়া সংস্করণ লাগতে পারে ভেবে মূল ভিডিও রেখে দিন।"]],"fmt":{"in":"MP4 · WebM · MOV · সাধারণ ভিডিও ফাইল","note":"এক্সপোর্টে ভিডিও আবার এনকোড হয়, তাই কিছুটা সময় লাগে; লম্বা বা বড় ভিডিও ব্রাউজারের মেমোরিতে ধীর হয়।","out":"MP4"},"tips":["পুরো ভিডিও এক্সপোর্টের আগে ভালো আলোয় প্রিভিউ ফ্রেম দেখুন।","অন্ধকার ক্লিপে কনট্রাস্টের আগে উজ্জ্বলতা সামান্য বাড়ান।","লম্বা ভিডিও আগে কাটুন; ছোট ক্লিপ ব্রাউজারে অনেক দ্রুত এক্সপোর্ট হয়।","মূল ফাইল রেখে দিন, কারণ ফিল্টার ডাউনলোড করা MP4-তেই বসে যায়।"],"uc":[["Reels ও স্ট্যাটাস ভিডিও","ছোট ক্লিপ পোস্টের আগে ভিভিড বা ওয়ার্ম রূপ দিন।"],["পারিবারিক স্মৃতি","পুরনো ক্লিপ ও বার্ষিকীর ভিডিওতে সেপিয়া বা ভিনটেজ ব্যবহার করুন।"],["স্কুল ও অফিসের ক্লিপ","ম্লান ক্লাসরুম বা প্রেজেন্টেশন রেকর্ডিং উজ্জ্বল করুন।"],["সৃজনশীল এফেক্ট","নাটকীয় স্বল্পদৈর্ঘ্য দৃশ্যের জন্য ইনভার্ট বা গ্রেস্কেল চেষ্টা করুন।"]]},"en":{"about":["The tool applies the filter to every frame and re-encodes the video as MP4 inside your browser, which is why exporting takes some time rather than finishing instantly. Short clips for Reels, status videos and school projects are the sweet spot. Very long or large videos need a lot of browser memory and can be slow, so trimming a long recording to the part you need first makes the job much easier.","Choose the look by purpose: grayscale and sepia suit memories and serious topics, vivid helps dull outdoor footage, warm flatters skin tones in indoor light, and cool gives a clean modern feel. Blur can hide a messy background a little, sharpen can rescue slightly soft footage, and invert is mainly a fun effect. Always judge on the preview frame, because a filter that suits one scene may not suit the next."],"faq":[["Why does exporting take time?","Every frame must be filtered and the video re-encoded as MP4 in your browser. Longer and higher-resolution videos take longer."],["What if my video is very large?","Large and long videos can be slow or run into browser memory limits. Trim or compress the video first, then apply the filter."],["Does blur hide faces completely?","Blur softens the whole picture, so it is not a reliable way to hide a face. Do not rely on it for privacy."],["Can I remove the filter later?","The downloaded MP4 has the filter baked in. Keep your original video if you may want an unfiltered version later."]],"fmt":{"in":"MP4 · WebM · MOV · common video files","note":"Export re-encodes the video, so it takes some time; long or large videos are slow in browser memory.","out":"MP4"},"tips":["Check the preview frame in good light before exporting the whole video.","Raise brightness a little before adding contrast to a dark clip.","Trim long videos first; shorter clips export much faster in the browser.","Keep the original file, since the filter is baked into the downloaded MP4."],"uc":[["Reels and status videos","Add a vivid or warm look before posting a short clip."],["Family memories","Use sepia or vintage for old clips and anniversary videos."],["School and office clips","Brighten a dull classroom or presentation recording."],["Creative effects","Try invert or grayscale for a dramatic short film scene."]]},"hi":{"about":["यह टूल हर फ़्रेम पर फ़िल्टर लगाता है और ब्राउज़र के अंदर ही वीडियो को MP4 के रूप में फिर एन्कोड करता है, इसलिए एक्सपोर्ट में कुछ समय लगता है, तुरंत पूरा नहीं होता। Reels, स्टेटस वीडियो और स्कूल प्रोजेक्ट की छोटी क्लिप सबसे उपयुक्त हैं। बहुत लंबे या बड़े वीडियो को ब्राउज़र की काफ़ी मेमोरी चाहिए और वे धीमे हो सकते हैं, इसलिए लंबी रिकॉर्डिंग को पहले ज़रूरी हिस्से में काट लेने से काम बहुत आसान हो जाता है।","उद्देश्य के अनुसार रूप चुनें: ग्रेस्केल और सेपिया यादों व गंभीर विषयों पर जँचते हैं, विविड फीके बाहरी फुटेज की मदद करता है, वॉर्म घर की रोशनी में त्वचा के रंग को सुंदर करता है, और कूल साफ़ आधुनिक अनुभूति देता है। ब्लर बिखरी पृष्ठभूमि को थोड़ा छिपा सकता है, शार्पन हल्के नरम फुटेज को बचा सकता है, और इनवर्ट मुख्यतः मज़ेदार प्रभाव है। हमेशा प्रीव्यू फ़्रेम पर परखें, क्योंकि एक दृश्य पर जँचने वाला फ़िल्टर अगले पर नहीं भी जँच सकता।"],"faq":[["एक्सपोर्ट में समय क्यों लगता है?","हर फ़्रेम पर फ़िल्टर लगाना पड़ता है और वीडियो ब्राउज़र में MP4 के रूप में फिर एन्कोड होता है। लंबे और ऊँचे रिज़ॉल्यूशन वाले वीडियो में ज़्यादा समय लगता है।"],["वीडियो बहुत बड़ा हो तो क्या होगा?","बड़े और लंबे वीडियो धीमे हो सकते हैं या ब्राउज़र मेमोरी सीमा में अटक सकते हैं। पहले वीडियो काटें या कंप्रेस करें, फिर फ़िल्टर लगाएँ।"],["क्या ब्लर से चेहरा पूरी तरह छिप जाता है?","ब्लर पूरी तस्वीर नरम करता है, इसलिए चेहरा छिपाने का भरोसेमंद तरीका नहीं है। निजता के लिए इस पर निर्भर न रहें।"],["क्या बाद में फ़िल्टर हटाया जा सकता है?","डाउनलोड किए MP4 में फ़िल्टर बस जाता है। बिना फ़िल्टर वाला संस्करण चाहिए हो सकता है, इसलिए मूल वीडियो रख लें।"]],"fmt":{"in":"MP4 · WebM · MOV · आम वीडियो फ़ाइलें","note":"एक्सपोर्ट में वीडियो फिर एन्कोड होता है, इसलिए कुछ समय लगता है; लंबे या बड़े वीडियो ब्राउज़र मेमोरी में धीमे होते हैं।","out":"MP4"},"tips":["पूरा वीडियो एक्सपोर्ट करने से पहले अच्छी रोशनी में प्रीव्यू फ़्रेम देखें।","अंधेरी क्लिप में कंट्रास्ट से पहले चमक थोड़ी बढ़ाएँ।","लंबे वीडियो पहले काटें; छोटी क्लिप ब्राउज़र में काफ़ी तेज़ एक्सपोर्ट होती हैं।","मूल फ़ाइल रख लें, क्योंकि फ़िल्टर डाउनलोड किए MP4 में ही बस जाता है।"],"uc":[["Reels और स्टेटस वीडियो","छोटी क्लिप पोस्ट करने से पहले विविड या वॉर्म रूप दें।"],["पारिवारिक यादें","पुरानी क्लिप और सालगिरह वीडियो में सेपिया या विंटेज इस्तेमाल करें।"],["स्कूल और ऑफ़िस क्लिप","फीकी कक्षा या प्रस्तुति रिकॉर्डिंग को उजला करें।"],["रचनात्मक प्रभाव","नाटकीय लघु फ़िल्म दृश्य के लिए इनवर्ट या ग्रेस्केल आज़माएँ।"]]}},"meme":{"bn":{"about":["মিমে পড়া যাওয়াই সব। গাঢ় আউটলাইনসহ সাদা বা উজ্জ্বল লেখা মুখ, আকাশ ও ব্যস্ত পেছনের ওপরেও পরিষ্কার থাকে, আর আউটলাইন ছাড়া সাধারণ লেখা হালকা ছবিতে হারিয়ে যেতে পারে। প্রতিটি লাইন ছোট রাখুন, ওপরের লাইনে মজার ভিত্তি আর নিচের লাইনে পাঞ্চলাইন রাখুন, আর ফোনের মাপে প্রিভিউ দেখুন — ছোটতে আপনি পড়তে না পারলে বন্ধুরাও পারবে না।","মিম আপনার বাছাই করা ছবির আকৃতিই রাখে, তাই গন্তব্য ভেবে ছবি বাছুন: লম্বা ছবি Reels কভার ও WhatsApp Status-এর জন্য, বর্গাকার ছবি ফিড পোস্টের জন্য, আর চওড়া ছবি YouTube কমিউনিটি পোস্ট বা থাম্বনেইলের জন্য ভালো। লেখা ডাউনলোড করা JPG বা PNG-র ভেতরে বসে যায়, তাই পরে অন্য ক্যাপশন চাইলে আসল ছবি রেখে দিন।"],"uc":[["WhatsApp গ্রুপের মজা","বন্ধু ও পরিবারের জন্য দ্রুত প্রতিক্রিয়ার মিম বানান।"],["Facebook পেজের পোস্ট","আপনার পেজ বা গ্রুপের ছবিতে ক্যাপশন বসান।"],["উৎসব ও ম্যাচের দিন","বাংলা বা হিন্দিতে শুভেচ্ছা ও ক্রিকেট প্রতিক্রিয়া।"],["ক্লাসরুমের হাস্যরস","পড়ার গ্রুপ ও টিউশনের জন্য হালকা, বন্ধুসুলভ মিম।"]],"tips":["ওপরে ও নিচের লাইন ছোট রাখুন; কয়েকটি বড় শব্দ পুরো বাক্যের চেয়ে ভালো।","হালকা লেখার সঙ্গে গাঢ় আউটলাইন ব্যবহার করুন যাতে যেকোনো ছবিতে শব্দ পড়া যায়।","Reels ও Status-এর জন্য লম্বা ছবি, ফিড পোস্টের জন্য বর্গাকার ছবি বাছুন।","ডাউনলোডের আগে ছোট মাপে প্রিভিউ দেখুন — বন্ধুরা সেভাবেই দেখবে।"],"faq":[["আউটলাইন এত জরুরি কেন?","ছবিতে হালকা ও গাঢ় জায়গা থাকে, আর সাধারণ লেখা একই রঙে হারিয়ে যেতে পারে। আউটলাইন অক্ষরকে পেছন থেকে আলাদা করে, তাই ব্যস্ত বা উজ্জ্বল ছবিতেও ক্যাপশন পড়া যায়।"],["কোন লেখার রং সবচেয়ে ভালো?","গাঢ় আউটলাইনসহ হালকা লেখা বেশিরভাগ ছবিতে চলে। ছবি বেশিরভাগ ফ্যাকাশে বা সাদা হলে গাঢ় লেখা চেষ্টা করুন, আর অনুমান না করে প্রিভিউ দেখে বিচার করুন।"],["Reels বা Status-এর জন্য মিম বানাব কীভাবে?","লম্বা, ভার্টিক্যাল ছবি দিয়ে শুরু করুন, কারণ মিম বাছাই করা ছবির আকৃতিই রাখে। ওপরে-নিচে লেখা বসিয়ে ডাউনলোড করুন, কভার বা Status ছবি হিসেবে ব্যবহার করুন।"],["ডাউনলোডের পর লেখা বদলাতে পারি কি?","ডাউনলোড করা JPG বা PNG লেখা বসানো তৈরি ছবি, তাই সেই ফাইলে শব্দ বদলানো যায় না। আসল ছবি রেখে দিন এবং নতুন ক্যাপশন চাইলেই নতুন মিম বানান।"]],"fmt":{"in":"JPG · PNG · WebP","out":"JPG · PNG","note":"মিম আপনার বাছাই করা ছবির আকৃতি রাখে, আর লেখা ডাউনলোড করা ফাইলের ভেতরে বসে যায়। নিজের বা ভাগ করার অনুমতি আছে এমন ছবি ব্যবহার করুন।"}},"en":{"about":["Readability is everything in a meme. White or bright text with a dark outline stays clear over faces, sky and busy backgrounds, while plain text without outline can vanish into a light photo. Keep each line short, let the top line set up the joke and the bottom line land the punchline, and glance at the preview at phone size — if you cannot read it small, your friends will not either.","The meme keeps the shape of the image you pick, so choose the picture with its destination in mind: a tall image suits Reels covers and WhatsApp Status, a square one suits feed posts, and a wide one suits YouTube community posts or thumbnails. Text is baked into the downloaded JPG or PNG, so keep your original photo if you may want a different caption later."],"uc":[["WhatsApp group jokes","Make a quick reaction meme for friends and family."],["Facebook page posts","Add a caption to a photo for your page or group."],["Festival and match days","Greetings and cricket reactions in Bengali or Hindi."],["Classroom humour","Light, friendly memes for study groups and tuition."]],"tips":["Keep top and bottom lines short; a few bold words beat a full sentence.","Use a dark outline with light text so words stay readable on any photo.","Pick a tall image for Reels and Status, a square one for feed posts.","Check the preview at small size before downloading — that is how friends will see it."],"faq":[["Why does the outline matter so much?","Photos have light and dark areas, and plain text can disappear into similar colours. An outline separates the letters from the background, so the caption stays readable even on a busy or bright picture."],["Which text colour works best?","Light text with a dark outline works on most photos. If your image is mostly pale or white, try dark text instead, and always judge from the preview rather than guessing."],["How do I make a meme for Reels or Status?","Start with a tall, vertical image, since the meme keeps the shape of the picture you pick. Add your top and bottom text, download, and use it as a cover or Status image."],["Can I edit the text after downloading?","The downloaded JPG or PNG is a finished picture with the text baked in, so the words cannot be changed in that file. Keep the original photo and make a fresh meme whenever you want a new caption."]],"fmt":{"in":"JPG · PNG · WebP","out":"JPG · PNG","note":"The meme keeps the shape of your chosen image, and text is baked into the downloaded file. Use photos you own or have permission to share."}},"hi":{"about":["मीम में पढ़ा जाना ही सब है। गहरी आउटलाइन सहित सफ़ेद या चमकीला टेक्स्ट चेहरों, आसमान व व्यस्त पीछे पर भी साफ़ रहता है, जबकि बिना आउटलाइन साधारण टेक्स्ट हल्की फ़ोटो में गुम हो सकता है। हर लाइन छोटी रखें, ऊपर की लाइन में मज़ाक की नींव और नीचे की लाइन में पंचलाइन रखें, और फ़ोन आकार पर प्रीव्यू देखें — छोटे में आप नहीं पढ़ पाए तो दोस्त भी नहीं पढ़ पाएँगे।","मीम आपकी चुनी इमेज का आकार ही रखता है, इसलिए गंतव्य सोचकर तस्वीर चुनें: लंबी इमेज Reels कवर व WhatsApp Status के लिए, चौकोर इमेज फ़ीड पोस्ट के लिए, और चौड़ी इमेज YouTube कम्युनिटी पोस्ट या थंबनेल के लिए ठीक है। टेक्स्ट डाउनलोड किए JPG या PNG के अंदर बैठ जाता है, इसलिए बाद में दूसरा कैप्शन चाहिए तो असली फ़ोटो रख लें।"],"uc":[["WhatsApp ग्रुप मज़ाक","दोस्तों व परिवार के लिए तेज़ प्रतिक्रिया मीम बनाएँ।"],["Facebook पेज पोस्ट","अपने पेज या ग्रुप की फ़ोटो पर कैप्शन लगाएँ।"],["त्योहार व मैच के दिन","हिंदी या बांग्ला में शुभकामनाएँ व क्रिकेट प्रतिक्रियाएँ।"],["क्लासरूम हास्य","स्टडी ग्रुप व ट्यूशन के लिए हल्के, दोस्ताना मीम।"]],"tips":["ऊपर व नीचे की लाइनें छोटी रखें; कुछ बड़े शब्द पूरे वाक्य से बेहतर हैं।","हल्के टेक्स्ट के साथ गहरी आउटलाइन इस्तेमाल करें ताकि किसी भी फ़ोटो पर शब्द पढ़े जाएँ।","Reels व Status के लिए लंबी इमेज, फ़ीड पोस्ट के लिए चौकोर इमेज चुनें।","डाउनलोड से पहले छोटे आकार पर प्रीव्यू देखें — दोस्त वैसे ही देखेंगे।"],"faq":[["आउटलाइन इतनी ज़रूरी क्यों है?","फ़ोटो में हल्के व गहरे हिस्से होते हैं, और साधारण टेक्स्ट मिलते-जुलते रंग में गुम हो सकता है। आउटलाइन अक्षरों को पीछे से अलग करती है, इसलिए व्यस्त या चमकीली तस्वीर पर भी कैप्शन पढ़ा जाता है।"],["कौन-सा टेक्स्ट रंग सबसे अच्छा है?","गहरी आउटलाइन सहित हल्का टेक्स्ट ज़्यादातर फ़ोटो पर चलता है। तस्वीर ज़्यादातर फीकी या सफ़ेद हो तो गहरा टेक्स्ट आज़माएँ, और अंदाज़ा लगाने के बजाय प्रीव्यू देखकर तय करें।"],["Reels या Status के लिए मीम कैसे बनाऊँ?","लंबी, वर्टिकल इमेज से शुरू करें, क्योंकि मीम चुनी तस्वीर का आकार ही रखता है। ऊपर-नीचे टेक्स्ट लगाकर डाउनलोड करें और कवर या Status इमेज के रूप में इस्तेमाल करें।"],["डाउनलोड के बाद टेक्स्ट बदल सकता हूँ क्या?","डाउनलोड किया JPG या PNG टेक्स्ट बैठी तैयार तस्वीर है, इसलिए उस फ़ाइल में शब्द नहीं बदले जा सकते। असली फ़ोटो रख लें और नया कैप्शन चाहिए तो नया मीम बनाएँ।"]],"fmt":{"in":"JPG · PNG · WebP","out":"JPG · PNG","note":"मीम आपकी चुनी इमेज का आकार रखता है, और टेक्स्ट डाउनलोड की फ़ाइल के अंदर बैठ जाता है। अपनी या साझा करने की अनुमति वाली फ़ोटो इस्तेमाल करें।"}}},"intro":{"bn":{"about":["ইন্ট্রোটি আপনার ব্রাউজারের ভিতরে ফ্রেম ধরে ধরে আঁকা ও রেন্ডার হয়, গ্রেডিয়েন্ট পটভূমির উপর শিরোনাম ও উপশিরোনাম ফেড ও স্লাইড নড়াচড়ায় অ্যানিমেট হয়। রেন্ডারে কিছুটা সময় লাগে, বিশেষ করে 1920×1080 বা 8 সেকেন্ড হলে, কারণ সার্ভার সাধারণত যেই কাজ করে তা আপনার ডিভাইসই করছে। বিনিময়ে আপনার লেখা ও গান ডিভাইস ছাড়ে না এবং কোনো ওয়াটারমার্ক বা অ্যাকাউন্ট নেই।","শিরোনাম ছোট ও স্পষ্ট রাখুন: কয়েক শব্দে চ্যানেলের নাম বা বিষয় পুরো বাক্যের চেয়ে অনেক ভালো পড়া যায়। উপশিরোনামে ট্যাগলাইন, শ্রেণি ও বিষয়, কিংবা পর্বের নাম দিন। ভিডিও যেখানে যাবে তার সঙ্গে আকার মেলান, YouTube-এর জন্য আড়াআড়ি ও Reels-এর জন্য খাড়া, আর গান নরম রাখুন যাতে তা শিরোনামকে সাহায্য করে, তার সঙ্গে লড়াই না করে। প্রতিবার একই থিম ব্যবহার করলে দর্শক আপনার ভিডিও সঙ্গে সঙ্গে চিনতে পারেন।"],"faq":[["রেন্ডারে কিছুটা সময় লাগে কেন?","আপনার ব্রাউজার ডিভাইসেই অ্যানিমেশনের প্রতিটি ফ্রেম আঁকে ও এনকোড করে। বেশি দৈর্ঘ্য ও বড় আকারে বেশি কাজ লাগে।"],["ইন্ট্রোতে ওয়াটারমার্ক থাকে কি?","না। ডাউনলোড করা MP4-তে শুধু আপনার লেখা, থিম ও ঐচ্ছিক গান থাকে, ওয়াটারমার্ক যোগ হয় না।"],["আলাদা ভাষায় ইন্ট্রো বানানো যাবে?","হ্যাঁ। শিরোনাম ও উপশিরোনাম ইংরেজি, বাংলা বা হিন্দিতে লিখতে পারবেন, আর লেখা ভিডিওতে ঠিকভাবে আসে।"],["গান যোগ না করলে কী হবে?","ইন্ট্রো শব্দ ছাড়াই তৈরি হয়, চাইলে পরে ভিডিও এডিটরে গান যোগ করতে পারবেন।"]],"fmt":{"in":"আপনার লেখা · ঐচ্ছিক MP3 · WAV · M4A গান","note":"রেন্ডার আপনার ব্রাউজারেই হয় ও কিছুটা সময় লাগে; লম্বা ও বড় ইন্ট্রোতে বেশি সময় লাগে।","out":"MP4 (1920×1080 বা 1080×1920)"},"tips":["শিরোনাম কয়েক শব্দে রাখুন, যাতে ফোনে বড় ও পড়ার মতো থাকে।","Reels-এর জন্য 1080×1920 ও সাধারণ YouTube ভিডিওর জন্য 1920×1080 বাছুন।","একই রূপের জন্য চ্যানেল ব্যানারের কাছাকাছি থিমের রঙ বাছুন।","শিরোনামকে ছাপিয়ে যায় না এমন ছোট, নরম পটভূমির গান ব্যবহার করুন।"],"uc":[["YouTube চ্যানেলের শুরু","প্রতিটি ভিডিও শুরু করুন একই চেনা চ্যানেল ইন্ট্রো দিয়ে।"],["Reels ও Shorts","দ্রুত ব্র্যান্ডেড শুরুর জন্য খাড়া আকার ব্যবহার করুন।"],["অনলাইন ক্লাসের ভিডিও","পাঠ শুরুর আগে শ্রেণি, বিষয় ও অধ্যায় দেখান।"],["স্কুল ও অফিসের প্রজেক্ট","প্রেজেন্টেশন ভিডিওকে পরিপাটি শিরোনামের শুরু দিন।"]]},"en":{"about":["The intro is drawn and rendered frame by frame inside your browser, with the title and subtitle animating through fade and slide movements over a gradient background. Rendering takes a little time, especially at 1920×1080 or 8 seconds, because your device is doing the work that a server would normally do. In return, your text and music never leave the device and there is no watermark or account.","Keep the title short and large in spirit: a channel name or topic in a few words reads far better than a full sentence. Use the subtitle for a tagline, class and subject, or episode name. Match the size to where the video will go, landscape for YouTube and portrait for Reels, and keep music gentle so it supports the title instead of fighting it. Reusing the same theme every time helps viewers recognise your videos instantly."],"faq":[["Why does rendering take a little time?","Your browser draws and encodes every frame of the animation on your device. Longer durations and the larger size need more work."],["Is there a watermark on the intro?","No. The downloaded MP4 contains only your text, theme and optional music, with no watermark added."],["Can I make intros in different languages?","Yes. You can type the title and subtitle in English, Bengali or Hindi, and the text renders correctly in the video."],["What if I do not add music?","The intro is created without sound, and you can add music later in your video editor if you wish."]],"fmt":{"in":"Your typed text · optional MP3 · WAV · M4A music","note":"Rendering happens in your browser and takes a little time; longer and larger intros take longer.","out":"MP4 (1920×1080 or 1080×1920)"},"tips":["Keep the title to a few words so it stays big and readable on phones.","Choose 1080×1920 for Reels and 1920×1080 for regular YouTube videos.","Pick a theme colour close to your channel banner for a consistent look.","Use short, gentle background music that does not overpower the title."],"uc":[["YouTube channel opening","Start every video with the same recognisable channel intro."],["Reels and Shorts","Use the portrait size for a quick branded opening."],["Online class videos","Show the class, subject and chapter before the lesson begins."],["School and office projects","Give a presentation video a neat title opening."]]},"hi":{"about":["इंट्रो आपके ब्राउज़र के अंदर फ़्रेम दर फ़्रेम बनाया और रेंडर किया जाता है, ग्रेडिएंट पृष्ठभूमि पर शीर्षक व उपशीर्षक फ़ेड और स्लाइड हलचल से एनिमेट होते हैं। रेंडर में थोड़ा समय लगता है, ख़ासकर 1920×1080 या 8 सेकंड पर, क्योंकि जो काम आम तौर पर सर्वर करता है वह आपका डिवाइस कर रहा है। बदले में आपका पाठ और संगीत डिवाइस नहीं छोड़ता और कोई वॉटरमार्क या अकाउंट नहीं है।","शीर्षक छोटा और स्पष्ट रखें: कुछ शब्दों में चैनल का नाम या विषय पूरे वाक्य से कहीं बेहतर पढ़ा जाता है। उपशीर्षक में टैगलाइन, कक्षा व विषय, या एपिसोड का नाम दें। आकार को उस जगह से मिलाएँ जहाँ वीडियो जाएगा, YouTube के लिए आड़ा और Reels के लिए खड़ा, और संगीत नरम रखें ताकि वह शीर्षक का साथ दे, उससे लड़े नहीं। हर बार एक ही थीम इस्तेमाल करने से दर्शक आपके वीडियो तुरंत पहचान लेते हैं।"],"faq":[["रेंडर में थोड़ा समय क्यों लगता है?","आपका ब्राउज़र डिवाइस पर ही एनिमेशन का हर फ़्रेम बनाता और एन्कोड करता है। ज़्यादा अवधि और बड़े आकार में ज़्यादा काम लगता है।"],["क्या इंट्रो पर वॉटरमार्क होता है?","नहीं। डाउनलोड किए MP4 में केवल आपका पाठ, थीम और वैकल्पिक संगीत होता है, वॉटरमार्क नहीं जुड़ता।"],["क्या अलग-अलग भाषाओं में इंट्रो बना सकते हैं?","हाँ। शीर्षक व उपशीर्षक अंग्रेज़ी, बांग्ला या हिंदी में लिख सकते हैं, और पाठ वीडियो में सही ढंग से आता है।"],["संगीत न जोड़ें तो क्या होगा?","इंट्रो बिना आवाज़ के बनता है, चाहें तो बाद में वीडियो एडिटर में संगीत जोड़ सकते हैं।"]],"fmt":{"in":"आपका लिखा पाठ · वैकल्पिक MP3 · WAV · M4A संगीत","note":"रेंडर आपके ब्राउज़र में होता है और थोड़ा समय लगता है; लंबे व बड़े इंट्रो में ज़्यादा समय लगता है।","out":"MP4 (1920×1080 या 1080×1920)"},"tips":["शीर्षक कुछ शब्दों में रखें ताकि फ़ोन पर बड़ा और पढ़ने योग्य रहे।","Reels के लिए 1080×1920 और सामान्य YouTube वीडियो के लिए 1920×1080 चुनें।","एक जैसे रूप के लिए चैनल बैनर के क़रीब थीम रंग चुनें।","शीर्षक को दबा न दे ऐसा छोटा, नरम पृष्ठभूमि संगीत इस्तेमाल करें।"],"uc":[["YouTube चैनल की शुरुआत","हर वीडियो एक ही पहचाने जाने वाले चैनल इंट्रो से शुरू करें।"],["Reels और Shorts","झटपट ब्रांडेड शुरुआत के लिए खड़ा आकार इस्तेमाल करें।"],["ऑनलाइन कक्षा वीडियो","पाठ शुरू होने से पहले कक्षा, विषय और अध्याय दिखाएँ।"],["स्कूल और ऑफ़िस प्रोजेक्ट","प्रस्तुति वीडियो को साफ़-सुथरे शीर्षक की शुरुआत दें।"]]}}});
+Object.assign(LAND_GUIDE,{"ringtone":{"bn":"সেটিং বাছাই: সাধারণ কল রিংটোনের জন্য 30 সেকেন্ড ও মেসেজ অ্যালার্টের জন্য 15 সেকেন্ড নিন, অথবা সংলাপের লাইনের জন্য ঠিক শুরু ও শেষ বসান। গান হঠাৎ শুরু হলে ফেড ইন, আর কাটা অংশ মাঝগানে শেষ হলে ফেড আউট চালু করুন। সেরা অংশ 40 সেকেন্ডের বেশি হলে মনে রাখুন ফোন তার আগেই বাজা থামাতে পারে, তাই সবচেয়ে শক্তিশালী অংশটুকু আগে রাখুন।","en":"Choosing settings: pick 30 seconds for a normal call ringtone and 15 seconds for a message alert, or set exact start and end points for a dialogue line. Turn fade in on when the music starts suddenly, and fade out when your cut ends mid-song. If the best part is longer than 40 seconds, remember the phone may stop ringing before it finishes, so the strongest part should come first.","hi":"सेटिंग चुनना: सामान्य कॉल रिंगटोन के लिए 30 सेकंड और मैसेज अलर्ट के लिए 15 सेकंड लें, या संवाद की लाइन के लिए सटीक शुरू और अंत तय करें। गाना अचानक शुरू हो तो फ़ेड इन और कट बीच गाने में ख़त्म हो तो फ़ेड आउट चालू करें। सबसे अच्छा हिस्सा 40 सेकंड से लंबा हो तो याद रखें कि फ़ोन उससे पहले बजना बंद कर सकता है, इसलिए सबसे दमदार हिस्सा पहले रखें।"},"audiomerge":{"bn":"সেটিং বাছাই: প্রথমে সব অংশ যোগ করুন, তারপর উপরে-নিচে বোতাম দিয়ে তালিকাটি ঠিক যেই ক্রমে শুনতে চান সেভাবে সাজান। ২০টির বেশি অংশ থাকলে ব্যাচে ব্যাচে জুড়ে পরে ব্যাচের ফলাফলগুলো জুড়ুন। লেকচার ও ভয়েস নোটের ক্ষেত্রে প্রতিটি ক্লিপের প্রথম কয়েক সেকেন্ড শুনে নিলে পুরো ফাইল এনকোডের আগেই ক্রম নিশ্চিত করা যায়।","en":"Choosing settings: first add all the parts, then use the up and down buttons until the list reads in the exact order you want to hear. If you have more than 20 parts, merge them in batches and merge the batch results afterwards. For lectures and voice notes, a quick listen to the first seconds of each clip helps confirm the order before you spend time encoding the full file.","hi":"सेटिंग चुनना: पहले सभी हिस्से जोड़ें, फिर ऊपर-नीचे बटनों से सूची को ठीक उसी क्रम में लगाएँ जिस क्रम में आप सुनना चाहते हैं। 20 से ज़्यादा हिस्से हों तो उन्हें बैच में जोड़कर बाद में बैच नतीजों को जोड़ें। लेक्चर और वॉइस नोट के लिए हर क्लिप के शुरुआती कुछ सेकंड सुन लेने से पूरी फ़ाइल एन्कोड करने से पहले क्रम पक्का हो जाता है।"},"bass":{"bn":"সেটিং বাছাই: ইতিমধ্যে ভালো রেকর্ডিংয়ে হালকা উষ্ণতার জন্য +5 dB, গানের সাধারণ সেরা মাত্রা হিসেবে +10 dB, আর +15 dB শুধু তখনই নিন যখন মূলটি খুব পাতলা বা আপনি ইয়ারফোন কিংবা বড় স্পিকারে শোনেন। 0 থেকে 20 dB স্লাইডার প্রিসেটের মাঝে সূক্ষ্ম সমন্বয়ের জন্য। ফাটা শব্দ শুনলে বা কণ্ঠ চাপা পড়লে ভলিউম না বাড়িয়ে কয়েক dB কমিয়ে দিন।","en":"Choosing settings: use +5 dB for a gentle warmth on already good recordings, +10 dB as the usual sweet spot for songs, and +15 dB only when the original is very thin or you listen on earphones or a large speaker. The slider from 0 to 20 dB is for fine tuning between presets. If you hear crackling or the vocals get buried, step down a few dB rather than turning the volume up.","hi":"सेटिंग चुनना: पहले से अच्छी रिकॉर्डिंग में हल्की गर्माहट के लिए +5 dB, गानों के आम बेहतरीन स्तर के रूप में +10 dB, और +15 dB केवल तब लें जब मूल बहुत पतला हो या आप ईयरफ़ोन अथवा बड़े स्पीकर पर सुनते हों। 0 से 20 dB स्लाइडर प्रीसेट के बीच बारीक समायोजन के लिए है। फटी आवाज़ सुनाई दे या गायन दब जाए तो वॉल्यूम बढ़ाने के बजाय कुछ dB घटा दें।"},"imgresize":{"bn":"সেটিং বাছাই: আগে ঠিক করুন ছবিটি কোথায় যাবে, তারপর সেই অনুযায়ী প্রিসেট বাছুন — থাম্বনেইলে 1280×720, বর্গাকার পোস্টে 1080×1080, Reels ও Status-এ 1080×1920। স্বাভাবিক অনুপাতের জন্য অ্যাসপেক্ট-রেশিও লক চালু রাখুন, আর ফর্মে মাপ লেখা থাকলেই ঠিক পিক্সেল লিখুন। ছোট ফাইলের জন্য ছবি JPG সেভ করুন, স্পষ্ট লেখা বেশি জরুরি হলে PNG নিন।","en":"Choosing settings: first decide where the image will go, then pick the matching preset — 1280×720 for thumbnails, 1080×1080 for square posts, 1080×1920 for Reels and Status. Keep the aspect-ratio lock on for natural proportions, and type exact pixels only when a form specifies them. Save photos as JPG for a small file, and use PNG when sharp text matters more than size.","hi":"सेटिंग चुनना: पहले तय करें इमेज कहाँ जाएगी, फिर उसी के हिसाब से प्रीसेट चुनें — थंबनेल के लिए 1280×720, चौकोर पोस्ट के लिए 1080×1080, Reels और Status के लिए 1080×1920। स्वाभाविक अनुपात के लिए एस्पेक्ट-रेशियो लॉक चालू रखें, और फ़ॉर्म में आकार लिखा हो तभी ठीक पिक्सेल डालें। छोटी फ़ाइल के लिए फ़ोटो JPG सेव करें, साफ़ टेक्स्ट ज़्यादा ज़रूरी हो तो PNG लें।"},"qr":{"bn":"সেটিং বাছাই: কাজ চলবে এমন সবচেয়ে ছোট লেখা বা লিংক দিয়ে শুরু করুন, তারপর স্ক্রিনে 256 px, কার্ডে 512 px ও পোস্টারে 1024 px বাছুন। রোজকার কাজে এরর কারেকশন M রাখুন, ছাপায় আঁচড় বা ভাঁজ পড়তে পারলে Q/H নিন। হালকা পেছনে গাঢ় সামনের রং বেছে PNG ডাউনলোড করুন এবং ছাপানো বা পাঠানোর আগে স্ক্যান করে পরীক্ষা করুন।","en":"Choosing settings: start with the shortest text or link that does the job, then pick 256 px for screens, 512 px for cards and 1024 px for posters. Keep error correction at M for everyday use, or Q/H if the print may be scratched or folded. Choose a dark foreground on a light background, download the PNG, and test-scan it before you print or share.","hi":"सेटिंग चुनना: काम चलने वाले सबसे छोटे टेक्स्ट या लिंक से शुरू करें, फिर स्क्रीन के लिए 256 px, कार्ड के लिए 512 px और पोस्टर के लिए 1024 px चुनें। रोज़ के काम में एरर करेक्शन M रखें, छपाई में खरोंच या मोड़ पड़ सकता हो तो Q/H लें। हल्के पीछे गहरा आगे का रंग चुनकर PNG डाउनलोड करें और छापने या भेजने से पहले स्कैन करके जाँचें।"},"pdf2img":{"bn":"সেটিং বাছাই: ছোট, পাঠানোর মতো পেজ-ছবির জন্য JPG এবং সূক্ষ্ম লেখা বা চিত্র স্পষ্ট রাখতে PNG বাছুন। ছোট নথিতে সব পেজ, লম্বা নথিতে পেজ-রেঞ্জ ঠিক করুন। ছাপা ও কাটার জন্য বেশি স্কেল এবং দ্রুত পড়ার জন্য কম স্কেল ব্যবহার করুন, মনে রেখে যে বেশি স্কেলে অনেক পেজ ব্রাউজারের বেশি মেমরি নেয়।","en":"Choosing settings: pick JPG for small, shareable page images and PNG when fine text or diagrams must stay crisp. Convert all pages for a short document, or set a page range for a long one. Use a higher scale for printing and cropping and a lower scale for quick reading, keeping in mind that many pages at high scale use more browser memory.","hi":"सेटिंग चुनना: छोटी, भेजने लायक पेज इमेज के लिए JPG और बारीक टेक्स्ट या चित्र साफ़ रखने के लिए PNG चुनें। छोटे दस्तावेज़ में सभी पेज, लंबे में पेज रेंज तय करें। छपाई व काटने के लिए ऊँचा स्केल और तेज़ पढ़ने के लिए नीचा स्केल इस्तेमाल करें, याद रखते हुए कि ऊँचे स्केल पर कई पेज ब्राउज़र की ज़्यादा मेमोरी लेते हैं।"},"img2pdf":{"bn":"সেটিং বাছাই: বেশিরভাগ স্কুল ও অফিস জমার জন্য A4, ফর্ম চাইলেই কেবল Letter, আর ছবি ও স্ক্রিনশটের জন্য ছবি অনুযায়ী অপশন ব্যবহার করুন। ছাপানো হবে এমন নথিতে মার্জিন দিন যাতে লেখা ধার থেকে দূরে থাকে। আগে ছবিগুলো পেজের ক্রমে সাজান, 50টি বা তার কম রাখুন, আর পড়া যায় এমন পেজের জন্য পরিষ্কার, সোজা ছবি থেকে শুরু করুন।","en":"Choosing settings: use A4 for most school and office submissions, Letter only when a form asks for it, and fit-to-image for photos and screenshots. Add a margin for documents that will be printed so text stays off the edge. Reorder the images into page sequence first, keep to 50 images or fewer, and start from clear, straight photos for readable pages.","hi":"सेटिंग चुनना: ज़्यादातर स्कूल व दफ़्तर जमा के लिए A4, फ़ॉर्म मांगे तभी Letter, और फ़ोटो व स्क्रीनशॉट के लिए इमेज-अनुसार विकल्प इस्तेमाल करें। छपने वाले दस्तावेज़ों में मार्जिन दें ताकि टेक्स्ट किनारे से दूर रहे। पहले इमेजों को पेज क्रम में लगाएँ, 50 या उससे कम रखें, और पढ़े जा सकने वाले पेजों के लिए साफ़, सीधी फ़ोटो से शुरू करें।"},"filters":{"bn":"সেটিং বাছাই: মেজাজের সঙ্গে মেলা প্রিসেট দিয়ে শুরু করুন, তারপর কনট্রাস্টের আগে উজ্জ্বলতা ঠিক করুন, কারণ উজ্জ্বলতা অন্ধকার বা ধোয়া ফুটেজ ঠিক করে ও কনট্রাস্ট পরে জোর আনে। স্লাইডারের ছোট নড়াচড়া সাধারণত চরম মাত্রার চেয়ে স্বাভাবিক লাগে। লম্বা ভিডিওর ক্ষেত্রে প্রয়োজনীয় অংশে আগে কেটে নিন যাতে আবার এনকোড দ্রুত শেষ হয়, আর এক্সপোর্টের আগে প্রিভিউ ফ্রেমে রূপটি নিশ্চিত করুন।","en":"Choosing settings: start with the preset that matches the mood, then adjust brightness before contrast, since brightness fixes dark or washed-out footage and contrast adds punch afterwards. Small slider moves usually look more natural than extremes. For a long video, trim it to the needed part first so the re-encode finishes quickly, and always confirm the look on the preview frame before exporting.","hi":"सेटिंग चुनना: माहौल से मेल खाने वाले प्रीसेट से शुरू करें, फिर कंट्रास्ट से पहले चमक ठीक करें, क्योंकि चमक अंधेरे या धुले फुटेज को ठीक करती है और कंट्रास्ट बाद में दम लाता है। स्लाइडर की छोटी हलचल आम तौर पर चरम स्तर से ज़्यादा स्वाभाविक लगती है। लंबे वीडियो के लिए उसे पहले ज़रूरी हिस्से में काट लें ताकि फिर एन्कोड जल्दी पूरा हो, और एक्सपोर्ट से पहले प्रीव्यू फ़्रेम पर रूप पक्का कर लें।"},"meme":{"bn":"সেটিং বাছাই: আগে ছোট ওপরে-নিচের লাইন লিখুন, তারপর পুরো ছবি না ঢেকে পরিষ্কার পড়া যায় এমন লেখার মাপ ঠিক করুন। বেশিরভাগ ছবিতে গাঢ় আউটলাইনসহ হালকা লেখা, ফ্যাকাশে ছবিতে গাঢ় লেখা বাছুন। দ্রুত WhatsApp পাঠানোর জন্য JPG এবং স্পষ্ট লেখার ধার জরুরি হলে PNG ডাউনলোড করুন, শেষ করার আগে প্রিভিউ দেখুন।","en":"Choosing settings: write short top and bottom lines first, then set a text size that reads clearly without covering the whole photo. Pick light text with a dark outline for most pictures, or dark text on pale images. Download JPG for quick WhatsApp sharing and PNG when crisp text edges matter, and check the preview before you finish.","hi":"सेटिंग चुनना: पहले छोटी ऊपर-नीचे लाइनें लिखें, फिर पूरी फ़ोटो ढके बिना साफ़ पढ़ा जाने वाला टेक्स्ट आकार तय करें। ज़्यादातर तस्वीरों में गहरी आउटलाइन सहित हल्का टेक्स्ट, फीकी इमेज में गहरा टेक्स्ट चुनें। तेज़ WhatsApp भेजने के लिए JPG और साफ़ टेक्स्ट किनारे ज़रूरी हों तो PNG डाउनलोड करें, ख़त्म करने से पहले प्रीव्यू देखें।"},"intro":{"bn":"সেটিং বাছাই: Reels ও Shorts-এর জন্য 3 সেকেন্ড, সাধারণ YouTube শুরুর জন্য 5 সেকেন্ড, আর দর্শকের উপশিরোনাম পড়ার সময় লাগলে 8 সেকেন্ড নিন। আড়াআড়ি ভিডিওর জন্য 1920×1080 ও খাড়া ভিডিওর জন্য 1080×1920 বাছুন, আর চ্যানেলের রঙের সবচেয়ে কাছের গ্রেডিয়েন্ট থিম নিন। পটভূমির গান শুধু তখনই যোগ করুন যখন তা শিরোনামের নিচে নরম থাকে, আর শিরোনাম নিজে কয়েকটি স্পষ্ট শব্দে রাখুন।","en":"Choosing settings: pick 3 seconds for Reels and Shorts, 5 seconds for a regular YouTube opening, and 8 seconds when viewers need time to read a subtitle. Choose 1920×1080 for landscape videos and 1080×1920 for portrait ones, and select the gradient theme closest to your channel colours. Add background music only if it stays gentle under the title, and keep the title itself to a few clear words.","hi":"सेटिंग चुनना: Reels और Shorts के लिए 3 सेकंड, सामान्य YouTube शुरुआत के लिए 5 सेकंड, और दर्शकों को उपशीर्षक पढ़ने का समय चाहिए तो 8 सेकंड लें। आड़े वीडियो के लिए 1920×1080 और खड़े वीडियो के लिए 1080×1920 चुनें, और चैनल के रंगों के सबसे क़रीब ग्रेडिएंट थीम लें। पृष्ठभूमि संगीत केवल तब जोड़ें जब वह शीर्षक के नीचे नरम रहे, और शीर्षक खुद कुछ स्पष्ट शब्दों में रखें।"}});
+
+/* ===== all-tools directory (#all-tools): the 44 live tools first, then the
    whole planned list as cards, niche by niche. A card is only a link when
    the job can really be done today -- the live tools, plus a few named
    jobs an existing tool already covers (MP4 to MP3 is the converter,
@@ -7204,9 +8822,9 @@ var DIR_NICHES=[
 ["GIF Speed Changer","GIF অ্যানিমেশন ধীর বা দ্রুত করা।","Slow a GIF down or speed it up.","GIF एनिमेशन धीमा या तेज़ करना।"],
 ["GIF Reverse","GIF উল্টো দিকে চালানো।","Play a GIF backwards.","GIF को उल्टी दिशा में चलाना।"]]},
 {id:"audio",tools:[
-["Ringtone Maker","গানের পছন্দের অংশ কেটে ফোনের রিংটোন।","Cut the best part of a song into a phone ringtone.","गाने का पसंदीदा हिस्सा काटकर फ़ोन की रिंगटोन।"],
-["Audio Merger","কয়েকটা গান বা ভয়েস পরপর জুড়ে এক ফাইল।","Join several songs or voice clips into one file.","कई गाने या वॉइस क्लिप जोड़कर एक फ़ाइल।"],
-["Bass Booster","গানে বেস বাড়িয়ে ভারী শব্দ।","Lift the bass in a song for a heavier sound.","गाने में बेस बढ़ाकर भारी आवाज़।"],
+["Ringtone Maker","গানের পছন্দের অংশ কেটে ফোনের রিংটোন।","Cut the best part of a song into a phone ringtone.","गाने का पसंदीदा हिस्सा काटकर फ़ोन की रिंगटोन।","ringtone"],
+["Audio Merger","কয়েকটা গান বা ভয়েস পরপর জুড়ে এক ফাইল।","Join several songs or voice clips into one file.","कई गाने या वॉइस क्लिप जोड़कर एक फ़ाइल।","audiomerge"],
+["Bass Booster","গানে বেস বাড়িয়ে ভারী শব্দ।","Lift the bass in a song for a heavier sound.","गाने में बेस बढ़ाकर भारी आवाज़।","bass"],
 ["Audio Denoise","রেকর্ডিংয়ের পেছনের নয়েজ আর হিস্‌ কমানো।","Reduce the background noise and hiss in a recording.","रिकॉर्डिंग के पीछे का नॉइज़ और हिस कम करना।"],
 ["Karaoke Maker","গান থেকে গলার স্বর সরিয়ে শুধু বাজনা।","Remove the singing from a song, leaving the music.","गाने से गले की आवाज़ हटाकर सिर्फ़ बाजा।","ai"],
 ["Audio Equalizer","বেস, মিড আর ট্রেবল নিজের মতো সাজানো।","Shape the bass, mids and treble your own way.","बेस, मिड और ट्रेबल अपने हिसाब से सजाना।"],
@@ -7270,9 +8888,9 @@ var DIR_NICHES=[
 ["ID3 Tag Editor", "গানের নাম-শিল্পীর তথ্য বদলানো।", "Free online ID3 Tag Editor — coming soon on ClipForge.", "मुफ़्त ऑनलाइन ID3 Tag Editor — जल्द आ रहा है।"],
 ["Album Art Adder", "গানে অ্যালবামের ছবি বসানো।", "Free online Album Art Adder — coming soon on ClipForge.", "मुफ़्त ऑनलाइन Album Art Adder — जल्द आ रहा है।"]]},
 {id:"effects",tools:[
-["Video Filters","সাদা-কালো, সেপিয়া, ভিনটেজসহ তৈরি ফিল্টার।","Ready-made filters — black and white, sepia, vintage.","काला-सफ़ेद, सेपिया, विंटेज समेत तैयार फ़िल्टर।"],
-["Meme Maker","ভিডিও বা ছবির ওপরে-নিচে মিমের লেখা।","Meme text above and below a video or picture.","वीडियो या तस्वीर के ऊपर-नीचे मीम का लेख।"],
-["Intro Maker","চ্যানেলের নাম দিয়ে ছোট YouTube ইন্ট্রো।","A short YouTube intro with your channel name.","चैनल के नाम के साथ छोटा YouTube इंट्रो।"],
+["Video Filters","সাদা-কালো, সেপিয়া, ভিনটেজসহ তৈরি ফিল্টার।","Ready-made filters — black and white, sepia, vintage.","काला-सफ़ेद, सेपिया, विंटेज समेत तैयार फ़िल्टर।","filters"],
+["Meme Maker","ভিডিও বা ছবির ওপরে-নিচে মিমের লেখা।","Meme text above and below a video or picture.","वीडियो या तस्वीर के ऊपर-नीचे मीम का लेख।","meme"],
+["Intro Maker","চ্যানেলের নাম দিয়ে ছোট YouTube ইন্ট্রো।","A short YouTube intro with your channel name.","चैनल के नाम के साथ छोटा YouTube इंट्रो।","intro"],
 ["Add Logo","ভিডিওর কোণে নিজের লোগো বসানো।","Put your own logo in the corner of a video.","वीडियो के कोने में अपना लोगो लगाना।"],
 ["Video to Images","প্রতি সেকেন্ডের ছবি বের করে ZIP-এ নিন।","One picture every second, all together in a ZIP.","हर सेकंड की तस्वीर निकालकर ZIP में लें।","frames"],
 ["Sharpen Video","ঝাপসা ভিডিও একটু পরিষ্কার আর ধারালো করা।","Make a soft video a little clearer and crisper.","धुंधले वीडियो को थोड़ा साफ़ और तीखा करना।"],
@@ -7362,7 +8980,7 @@ var DIR_NICHES=[
 ["Timetable Maker", "রুটিন বানানো।", "Free online Timetable Maker — coming soon on ClipForge.", "मुफ़्त ऑनलाइन Timetable Maker — जल्द आ रहा है।"]]},
 {id:"image",tools:[
 ["Background Remover","ছবির ব্যাকগ্রাউন্ড সরিয়ে স্বচ্ছ PNG।","Remove a photo background and keep a clear PNG.","तस्वीर का बैकग्राउंड हटाकर पारदर्शी PNG।","ai"],
-["Image Resizer","ছবির মাপ পিক্সেল বা শতকরায় বদলানো।","Change an image size by pixels or percent.","तस्वीर का माप पिक्सेल या प्रतिशत में बदलना।"],
+["Image Resizer","ছবির মাপ পিক্সেল বা শতকরায় বদলানো।","Change an image size by pixels or percent.","तस्वीर का माप पिक्सेल या प्रतिशत में बदलना।","imgresize"],
 ["PNG / JPG Converter","PNG থেকে JPG, JPG থেকে PNG — দুদিকেই।","PNG to JPG and JPG to PNG, both ways.","PNG से JPG, JPG से PNG — दोनों तरफ़।"],
 ["HEIC to JPG","iPhone-এর HEIC ছবি সবার চলা JPG করা।","Turn iPhone HEIC photos into JPGs that open anywhere.","iPhone की HEIC तस्वीर सबके चलने वाली JPG करना।"],
 ["Image Upscaler","ছোট ছবি বড় করেও ধারালো রাখা।","Make a small picture bigger and still sharp.","छोटी तस्वीर बड़ी करके भी तीखी रखना।","ai"],
@@ -7373,7 +8991,7 @@ var DIR_NICHES=[
 ["Age Filter","ছবিতে বয়স কম বা বেশি দেখানো।","Look younger or older in a photo.","तस्वीर में उम्र कम या ज़्यादा दिखाना।","ai"],
 ["Photo to Cartoon","ছবিকে কার্টুন ছবি করা।","Turn a photo into a cartoon.","तस्वीर को कार्टून तस्वीर करना।","ai"],
 ["Watermark Remover","নিজের ছবির জলছাপ বা দাগ মোছা।","Clean a watermark or mark off your own picture.","अपनी तस्वीर का वॉटरमार्क या दाग मिटाना।","ai"],
-["QR Code Generator","লিংক, নম্বর বা লেখা থেকে QR কোড।","A QR code from a link, a number or any text.","लिंक, नंबर या लेख से QR कोड।"],
+["QR Code Generator","লিংক, নম্বর বা লেখা থেকে QR কোড।","A QR code from a link, a number or any text.","लिंक, नंबर या लेख से QR कोड।","qr"],
 ["Password Generator","শক্তিশালী পাসওয়ার্ড, নিজের নিয়মে।","A strong password, by your own rules.","मज़बूत पासवर्ड, अपने नियमों से।"],
 ["Image Cropper", "ছবি কাটা।", "Free online Image Cropper — coming soon on ClipForge.", "मुफ़्त ऑनलाइन Image Cropper — जल्द आ रहा है।"],
 ["Image Rotator", "ছবি ঘোরানো।", "Free online Image Rotator — coming soon on ClipForge.", "मुफ़्त ऑनलाइन Image Rotator — जल्द आ रहा है।"],
@@ -7442,8 +9060,8 @@ var DIR_NICHES=[
 ["Name Generator", "নাম বানানো।", "Free online Name Generator — coming soon on ClipForge.", "मुफ़्त ऑनलाइन Name Generator — जल्द आ रहा है।"],
 ["Summarizer", "সারাংশ বানানো।", "Free online Summarizer — coming soon on ClipForge.", "मुफ़्त ऑनलाइन Summarizer — जल्द आ रहा है।", "ai"]]},
 {id:"utility",tools:[
-["PDF to Image","PDF-এর প্রতিটি পেজ ছবি করা।","Every page of a PDF as a picture.","PDF का हर पेज तस्वीर करना।"],
-["Image to PDF","কয়েকটা ছবি সাজিয়ে একটা PDF।","Several pictures arranged into one PDF.","कई तस्वीरें सजाकर एक PDF।"],
+["PDF to Image","PDF-এর প্রতিটি পেজ ছবি করা।","Every page of a PDF as a picture.","PDF का हर पेज तस्वीर करना।","pdf2img"],
+["Image to PDF","কয়েকটা ছবি সাজিয়ে একটা PDF।","Several pictures arranged into one PDF.","कई तस्वीरें सजाकर एक PDF।","img2pdf"],
 ["PDF Compressor","PDF ফাইল ছোট করে পাঠানোর মতো করা।","Shrink a PDF so it is easy to send.","PDF फ़ाइल छोटी करके भेजने लायक़ करना।"],
 ["Word Counter","শব্দ, হরফ আর লাইন গোনা।","Count words, characters and lines.","शब्द, अक्षर और लाइन गिनना।"],
 ["Age Calculator","জন্মতারিখ থেকে ঠিক বয়স।","Exact age from a date of birth.","जन्म-तारीख़ से ठीक उम्र।"],
