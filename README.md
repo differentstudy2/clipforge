@@ -302,3 +302,7 @@ traffic/content history improve the odds.
 - Reverse video is limited to clips up to 60 seconds (browser memory).
 - Screen/Webcam Recorder output format depends on browser support (MP4 where available,
   otherwise WebM).
+- Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
+  (see `vercel.json`), so every page links them with a version query
+  (`?v=20261215-anim`). Bump that version in all `index.html` files whenever
+  `app.js`/`app.css` change, or returning visitors keep the old files.
