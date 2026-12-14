@@ -1,5 +1,6 @@
-/* ClipForge app — 15 browser-only video tools (FFmpeg WebAssembly via CDN).
+/* ClipForge app — 25 browser-only video tools (FFmpeg WebAssembly via CDN).
    Multi-page deploy build: routing uses real URLs, see PAGE_SLUGS. */
+
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -220,7 +221,7 @@ function countText(n, kind){
 var TEXT={
 en:{
 "১":"1","২":"2","৩":"3","৪":"4",
-"হোম":"Home","স্প্লিট":"Split","ফলাফল":"Results","গাইড":"Guide",
+"হোম":"Home","স্প্লিট":"Split","ফলাফল":"Results","গাইড":"Guide","সব টুল":"All tools",
 "ভাষা":"Language","পেজ":"Pages","টুল":"Tool","সাইট":"Site","আইনি":"Legal",
 "ভিডিও কাটুন":"Cut videos","ঠিক সময় ধরে":"to exact lengths",
 "একটা লম্বা ভিডিওকে ১০ সেকেন্ড, ৩০ সেকেন্ড — যেকোনো ডিউরেশনের সমান অংশে ভাগ করুন। শব্দসহ, শব্দ ছাড়া, কিংবা দুটো সংস্করণই একসঙ্গে পাবেন, তারপর একটা একটা করে বা পুরোটা ZIP-এ নামিয়ে নিন।":"Split a long video into equal parts of 10 seconds, 30 seconds — any duration you choose. Get each part with sound, without sound, or both versions together, then download them one by one or all at once as a ZIP.",
@@ -301,7 +302,7 @@ en:{
 },
 hi:{
 "১":"1","২":"2","৩":"3","৪":"4",
-"হোম":"होम","স্প্লিট":"स्प्लिट","ফলাফল":"परिणाम","গাইড":"गाइड",
+"হোম":"होम","স্প্লিট":"स्प्लिट","ফলাফল":"परिणाम","গাইড":"गाइड","সব টুল":"सभी टूल",
 "ভাষা":"भाषा","পেজ":"पेज","টুল":"टूल","সাইট":"साइट","আইনি":"कानूनी",
 "ভিডিও কাটুন":"वीडियो को काटें","ঠিক সময় ধরে":"ठीक समय पर",
 "একটা লম্বা ভিডিওকে ১০ সেকেন্ড, ৩০ সেকেন্ড — যেকোনো ডিউরেশনের সমান অংশে ভাগ করুন। শব্দসহ, শব্দ ছাড়া, কিংবা দুটো সংস্করণই একসঙ্গে পাবেন, তারপর একটা একটা করে বা পুরোটা ZIP-এ নামিয়ে নিন।":"किसी लंबे वीडियो को 10 सेकंड, 30 सेकंड — अपनी पसंद की किसी भी अवधि के बराबर हिस्सों में बाँटें। हर हिस्सा आवाज़ के साथ, आवाज़ के बिना, या दोनों वर्शन एक साथ पाएँ, फिर एक-एक करके या पूरा सेट ZIP में डाउनलोड करें।",
@@ -428,8 +429,9 @@ ctaBtn:"Choose a video",
 pageAbout:"About us", pagePrivacy:"Privacy Policy", pageTerms:"Terms of Service",
 pageContact:"Contact", pageDisclaimer:"Disclaimer", pageCookies:"Cookie Policy",
 updated:"Last updated: 14 December 2026",
-footDesc:"Split a long video into equal parts of any duration — free, in your browser, with no upload.",
-footTool:"Tool", footSite:"Site", footLegal:"Legal", footRights:"© 2026 ClipForge",
+footDesc:"25 free online video tools — split, merge, compress, GIF, convert formats, 9:16 blur background and more. Everything runs in your browser; your file is never uploaded to a server.",
+footTool:"All tools", footToolsSub:"Arranged in six sections by the job you need done — start straight from the one you want. All free, in your browser, with no upload.",
+footSite:"Site", footLegal:"Legal", footRights:"© 2026 ClipForge",
 aboutLead:"ClipForge is a free online tool that divides a long video into equal parts of a chosen duration — with no software to install and no account to open.",
 about1T:"Why it was made",
 about1P:"Videos for Reels, Shorts, status posts and classes need cutting to the same length again and again. Doing every part separately in a big editor takes time, and many online tools make you upload the file to a server. This tool is a simple answer to both problems.",
@@ -603,8 +605,9 @@ ctaBtn:"वीडियो चुनें",
 pageAbout:"हमारे बारे में", pagePrivacy:"गोपनीयता नीति", pageTerms:"उपयोग की शर्तें",
 pageContact:"संपर्क", pageDisclaimer:"अस्वीकरण", pageCookies:"कुकी नीति",
 updated:"अंतिम अपडेट: 14 दिसंबर 2026",
-footDesc:"लंबे वीडियो को तय अवधि के बराबर हिस्सों में बाँटें — फ़्री, ब्राउज़र में ही, अपलोड के बिना।",
-footTool:"टूल", footSite:"साइट", footLegal:"कानूनी", footRights:"© 2026 ClipForge",
+footDesc:"25 फ़्री ऑनलाइन वीडियो टूल — काटना, जोड़ना, कंप्रेस, GIF, फ़ॉर्मैट बदलना, 9:16 ब्लर बैकग्राउंड और बहुत कुछ। सब काम आपके ब्राउज़र में होता है, फ़ाइल सर्वर पर अपलोड नहीं होती।",
+footTool:"सभी टूल", footToolsSub:"काम के हिसाब से छह सेक्शन में सजाए गए — जो चाहिए, वहीं से सीधे शुरू करें। सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+footSite:"साइट", footLegal:"कानूनी", footRights:"© 2026 ClipForge",
 aboutLead:"ClipForge एक फ़्री ऑनलाइन टूल है, जिससे लंबे वीडियो को तय अवधि के बराबर हिस्सों में बाँटा जा सकता है — कोई सॉफ़्टवेयर लगाए या अकाउंट खोले बिना।",
 about1T:"क्यों बनाया गया",
 about1P:"Reels, Shorts, स्टेटस या क्लास के वीडियो के लिए बार-बार एक ही माप में वीडियो काटना पड़ता है। बड़े एडिटिंग सॉफ़्टवेयर में हर हिस्सा अलग काटना समय लेता है, और कई ऑनलाइन टूल में फ़ाइल सर्वर पर अपलोड करनी पड़ती है। इन्हीं दो समस्याओं के आसान हल के रूप में यह टूल बना है।",
@@ -754,7 +757,7 @@ function collectI18n(){
     var key=n.nodeValue.trim();
     if(!key) continue;
     var p=n.parentElement;
-    if(!p || p.closest("script,style,select,[data-i18n],.tool-page,.tools-menu,#tools-land,#foot-tool-links,#foot-tools-grid,#foot-badges,#split-head,#split-seo")) continue;
+    if(!p || p.closest("script,style,select,[data-i18n],.tool-page,.tools-menu,#tools-land,#foot-tool-links,#foot-tools-grid,#foot-badges,#split-head,#split-seo,#page-all-tools")) continue;
     if(p.id && DYNAMIC_IDS[p.id]) continue;
     var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(n.nodeValue);
     staticNodes.push({node:n, key:key, lead:m[1], trail:m[3]});
@@ -795,6 +798,7 @@ function applyLanguage(lang){
   if(typeof TT!=="undefined" && TT) applyToolLanguage();
   if(typeof pendingDl!=="undefined" && pendingDl) renderDownload();
   if(typeof updateSeo==="function") updateSeo(typeof currentPage!=="undefined"?currentPage:"home");
+  if(typeof syncTheme==="function") syncTheme();
 }
 
 
@@ -853,9 +857,8 @@ var state={
 var ffmpeg=null, ffmpegReady=false, ffLogs=[];
 
 /* ---------- routing ---------- */
-var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
-/* Multi-page deploy: each page id has a real URL (see README). */
-var PAGE_SLUGS={"home": "", "split": "video-splitter", "compress": "video-compressor", "gif": "gif-maker", "audio": "audio-cutter", "convert": "format-converter", "merge": "video-merge", "vertical": "blur-background", "soundtrack": "replace-audio", "watermark": "watermark", "rotate": "rotate-flip", "volume": "volume-adjust", "loop": "video-loop", "reverse": "reverse-video", "fade": "fade-in-out", "frames": "frame-extractor", "guide": "guide", "about": "about", "privacy": "privacy-policy", "terms": "terms-of-service", "contact": "contact", "disclaimer": "disclaimer", "cookies": "cookie-policy"};
+var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","all-tools","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
+var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","all-tools":"all-tools","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
 function siteRoot(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(!slug)continue;var suf="/"+slug+"/";if(p.slice(-suf.length)===suf)return p.slice(0,p.length-suf.length+1);var suf2="/"+slug;if(p.slice(-suf2.length)===suf2)return p.slice(0,p.length-suf2.length+1);}return p.charAt(p.length-1)==="/"?p:p.replace(/[^/]*$/,"");}
 function pageUrl(page){if(!(page in PAGE_SLUGS))return location.pathname+"#"+page;var slug=PAGE_SLUGS[page];return siteRoot()+(slug?slug+"/":"");}
 function pageFromPath(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(slug&&(p.slice(-slug.length-2)==="/"+slug+"/"||p.slice(-slug.length-1)==="/"+slug))return k;}return "home";}
@@ -1953,10 +1956,10 @@ function renderDownload(){
   if(d.kind==="clip"){
     var x=d.item;
     $("dl-zip-visual").hidden=true;
-    if(x.kind==="thumb" || x.kind==="gif"){
+    if(x.kind==="thumb" || x.kind==="gif" || x.kind==="image"){
       img.hidden=false;
       if(img.getAttribute("src")!==x.url) img.src=x.url;
-      img.alt = x.kind==="gif" ? tt("gifName")
+      img.alt = x.kind==="gif" ? tt("gifName") : x.kind==="image" ? tt(x.tool+"Name")
               : t("kindThumb")+" — "+tf("part",{n:num(x.i+1)});
     }else if(x.kind==="mp3" || x.kind==="audio"){
       $("dl-audio-visual").hidden=false;
@@ -2483,6 +2486,7 @@ function toolSourceHtml(id, st){
 }
 function renderToolPage(id){
   if(id==="merge") return renderMergePage();
+  if(typeof ySpecial==="function" && ySpecial(id)) return renderYPage(id);
   var def=toolDef(id), st=toolState[id], page=$("page-"+id);
   if(!page) return;
   var head=seoCrumb(id)+'<div class="tool-head"><span class="ic" aria-hidden="true">'+TOOL_ICONS[id]+'</span>' +
@@ -2508,7 +2512,7 @@ function renderToolPage(id){
       '<div class="tool-go"><button class="btn btn-primary" id="'+id+'-run">'+TOOL_ICONS[id] +
       '<span id="'+id+'-run-label"></span></button>' +
       '<p class="note">'+esc(tt(id==="frames" ? "framesNote"
-        : ["loop","volume","soundtrack"].indexOf(id)>=0 ? "xFastNote" : "encodeNote"))+'</p></div>' +
+        : id==="thumbnail" ? "framesNote" : ["loop","volume","soundtrack","mute"].indexOf(id)>=0 ? "xFastNote" : "encodeNote"))+'</p></div>' +
       '</div></div>' +
       '<div class="card progress" id="'+id+'-progress" aria-live="polite">' +
       '<h2><span class="spin"></span><span id="'+id+'-p-title"></span></h2>' +
@@ -2547,6 +2551,7 @@ function toolValidation(id, st){
 }
 function updateToolUi(id){
   if(id==="merge") return updateMergeUi();
+  if(typeof ySpecial==="function" && ySpecial(id)) return updateYUi(id);
   var st=toolState[id];
   if(!st.file || !$(id+"-summary")) return;
   var r=toolRange(st), summary="";
@@ -2608,7 +2613,7 @@ function bindToolPage(id){
   $$("[data-setting]",page).forEach(function(b){
     b.addEventListener("click",function(){
       var k=b.dataset.setting;
-      st[k]=["res","gifWidth","fps","bitrate","vsize","blurAmt","musicVol","origVol","vol","loopTimes","loopTarget","revRes","fadeIn","fadeOut","frameEvery","frameWidth"].indexOf(k)>=0 ? +b.dataset.value : b.dataset.value;
+      st[k]=["res","gifWidth","fps","bitrate","vsize","blurAmt","musicVol","origVol","vol","loopTimes","loopTarget","revRes","fadeIn","fadeOut","frameEvery","frameWidth","resizeSize","voiceSpeed"].indexOf(k)>=0 ? +b.dataset.value : b.dataset.value;
       $$('[data-setting="'+k+'"]',page).forEach(function(x){
         x.setAttribute("aria-pressed", x.dataset.value===b.dataset.value ? "true" : "false");
       });
@@ -2687,6 +2692,8 @@ function loadToolFile(id, file){
     st.end = id==="gif" ? (st.duration ? Math.min(st.duration,5) : 5)
            : (st.duration || null);
     if(st.height && st.res>=st.height) st.res=0;
+    if(id==="thumbnail") st.thumbTime=st.duration ? Math.min(1,Math.max(0,st.duration-.05)) : 0;
+    if(id==="voice" && st.voicePreviewUrl){ URL.revokeObjectURL(st.voicePreviewUrl); st.voicePreviewUrl=null; }
     if(id==="convert")
       st.format = media==="audio" ? (ext==="mp3" ? "m4a" : "mp3")
                 : (ext==="mp4" ? "mkv" : "mp4");
@@ -2759,9 +2766,10 @@ function audioCodecArgs(ext, bitrate){
   if(ext==="m4a") return ["-c:a","aac","-b:a",(bitrate||192)+"k","-movflags","+faststart"];
   return ["-c:a","libmp3lame","-b:a",(bitrate||192)+"k"];
 }
-var TOOL_MIME={gif:"image/gif",wav:"audio/wav",m4a:"audio/mp4",ogg:"audio/ogg",flac:"audio/flac"};
+var TOOL_MIME={gif:"image/gif",jpg:"image/jpeg",png:"image/png",webm:"video/webm",wav:"audio/wav",m4a:"audio/mp4",ogg:"audio/ogg",flac:"audio/flac"};
 function toolKind(ext){
   if(ext==="gif") return "gif";
+  if(ext==="jpg" || ext==="png") return "image";
   if(AUDIO_EXTS.indexOf(ext)>=0) return "audio";
   var mime=MIME[ext]||"";
   /* MKV / AVI / MOV only preview where the browser says it can play them */
@@ -2830,11 +2838,13 @@ function toolJob(id, st, inName, outName){
 function runTool(id){
   if(id==="merge") return runMerge();
   if(id==="frames") return runFrames();
+  if(id==="thumbnail") return runThumbnail();
+  if(id==="slideshow") return runSlideshow();
   var st=toolState[id];
   if(state.running || !st.file || toolValidation(id, st)) return;
   var inName="tool_in."+st.ext;
   var job=toolJob(id, st, inName, "tool_out."+
-    (id==="gif" ? "gif" : id==="audio" || (id==="volume" && st.media==="audio") ? "mp3"
+    (id==="gif" ? "gif" : id==="audio" || ((id==="volume" || id==="voice") && st.media==="audio") ? "mp3"
     : id==="convert" ? st.format : "mp4"));
   var outName="tool_out."+job.ext;
   st.running=true; state.running=true; progressTool=id;
@@ -2927,8 +2937,8 @@ function renderToolResult(id){
   var st=toolState[id], box=$(id+"-result"), x=st.result;
   if(!box) return;
   if(!x){ box.innerHTML=""; return; }
-  var stage = x.kind==="gif"
-    ? '<img src="'+x.url+'" alt="'+esc(tt("gifName"))+'" />'
+  var stage = x.kind==="gif" || x.kind==="image"
+    ? '<img src="'+x.url+'" alt="'+esc(tt(x.tool+"Name"))+'" />'
     : x.kind==="audio"
     ? '<div class="audio-box"><span class="ic" aria-hidden="true">'+TOOL_ICONS.audio+'</span>' +
       '<audio controls preload="metadata" src="'+x.url+'"></audio></div>'
@@ -2947,6 +2957,7 @@ function renderToolResult(id){
   }else{
     var specs=[["format",x.ext.toUpperCase()],["fileSize",sizeText(x.blob.size)]];
     if(x.dur!=null && id!=="convert") specs.push(["duration",durText(x.dur)]);
+    if(x.dims) specs.push(["resolution",x.dims]);
     if(id==="gif" && x.gifWidth) specs.push(["width",x.gifWidth+"px"]);
     if(id==="gif") specs.push(["fps",num(x.fps)+" FPS"]);
     if(id==="audio") specs.push(["bitrate",x.bitrate+" kbps"]);
@@ -2968,12 +2979,15 @@ function renderToolResult(id){
     openDownload({kind:"clip", item:x, back:id});
   });
   $(id+"-another").addEventListener("click",function(){
-    if(!state.running) $(id+"-file").click();
+    if(state.running) return;
+    if(id==="screen" || id==="webcam"){ st.result=null; renderRecorderPage(id); return; }
+    if($(id+"-file")) $(id+"-file").click();
   });
 }
 function applyToolLanguage(){
   renderToolsMenu();
   renderToolsLanding();
+  if(typeof renderAllTools==="function") renderAllTools();
   TOOL_IDS.forEach(renderToolPage);
 }
 function initTools(){
@@ -3005,7 +3019,7 @@ function initTools(){
    makes Bengali and Hindi watermark text come out right. */
 var XT={
 bn:{
-  toolsSub:"স্প্লিটের পাশাপাশি কমপ্রেস, GIF, জোড়া দেওয়া, 9:16 ব্লার, গান বদল, ওয়াটারমার্ক, লুপ, রিভার্সসহ মোট ১৫টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
+  toolsSub:"স্প্লিটের পাশাপাশি কমপ্রেস, GIF, জোড়া দেওয়া, 9:16 ব্লার, গান বদল, ওয়াটারমার্ক, লুপ, রিভার্সসহ মোট ২৫টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
   mergeName:"ভিডিও জোড়া দেওয়া",
   mergeShort:"একাধিক ক্লিপ সাজিয়ে একসঙ্গে জুড়ে একটা ভিডিও বানান — মাপ আলাদা হলেও চলবে।",
   mergeSub:"যত খুশি ক্লিপ দিন, ওপরে-নিচে করে ক্রম ঠিক করুন, তারপর জুড়ে দিন। মাপ বা ফরম্যাট আলাদা হলে সবগুলো এক মাপে এনে জোড়া হবে, শব্দসহ।",
@@ -3139,7 +3153,7 @@ bn:{
   xSummaryMp4:"MP4 হয়ে বেরোবে"
 },
 en:{
-  toolsSub:"Alongside the splitter: compress, GIF, merge, 9:16 blur, replace audio, watermark, loop, reverse and more — 15 tools in all, free, in your browser, with no upload.",
+  toolsSub:"Alongside the splitter: compress, GIF, merge, 9:16 blur, replace audio, watermark, loop, reverse and more — 25 tools in all, free, in your browser, with no upload.",
   mergeName:"Video Merge",
   mergeShort:"Arrange several clips and join them into one video — different sizes are fine.",
   mergeSub:"Add as many clips as you like, move them up and down into order, then join them. Clips of different sizes or formats are brought to one size first, sound included.",
@@ -3273,7 +3287,7 @@ en:{
   xSummaryMp4:"Comes out as MP4"
 },
 hi:{
-  toolsSub:"स्प्लिटर के साथ कंप्रेस, GIF, जोड़ना, 9:16 ब्लर, गाना बदलना, वॉटरमार्क, लूप, रिवर्स समेत कुल 15 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+  toolsSub:"स्प्लिटर के साथ कंप्रेस, GIF, जोड़ना, 9:16 ब्लर, गाना बदलना, वॉटरमार्क, लूप, रिवर्स समेत कुल 25 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
   mergeName:"वीडियो जोड़ना",
   mergeShort:"कई क्लिप सजाकर एक साथ जोड़कर एक वीडियो बनाएँ — अलग-अलग साइज़ भी चलेंगे।",
   mergeSub:"जितनी चाहें क्लिप दें, ऊपर-नीचे करके क्रम ठीक करें, फिर जोड़ दें। साइज़ या फ़ॉर्मैट अलग हो तो सब एक साइज़ में आकर जुड़ेंगी, आवाज़ समेत।",
@@ -3481,6 +3495,7 @@ function xFrameCount(st){
   return st.duration ? Math.max(1, Math.ceil((st.duration-0.05)/st.frameEvery)) : 0;
 }
 function xValidation(id, st){
+  if(typeof yIs==="function" && yIs(id)) return yValidation(id, st);
   if(id==="soundtrack" && !st.music) return tt("sndNeed");
   if(id==="watermark" && !st.wmText.trim()) return tt("wmNeed");
   if(id==="loop"){
@@ -3503,6 +3518,7 @@ function xValidation(id, st){
   return "";
 }
 function xSummary(id, st){
+  if(typeof yIs==="function" && yIs(id)) return ySummary(id, st);
   var bits=[];
   if(id==="vertical"){
     var d=xVerticalDims(st);
@@ -3541,6 +3557,7 @@ function xSummary(id, st){
   }).join("");
 }
 function xMeta(x){
+  if(typeof yIs==="function" && yIs(x.tool)) return yMeta(x);
   var size=sizeText(x.blob.size);
   if(x.tool==="merge")
     return tt("mergeClips",{n:num(x.clips)})+" · "+x.dims+" · "+size;
@@ -3701,6 +3718,7 @@ function wmRefresh(st){
   img.src=wmCanvas(st).toDataURL("image/png");
 }
 function xSync(id, st){
+  if(typeof yIs==="function" && yIs(id)) return ySync(id, st);
   if(id==="loop"){
     if($("loop-times-fld")) $("loop-times-fld").hidden=st.loopMode!=="times";
     if($("loop-target-fld")) $("loop-target-fld").hidden=st.loopMode!=="target";
@@ -3715,6 +3733,7 @@ function xSync(id, st){
     });
 }
 function xBind(id, page, st){
+  if(typeof yIs==="function" && yIs(id)) return yBind(id, page, st);
   if(id==="watermark" && $("wm-text"))
     $("wm-text").addEventListener("input",function(){
       st.wmText=this.value; updateToolUi(id);
@@ -3767,6 +3786,7 @@ function xDeleteExtras(ff, job){
    first; where the picture can be copied untouched, that goes first and
    the re-encode is only the fallback. */
 function xJob(id, st, inName, outName){
+  if(typeof yIs==="function" && yIs(id)) return yJob(id, st, inName, outName);
   if(!XCONTROLS[id] || id==="frames") return null;
   var job=xJobBase(id, st), base=xBase(st), dur=st.duration;
   if(id==="vertical"){
@@ -4319,42 +4339,1055 @@ function renderFramesResult(){
 
 
 
+/* ---------- ten more tools: trim, crop, resize, mute, text, thumbnail,
+   slideshow, screen recorder, webcam recorder, voice changer ----------
+   The single-file tools plug into the same framework as the first fifteen.
+   Thumbnail is drawn by the browser decoder, slideshow segments are made
+   one image at a time so memory stays bounded, and the recorders use
+   MediaRecorder directly; every result still goes through the download page. */
+var YT={
+bn:{
+  toolsSub:"স্প্লিট, ট্রিম, ক্রপ, রিসাইজ, কমপ্রেস, GIF, থাম্বনেইল, স্লাইডশো, স্ক্রিন ও ওয়েবক্যাম রেকর্ডারসহ মোট ২৫টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
+  trimName:"ভিডিও ট্রিমার",trimShort:"শুরু আর শেষ ঠিক করে ভিডিওর শুধু দরকারি অংশটুকু রাখুন।",
+  trimSub:"অপ্রয়োজনীয় শুরু-শেষ বাদ দিয়ে পছন্দের অংশটুকু একটা পরিষ্কার MP4 হিসেবে নিন। নির্ভুল কাটে সময় একদম ঠিক থাকবে; দ্রুত কপিতে কোয়ালিটি হুবহু থাকবে।",
+  trimStep2:"শুরু ও শেষের সময় দিন, তারপর নির্ভুল কাট নাকি দ্রুত কপি বেছে নিন।",
+  trimRun:"অংশটা কেটে নিন",trimWorking:"ট্রিম করা হচ্ছে…",trimError:"ট্রিম করা গেল না",
+  trimFailed:"ট্রিম করতে গিয়ে FFmpeg থেমে গেছে। নির্ভুল কাট বা ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  trimRange:"কোন অংশটা থাকবে?",trimMode:"কাটের ধরন",
+  trimExact:"নির্ভুল কাট",trimExactSub:"দেওয়া সময়েই শুরু ও শেষ; আবার এনকোড হবে",
+  trimFast:"দ্রুত কপি",trimFastSub:"কোয়ালিটি হুবহু ও দ্রুত; শুরু কাছের কীফ্রেমে যেতে পারে",
+  cropName:"ভিডিও ক্রপ",cropShort:"16:9, 9:16, 1:1, 4:5 বা নিজের মাপে ভিডিওর অংশ কেটে নিন।",
+  cropSub:"কালো বার, পাশের অপ্রয়োজনীয় জায়গা বা ভিড়ের অংশ বাদ দিন। তৈরি অনুপাত নিন, কিংবা ফ্রি মোডে প্রস্থ, উচ্চতা ও অবস্থান নিজে ঠিক করুন।",
+  cropStep2:"অনুপাত বেছে স্লাইডার দিয়ে ক্রপ বাক্সটা ঠিক জায়গায় বসান।",
+  cropRun:"ক্রপ করুন",cropWorking:"ক্রপ করা হচ্ছে…",cropError:"ক্রপ করা গেল না",
+  cropFailed:"ক্রপ করতে গিয়ে FFmpeg থেমে গেছে। ছোট ফাইল বা অন্য মাপ দিয়ে আবার চেষ্টা করুন।",
+  cropFree:"ফ্রি",cropWidth:"প্রস্থ",cropHeight:"উচ্চতা",cropX:"বাম–ডান অবস্থান",cropY:"ওপর–নিচ অবস্থান",
+  cropHelp:"কমলা বাক্সের ভেতরের অংশটাই থাকবে। ফ্রি মোডে প্রস্থ ও উচ্চতাও আলাদা করে বদলানো যায়।",
+  cropNeedDims:"এই ফাইলের মাপ পড়া যায়নি, তাই ক্রপ করা যাচ্ছে না। MP4 বা WebM দিয়ে চেষ্টা করুন।",
+  resizeName:"ভিডিও রিসাইজ",resizeShort:"16:9, 9:16, 1:1, 4:5 বা 4:3 অনুপাত ও রেজোলিউশনে বদলান।",
+  resizeSub:"YouTube, Reels, Shorts, ফিড পোস্ট বা পুরোনো স্ক্রিনের মাপে ভিডিও সাজান। ফিট মোডে পুরো ছবি থাকবে, ফিল মোডে ফ্রেম ভরে যাবে।",
+  resizeStep2:"অনুপাত, রেজোলিউশন এবং ফিট নাকি ফিল বেছে নিন।",
+  resizeRun:"রিসাইজ করুন",resizeWorking:"রিসাইজ করা হচ্ছে…",resizeError:"রিসাইজ করা গেল না",
+  resizeFailed:"রিসাইজ করতে গিয়ে FFmpeg থেমে গেছে। কম মাপে বা ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  resizeMode:"ফ্রেমে কীভাবে বসবে?",resizeFit:"ফিট",resizeFitSub:"পুরো ছবি থাকবে, খালি জায়গায় কালো বার",
+  resizeFill:"ফিল",resizeFillSub:"ফ্রেম পুরো ভরবে, বাড়তি পাশ কেটে যাবে",
+  resizeHelp:"Reels ও Shorts-এর জন্য 9:16, YouTube-এর জন্য 16:9, ফিডের জন্য 1:1 বা 4:5।",
+  muteName:"ভিডিও মিউট",muteShort:"ভিডিও থেকে শব্দের ট্র্যাক পুরোপুরি সরিয়ে দিন।",
+  muteSub:"ব্যাকগ্রাউন্ডের আওয়াজ, ভুল গান বা অপ্রয়োজনীয় কথা বাদ দিন। ছবি সাধারণত হুবহু কপি হয়, তাই কোয়ালিটি কমে না।",
+  muteStep2:"দ্রুত কপি নাকি সবার সঙ্গে মানানসই নতুন MP4 বেছে নিন।",
+  muteRun:"শব্দ সরিয়ে দিন",muteWorking:"শব্দ সরানো হচ্ছে…",muteError:"মিউট করা গেল না",
+  muteFailed:"শব্দ সরাতে গিয়ে FFmpeg থেমে গেছে। মানানসই MP4 মোডে আবার চেষ্টা করুন।",
+  muteMode:"আউটপুটের ধরন",muteFast:"দ্রুত কপি",muteFastSub:"ছবি হুবহু, সাধারণত কয়েক সেকেন্ডে",
+  muteEncode:"মানানসই MP4",muteEncodeSub:"সব প্লেয়ারের জন্য নতুন করে এনকোড",
+  muteHelp:"তৈরি ফাইলে কোনো অডিও ট্র্যাক থাকবে না — শুধু ভলিউম শূন্য করা নয়।",
+  textName:"ভিডিওতে টেক্সট",textShort:"সময়, জায়গা, রঙ ও আকার ঠিক করে ভিডিওর ওপর লেখা বসান।",
+  textSub:"শিরোনাম, ক্যাপশন, নাম বা ঘোষণা — বাংলা যুক্তাক্ষরসহ লেখা ঠিকমতো বসবে। লেখাটা কখন আসবে আর কখন যাবে, তাও ঠিক করা যায়।",
+  textStep2:"লেখা লিখুন, জায়গা-রঙ-আকার বেছে নিন, তারপর দেখানোর সময় দিন।",
+  textRun:"টেক্সট বসান",textWorking:"টেক্সট বসানো হচ্ছে…",textError:"টেক্সট বসানো গেল না",
+  textFailed:"টেক্সট বসাতে গিয়ে FFmpeg থেমে গেছে। ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  textLabel:"কী লেখা থাকবে?",textPlaceholder:"যেমন: আজকের বিশেষ পর্ব",textNeed:"আগে লেখাটা লিখুন।",
+  textTiming:"লেখাটা কখন দেখা যাবে?",textColor:"লেখার রঙ",sizeXL:"খুব বড়",
+  posTC:"ওপরে মাঝখানে",posBC:"নিচে মাঝখানে",posTop:"ওপরে",posBottom:"নিচে",
+  colorWhite:"সাদা",colorYellow:"হলুদ",colorOrange:"কমলা",colorTeal:"টিল",colorBlack:"কালো",
+  textHelp:"কালো পট্টি থাকলে ব্যস্ত দৃশ্যেও লেখা পড়া যায়। লম্বা লেখা নিজে থেকে একাধিক লাইনে ভাগ হবে।",
+  thumbnailName:"থাম্বনেইল মেকার",thumbnailShort:"ভিডিওর সেরা ফ্রেমে শিরোনাম বসিয়ে JPG বা PNG কভার বানান।",
+  thumbnailSub:"ভিডিও চালিয়ে ঠিক মুহূর্তটা বেছে নিন, শিরোনাম লিখুন, YouTube-এর 1280×720 বা ভার্টিক্যাল 1080×1920 মাপে কভার তৈরি করুন।",
+  thumbnailStep2:"ফ্রেমের সময়, শিরোনাম, মাপ ও ফরম্যাট ঠিক করুন।",
+  thumbnailRun:"থাম্বনেইল বানান",thumbnailWorking:"থাম্বনেইল বানানো হচ্ছে…",thumbnailError:"থাম্বনেইল বানানো গেল না",
+  thumbnailFailed:"ওই ফ্রেমটা পড়া গেল না। অন্য সময় বা MP4/WebM ফাইল দিয়ে আবার চেষ্টা করুন।",
+  thumbTime:"কোন সময়ের ফ্রেম?",thumbTitle:"শিরোনাম (ঐচ্ছিক)",thumbPlaceholder:"যেমন: শেষ পর্যন্ত দেখুন!",
+  thumbSize:"কভারের মাপ",thumbShade:"লেখার পেছনে ছায়া",thumbHelp:"1280×720 YouTube-এর জন্য, 1080×1920 Shorts ও Reels কভারের জন্য। JPG ছোট, PNG বেশি পরিষ্কার।",
+  thumbNeedPreview:"ব্রাউজার এই ফাইলটা চালাতে পারছে না, তাই ফ্রেম নেওয়া যাচ্ছে না। MP4 বা WebM দিন, কিংবা আগে কনভার্ট করুন।",
+  slideshowName:"স্লাইডশো মেকার",slideshowShort:"ছবি সাজিয়ে গানসহ MP4 স্লাইডশো বানান।",
+  slideshowSub:"ভ্রমণ, পরিবার, পণ্য বা ক্লাসের ছবি পরপর সাজান। প্রতি ছবির সময়, মাপ, ফেড আর ঐচ্ছিক গান ঠিক করে একটা MP4 নিন।",
+  slideshowStep2:"ছবির ক্রম, প্রতি ছবির সময়, মাপ ও গান ঠিক করুন।",
+  slideshowRun:"স্লাইডশো বানান",slideshowWorking:"স্লাইডশো বানানো হচ্ছে…",slideshowError:"স্লাইডশো বানানো গেল না",
+  slideshowFailed:"স্লাইডশো বানাতে গিয়ে FFmpeg থেমে গেছে। কম ছবি বা ছোট মাপে আবার চেষ্টা করুন।",
+  slideDrop:"ছবিগুলো এখানে টেনে আনুন",slideChoose:"ছবি বেছে নিন",slideAddMore:"আরও ছবি যোগ করুন",
+  slideNeed2:"স্লাইডশো বানাতে অন্তত দুটো ছবি লাগবে।",slideImages:"{n}টি ছবি",
+  slideOrder:"এই ক্রমেই ছবিগুলো আসবে — তীর দিয়ে ওপরে-নিচে করুন।",slideEach:"প্রতি ছবি কতক্ষণ?",
+  slideTransition:"ট্রানজিশন",slideFade:"নরম ফেড",slideSize:"ভিডিওর মাপ",
+  slideMusic:"গান (ঐচ্ছিক)",slideNoMusic:"গান না দিলে নীরব MP4 হবে। গান ছোট হলে লুপ হবে, লম্বা হলে শেষে কাটবে।",
+  slideRemoveMusic:"গান বাদ দিন",slideHelp:"সর্বোচ্চ ৩০টি ছবি। ফিট মোডে পুরো ছবি থাকবে, ফিল মোডে ফ্রেম ভরে যাবে।",
+  slideTooMany:"একবারে সর্বোচ্চ ৩০টি ছবি নেওয়া যাবে।",slideInvalid:"JPG, PNG, WebP, GIF বা BMP ছবি দিন।",
+  slideWorkingImage:"{i} / {n} নম্বর ছবি তৈরি হচ্ছে",slideJoining:"ছবি ও গান একসঙ্গে জোড়া হচ্ছে",
+  screenName:"স্ক্রিন রেকর্ডার",screenShort:"ব্রাউজারেই স্ক্রিন, উইন্ডো বা ট্যাব রেকর্ড করুন — মাইকসহও।",
+  screenSub:"টিউটোরিয়াল, ক্লাস, গেম বা সমস্যা দেখানোর জন্য স্ক্রিন রেকর্ড করুন। ব্রাউজার অনুমতি চাইবে; রেকর্ডিং ডিভাইস ছেড়ে কোথাও যাবে না।",
+  screenStep2:"মাইক ও ফরম্যাট বেছে রেকর্ড শুরু করুন, তারপর স্ক্রিন বা উইন্ডো বেছে নিন।",
+  screenRun:"স্ক্রিন রেকর্ড শুরু করুন",screenWorking:"স্ক্রিন রেকর্ড হচ্ছে…",screenError:"স্ক্রিন রেকর্ড করা গেল না",
+  screenFailed:"স্ক্রিন রেকর্ডিং শুরু করা গেল না। ডেস্কটপ Chrome বা Edge-এ আবার চেষ্টা করুন।",
+  webcamName:"ওয়েবক্যাম রেকর্ডার",webcamShort:"ক্যামেরা ও মাইক দিয়ে ব্রাউজারেই ভিডিও রেকর্ড করুন।",
+  webcamSub:"ভিডিও বার্তা, ক্লাস, প্রেজেন্টেশন বা সোশ্যাল ক্লিপ — অ্যাপ ছাড়াই ক্যামেরা থেকে রেকর্ড করুন। ফাইল আপনার ডিভাইসেই থাকবে।",
+  webcamStep2:"মাইক, কোয়ালিটি ও ফরম্যাট বেছে রেকর্ড শুরু করুন।",
+  webcamRun:"ক্যামেরা রেকর্ড শুরু করুন",webcamWorking:"ক্যামেরা রেকর্ড হচ্ছে…",webcamError:"ক্যামেরা রেকর্ড করা গেল না",
+  webcamFailed:"ক্যামেরা চালু করা গেল না। ব্রাউজারের ক্যামেরা অনুমতি দেখে আবার চেষ্টা করুন।",
+  recMic:"মাইক্রোফোন?",recFormat:"রেকর্ডিং ফরম্যাট",recQuality:"ক্যামেরার কোয়ালিটি",
+  recStop:"রেকর্ডিং থামান",recPause:"বিরতি",recResume:"আবার শুরু",recReady:"প্রস্তুত",
+  recRecording:"রেকর্ড হচ্ছে",recPaused:"বিরতিতে আছে",recAgain:"আবার রেকর্ড করুন",
+  recUnsupported:"এই ব্রাউজারে এই রেকর্ডার চলবে না। আপডেট করা Chrome, Edge বা Safari ব্যবহার করুন।",
+  recDenied:"অনুমতি দেওয়া হয়নি। ব্রাউজারের ঠিকানা বারের অনুমতি থেকে ক্যামেরা/মাইক বা স্ক্রিন শেয়ার চালু করে আবার চেষ্টা করুন।",
+  recNoDevice:"ক্যামেরা বা মাইক্রোফোন পাওয়া গেল না।",
+  recScreenHelp:"স্ক্রিনের শব্দ ব্রাউজার ও অপারেটিং সিস্টেমের ওপর নির্ভর করে; ট্যাব শেয়ার করলে সাধারণত সবচেয়ে ভালো কাজ করে। MP4 না থাকলে WebM হবে।",
+  recWebcamHelp:"রেকর্ডিং চলার সময় পেজটা খোলা রাখুন। MP4 ব্রাউজারে না থাকলে WebM ফাইল হবে।",
+  voiceName:"ভয়েস চেঞ্জার",voiceShort:"গভীর, চিপমাঙ্ক, রোবট বা ইকো — অডিও ও ভিডিওর গলা বদলান।",
+  voiceSub:"মজার ক্লিপ, চরিত্রের গলা বা পরিচয় আড়াল করতে পিচ ও ইফেক্ট বদলান। পুরো ফাইলের আগে প্রথম ১০ সেকেন্ড শুনে নেওয়া যায়।",
+  voiceStep2:"ইফেক্ট ও গতি বেছে প্রিভিউ শুনুন, তারপর পুরো ফাইল তৈরি করুন।",
+  voiceRun:"গলা বদলান",voiceWorking:"গলা বদলানো হচ্ছে…",voiceError:"গলা বদলানো গেল না",
+  voiceFailed:"গলা বদলাতে গিয়ে FFmpeg থেমে গেছে। অন্য ফাইল বা ইফেক্ট দিয়ে আবার চেষ্টা করুন।",
+  voiceEffect:"ইফেক্ট",voiceDeep:"গভীর",voiceDeepSub:"ভারী ও নিচু গলা",
+  voiceChip:"চিপমাঙ্ক",voiceChipSub:"উঁচু ও মজার গলা",voiceRobot:"রোবট",voiceRobotSub:"ধাতব, কাঁপা আওয়াজ",
+  voiceEcho:"ইকো",voiceEchoSub:"বড় ঘরের প্রতিধ্বনি",voiceSpeed:"গতি",
+  voicePreview:"১০ সেকেন্ড প্রিভিউ শুনুন",voicePreviewing:"প্রিভিউ তৈরি হচ্ছে…",
+  recStep1T:"অনুমতি দিন",recStep1P:"রেকর্ড শুরু করলে ব্রাউজার স্ক্রিন বা ক্যামেরার অনুমতি চাইবে। অনুমতি শুধু এই রেকর্ডিংয়ের জন্যই কাজে লাগবে।",
+  yLocalP:"পুরো কাজটা আপনার ব্রাউজারেই হয় — কোনো সার্ভারে আপলোড হয় না, অ্যাকাউন্টও লাগে না।",
+  yFmtA:"{fmts} — এই ফরম্যাটগুলো এখানে চলবে। ব্রাউজারের সাপোর্ট অনুযায়ী রেকর্ডিং MP4 বা WebM হতে পারে।",
+  voiceHelp:"ভিডিওতে গতি বদলালে ছবি ও শব্দ একসঙ্গে বদলাবে, তাই সিঙ্ক থাকবে। অডিও ফাইল MP3 হয়ে বেরোবে।"
+},
+en:{
+  toolsSub:"25 tools in all — split, trim, crop, resize, compress, GIF, thumbnails, slideshows, screen and webcam recording and more. Free, in your browser, with no upload.",
+  trimName:"Video Trimmer",trimShort:"Keep only the part of a video you need, from a chosen start to end.",
+  trimSub:"Remove an unwanted beginning or ending and save the useful piece as a clean MP4. Exact cut honours your times; fast copy keeps the quality untouched.",
+  trimStep2:"Set the start and end, then choose an exact cut or a fast copy.",
+  trimRun:"Trim the video",trimWorking:"Trimming…",trimError:"Could not trim",
+  trimFailed:"FFmpeg stopped while trimming. Try the exact cut or a smaller file.",
+  trimRange:"Which part will you keep?",trimMode:"Cut type",
+  trimExact:"Exact cut",trimExactSub:"Starts and ends at your times; re-encodes",
+  trimFast:"Fast copy",trimFastSub:"Exact quality and quick; the start may move to a keyframe",
+  cropName:"Crop Video",cropShort:"Crop to 16:9, 9:16, 1:1, 4:5 or your own free size and position.",
+  cropSub:"Remove black bars, empty sides or distractions. Use a ready-made ratio, or set width, height and position yourself in free mode.",
+  cropStep2:"Choose a ratio and place the crop box with the sliders.",
+  cropRun:"Crop the video",cropWorking:"Cropping…",cropError:"Could not crop",
+  cropFailed:"FFmpeg stopped while cropping. Try a smaller file or another size.",
+  cropFree:"Free",cropWidth:"Width",cropHeight:"Height",cropX:"Left–right position",cropY:"Top–bottom position",
+  cropHelp:"Only the area inside the orange box remains. Free mode also lets you change width and height separately.",
+  cropNeedDims:"This file's dimensions could not be read, so it cannot be cropped. Try MP4 or WebM.",
+  resizeName:"Resize Video",resizeShort:"Change a video to 16:9, 9:16, 1:1, 4:5 or 4:3 at your resolution.",
+  resizeSub:"Size a video for YouTube, Reels, Shorts, feed posts or older screens. Fit keeps the whole picture; fill covers the frame.",
+  resizeStep2:"Choose the ratio, resolution, and fit or fill.",
+  resizeRun:"Resize the video",resizeWorking:"Resizing…",resizeError:"Could not resize",
+  resizeFailed:"FFmpeg stopped while resizing. Try a smaller size or file.",
+  resizeMode:"How should it sit in the frame?",resizeFit:"Fit",resizeFitSub:"Whole picture, with black bars in the gaps",
+  resizeFill:"Fill",resizeFillSub:"Frame completely filled, extra sides cropped",
+  resizeHelp:"9:16 for Reels and Shorts, 16:9 for YouTube, 1:1 or 4:5 for feeds.",
+  muteName:"Mute Video",muteShort:"Remove the audio track from a video completely.",
+  muteSub:"Drop background noise, the wrong song or unwanted speech. The picture is usually copied exactly, so quality does not drop.",
+  muteStep2:"Choose a fast copy or a compatible new MP4.",
+  muteRun:"Remove the sound",muteWorking:"Removing sound…",muteError:"Could not mute",
+  muteFailed:"FFmpeg stopped while removing the sound. Try the compatible MP4 mode.",
+  muteMode:"Output type",muteFast:"Fast copy",muteFastSub:"Exact picture, usually done in seconds",
+  muteEncode:"Compatible MP4",muteEncodeSub:"Re-encoded for every player",
+  muteHelp:"The result has no audio track at all — it is not merely turned down to zero.",
+  textName:"Add Text to Video",textShort:"Put text over a video with timing, position, colour and size.",
+  textSub:"Titles, captions, names or announcements — Bengali conjuncts and Hindi render correctly. Choose exactly when the text appears and leaves.",
+  textStep2:"Type the text, choose position, colour and size, then set its timing.",
+  textRun:"Add the text",textWorking:"Adding text…",textError:"Could not add text",
+  textFailed:"FFmpeg stopped while adding the text. Try a smaller file.",
+  textLabel:"What should it say?",textPlaceholder:"For example: Today's special episode",textNeed:"Type the text first.",
+  textTiming:"When should the text show?",textColor:"Text colour",sizeXL:"Extra large",
+  posTC:"Top centre",posBC:"Bottom centre",posTop:"Top",posBottom:"Bottom",
+  colorWhite:"White",colorYellow:"Yellow",colorOrange:"Orange",colorTeal:"Teal",colorBlack:"Black",
+  textHelp:"A dark backing keeps text readable over busy scenes. Long text wraps onto more than one line by itself.",
+  thumbnailName:"Thumbnail Maker",thumbnailShort:"Turn the best video frame into a JPG or PNG cover with a title.",
+  thumbnailSub:"Play the video, pick the exact moment, add a title, and make a 1280×720 YouTube cover or a vertical 1080×1920 cover.",
+  thumbnailStep2:"Set the frame time, title, size and format.",
+  thumbnailRun:"Make the thumbnail",thumbnailWorking:"Making the thumbnail…",thumbnailError:"Could not make the thumbnail",
+  thumbnailFailed:"That frame could not be read. Try another time or an MP4/WebM file.",
+  thumbTime:"Frame at which time?",thumbTitle:"Title (optional)",thumbPlaceholder:"For example: Watch till the end!",
+  thumbSize:"Cover size",thumbShade:"Shade behind the text",thumbHelp:"1280×720 for YouTube, 1080×1920 for Shorts and Reels covers. JPG is smaller, PNG cleaner.",
+  thumbNeedPreview:"The browser cannot play this file, so no frame can be taken. Use MP4 or WebM, or convert it first.",
+  slideshowName:"Slideshow Maker",slideshowShort:"Arrange photos into an MP4 slideshow, with music if you like.",
+  slideshowSub:"Put travel, family, product or class photos in order. Set the time per photo, size, fade and optional music, then download one MP4.",
+  slideshowStep2:"Arrange the photos and set the timing, size and music.",
+  slideshowRun:"Make the slideshow",slideshowWorking:"Making the slideshow…",slideshowError:"Could not make the slideshow",
+  slideshowFailed:"FFmpeg stopped while making the slideshow. Try fewer photos or a smaller size.",
+  slideDrop:"Drag your photos here",slideChoose:"Choose photos",slideAddMore:"Add more photos",
+  slideNeed2:"A slideshow needs at least two photos.",slideImages:"{n} photos",
+  slideOrder:"Photos appear in this order — use the arrows to move them.",slideEach:"Time per photo",
+  slideTransition:"Transition",slideFade:"Soft fade",slideSize:"Video size",
+  slideMusic:"Music (optional)",slideNoMusic:"Without music the MP4 is silent. Short music loops; long music is trimmed at the end.",
+  slideRemoveMusic:"Remove music",slideHelp:"Up to 30 photos. Fit keeps each whole photo; fill covers the frame.",
+  slideTooMany:"You can use up to 30 photos at a time.",slideInvalid:"Please use JPG, PNG, WebP, GIF or BMP images.",
+  slideWorkingImage:"Preparing photo {i} of {n}",slideJoining:"Joining the photos and music",
+  screenName:"Screen Recorder",screenShort:"Record your screen, a window or a tab in the browser, microphone included.",
+  screenSub:"Record tutorials, classes, games or a problem you want to show. The browser asks permission, and the recording never leaves your device.",
+  screenStep2:"Choose microphone and format, start, then pick a screen or window.",
+  screenRun:"Start screen recording",screenWorking:"Recording the screen…",screenError:"Could not record the screen",
+  screenFailed:"Screen recording could not start. Try desktop Chrome or Edge.",
+  webcamName:"Webcam Recorder",webcamShort:"Record video from your camera and microphone, right in the browser.",
+  webcamSub:"Video messages, classes, presentations or social clips — record from the camera with no app. The file stays on your device.",
+  webcamStep2:"Choose microphone, quality and format, then start recording.",
+  webcamRun:"Start camera recording",webcamWorking:"Recording the camera…",webcamError:"Could not record the camera",
+  webcamFailed:"The camera could not start. Check the browser camera permission and try again.",
+  recMic:"Microphone?",recFormat:"Recording format",recQuality:"Camera quality",
+  recStop:"Stop recording",recPause:"Pause",recResume:"Resume",recReady:"Ready",
+  recRecording:"Recording",recPaused:"Paused",recAgain:"Record again",
+  recUnsupported:"This recorder does not work in this browser. Use an up-to-date Chrome, Edge or Safari.",
+  recDenied:"Permission was not given. Allow camera/microphone or screen sharing in the browser address bar, then try again.",
+  recNoDevice:"No camera or microphone was found.",
+  recScreenHelp:"Screen sound depends on the browser and operating system; sharing a tab usually works best. If MP4 is unavailable, you get WebM.",
+  recWebcamHelp:"Keep this page open while recording. If the browser has no MP4 recorder, the file will be WebM.",
+  voiceName:"Voice Changer",voiceShort:"Deep, chipmunk, robot or echo voices for audio and video.",
+  voiceSub:"Change pitch and effects for funny clips, character voices or privacy. Hear the first 10 seconds before making the whole file.",
+  voiceStep2:"Choose an effect and speed, hear a preview, then make the full file.",
+  voiceRun:"Change the voice",voiceWorking:"Changing the voice…",voiceError:"Could not change the voice",
+  voiceFailed:"FFmpeg stopped while changing the voice. Try another file or effect.",
+  voiceEffect:"Effect",voiceDeep:"Deep",voiceDeepSub:"Heavy and low",
+  voiceChip:"Chipmunk",voiceChipSub:"High and playful",voiceRobot:"Robot",voiceRobotSub:"Metallic and trembling",
+  voiceEcho:"Echo",voiceEchoSub:"A large-room echo",voiceSpeed:"Speed",
+  voicePreview:"Hear a 10-second preview",voicePreviewing:"Making the preview…",
+  recStep1T:"Give permission",recStep1P:"When you start, the browser asks for screen or camera permission. It is used only for this recording.",
+  yLocalP:"Everything happens in your browser — nothing is uploaded to a server, and no account is needed.",
+  yFmtA:"{fmts} work here. A recording may be MP4 or WebM depending on browser support.",
+  voiceHelp:"On video, picture and sound change speed together so they stay in sync. Audio files come out as MP3."
+},
+hi:{
+  toolsSub:"स्प्लिट, ट्रिम, क्रॉप, रीसाइज़, कंप्रेस, GIF, थंबनेल, स्लाइडशो, स्क्रीन व वेबकैम रिकॉर्डर समेत कुल 25 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+  trimName:"वीडियो ट्रिमर",trimShort:"शुरू और अंत तय करके वीडियो का सिर्फ़ ज़रूरी हिस्सा रखें।",
+  trimSub:"बेकार शुरू-अंत हटाकर काम का हिस्सा साफ़ MP4 में लें। सटीक कट में समय बिल्कुल ठीक रहेगा; तेज़ कॉपी में क्वालिटी हूबहू रहेगी।",
+  trimStep2:"शुरू व अंत का समय दें, फिर सटीक कट या तेज़ कॉपी चुनें।",
+  trimRun:"हिस्सा काट लें",trimWorking:"ट्रिम हो रहा है…",trimError:"ट्रिम नहीं हो सका",
+  trimFailed:"ट्रिम करते समय FFmpeg रुक गया। सटीक कट या छोटी फ़ाइल से फिर कोशिश करें।",
+  trimRange:"कौन-सा हिस्सा रहेगा?",trimMode:"कट का प्रकार",
+  trimExact:"सटीक कट",trimExactSub:"दिए समय पर ही शुरू व अंत; फिर एनकोड होगा",
+  trimFast:"तेज़ कॉपी",trimFastSub:"क्वालिटी हूबहू व तेज़; शुरू पास के कीफ़्रेम पर जा सकता है",
+  cropName:"वीडियो क्रॉप",cropShort:"16:9, 9:16, 1:1, 4:5 या अपने माप में वीडियो का हिस्सा काटें।",
+  cropSub:"काली पट्टियाँ, ख़ाली किनारे या भीड़ वाला हिस्सा हटाएँ। तैयार अनुपात लें, या फ़्री मोड में चौड़ाई, ऊँचाई व स्थिति खुद तय करें।",
+  cropStep2:"अनुपात चुनकर स्लाइडर से क्रॉप बॉक्स ठीक जगह रखें।",
+  cropRun:"क्रॉप करें",cropWorking:"क्रॉप हो रहा है…",cropError:"क्रॉप नहीं हो सका",
+  cropFailed:"क्रॉप करते समय FFmpeg रुक गया। छोटी फ़ाइल या दूसरे माप से कोशिश करें।",
+  cropFree:"फ़्री",cropWidth:"चौड़ाई",cropHeight:"ऊँचाई",cropX:"बाएँ–दाएँ स्थिति",cropY:"ऊपर–नीचे स्थिति",
+  cropHelp:"नारंगी बॉक्स के अंदर का हिस्सा ही रहेगा। फ़्री मोड में चौड़ाई व ऊँचाई भी अलग-अलग बदल सकते हैं।",
+  cropNeedDims:"इस फ़ाइल का माप नहीं पढ़ा गया, इसलिए क्रॉप नहीं हो सकता। MP4 या WebM से कोशिश करें।",
+  resizeName:"वीडियो रीसाइज़",resizeShort:"16:9, 9:16, 1:1, 4:5 या 4:3 अनुपात व रिज़ॉल्यूशन में बदलें।",
+  resizeSub:"YouTube, Reels, Shorts, फ़ीड पोस्ट या पुरानी स्क्रीन के माप में वीडियो सजाएँ। फ़िट में पूरी तस्वीर रहेगी, फ़िल में फ़्रेम भर जाएगा।",
+  resizeStep2:"अनुपात, रिज़ॉल्यूशन और फ़िट या फ़िल चुनें।",
+  resizeRun:"रीसाइज़ करें",resizeWorking:"रीसाइज़ हो रहा है…",resizeError:"रीसाइज़ नहीं हो सका",
+  resizeFailed:"रीसाइज़ करते समय FFmpeg रुक गया। छोटे माप या फ़ाइल से कोशिश करें।",
+  resizeMode:"फ़्रेम में कैसे बैठेगा?",resizeFit:"फ़िट",resizeFitSub:"पूरी तस्वीर, ख़ाली जगह में काली पट्टियाँ",
+  resizeFill:"फ़िल",resizeFillSub:"फ़्रेम पूरा भरेगा, बढ़ते किनारे कटेंगे",
+  resizeHelp:"Reels व Shorts के लिए 9:16, YouTube के लिए 16:9, फ़ीड के लिए 1:1 या 4:5।",
+  muteName:"वीडियो म्यूट",muteShort:"वीडियो से आवाज़ का ट्रैक पूरी तरह हटाएँ।",
+  muteSub:"पीछे का शोर, ग़लत गाना या बेकार बात हटाएँ। तस्वीर आम तौर पर हूबहू कॉपी होती है, इसलिए क्वालिटी नहीं घटती।",
+  muteStep2:"तेज़ कॉपी या सब जगह चलने वाला नया MP4 चुनें।",
+  muteRun:"आवाज़ हटा दें",muteWorking:"आवाज़ हट रही है…",muteError:"म्यूट नहीं हो सका",
+  muteFailed:"आवाज़ हटाते समय FFmpeg रुक गया। अनुकूल MP4 मोड में कोशिश करें।",
+  muteMode:"आउटपुट का प्रकार",muteFast:"तेज़ कॉपी",muteFastSub:"तस्वीर हूबहू, आम तौर पर कुछ सेकंड में",
+  muteEncode:"अनुकूल MP4",muteEncodeSub:"हर प्लेयर के लिए फिर एनकोड",
+  muteHelp:"तैयार फ़ाइल में कोई ऑडियो ट्रैक नहीं होगा — सिर्फ़ वॉल्यूम शून्य नहीं किया जाता।",
+  textName:"वीडियो पर टेक्स्ट",textShort:"समय, जगह, रंग व आकार तय करके वीडियो पर टेक्स्ट लगाएँ।",
+  textSub:"शीर्षक, कैप्शन, नाम या घोषणा — बांग्ला व हिन्दी ठीक बैठेंगे। टेक्स्ट कब आएगा और कब जाएगा, यह भी तय कर सकते हैं।",
+  textStep2:"टेक्स्ट लिखें, जगह-रंग-आकार चुनें, फिर दिखने का समय दें।",
+  textRun:"टेक्स्ट लगाएँ",textWorking:"टेक्स्ट लग रहा है…",textError:"टेक्स्ट नहीं लग सका",
+  textFailed:"टेक्स्ट लगाते समय FFmpeg रुक गया। छोटी फ़ाइल से कोशिश करें।",
+  textLabel:"क्या लिखा होगा?",textPlaceholder:"जैसे: आज का विशेष एपिसोड",textNeed:"पहले टेक्स्ट लिखें।",
+  textTiming:"टेक्स्ट कब दिखेगा?",textColor:"टेक्स्ट का रंग",sizeXL:"बहुत बड़ा",
+  posTC:"ऊपर बीच में",posBC:"नीचे बीच में",posTop:"ऊपर",posBottom:"नीचे",
+  colorWhite:"सफ़ेद",colorYellow:"पीला",colorOrange:"नारंगी",colorTeal:"टील",colorBlack:"काला",
+  textHelp:"काली पट्टी से भीड़ वाले दृश्य में भी टेक्स्ट पढ़ा जाता है। लंबा टेक्स्ट अपने आप कई पंक्तियों में बँटेगा।",
+  thumbnailName:"थंबनेल मेकर",thumbnailShort:"वीडियो के सबसे अच्छे फ़्रेम पर शीर्षक लगाकर JPG या PNG कवर बनाएँ।",
+  thumbnailSub:"वीडियो चलाकर ठीक पल चुनें, शीर्षक लिखें, YouTube के 1280×720 या वर्टिकल 1080×1920 माप में कवर बनाएँ।",
+  thumbnailStep2:"फ़्रेम का समय, शीर्षक, माप व फ़ॉर्मैट तय करें।",
+  thumbnailRun:"थंबनेल बनाएँ",thumbnailWorking:"थंबनेल बन रहा है…",thumbnailError:"थंबनेल नहीं बन सका",
+  thumbnailFailed:"वह फ़्रेम नहीं पढ़ा गया। दूसरे समय या MP4/WebM फ़ाइल से कोशिश करें।",
+  thumbTime:"किस समय का फ़्रेम?",thumbTitle:"शीर्षक (वैकल्पिक)",thumbPlaceholder:"जैसे: अंत तक देखें!",
+  thumbSize:"कवर का माप",thumbShade:"टेक्स्ट के पीछे छाया",thumbHelp:"1280×720 YouTube के लिए, 1080×1920 Shorts व Reels कवर के लिए। JPG छोटा, PNG साफ़।",
+  thumbNeedPreview:"ब्राउज़र यह फ़ाइल नहीं चला पा रहा, इसलिए फ़्रेम नहीं लिया जा सकता। MP4 या WebM दें, या पहले कन्वर्ट करें।",
+  slideshowName:"स्लाइडशो मेकर",slideshowShort:"तस्वीरें सजाकर गाने के साथ MP4 स्लाइडशो बनाएँ।",
+  slideshowSub:"यात्रा, परिवार, उत्पाद या क्लास की तस्वीरें क्रम में रखें। हर तस्वीर का समय, माप, फ़ेड व वैकल्पिक गाना तय करके एक MP4 लें।",
+  slideshowStep2:"तस्वीरों का क्रम, हर तस्वीर का समय, माप व गाना तय करें।",
+  slideshowRun:"स्लाइडशो बनाएँ",slideshowWorking:"स्लाइडशो बन रहा है…",slideshowError:"स्लाइडशो नहीं बन सका",
+  slideshowFailed:"स्लाइडशो बनाते समय FFmpeg रुक गया। कम तस्वीरों या छोटे माप से कोशिश करें।",
+  slideDrop:"तस्वीरें यहाँ खींचकर लाएँ",slideChoose:"तस्वीरें चुनें",slideAddMore:"और तस्वीरें जोड़ें",
+  slideNeed2:"स्लाइडशो के लिए कम से कम दो तस्वीरें चाहिए।",slideImages:"{n} तस्वीरें",
+  slideOrder:"इसी क्रम में तस्वीरें आएँगी — तीर से ऊपर-नीचे करें।",slideEach:"हर तस्वीर कितनी देर?",
+  slideTransition:"ट्रांज़िशन",slideFade:"मुलायम फ़ेड",slideSize:"वीडियो का माप",
+  slideMusic:"गाना (वैकल्पिक)",slideNoMusic:"गाना न दें तो चुप MP4 होगा। छोटा गाना लूप होगा, लंबा अंत में कटेगा।",
+  slideRemoveMusic:"गाना हटा दें",slideHelp:"अधिकतम 30 तस्वीरें। फ़िट में पूरी तस्वीर, फ़िल में फ़्रेम भरा।",
+  slideTooMany:"एक बार में अधिकतम 30 तस्वीरें ली जा सकती हैं।",slideInvalid:"JPG, PNG, WebP, GIF या BMP तस्वीर दें।",
+  slideWorkingImage:"{i} / {n} तस्वीर तैयार हो रही है",slideJoining:"तस्वीरें व गाना जुड़ रहे हैं",
+  screenName:"स्क्रीन रिकॉर्डर",screenShort:"ब्राउज़र में ही स्क्रीन, विंडो या टैब रिकॉर्ड करें — माइक के साथ भी।",
+  screenSub:"ट्यूटोरियल, क्लास, गेम या समस्या दिखाने के लिए स्क्रीन रिकॉर्ड करें। ब्राउज़र अनुमति माँगेगा; रिकॉर्डिंग डिवाइस से बाहर नहीं जाएगी।",
+  screenStep2:"माइक व फ़ॉर्मैट चुनकर रिकॉर्ड शुरू करें, फिर स्क्रीन या विंडो चुनें।",
+  screenRun:"स्क्रीन रिकॉर्ड शुरू करें",screenWorking:"स्क्रीन रिकॉर्ड हो रही है…",screenError:"स्क्रीन रिकॉर्ड नहीं हो सकी",
+  screenFailed:"स्क्रीन रिकॉर्डिंग शुरू नहीं हो सकी। डेस्कटॉप Chrome या Edge में कोशिश करें।",
+  webcamName:"वेबकैम रिकॉर्डर",webcamShort:"कैमरा व माइक से ब्राउज़र में ही वीडियो रिकॉर्ड करें।",
+  webcamSub:"वीडियो संदेश, क्लास, प्रेज़ेंटेशन या सोशल क्लिप — बिना ऐप कैमरे से रिकॉर्ड करें। फ़ाइल आपके डिवाइस पर ही रहेगी।",
+  webcamStep2:"माइक, क्वालिटी व फ़ॉर्मैट चुनकर रिकॉर्ड शुरू करें।",
+  webcamRun:"कैमरा रिकॉर्ड शुरू करें",webcamWorking:"कैमरा रिकॉर्ड हो रहा है…",webcamError:"कैमरा रिकॉर्ड नहीं हो सका",
+  webcamFailed:"कैमरा चालू नहीं हो सका। ब्राउज़र की कैमरा अनुमति देखकर फिर कोशिश करें।",
+  recMic:"माइक्रोफ़ोन?",recFormat:"रिकॉर्डिंग फ़ॉर्मैट",recQuality:"कैमरे की क्वालिटी",
+  recStop:"रिकॉर्डिंग रोकें",recPause:"विराम",recResume:"फिर शुरू",recReady:"तैयार",
+  recRecording:"रिकॉर्ड हो रहा है",recPaused:"विराम पर है",recAgain:"फिर रिकॉर्ड करें",
+  recUnsupported:"इस ब्राउज़र में यह रिकॉर्डर नहीं चलेगा। अपडेट किया Chrome, Edge या Safari इस्तेमाल करें।",
+  recDenied:"अनुमति नहीं दी गई। ब्राउज़र के एड्रेस बार से कैमरा/माइक या स्क्रीन शेयर चालू करके फिर कोशिश करें।",
+  recNoDevice:"कैमरा या माइक्रोफ़ोन नहीं मिला।",
+  recScreenHelp:"स्क्रीन की आवाज़ ब्राउज़र व ऑपरेटिंग सिस्टम पर निर्भर है; टैब शेयर करने पर आम तौर पर सबसे अच्छा काम करता है। MP4 न हो तो WebM होगा।",
+  recWebcamHelp:"रिकॉर्डिंग के समय पेज खुला रखें। ब्राउज़र में MP4 न हो तो WebM फ़ाइल होगी।",
+  voiceName:"वॉइस चेंजर",voiceShort:"गहरी, चिपमंक, रोबोट या इको — ऑडियो व वीडियो की आवाज़ बदलें।",
+  voiceSub:"मज़ेदार क्लिप, किरदार की आवाज़ या पहचान छिपाने के लिए पिच व इफ़ेक्ट बदलें। पूरी फ़ाइल से पहले पहले 10 सेकंड सुन सकते हैं।",
+  voiceStep2:"इफ़ेक्ट व गति चुनकर प्रीव्यू सुनें, फिर पूरी फ़ाइल बनाएँ।",
+  voiceRun:"आवाज़ बदलें",voiceWorking:"आवाज़ बदल रही है…",voiceError:"आवाज़ नहीं बदल सकी",
+  voiceFailed:"आवाज़ बदलते समय FFmpeg रुक गया। दूसरी फ़ाइल या इफ़ेक्ट से कोशिश करें।",
+  voiceEffect:"इफ़ेक्ट",voiceDeep:"गहरी",voiceDeepSub:"भारी व नीची आवाज़",
+  voiceChip:"चिपमंक",voiceChipSub:"ऊँची व मज़ेदार आवाज़",voiceRobot:"रोबोट",voiceRobotSub:"धातुई, काँपती आवाज़",
+  voiceEcho:"इको",voiceEchoSub:"बड़े कमरे की गूँज",voiceSpeed:"गति",
+  voicePreview:"10 सेकंड प्रीव्यू सुनें",voicePreviewing:"प्रीव्यू बन रहा है…",
+  recStep1T:"अनुमति दें",recStep1P:"रिकॉर्ड शुरू करने पर ब्राउज़र स्क्रीन या कैमरे की अनुमति माँगेगा। यह सिर्फ़ इसी रिकॉर्डिंग के लिए है।",
+  yLocalP:"पूरा काम आपके ब्राउज़र में होता है — किसी सर्वर पर अपलोड नहीं होता, अकाउंट भी नहीं चाहिए।",
+  yFmtA:"{fmts} यहाँ चलेंगे। ब्राउज़र सपोर्ट के हिसाब से रिकॉर्डिंग MP4 या WebM हो सकती है।",
+  voiceHelp:"वीडियो में गति बदलने पर तस्वीर व आवाज़ साथ बदलेंगे, इसलिए सिंक रहेगा। ऑडियो फ़ाइल MP3 होकर निकलेगी।"
+}};
+["bn","en","hi"].forEach(function(l){ for(var k in YT[l]) TT[l][k]=YT[l][k]; });
+
+TOOL_ICONS.trim=xIcon('<path d="M4 6v12M20 6v12M4 12h16"/><path d="m7 9-3 3 3 3M17 9l3 3-3 3"/>');
+TOOL_ICONS.crop=xIcon('<path d="M6 2.5v15h15M2.5 6h15v15"/>');
+TOOL_ICONS.resize=xIcon('<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 3h6v6M21 3l-6.5 6.5"/>');
+TOOL_ICONS.mute=xIcon('<path d="M4 9.5v5h3.5L12.5 19V5L7.5 9.5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>');
+TOOL_ICONS.text=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M8 9h8M12 9v7"/>');
+TOOL_ICONS.thumbnail=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8" cy="10" r="1.6"/><path d="m4 18 5-4 3.5 3L16 14l4 3"/>');
+TOOL_ICONS.slideshow=xIcon('<rect x="3" y="6" width="15" height="13" rx="2.5"/><path d="M7 3.5h11A3 3 0 0 1 21 6.5v9"/><path d="m10 9.5 4.5 3-4.5 3z" fill="currentColor" stroke="none"/>');
+TOOL_ICONS.screen=xIcon('<rect x="2.5" y="4" width="19" height="13" rx="2.5"/><circle cx="12" cy="10.5" r="3" fill="currentColor" stroke="none"/><path d="M9 21h6M12 17v4"/>');
+TOOL_ICONS.webcam=xIcon('<rect x="2.5" y="7" width="13" height="11" rx="2.5"/><path d="m15.5 11 6-3v9l-6-3"/><circle cx="9" cy="12.5" r="2.4"/>');
+TOOL_ICONS.voice=xIcon('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>');
+var Y_IDS=["trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice"];
+[
+  {id:"trim",tags:["MP4","EXACT","FAST"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"crop",tags:["9:16","1:1","4:5","FREE"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"resize",tags:["16:9","9:16","1080p"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"mute",tags:["MP4","NO AUDIO"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"text",tags:["বাংলা","TEXT","MP4"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"thumbnail",tags:["1280×720","JPG","PNG"],accept:"video",formats:"MP4 · MOV · WEBM · M4V"},
+  {id:"slideshow",tags:["MP4","MUSIC","30"],accept:"video",formats:"JPG · PNG · WEBP · GIF · BMP"},
+  {id:"screen",tags:["WEBM","MP4","MIC"],accept:"video",formats:"WEBM · MP4"},
+  {id:"webcam",tags:["WEBM","MP4","720p"],accept:"video",formats:"WEBM · MP4"},
+  {id:"voice",tags:["DEEP","ROBOT","ECHO"],accept:"media",formats:"MP4 · MOV · WEBM · MKV · MP3 · WAV · M4A"}
+].forEach(function(d){
+  TOOL_DEFS.push(d); TOOL_IDS.push(d.id);
+  toolState[d.id]={file:null,url:null,ext:"",media:"video",duration:0,width:0,height:0,
+    preview:false,start:0,end:null,result:null,error:null,invalid:"",
+    running:false,progress:null,seq:0,quality:"balanced",res:0,gifWidth:480,fps:15,bitrate:192,format:"mp4",
+    trimMode:"exact",cropRatio:"9:16",cropW:80,cropH:80,cropX:50,cropY:50,
+    resizeRatio:"9:16",resizeSize:720,resizeMode:"fit",muteMode:"fast",
+    ovText:"",ovPos:"bc",ovSize:"m",ovColor:"#ffffff",ovStyle:"pill",
+    thumbTime:1,thumbTitle:"",thumbSize:"1280x720",thumbFmt:"jpg",thumbPos:"bottom",thumbShade:"yes",
+    images:[],slideEach:3,slideTransition:"fade",slideSize:"1280x720",slideMode:"fit",music:null,
+    recMic:"yes",recFormat:"mp4",recQuality:720,stream:null,recorder:null,chunks:[],
+    recStarted:0,recElapsed:0,recTimer:null,recState:"ready",audioCtx:null,extraStream:null,
+    voiceEffect:"deep",voiceSpeed:1,voicePreviewUrl:null};
+});
+function yIs(id){ return Y_IDS.indexOf(id)>=0; }
+function ySpecial(id){ return ["slideshow","screen","webcam"].indexOf(id)>=0; }
+function yOpts(setting,items,current){
+  return '<div class="opts c2">'+items.map(function(o){
+    return '<button class="opt" data-setting="'+setting+'" data-value="'+o[0]+'" aria-pressed="'+
+      (String(current)===String(o[0]))+'"><b><span class="radio"></span>'+esc(tt(o[1]))+'</b><small>'+
+      esc(tt(o[1]+"Sub"))+'</small></button>';
+  }).join("")+'</div>';
+}
+function yCropRect(st){
+  var W=st.width||1280,H=st.height||720,w,h;
+  if(st.cropRatio==="free"){ w=W*st.cropW/100; h=H*st.cropH/100; }
+  else{
+    var p=st.cropRatio.split(":"),r=(+p[0])/(+p[1]);
+    if(W/H>r){ h=H; w=H*r; }else{ w=W; h=W/r; }
+  }
+  w=Math.min(W,xEven(w)); h=Math.min(H,xEven(h));
+  return {w:w,h:h,x:Math.max(0,Math.round((W-w)*st.cropX/100)),
+    y:Math.max(0,Math.round((H-h)*st.cropY/100)),W:W,H:H};
+}
+function yResizeDims(st){
+  var s=st.resizeSize;
+  return {"16:9":{w:xEven(s*16/9),h:s},"9:16":{w:s,h:xEven(s*16/9)},
+    "1:1":{w:s,h:s},"4:5":{w:s,h:xEven(s*5/4)},"4:3":{w:xEven(s*4/3),h:s}}[st.resizeRatio];
+}
+function yDimsFrom(v){ var p=String(v).split("x"); return {w:+p[0],h:+p[1]}; }
+function yRangeBad(st){ var r=toolRange(st); return r.dur!=null && r.dur<=0.05; }
+function yValidation(id,st){
+  if(id==="trim" && yRangeBad(st)) return tt("rangeBad");
+  if(id==="crop" && (!st.width || !st.height)) return tt("cropNeedDims");
+  if(id==="text"){
+    if(!st.ovText.trim()) return tt("textNeed");
+    if(yRangeBad(st)) return tt("rangeBad");
+  }
+  if(id==="thumbnail" && (!st.preview || !st.duration)) return tt("thumbNeedPreview");
+  if(id==="slideshow" && st.images.length<2) return tt("slideNeed2");
+  return "";
+}
+function ySummary(id,st){
+  var bits=[],r=toolRange(st);
+  if(id==="trim") bits=["<b>"+esc(r.dur==null?"—":durText(Math.max(0,r.dur)))+"</b>",tt(st.trimMode==="fast"?"trimFast":"trimExact"),tt("xSummaryMp4")];
+  else if(id==="crop"){ var c=yCropRect(st); bits=["<b>"+esc(st.cropRatio==="free"?tt("cropFree"):st.cropRatio)+"</b>",c.w+"×"+c.h,tt("xSummaryMp4")]; }
+  else if(id==="resize"){ var d=yResizeDims(st); bits=["<b>"+esc(st.resizeRatio)+"</b>",d.w+"×"+d.h,tt(st.resizeMode==="fill"?"resizeFill":"resizeFit")]; }
+  else if(id==="mute") bits=["<b>"+esc(tt("muteName"))+"</b>",tt(st.muteMode==="fast"?"muteFast":"muteEncode")];
+  else if(id==="text") bits=["<b>"+esc(st.ovText.trim()||tt("textLabel"))+"</b>",tcDec(r.start)+" – "+(r.end==null?"—":tcDec(r.end))];
+  else if(id==="thumbnail") bits=["<b>"+esc(st.thumbSize.replace("x","×"))+"</b>",st.thumbFmt.toUpperCase(),tcDec(Math.min(st.thumbTime||0,st.duration||0))];
+  else if(id==="voice") bits=["<b>"+esc(tt({deep:"voiceDeep",chip:"voiceChip",robot:"voiceRobot",echo:"voiceEcho"}[st.voiceEffect]))+"</b>",num(st.voiceSpeed)+"×",st.media==="audio"?"MP3":tt("xSummaryMp4")];
+  return bits.map(function(b,i){ return (i?"<span>·</span>":"")+"<span>"+b+"</span>"; }).join("");
+}
+function yMeta(x){
+  if(!yIs(x.tool)) return "";
+  var size=sizeText(x.blob.size);
+  if(x.dims) return x.dims+" · "+x.ext.toUpperCase()+" · "+size;
+  if(x.tool==="slideshow") return tt("slideImages",{n:num(x.images)})+" · "+durText(x.dur)+" · "+size;
+  return (x.dur?durText(x.dur)+" · ":"")+x.ext.toUpperCase()+" · "+size;
+}
+function ySlider(key,label,value,min){
+  return '<div class="y-slider"><div><label for="crop-'+key+'">'+esc(tt(label))+'</label><b id="crop-'+key+'-v">'+num(value)+'%</b></div>'+
+    '<input type="range" id="crop-'+key+'" data-crop="'+key+'" min="'+(min||0)+'" max="100" step="1" value="'+value+'" /></div>';
+}
+XCONTROLS.trim=function(st){
+  return toolRangeHtml("trim",st,"trimRange")+
+    xFld("trimMode",yOpts("trimMode",[["exact","trimExact"],["fast","trimFast"]],st.trimMode));
+};
+XCONTROLS.crop=function(st){
+  var stage=st.preview?'<div class="crop-stage"><video muted playsinline preload="metadata" src="'+st.url+'#t=0.1"></video><i id="crop-box"></i></div>':"";
+  return xFld("xRatio",toolChips("cropRatio",["16:9","9:16","1:1","4:5"].map(function(r){return{v:r,label:r};})
+      .concat([{v:"free",label:tt("cropFree")}]),st.cropRatio))+
+    '<div class="fld">'+stage+'<div id="crop-free-fld">'+ySlider("cropW","cropWidth",st.cropW,10)+ySlider("cropH","cropHeight",st.cropH,10)+'</div>'+
+    ySlider("cropX","cropX",st.cropX)+ySlider("cropY","cropY",st.cropY)+
+    '<p class="hint">'+esc(tt("cropHelp"))+'</p></div>';
+};
+XCONTROLS.resize=function(st){
+  return xFld("xRatio",toolChips("resizeRatio",["16:9","9:16","1:1","4:5","4:3"].map(function(r){return{v:r,label:r};}),st.resizeRatio))+
+    xFld("xOutSize",toolChips("resizeSize",[480,720,1080].map(function(n){return{v:n,label:n+"p"};}),st.resizeSize))+
+    xFld("resizeMode",yOpts("resizeMode",[["fit","resizeFit"],["fill","resizeFill"]],st.resizeMode),"resizeHelp");
+};
+XCONTROLS.mute=function(st){
+  return xFld("muteMode",yOpts("muteMode",[["fast","muteFast"],["encode","muteEncode"]],st.muteMode),"muteHelp");
+};
+XCONTROLS.text=function(st){
+  var colors=[["#ffffff","colorWhite"],["#ffd23f","colorYellow"],["#ff6f2e","colorOrange"],["#4fb3c4","colorTeal"],["#111722","colorBlack"]];
+  return '<div class="fld"><label for="ov-text">'+esc(tt("textLabel"))+'</label>'+
+      '<input type="text" id="ov-text" maxlength="140" autocomplete="off" value="'+esc(st.ovText)+'" placeholder="'+esc(tt("textPlaceholder"))+'" />'+
+      '<div class="wm-stage" id="ov-stage"><img id="ov-preview" alt="" /></div></div>'+
+    toolRangeHtml("text",st,"textTiming")+
+    xFld("wmPos",toolChips("ovPos",[["tl","posTL"],["tc","posTC"],["tr","posTR"],["c","posC"],["bl","posBL"],["bc","posBC"],["br","posBR"]]
+      .map(function(o){return{v:o[0],label:tt(o[1])};}),st.ovPos))+
+    xFld("wmSize",toolChips("ovSize",[["s","sizeS"],["m","sizeM"],["l","sizeL"],["xl","sizeXL"]]
+      .map(function(o){return{v:o[0],label:tt(o[1])};}),st.ovSize))+
+    xFld("textColor",'<div class="y-swatches">'+colors.map(function(c){
+      return '<button class="y-swatch" data-setting="ovColor" data-value="'+c[0]+'" aria-pressed="'+(st.ovColor===c[0])+
+        '" aria-label="'+esc(tt(c[1]))+'" title="'+esc(tt(c[1]))+'" style="--sw:'+c[0]+'"></button>';
+    }).join("")+'<input type="color" id="ov-color" value="'+st.ovColor+'" aria-label="'+esc(tt("textColor"))+'" /></div>')+
+    xFld("wmStyle",toolChips("ovStyle",[{v:"pill",label:tt("wmPill")},{v:"plain",label:tt("wmPlain")}],st.ovStyle),"textHelp");
+};
+XCONTROLS.thumbnail=function(st){
+  return '<div class="fld"><label for="thumbnail-time">'+esc(tt("thumbTime"))+'</label>'+
+      '<div class="timein"><input type="text" id="thumbnail-time" autocomplete="off" value="'+tcDec(Math.min(st.thumbTime||0,st.duration||0))+'" />'+
+      (st.preview?'<button class="btn btn-ghost btn-sm" id="thumbnail-now">'+esc(tt("now"))+'</button>':"")+'</div>'+
+      '<p class="hint">'+esc(tt("timeHelp"))+'</p></div>'+
+    '<div class="fld"><label for="thumb-title">'+esc(tt("thumbTitle"))+'</label>'+
+      '<input type="text" id="thumb-title" maxlength="100" autocomplete="off" value="'+esc(st.thumbTitle)+'" placeholder="'+esc(tt("thumbPlaceholder"))+'" /></div>'+
+    xFld("thumbSize",toolChips("thumbSize",[{v:"1280x720",label:"1280×720"},{v:"1080x1920",label:"1080×1920"}],st.thumbSize))+
+    xFld("frameFmtL",toolChips("thumbFmt",[{v:"jpg",label:"JPG"},{v:"png",label:"PNG"}],st.thumbFmt,"fmt"))+
+    xFld("wmPos",toolChips("thumbPos",[["top","posTop"],["c","posC"],["bottom","posBottom"]].map(function(o){return{v:o[0],label:tt(o[1])};}),st.thumbPos))+
+    xFld("thumbShade",toolChips("thumbShade",[{v:"yes",label:tt("xYes")},{v:"no",label:tt("xNo")}],st.thumbShade),"thumbHelp");
+};
+XCONTROLS.voice=function(st){
+  return xFld("voiceEffect",yOpts("voiceEffect",[["deep","voiceDeep"],["chip","voiceChip"],["robot","voiceRobot"],["echo","voiceEcho"]],st.voiceEffect))+
+    xFld("voiceSpeed",toolChips("voiceSpeed",[0.75,1,1.25,1.5].map(function(n){return{v:n,label:num(n)+"×"};}),st.voiceSpeed),"voiceHelp")+
+    '<div class="fld"><button class="btn btn-ghost" id="voice-preview-btn">'+esc(tt("voicePreview"))+'</button>'+
+    '<div id="voice-preview-box" class="y-preview">'+(st.voicePreviewUrl?'<audio controls preload="metadata" src="'+st.voicePreviewUrl+'"></audio>':"")+'</div></div>';
+};
+function yWrap(g,text,max){
+  var words=String(text).trim().split(/\s+/),lines=[],line="";
+  words.forEach(function(w){
+    var next=line?line+" "+w:w;
+    if(line && g.measureText(next).width>max){ lines.push(line); line=w; }else line=next;
+  });
+  if(line) lines.push(line);
+  return lines.slice(0,4);
+}
+function yTextCanvas(st){
+  var W=st.width||1280,H=st.height||720;
+  var fs=Math.max(16,Math.round(H*{s:.04,m:.06,l:.085,xl:.115}[st.ovSize]));
+  var c=document.createElement("canvas"),g=c.getContext("2d");
+  function font(){ g.font='700 '+fs+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif'; }
+  font();
+  var lines=yWrap(g,st.ovText,W*.82);
+  while(lines.length>3 && fs>13){ fs=Math.round(fs*.88); font(); lines=yWrap(g,st.ovText,W*.82); }
+  var tw=Math.max.apply(null,lines.map(function(l){return g.measureText(l).width;}).concat([1]));
+  var pill=st.ovStyle==="pill",px=pill?fs*.7:fs*.35,py=pill?fs*.38:fs*.3,lh=fs*1.28;
+  c.width=Math.ceil(Math.min(W*.94,tw+px*2))+2; c.height=Math.ceil(lines.length*lh+py*2);
+  g=c.getContext("2d"); font(); g.textAlign="center"; g.textBaseline="middle";
+  if(pill){
+    var r=Math.min(28,c.height/3);
+    g.beginPath(); g.moveTo(r,1); g.lineTo(c.width-r,1); g.quadraticCurveTo(c.width-1,1,c.width-1,r);
+    g.lineTo(c.width-1,c.height-r); g.quadraticCurveTo(c.width-1,c.height-1,c.width-r,c.height-1);
+    g.lineTo(r,c.height-1); g.quadraticCurveTo(1,c.height-1,1,c.height-r); g.lineTo(1,r);
+    g.quadraticCurveTo(1,1,r,1); g.closePath();
+    g.fillStyle="rgba(8,11,16,.66)"; g.fill();
+    g.strokeStyle="rgba(255,255,255,.24)"; g.lineWidth=Math.max(1,fs*.03); g.stroke();
+  }else{ g.shadowColor="rgba(0,0,0,.82)"; g.shadowBlur=fs*.22; g.shadowOffsetY=Math.max(1,fs*.05); }
+  g.fillStyle=st.ovColor;
+  lines.forEach(function(l,i){ g.fillText(l,c.width/2,py+lh*(i+.5)+fs*.03,c.width-px*1.2); });
+  return c;
+}
+function ySync(id,st){
+  if(id==="crop"){
+    if($("crop-free-fld")) $("crop-free-fld").hidden=st.cropRatio!=="free";
+    var box=$("crop-box");
+    if(box){ var c=yCropRect(st);
+      box.style.left=(c.x/c.W*100)+"%"; box.style.top=(c.y/c.H*100)+"%";
+      box.style.width=(c.w/c.W*100)+"%"; box.style.height=(c.h/c.H*100)+"%"; }
+    ["cropW","cropH","cropX","cropY"].forEach(function(k){
+      if($("crop-"+k+"-v")) $("crop-"+k+"-v").textContent=num(st[k])+"%";
+    });
+  }
+  if(id==="text"){
+    var img=$("ov-preview"),stage=$("ov-stage");
+    if(img){ if(!st.ovText.trim()){ stage.hidden=true; img.removeAttribute("src"); }
+      else{ stage.hidden=false; img.src=yTextCanvas(st).toDataURL("image/png"); } }
+    if($("ov-color")) $("ov-color").value=st.ovColor;
+  }
+}
+function yBind(id,page,st){
+  if(id==="crop") $$("[data-crop]",page).forEach(function(inp){
+    inp.addEventListener("input",function(){ st[inp.dataset.crop]=+inp.value; updateToolUi(id); });
+  });
+  if(id==="text"){
+    if($("ov-text")) $("ov-text").addEventListener("input",function(){ st.ovText=this.value; updateToolUi(id); });
+    if($("ov-color")) $("ov-color").addEventListener("input",function(){
+      st.ovColor=this.value;
+      $$('[data-setting="ovColor"]',page).forEach(function(x){x.setAttribute("aria-pressed","false");});
+      updateToolUi(id);
+    });
+  }
+  if(id==="thumbnail"){
+    if($("thumbnail-time")) $("thumbnail-time").addEventListener("change",function(){
+      var v=parseTime(this.value); if(v!=null) st.thumbTime=Math.max(0,Math.min(v,Math.max(0,st.duration-.05)));
+      this.value=tcDec(st.thumbTime); updateToolUi(id);
+    });
+    if($("thumbnail-now")) $("thumbnail-now").addEventListener("click",function(){
+      var m=$("thumbnail-media"); if(m) st.thumbTime=Math.round(m.currentTime*10)/10;
+      if($("thumbnail-time")) $("thumbnail-time").value=tcDec(st.thumbTime); updateToolUi(id);
+    });
+    if($("thumb-title")) $("thumb-title").addEventListener("input",function(){ st.thumbTitle=this.value; });
+  }
+  if(id==="voice" && $("voice-preview-btn"))
+    $("voice-preview-btn").addEventListener("click",runVoicePreview);
+}
+function yVoiceFilter(st){
+  var f={
+    deep:"aresample=44100,asetrate=44100*0.75,aresample=44100,atempo=1.333333,bass=g=4",
+    chip:"aresample=44100,asetrate=44100*1.5,aresample=44100,atempo=0.666667,treble=g=3",
+    robot:"highpass=f=180,lowpass=f=4200,tremolo=f=28:d=0.72,aecho=0.8:0.7:18:0.35",
+    echo:"aecho=0.8:0.88:450|900:0.32|0.2"
+  }[st.voiceEffect];
+  if(st.voiceSpeed!==1) f+=",atempo="+st.voiceSpeed;
+  return f+",alimiter=limit=0.96";
+}
+function yJob(id,st,inName,outName){
+  if(["trim","crop","resize","mute","text","voice"].indexOf(id)<0) return null;
+  var job=xJobBase(id,st),base=xBase(st),r=toolRange(st);
+  if(id==="trim"){
+    job.name=base+"_trimmed.mp4"; job.start=r.start; job.end=r.end; job.dur=r.dur;
+    var durArgs=r.dur!=null?["-t",r.dur.toFixed(3)]:[];
+    var exact=["-y","-ss",r.start.toFixed(3),"-i",inName].concat(durArgs,
+      ["-sn","-dn","-vf",toolScale(st,0)],xEnc(),[outName]);
+    var fast=["-y","-ss",r.start.toFixed(3),"-i",inName].concat(durArgs,
+      ["-sn","-dn","-c","copy","-avoid_negative_ts","make_zero","-movflags","+faststart",outName]);
+    job.attempts=st.trimMode==="fast"?[fast,exact]:[exact];
+  }else if(id==="crop"){
+    var c=yCropRect(st); job.name=base+"_cropped.mp4"; job.dims=c.w+"×"+c.h;
+    job.attempts=[["-y","-i",inName,"-sn","-dn","-vf",
+      "crop="+c.w+":"+c.h+":"+c.x+":"+c.y+",setsar=1"].concat(xEnc(),[outName])];
+  }else if(id==="resize"){
+    var d=yResizeDims(st); job.name=base+"_"+st.resizeRatio.replace(":","x")+"_"+d.w+"x"+d.h+".mp4"; job.dims=d.w+"×"+d.h;
+    var vf=st.resizeMode==="fill"
+      ? "scale="+d.w+":"+d.h+":force_original_aspect_ratio=increase,crop="+d.w+":"+d.h+",setsar=1"
+      : "scale="+d.w+":"+d.h+":force_original_aspect_ratio=decrease,pad="+d.w+":"+d.h+":(ow-iw)/2:(oh-ih)/2:black,setsar=1";
+    job.attempts=[["-y","-i",inName,"-sn","-dn","-vf",vf].concat(xEnc(),[outName])];
+  }else if(id==="mute"){
+    job.name=base+"_muted.mp4";
+    var copy=["-y","-i",inName,"-map","0:v:0","-sn","-dn","-c:v","copy","-an","-movflags","+faststart",outName];
+    var enc=["-y","-i",inName,"-map","0:v:0","-sn","-dn","-vf",toolScale(st,0),"-an",
+      "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-movflags","+faststart",outName];
+    job.attempts=st.muteMode==="fast"?[copy,enc]:[enc];
+  }else if(id==="text"){
+    job.name=base+"_text.mp4";
+    var png=yTextCanvas(st).toDataURL("image/png").split(",")[1],bin=atob(png),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    job.extraFiles=[{name:"tool_text.png",bytes:bytes}];
+    var m=Math.round(Math.min(st.width||1280,st.height||720)*.045);
+    var pos={tl:m+":"+m,tc:"(W-w)/2:"+m,tr:"W-w-"+m+":"+m,c:"(W-w)/2:(H-h)/2",
+      bl:m+":H-h-"+m,bc:"(W-w)/2:H-h-"+m,br:"W-w-"+m+":H-h-"+m}[st.ovPos];
+    var end=r.end==null?1e9:r.end;
+    var chain="[0:v]scale=trunc(iw/2)*2:trunc(ih/2)*2[base];[base][1:v]overlay="+pos+
+      ":enable='between(t,"+r.start.toFixed(3)+","+Number(end).toFixed(3)+")'[v]";
+    job.attempts=[["-y","-i",inName,"-i","tool_text.png","-filter_complex",chain,
+      "-map","[v]","-map","0:a?","-sn","-dn"].concat(xEnc(),[outName])];
+  }else if(id==="voice"){
+    job.audioOut=true; job.dur=st.duration?st.duration/st.voiceSpeed:null;
+    var af=yVoiceFilter(st);
+    if(st.media==="audio"){
+      job.ext="mp3"; job.name=base+"_"+st.voiceEffect+"-voice.mp3";
+      job.attempts=[["-y","-i",inName,"-map","0:a:0","-sn","-dn","-af",af]
+        .concat(audioCodecArgs("mp3",192),[outName])];
+    }else{
+      job.name=base+"_"+st.voiceEffect+"-voice.mp4";
+      var vf2=toolScale(st,0)+(st.voiceSpeed!==1?",setpts=PTS/"+st.voiceSpeed:"");
+      job.attempts=[["-y","-i",inName,"-map","0:v:0","-map","0:a:0","-sn","-dn",
+        "-vf",vf2,"-af",af].concat(xEnc(),[outName])];
+    }
+  }
+  job.kind=toolKind(job.ext);
+  return job;
+}
+function runVoicePreview(){
+  var id="voice",st=toolState.voice;
+  if(state.running || !st.file) return;
+  var inName="voice_preview_in."+st.ext,outName="voice_preview.mp3";
+  st.running=true; state.running=true; progressTool=id; st.error=null; renderToolError(id);
+  ffLogs=[]; var my=++st.seq;
+  function alive(){ return my===st.seq; }
+  loadEngine().then(function(ff){
+    if(!alive()) throw cancelledError();
+    setProgress(tt("voicePreviewing"),st.file.name,null);
+    return fileBytes(st.file).then(function(data){ return ff.writeFile(inName,data); })
+      .then(function(){ return ff.exec(["-y","-t","10","-i",inName,"-map","0:a:0","-sn","-dn",
+        "-af",yVoiceFilter(st),"-c:a","libmp3lame","-b:a","160k",outName]); })
+      .then(function(code){
+        if(code!==0) throw new Error(ffLogs.join("\n").match(/matches no streams|does not contain/i)?tt("noAudio"):tt("voiceFailed"));
+        return ff.readFile(outName);
+      }).then(function(data){
+        return Promise.all([ff.deleteFile(inName).catch(function(){}),ff.deleteFile(outName).catch(function(){})])
+          .then(function(){ return new Blob([data],{type:"audio/mpeg"}); });
+      });
+  }).then(function(blob){
+    if(!alive()) return;
+    if(st.voicePreviewUrl) URL.revokeObjectURL(st.voicePreviewUrl);
+    st.voicePreviewUrl=URL.createObjectURL(blob);
+    finishToolRun(id);
+    if($("voice-preview-box")) $("voice-preview-box").innerHTML='<audio controls preload="metadata" src="'+st.voicePreviewUrl+'"></audio>';
+  }).catch(function(err){
+    if(!alive()) return; finishToolRun(id);
+    if(err && err._cancelled) return;
+    st.error={msg:(err&&err.message)||tt("voiceFailed"),log:ffLogs.slice(-25).join("\n")}; renderToolError(id);
+  });
+}
+function runThumbnail(){
+  var id="thumbnail",st=toolState.thumbnail;
+  if(state.running || !st.file || toolValidation(id,st)) return;
+  st.running=true; state.running=true; progressTool=id; st.error=null; renderToolError(id); updateToolUi(id);
+  var my=++st.seq; function alive(){ return my===st.seq; }
+  setProgress(tt("thumbnailWorking"),st.file.name,null);
+  var v=document.createElement("video"); v.muted=true; v.playsInline=true; v.preload="auto";
+  new Promise(function(resolve,reject){
+    var done=false;
+    function fail(){ if(!done){done=true;reject(new Error(tt("thumbnailFailed")));} }
+    v.addEventListener("loadeddata",function(){
+      v.addEventListener("seeked",function(){ if(!done){done=true;resolve();} });
+      try{ v.currentTime=Math.max(0,Math.min(st.thumbTime||0,Math.max(0,st.duration-.05))); }catch(e){ fail(); }
+    });
+    v.addEventListener("error",fail); setTimeout(fail,15000); v.src=st.url;
+  }).then(function(){
+    if(!alive()) throw cancelledError();
+    var d=yDimsFrom(st.thumbSize),c=document.createElement("canvas"),g;
+    c.width=d.w; c.height=d.h; g=c.getContext("2d");
+    var W=v.videoWidth||st.width,H=v.videoHeight||st.height,scale=Math.max(d.w/W,d.h/H);
+    g.fillStyle="#000"; g.fillRect(0,0,d.w,d.h);
+    g.drawImage(v,(d.w-W*scale)/2,(d.h-H*scale)/2,W*scale,H*scale);
+    var title=st.thumbTitle.trim();
+    if(title){
+      if(st.thumbShade==="yes"){
+        var grad=st.thumbPos==="top"?g.createLinearGradient(0,0,0,d.h*.48)
+          : st.thumbPos==="c"?g.createLinearGradient(0,d.h*.22,0,d.h*.78)
+          : g.createLinearGradient(0,d.h*.52,0,d.h);
+        if(st.thumbPos==="top"){ grad.addColorStop(0,"rgba(0,0,0,.78)"); grad.addColorStop(1,"rgba(0,0,0,0)"); }
+        else if(st.thumbPos==="c"){ grad.addColorStop(0,"rgba(0,0,0,0)"); grad.addColorStop(.5,"rgba(0,0,0,.68)"); grad.addColorStop(1,"rgba(0,0,0,0)"); }
+        else{ grad.addColorStop(0,"rgba(0,0,0,0)"); grad.addColorStop(1,"rgba(0,0,0,.84)"); }
+        g.fillStyle=grad; g.fillRect(0,0,d.w,d.h);
+      }
+      var fs=Math.round(Math.min(d.w,d.h)*.105);
+      function font(){ g.font='700 '+fs+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif'; }
+      font(); var lines=yWrap(g,title,d.w*.88);
+      while(lines.length>3 && fs>24){ fs=Math.round(fs*.88); font(); lines=yWrap(g,title,d.w*.88); }
+      var lh=fs*1.22,total=lines.length*lh;
+      var y=st.thumbPos==="top"?d.h*.07+lh/2:st.thumbPos==="c"?(d.h-total)/2+lh/2:d.h*.93-total+lh/2;
+      g.textAlign="center"; g.textBaseline="middle"; g.lineJoin="round";
+      g.strokeStyle="rgba(0,0,0,.88)"; g.lineWidth=Math.max(4,fs*.11); g.fillStyle="#fff";
+      g.shadowColor="rgba(0,0,0,.55)"; g.shadowBlur=fs*.16; g.shadowOffsetY=3;
+      lines.forEach(function(l,i){ g.strokeText(l,d.w/2,y+i*lh,d.w*.92); g.fillText(l,d.w/2,y+i*lh,d.w*.92); });
+    }
+    return new Promise(function(resolve,reject){
+      c.toBlob(function(b){ b?resolve({blob:b,d:d}):reject(new Error(tt("thumbnailFailed"))); },
+        st.thumbFmt==="png"?"image/png":"image/jpeg",.92);
+    });
+  }).then(function(out){
+    if(!alive()) return;
+    v.removeAttribute("src"); v.load();
+    if(st.result && st.result.url) URL.revokeObjectURL(st.result.url);
+    st.result={tool:id,kind:"image",ext:st.thumbFmt,blob:out.blob,url:URL.createObjectURL(out.blob),
+      name:xBase(st)+"_thumbnail_"+out.d.w+"x"+out.d.h+"."+st.thumbFmt,dims:out.d.w+"×"+out.d.h,
+      dur:null,srcSize:st.file.size,srcExt:st.ext};
+    finishToolRun(id); renderToolResult(id);
+    var box=$(id+"-result"); if(box) box.scrollIntoView({behavior:"smooth",block:"center"});
+  }).catch(function(err){
+    if(!alive()) return; finishToolRun(id);
+    if(err && err._cancelled) return;
+    st.error={msg:(err&&err.message)||tt("thumbnailFailed"),log:""}; renderToolError(id);
+  });
+}
+
+/* slideshow: one bounded segment per photo, then a concat */
+function renderSlideshowPage(){
+  var st=toolState.slideshow,page=$("page-slideshow"); if(!page) return;
+  var head=xToolHead("slideshow",
+    '<input type="file" id="slideshow-file" multiple class="sr" aria-label="'+esc(tt("slideshowName"))+'" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp" />'+
+    '<input type="file" id="slideshow-music" class="sr" aria-label="'+esc(tt("slideMusic"))+'" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus,.mkv,.avi" />');
+  var drop='<div class="drop'+(st.images.length?" slim":"")+'" id="slideshow-drop">'+
+    '<div class="ic">'+TOOL_ICONS.slideshow+'</div><h2>'+esc(tt("slideDrop"))+'</h2><p>'+esc(tt("dropSub"))+'</p>'+
+    '<button class="btn btn-primary" data-pick="1">'+esc(tt(st.images.length?"slideAddMore":"slideChoose"))+'</button>'+
+    '<div class="fmts">'+esc(toolDef("slideshow").formats)+'</div></div>';
+  var body;
+  if(!st.images.length){
+    body=drop+(st.invalid?'<div class="err on"><h3>'+esc(tt("slideshowError"))+'</h3><p>'+esc(tt(st.invalid))+'</p></div>':"");
+  }else{
+    var rows=st.images.map(function(c,i){
+      return '<li class="clip-row"><span class="no">'+num(i+1)+'</span><span class="th"><img src="'+c.url+'" alt="" /></span>'+
+        '<span class="nm"><b>'+esc(c.file.name)+'</b><small>'+(c.width?c.width+"×"+c.height+" · ":"")+sizeText(c.file.size)+'</small></span>'+
+        '<span class="mv"><button data-move="-1" data-i="'+i+'" '+(i===0?"disabled ":"")+'aria-label="'+esc(tt("moveUp"))+'">↑</button>'+
+        '<button data-move="1" data-i="'+i+'" '+(i===st.images.length-1?"disabled ":"")+'aria-label="'+esc(tt("moveDown"))+'">↓</button>'+
+        '<button class="rm" data-remove="'+i+'" aria-label="'+esc(tt("removeClip"))+'">×</button></span></li>';
+    }).join("");
+    var music=st.music
+      ? '<div class="snd-picked"><span class="ic" aria-hidden="true">'+TOOL_ICONS.soundtrack+'</span><span class="nm"><b>'+esc(st.music.file.name)+'</b><small>'+sizeText(st.music.file.size)+'</small></span>'+
+        '<button class="btn btn-ghost btn-sm" data-music="1">'+esc(tt("sndChange"))+'</button><button class="btn btn-ghost btn-sm" id="slide-music-remove">'+esc(tt("slideRemoveMusic"))+'</button></div>'
+      : '<button class="btn btn-ghost" data-music="1">'+esc(tt("sndChoose"))+'</button><p class="hint">'+esc(tt("slideNoMusic"))+'</p>';
+    body='<div class="card merge-card"><div class="merge-top"><h2 id="slideshow-count"></h2>'+
+      '<button class="btn btn-ghost btn-sm" data-pick="1">'+esc(tt("slideAddMore"))+'</button></div>'+
+      '<p class="hint">'+esc(tt("slideOrder"))+'</p><ol class="clip-list">'+rows+'</ol></div>'+
+      '<div class="card controls merge-controls">'+
+      xFld("slideEach",toolChips("slideEach",[2,3,4,5,8].map(function(n){return{v:n,label:durText(n)};}),st.slideEach))+
+      xFld("slideSize",toolChips("slideSize",[{v:"1280x720",label:"1280×720"},{v:"720x1280",label:"720×1280"},{v:"1080x1080",label:"1080×1080"},{v:"1920x1080",label:"1920×1080"}],st.slideSize))+
+      xFld("resizeMode",yOpts("slideMode",[["fit","resizeFit"],["fill","resizeFill"]],st.slideMode))+
+      xFld("slideTransition",toolChips("slideTransition",[{v:"fade",label:tt("slideFade")},{v:"none",label:tt("fadeNone")}],st.slideTransition))+
+      xFld("slideMusic",music,"slideHelp")+
+      '<div class="tool-summary" id="slideshow-summary"></div><p class="hint bad" id="slideshow-valid" style="margin-top:9px"></p>'+
+      '<div class="tool-go"><button class="btn btn-primary" id="slideshow-run">'+TOOL_ICONS.slideshow+'<span id="slideshow-run-label"></span></button>'+
+      '<p class="note">'+esc(tt("encodeNote"))+'</p></div></div>'+
+      '<div class="card progress" id="slideshow-progress" aria-live="polite"><h2><span class="spin"></span><span id="slideshow-p-title"></span></h2>'+
+      '<div class="bar" id="slideshow-p-bar"><i id="slideshow-p-fill"></i></div><div class="st"><span id="slideshow-p-status"></span><span><b id="slideshow-p-pct"></b></span></div>'+
+      '<button class="btn btn-ghost btn-sm" id="slideshow-cancel" style="margin-top:15px">'+esc(tt("cancel"))+'</button></div>'+
+      '<div id="slideshow-error"></div><div id="slideshow-result"></div>';
+  }
+  page.innerHTML=head+body+seoToolInfo("slideshow");
+  bindSlideshowPage();
+  if(st.images.length){ updateSlideshowUi(); renderToolError("slideshow"); renderToolResult("slideshow");
+    if(st.running && st.progress) toolSetProgress("slideshow",st.progress.title,st.progress.status,st.progress.frac); }
+}
+function updateSlideshowUi(){
+  var st=toolState.slideshow; if(!st.images.length || !$("slideshow-summary")) return;
+  $("slideshow-count").textContent=tt("slideImages",{n:num(st.images.length)});
+  $("slideshow-summary").innerHTML='<span><b>'+esc(tt("slideImages",{n:num(st.images.length)}))+'</b></span><span>·</span><span>'+
+    esc(tt("loopTotal",{dur:durText(st.images.length*st.slideEach)}))+'</span><span>·</span><span>'+st.slideSize.replace("x","×")+'</span>';
+  var bad=yValidation("slideshow",st); $("slideshow-valid").textContent=bad;
+  $("slideshow-run-label").textContent=tt("slideshowRun"); $("slideshow-run").disabled=!!bad||state.running;
+}
+function bindSlideshowPage(){
+  var st=toolState.slideshow,page=$("page-slideshow"),input=$("slideshow-file");
+  $$("[data-pick]",page).forEach(function(b){ b.addEventListener("click",function(){ if(!state.running) input.click(); }); });
+  input.addEventListener("change",function(){ var f=Array.prototype.slice.call(input.files||[]); input.value=""; if(f.length) addSlides(f); });
+  var drop=$("slideshow-drop");
+  if(drop){
+    ["dragenter","dragover"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add("over");});});
+    ["dragleave","drop"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove("over");});});
+    drop.addEventListener("drop",function(ev){ var f=Array.prototype.slice.call((ev.dataTransfer&&ev.dataTransfer.files)||[]); if(f.length&&!state.running) addSlides(f); });
+  }
+  $$("[data-move]",page).forEach(function(b){ b.addEventListener("click",function(){
+    if(state.running) return; var i=+b.dataset.i,j=i+(+b.dataset.move);
+    if(j<0||j>=st.images.length) return; var t=st.images[i]; st.images[i]=st.images[j]; st.images[j]=t; renderSlideshowPage();
+  });});
+  $$("[data-remove]",page).forEach(function(b){ b.addEventListener("click",function(){
+    if(state.running) return; var c=st.images.splice(+b.dataset.remove,1)[0]; if(c) URL.revokeObjectURL(c.url); renderSlideshowPage();
+  });});
+  $$("[data-setting]",page).forEach(function(b){ b.addEventListener("click",function(){
+    var k=b.dataset.setting; st[k]=k==="slideEach"?+b.dataset.value:b.dataset.value;
+    $$('[data-setting="'+k+'"]',page).forEach(function(x){x.setAttribute("aria-pressed",x.dataset.value===b.dataset.value?"true":"false");});
+    updateSlideshowUi();
+  });});
+  var mus=$("slideshow-music");
+  $$("[data-music]",page).forEach(function(b){ b.addEventListener("click",function(){ if(!state.running) mus.click(); }); });
+  mus.addEventListener("change",function(){
+    var f=mus.files&&mus.files[0]; mus.value=""; if(!f) return;
+    var m=/\.([a-z0-9]+)$/i.exec(f.name),ext=m?m[1].toLowerCase():"mp3";
+    if(VIDEO_EXTS.indexOf(ext)<0&&AUDIO_EXTS.indexOf(ext)<0) ext="mp3";
+    st.music={file:f,ext:ext}; renderSlideshowPage();
+  });
+  if($("slide-music-remove")) $("slide-music-remove").addEventListener("click",function(){ st.music=null; renderSlideshowPage(); });
+  if($("slideshow-run")) $("slideshow-run").addEventListener("click",runSlideshow);
+  if($("slideshow-cancel")) $("slideshow-cancel").addEventListener("click",function(){ st.seq++; finishToolRun("slideshow"); });
+}
+function addSlides(files){
+  var st=toolState.slideshow,ok=[],bad=false;
+  files.forEach(function(f){
+    var m=/\.([a-z0-9]+)$/i.exec(f.name),ext=m?m[1].toLowerCase():"";
+    if(["jpg","jpeg","png","webp","gif","bmp"].indexOf(ext)<0 && !/^image\/(jpeg|png|webp|gif|bmp)/.test(f.type||"")) bad=true;
+    else ok.push({file:f,ext:ext||"jpg",url:URL.createObjectURL(f),width:0,height:0});
+  });
+  var room=Math.max(0,30-st.images.length);
+  if(ok.length>room){ ok.slice(room).forEach(function(x){URL.revokeObjectURL(x.url);}); ok=ok.slice(0,room); st.invalid="slideTooMany"; }
+  else st.invalid=bad?"slideInvalid":"";
+  st.images=st.images.concat(ok);
+  if(st.invalid && st.images.length) st.error={msg:tt(st.invalid),log:""};
+  ok.forEach(function(x){ var im=new Image(); im.onload=function(){ x.width=im.naturalWidth; x.height=im.naturalHeight;
+    if(toolState.slideshow.images.indexOf(x)>=0 && !state.running) renderSlideshowPage(); }; im.src=x.url; });
+  renderSlideshowPage();
+}
+function runSlideshow(){
+  var st=toolState.slideshow;
+  if(state.running || yValidation("slideshow",st)) return;
+  var images=st.images.slice(),d=yDimsFrom(st.slideSize),each=st.slideEach,total=images.length*each,music=st.music;
+  st.running=true; state.running=true; progressTool="slideshow"; st.error=null; renderToolError("slideshow"); updateSlideshowUi();
+  ffLogs=[]; var my=++st.seq,made=[]; function alive(){return my===st.seq;}
+  loadEngine().then(function(ff){
+    if(!alive()) throw cancelledError();
+    function step(i){
+      if(!alive()) throw cancelledError();
+      if(i>=images.length) return join();
+      var c=images[i],inName="slide_in."+c.ext,out="slide_"+i+".mp4";
+      var label=tt("slideWorkingImage",{i:num(i+1),n:num(images.length)});
+      setProgress(tt("slideshowWorking"),label+"  ·  "+c.file.name,i/(images.length+.5));
+      state._onProgress=function(p){ if(isFinite(p)&&alive()) setProgress(tt("slideshowWorking"),label+"  ·  "+c.file.name,(i+Math.min(1,Math.max(0,p)))/(images.length+.5)); };
+      var vf=st.slideMode==="fill"
+        ? "scale="+d.w+":"+d.h+":force_original_aspect_ratio=increase,crop="+d.w+":"+d.h
+        : "scale="+d.w+":"+d.h+":force_original_aspect_ratio=decrease,pad="+d.w+":"+d.h+":(ow-iw)/2:(oh-ih)/2:black";
+      vf+=",setsar=1,fps=30,format=yuv420p";
+      if(st.slideTransition==="fade"){
+        var fd=Math.min(.45,each/4);
+        vf+=",fade=t=in:st=0:d="+fd+",fade=t=out:st="+(each-fd).toFixed(3)+":d="+fd;
+      }
+      return fileBytes(c.file).then(function(data){return ff.writeFile(inName,data);})
+        .then(function(){ return ff.exec(["-y","-loop","1","-framerate","30","-t",String(each),"-i",inName,
+          "-vf",vf,"-an","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",out]); })
+        .then(function(code){ if(!alive()) throw cancelledError(); if(code!==0) throw new Error(tt("slideshowFailed"));
+          made.push(out); state._onProgress=null; return ff.deleteFile(inName).catch(function(){}); })
+        .then(function(){return step(i+1);});
+    }
+    function join(){
+      if(!alive()) throw cancelledError();
+      setProgress(tt("slideshowWorking"),tt("slideJoining"),images.length/(images.length+.5)); state._onProgress=null;
+      var list=made.map(function(n){return "file '"+n+"'";}).join("\n")+"\n";
+      return ff.writeFile("slide_list.txt",new TextEncoder().encode(list))
+        .then(function(){ return ff.exec(["-y","-f","concat","-safe","0","-i","slide_list.txt","-c","copy","slide_silent.mp4"]); })
+        .then(function(code){
+          if(code!==0) throw new Error(tt("slideshowFailed"));
+          if(!music) return ff.exec(["-y","-i","slide_silent.mp4","-c","copy","-movflags","+faststart","slide_out.mp4"]);
+          var mus="slide_music."+music.ext;
+          return fileBytes(music.file).then(function(data){return ff.writeFile(mus,data);})
+            .then(function(){ return ff.exec(["-y","-i","slide_silent.mp4","-stream_loop","-1","-i",mus,
+              "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","192k","-t",String(total),
+              "-movflags","+faststart","slide_out.mp4"]); });
+        }).then(function(code){ if(code!==0) throw new Error(tt("slideshowFailed")); return ff.readFile("slide_out.mp4"); })
+        .then(function(data){ if(!data||!data.length) throw new Error(tt("slideshowFailed")); return new Blob([data],{type:"video/mp4"}); });
+    }
+    function clean(){ return Promise.all(made.concat(["slide_list.txt","slide_silent.mp4","slide_out.mp4",
+      music?"slide_music."+music.ext:"slide_music.mp3"]).map(function(n){return ff.deleteFile(n).catch(function(){});})); }
+    return step(0).then(function(blob){return clean().then(function(){return blob;});},
+      function(e){return clean().then(function(){throw e;});});
+  }).then(function(blob){
+    if(!alive()) return;
+    if(st.result&&st.result.url) URL.revokeObjectURL(st.result.url);
+    st.result={tool:"slideshow",kind:"video",ext:"mp4",blob:blob,url:URL.createObjectURL(blob),
+      name:"clipforge_slideshow.mp4",images:images.length,dims:d.w+"×"+d.h,dur:total,
+      srcSize:images.reduce(function(a,c){return a+c.file.size;},0),srcExt:"mp4"};
+    finishToolRun("slideshow"); renderToolResult("slideshow");
+    var box=$("slideshow-result"); if(box) box.scrollIntoView({behavior:"smooth",block:"center"});
+  }).catch(function(err){
+    if(!alive()) return; finishToolRun("slideshow");
+    if(err&&err._cancelled) return;
+    st.error={msg:(err&&err.message)||tt("slideshowFailed"),log:ffLogs.slice(-25).join("\n")}; renderToolError("slideshow");
+  });
+}
+
+/* screen + webcam: MediaRecorder, entirely local */
+function recMime(want){
+  if(typeof MediaRecorder==="undefined") return "";
+  var mp4=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4"];
+  var webm=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  var list=want==="webm"?webm.concat(mp4):mp4.concat(webm);
+  for(var i=0;i<list.length;i++) if(MediaRecorder.isTypeSupported(list[i])) return list[i];
+  return "";
+}
+function renderRecorderPage(id){
+  var st=toolState[id],page=$("page-"+id); if(!page) return;
+  var active=st.recState==="recording"||st.recState==="paused";
+  var controls=
+    xFld("recMic",toolChips("recMic",[{v:"yes",label:tt("xYes")},{v:"no",label:tt("xNo")}],st.recMic))+
+    (id==="webcam"?xFld("recQuality",toolChips("recQuality",[480,720,1080].map(function(n){return{v:n,label:n+"p"};}),st.recQuality)):"")+
+    xFld("recFormat",toolChips("recFormat",[{v:"mp4",label:"MP4"},{v:"webm",label:"WEBM"}],st.recFormat,"fmt"),
+      id==="screen"?"recScreenHelp":"recWebcamHelp");
+  page.innerHTML=xToolHead(id,"")+
+    '<div class="split-grid"><div class="card src rec-card"><div class="rec-stage">'+
+      '<video id="'+id+'-live" autoplay muted playsinline></video>'+
+      '<div class="rec-empty" id="'+id+'-empty"><span class="ic">'+TOOL_ICONS[id]+'</span><b>'+esc(tt(id+"Name"))+'</b></div>'+
+      '<span class="rec-badge" id="'+id+'-badge" '+(active?"":"hidden")+'><i></i><span id="'+id+'-time">00:00</span></span></div>'+
+      '<div class="in"><div class="rec-status"><span id="'+id+'-status">'+esc(tt(active?(st.recState==="paused"?"recPaused":"recRecording"):"recReady"))+'</span></div></div></div>'+
+    '<div class="card controls">'+controls+
+      '<div class="tool-go rec-actions">'+
+      (active
+        ? '<button class="btn btn-primary" id="'+id+'-stop">'+esc(tt("recStop"))+'</button>'+
+          '<button class="btn btn-ghost" id="'+id+'-pause">'+esc(tt(st.recState==="paused"?"recResume":"recPause"))+'</button>'
+        : '<button class="btn btn-primary" id="'+id+'-run">'+TOOL_ICONS[id]+esc(tt(st.result?"recAgain":id+"Run"))+'</button>')+
+      '</div></div></div><div id="'+id+'-error"></div><div id="'+id+'-result"></div>'+seoToolInfo(id);
+  var live=$(id+"-live");
+  if(st.stream && live){ live.srcObject=st.stream; $(id+"-empty").hidden=true; }
+  $$("[data-setting]",page).forEach(function(b){ b.addEventListener("click",function(){
+    if(active) return; var k=b.dataset.setting; st[k]=k==="recQuality"?+b.dataset.value:b.dataset.value;
+    $$('[data-setting="'+k+'"]',page).forEach(function(x){x.setAttribute("aria-pressed",x.dataset.value===b.dataset.value?"true":"false");});
+  });});
+  if($(id+"-run")) $(id+"-run").addEventListener("click",function(){ startRecording(id); });
+  if($(id+"-stop")) $(id+"-stop").addEventListener("click",function(){ stopRecording(id); });
+  if($(id+"-pause")) $(id+"-pause").addEventListener("click",function(){ pauseRecording(id); });
+  renderToolError(id); renderToolResult(id); recTick(id);
+}
+function recTick(id){
+  var st=toolState[id],el=$(id+"-time"); if(!el) return;
+  var s=st.recElapsed+(st.recState==="recording"?(Date.now()-st.recStarted)/1000:0);
+  el.textContent=tc(s);
+}
+function recCleanup(st){
+  if(st.recTimer){ clearInterval(st.recTimer); st.recTimer=null; }
+  [st.stream,st.extraStream].forEach(function(s){ if(s) s.getTracks().forEach(function(t){t.stop();}); });
+  st.stream=null; st.extraStream=null;
+  if(st.audioCtx){ try{st.audioCtx.close();}catch(e){} st.audioCtx=null; }
+}
+function recError(id,e){
+  var st=toolState[id],name=e&&e.name||"";
+  st.error={msg:/NotAllowed|Permission|Security/i.test(name)?tt("recDenied")
+    :/NotFound|Overconstrained/i.test(name)?tt("recNoDevice")
+    :/NotSupported/i.test(name)?tt("recUnsupported"):tt(id+"Failed"),log:""};
+  st.recState="ready"; recCleanup(st); renderRecorderPage(id);
+}
+function startRecording(id){
+  var st=toolState[id];
+  if(state.running || st.recState==="recording" || st.recState==="paused") return;
+  st.error=null;
+  if(!navigator.mediaDevices || typeof MediaRecorder==="undefined" ||
+     (id==="screen"?!navigator.mediaDevices.getDisplayMedia:!navigator.mediaDevices.getUserMedia)){
+    st.error={msg:tt("recUnsupported"),log:""}; renderRecorderPage(id); return;
+  }
+  var main;
+  if(id==="screen"){
+    main=navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30}},audio:true})
+      .then(function(display){
+        if(st.recMic!=="yes") return display;
+        return navigator.mediaDevices.getUserMedia({audio:true}).then(function(mic){
+          st.extraStream=mic;
+          var displayAudio=display.getAudioTracks();
+          if(!displayAudio.length){ mic.getAudioTracks().forEach(function(t){display.addTrack(t);}); return display; }
+          /* mix tab/system sound and microphone into one track */
+          var Ctx=window.AudioContext||window.webkitAudioContext;
+          if(!Ctx) return display;
+          st.audioCtx=new Ctx();
+          var dest=st.audioCtx.createMediaStreamDestination();
+          st.audioCtx.createMediaStreamSource(new MediaStream(displayAudio)).connect(dest);
+          st.audioCtx.createMediaStreamSource(mic).connect(dest);
+          displayAudio.forEach(function(t){display.removeTrack(t);});
+          dest.stream.getAudioTracks().forEach(function(t){display.addTrack(t);});
+          return display;
+        },function(e){ display.getTracks().forEach(function(t){t.stop();}); throw e; });
+      });
+  }else{
+    main=navigator.mediaDevices.getUserMedia({
+      video:{width:{ideal:st.recQuality===1080?1920:st.recQuality===720?1280:854},
+        height:{ideal:st.recQuality},frameRate:{ideal:30}},
+      audio:st.recMic==="yes"});
+  }
+  main.then(function(stream){
+    var mime=recMime(st.recFormat);
+    if(!mime){ stream.getTracks().forEach(function(t){t.stop();}); throw {name:"NotSupportedError"}; }
+    st.stream=stream; st.chunks=[]; st.recElapsed=0; st.recStarted=Date.now(); st.recState="recording";
+    st.recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:id==="screen"?8000000:5000000});
+    st.recorder.addEventListener("dataavailable",function(e){ if(e.data&&e.data.size) st.chunks.push(e.data); });
+    st.recorder.addEventListener("stop",function(){ finishRecording(id,mime); });
+    stream.getVideoTracks().forEach(function(t){ t.addEventListener("ended",function(){ stopRecording(id); }); });
+    st.recorder.start(1000);
+    st.recTimer=setInterval(function(){ recTick(id); },250);
+    renderRecorderPage(id);
+  }).catch(function(e){ recError(id,e); });
+}
+function pauseRecording(id){
+  var st=toolState[id]; if(!st.recorder) return;
+  if(st.recState==="recording"){
+    st.recElapsed+=(Date.now()-st.recStarted)/1000; st.recorder.pause(); st.recState="paused";
+  }else if(st.recState==="paused"){
+    st.recStarted=Date.now(); st.recorder.resume(); st.recState="recording";
+  }
+  renderRecorderPage(id);
+}
+function stopRecording(id){
+  var st=toolState[id];
+  if(!st.recorder || (st.recState!=="recording"&&st.recState!=="paused")) return;
+  if(st.recState==="recording") st.recElapsed+=(Date.now()-st.recStarted)/1000;
+  st.recState="stopping";
+  try{ st.recorder.stop(); }catch(e){ recError(id,e); }
+}
+function finishRecording(id,mime){
+  var st=toolState[id],ext=/mp4/.test(mime)?"mp4":"webm";
+  var blob=new Blob(st.chunks,{type:mime.split(";")[0]});
+  var track=st.stream&&st.stream.getVideoTracks()[0],settings=track&&track.getSettings?track.getSettings():{};
+  recCleanup(st); st.recorder=null; st.recState="ready"; st.chunks=[];
+  if(!blob.size){ st.error={msg:tt(id+"Failed"),log:""}; renderRecorderPage(id); return; }
+  if(st.result&&st.result.url) URL.revokeObjectURL(st.result.url);
+  var stamp=new Date().toISOString().slice(0,19).replace(/[T:]/g,"-");
+  st.result={tool:id,kind:"video",ext:ext,blob:blob,url:URL.createObjectURL(blob),
+    name:"clipforge_"+id+"_"+stamp+"."+ext,dur:Math.max(.1,st.recElapsed),
+    dims:settings.width?settings.width+"×"+settings.height:null,srcSize:blob.size,srcExt:ext};
+  renderRecorderPage(id);
+  var box=$(id+"-result"); if(box) box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderYPage(id){
+  if(id==="slideshow") return renderSlideshowPage();
+  if(id==="screen"||id==="webcam") return renderRecorderPage(id);
+}
+function updateYUi(id){
+  if(id==="slideshow") return updateSlideshowUi();
+}
+
 /* ===== categories, mega menu, per-tool SEO content, footer ===== */
 var TOOL_CATS=[
-  {id:"cut", tools:["split","merge","audio","gif"]},
-  {id:"size", tools:["compress","convert"]},
-  {id:"social", tools:["vertical","watermark","frames"]},
-  {id:"sound", tools:["soundtrack","volume"]},
-  {id:"effects", tools:["rotate","loop","reverse","fade"]}
+  {id:"cut", tools:["split","trim","merge","audio","gif"]},
+  {id:"size", tools:["compress","convert","crop","resize"]},
+  {id:"social", tools:["vertical","text","watermark","frames"]},
+  {id:"sound", tools:["soundtrack","volume","mute","voice"]},
+  {id:"effects", tools:["rotate","loop","reverse","fade"]},
+  {id:"create", tools:["thumbnail","slideshow","screen","webcam"]}
 ];
+/* the tool whose icon heads each footer section card */
+var CAT_ICON={cut:"split",size:"compress",social:"vertical",sound:"audio",effects:"fade",create:"slideshow"};
 var SEO_UI={
-bn:{brand:"ClipForge",home:"হোম",cats:{cut:"কাটা ও জোড়া",size:"মাপ ও ফরম্যাট",social:"Reels ও সোশ্যাল",sound:"শব্দ",effects:"ইফেক্ট"},
- toolsN:"১৫টি ফ্রি টুল",megaSub:"সব টুল ব্রাউজারেই চলে — আপলোড ছাড়া, অ্যাকাউন্ট ছাড়া",
+bn:{brand:"ClipForge",home:"হোম",cats:{cut:"কাটা ও জোড়া",size:"মাপ ও ফরম্যাট",social:"Reels ও সোশ্যাল",sound:"শব্দ",effects:"ইফেক্ট",create:"তৈরি ও রেকর্ড"},
+ catDesc:{cut:"ক্লিপ ভাগ করা, এক করা আর ছোট অংশ বের করা",size:"ফাইল ছোট, ক্রপ, রিসাইজ আর ফরম্যাট",social:"Reels, Shorts আর সোশ্যাল পোস্টের জন্য",sound:"গান, ভলিউম, মিউট আর ভয়েস",effects:"ঘোরানো, লুপ, রিভার্স আর ফেড",create:"থাম্বনেইল, স্লাইডশো আর রেকর্ডিং"},footCount:"{n}টি টুল",
+ toolsN:"২৫টি ফ্রি টুল",megaSub:"সব টুল ব্রাউজারেই চলে — আপলোড ছাড়া, অ্যাকাউন্ট ছাড়া",
  about:"{name} সম্পর্কে",feats:"যা যা পাবেন",faq:"সাধারণ প্রশ্ন",related:"আরও কাজের টুল",
  priv:"ফাইল সার্ভারে আপলোড হয় না — সব কাজ আপনার ডিভাইসের ব্রাউজারেই",
  freeQ:"{name} কি সত্যিই ফ্রি?",freeA:"হ্যাঁ, সম্পূর্ণ ফ্রি। অ্যাকাউন্ট, সাইন-আপ বা ওয়াটারমার্ক নেই, আর কতবার ব্যবহার করবেন তারও সীমা নেই।",
  upQ:"আমার ফাইল কি সার্ভারে আপলোড হয়?",upA:"না। FFmpeg ইঞ্জিনটা WebAssembly হিসেবে আপনার ব্রাউজারেই চলে, তাই ভিডিও বা অডিও ডিভাইস ছেড়ে কোথাও যায় না। ব্যক্তিগত ফাইলেও নিশ্চিন্তে কাজ করা যায়।",
  fmtQ:"কোন কোন ফরম্যাট চলবে?",fmtA:"{fmts} — এই ফরম্যাটগুলো সরাসরি চলবে। ফোনে তোলা MP4 বা MOV-ই সাধারণত সবচেয়ে দ্রুত কাজ করে।",
  splitStep2:"ডিউরেশন বা অংশের সংখ্যা, শব্দসহ নাকি শব্দ ছাড়া, দ্রুত কপি নাকি নির্ভুল কাট — সব ঠিক করে নিন।",
- badges:["১৫টি ফ্রি টুল","আপলোড ছাড়া","অ্যাকাউন্ট লাগে না"]},
-en:{brand:"ClipForge",home:"Home",cats:{cut:"Cut & Join",size:"Size & Format",social:"Reels & Social",sound:"Sound",effects:"Effects"},
- toolsN:"15 free tools",megaSub:"Every tool runs in your browser — no upload, no account",
+ badges:["২৫টি ফ্রি টুল","আপলোড ছাড়া","অ্যাকাউন্ট লাগে না"]},
+en:{brand:"ClipForge",home:"Home",cats:{cut:"Cut & Join",size:"Size & Format",social:"Reels & Social",sound:"Sound",effects:"Effects",create:"Create & Record"},
+ catDesc:{cut:"Split clips apart, join them, pull out short pieces",size:"Smaller files, crop, resize and formats",social:"For Reels, Shorts and social posts",sound:"Music, volume, mute and voices",effects:"Rotate, loop, reverse and fade",create:"Thumbnails, slideshows and recording"},footCount:"{n} tools",
+ toolsN:"25 free tools",megaSub:"Every tool runs in your browser — no upload, no account",
  about:"About the {name}",feats:"What you get",faq:"Frequently asked questions",related:"More useful tools",
  priv:"Nothing is uploaded — all processing happens in your browser",
  freeQ:"Is the {name} really free?",freeA:"Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.",
  upQ:"Is my file uploaded to a server?",upA:"No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.",
  fmtQ:"Which formats are supported?",fmtA:"{fmts} work directly. MP4 or MOV files straight from a phone are usually the fastest.",
  splitStep2:"Pick the part length or number of parts, sound or no sound, fast copy or exact cut.",
- badges:["15 free tools","No upload","No account"]},
-hi:{brand:"ClipForge",home:"होम",cats:{cut:"काटना और जोड़ना",size:"साइज़ और फ़ॉर्मैट",social:"Reels और सोशल",sound:"आवाज़",effects:"इफ़ेक्ट"},
- toolsN:"15 फ़्री टूल",megaSub:"हर टूल ब्राउज़र में चलता है — अपलोड नहीं, अकाउंट नहीं",
+ badges:["25 free tools","No upload","No account"]},
+hi:{brand:"ClipForge",home:"होम",cats:{cut:"काटना और जोड़ना",size:"साइज़ और फ़ॉर्मैट",social:"Reels और सोशल",sound:"आवाज़",effects:"इफ़ेक्ट",create:"बनाएँ और रिकॉर्ड करें"},
+ catDesc:{cut:"क्लिप बाँटना, जोड़ना और छोटे हिस्से निकालना",size:"फ़ाइल छोटी, क्रॉप, रीसाइज़ व फ़ॉर्मैट",social:"Reels, Shorts और सोशल पोस्ट के लिए",sound:"गाना, वॉल्यूम, म्यूट व आवाज़",effects:"घुमाना, लूप, रिवर्स और फ़ेड",create:"थंबनेल, स्लाइडशो और रिकॉर्डिंग"},footCount:"{n} टूल",
+ toolsN:"25 फ़्री टूल",megaSub:"हर टूल ब्राउज़र में चलता है — अपलोड नहीं, अकाउंट नहीं",
  about:"{name} के बारे में",feats:"क्या-क्या मिलेगा",faq:"आम सवाल",related:"और काम के टूल",
  priv:"फ़ाइल सर्वर पर अपलोड नहीं होती — सब काम आपके ब्राउज़र में",
  freeQ:"क्या {name} सच में फ़्री है?",freeA:"हाँ, पूरी तरह फ़्री। अकाउंट, साइन-अप या वॉटरमार्क नहीं, और कितनी बार इस्तेमाल करें इसकी भी कोई सीमा नहीं।",
  upQ:"क्या मेरी फ़ाइल सर्वर पर अपलोड होती है?",upA:"नहीं। FFmpeg इंजन WebAssembly के रूप में आपके ब्राउज़र में चलता है, इसलिए वीडियो या ऑडियो डिवाइस से बाहर नहीं जाता।",
  fmtQ:"कौन-से फ़ॉर्मैट चलेंगे?",fmtA:"{fmts} सीधे चलेंगे। फ़ोन से लिया MP4 या MOV आम तौर पर सबसे तेज़ रहता है।",
  splitStep2:"हिस्से की लंबाई या संख्या, आवाज़ के साथ या बिना, तेज़ कॉपी या सटीक कट — सब तय कर लें।",
- badges:["15 फ़्री टूल","अपलोड नहीं","अकाउंट नहीं"]}
+ badges:["25 फ़्री टूल","अपलोड नहीं","अकाउंट नहीं"]}
 };
 /* per tool: [search title phrase, about, features | separated, faq q, faq a] */
 var SEO={
@@ -4409,6 +5442,42 @@ loop:["वीडियो लूप करें ऑनलाइन — छो�
 reverse:["वीडियो उल्टा चलाएँ ऑनलाइन — रिवर्स वीडियो मेकर","छलाँग, गिरता पानी, धुआँ — उल्टा चलाते ही मज़ेदार इफ़ेक्ट। आवाज़ के साथ या बिना। मेमोरी के कारण अधिकतम 60 सेकंड; लंबा वीडियो हो तो पहले स्प्लिटर से हिस्सा काट लें।","आवाज़ के साथ उल्टा या बिना|60 सेकंड तक के क्लिप|तेज़ 720p या असली साइज़","60 सेकंड से ज़्यादा क्यों नहीं?","उल्टा करने में पूरा क्लिप मेमोरी में रखना पड़ता है। इससे ज़्यादा में ब्राउज़र की मेमोरी ख़त्म हो सकती है।"],
 fade:["वीडियो फ़ेड इन और फ़ेड आउट ऑनलाइन","अचानक शुरू और अचानक अंत की जगह धीरे-धीरे आना-जाना — वीडियो कहीं ज़्यादा प्रोफ़ेशनल लगता है। शुरू, अंत या दोनों ओर 1 से 3 सेकंड का फ़ेड, चाहें तो आवाज़ में भी।","शुरू, अंत या दोनों ओर|1, 2 या 3 सेकंड|तस्वीर के साथ आवाज़ में भी फ़ेड","कितने सेकंड का फ़ेड अच्छा लगता है?","ज़्यादातर वीडियो में 1 सेकंड काफ़ी है। गाने के अंत में 2–3 सेकंड और मुलायम होता है।"]
 }};
+/* SEO copy for the ten newer tools, same shape as SEO above */
+var YSEO={
+bn:{
+trim:["অনলাইন ভিডিও ট্রিমার — ভিডিওর দরকারি অংশ কাটুন ফ্রি","লম্বা রেকর্ডিং থেকে সেরা মুহূর্ত, ক্লাসের দরকারি অংশ বা Reels-এর ছোট ক্লিপ — শুরু আর শেষ দিলেই বাকিটা বাদ। নির্ভুল কাটে সময় হুবহু, দ্রুত কপিতে কোয়ালিটি অটুট।","নির্ভুল কাট ও দ্রুত কপি|চালিয়ে দেখে ঠিক সময় বসানো|শব্দসহ পরিষ্কার MP4","কোন কাটটা ভালো?","ঠিক সেকেন্ডে শুরু চাইলে নির্ভুল কাট। গতি ও হুবহু কোয়ালিটি চাইলে দ্রুত কপি, তবে শুরু কাছের কীফ্রেমে যেতে পারে।"],
+crop:["অনলাইন ভিডিও ক্রপ — 9:16, 1:1, 4:5 ও ফ্রি মাপ","কালো বার বা পাশের ভিড় বাদ দিয়ে মূল দৃশ্যে মন দিন। তৈরি অনুপাতের পাশাপাশি ফ্রি প্রস্থ, উচ্চতা ও অবস্থান, সঙ্গে লাইভ ক্রপ বাক্স।","16:9, 9:16, 1:1, 4:5 ও ফ্রি|স্লাইডারে ঠিক অবস্থান|লাইভ প্রিভিউ বাক্স","ক্রপ করলে কি ছবি টেনে লম্বা হবে?","না। বেছে নেওয়া অংশটাই থাকে, অনুপাত বিকৃত হয় না।"],
+resize:["অনলাইন ভিডিও রিসাইজ — 16:9, 9:16, 1:1, 4:5, 4:3","এক ভিডিওকে YouTube, Reels, Shorts ও ফিডের আলাদা মাপে সাজান। ফিট মোডে কিছু কাটে না, ফিল মোডে ফ্রেম পুরো ভরে।","পাঁচটি অনুপাত|480p, 720p ও 1080p|ফিট ও ফিল মোড","ফিট নাকি ফিল?","সব মানুষ ও লেখা রাখতে ফিট। কালো বার ছাড়া ভরা ফ্রেম চাইলে ফিল।"],
+mute:["অনলাইন ভিডিও মিউট — ভিডিও থেকে শব্দ সরান","ভুল গান, ব্যাকগ্রাউন্ডের আওয়াজ বা অপ্রয়োজনীয় কথা এক ক্লিকে বাদ। তৈরি ফাইলে অডিও ট্র্যাকই থাকবে না।","শব্দ পুরোপুরি সরানো|দ্রুত হুবহু কপি|মানানসই MP4 মোড","ছবির কোয়ালিটি কমবে?","দ্রুত কপিতে না — ছবি হুবহু থাকে, শুধু শব্দ বাদ যায়।"],
+text:["ভিডিওতে টেক্সট যোগ করুন অনলাইন — বাংলা ক্যাপশন ও শিরোনাম","শিরোনাম, নাম, ক্যাপশন বা ঘোষণা নির্দিষ্ট সময়ে দেখান। বাংলা যুক্তাক্ষর, हिन्दी ও English ঠিকমতো বসে, রঙ ও জায়গা নিজের মতো।","শুরু-শেষ সময় ঠিক করা|বাংলা, English ও हिन्दी|রঙ, আকার ও সাতটি জায়গা","লেখা কি পুরো ভিডিওতে থাকতেই হবে?","না। শুরু ও শেষ দিয়ে শুধু দরকারি অংশেই দেখানো যায়।"],
+thumbnail:["থাম্বনেইল মেকার অনলাইন — ভিডিও ফ্রেম থেকে YouTube কভার","আলাদা এডিটর ছাড়াই ভিডিওর সেরা ফ্রেমে বড় শিরোনাম বসান। YouTube ও ভার্টিক্যাল কভারের ঠিক মাপ, JPG বা PNG।","1280×720 ও 1080×1920|শিরোনাম ও ছায়া|JPG বা PNG","YouTube-এর জন্য কোনটা?","1280×720 JPG সাধারণত সেরা — ঠিক মাপ, ছোট ফাইল।"],
+slideshow:["স্লাইডশো মেকার অনলাইন — ছবি ও গান দিয়ে MP4 ভিডিও","ভ্রমণ, পরিবার, পণ্য বা ক্লাসের ছবি সাজিয়ে ফেড ও গানসহ ভিডিও বানান। ল্যান্ডস্কেপ, ভার্টিক্যাল ও স্কয়ার মাপ আছে।","৩০টি পর্যন্ত ছবি|ঐচ্ছিক গান ও নরম ফেড|16:9, 9:16 ও 1:1","গান ছোট হলে কী হবে?","গান লুপ হয়ে স্লাইডশোর শেষ পর্যন্ত চলবে।"],
+screen:["অনলাইন স্ক্রিন রেকর্ডার — মাইকসহ স্ক্রিন, উইন্ডো বা ট্যাব","টিউটোরিয়াল ও ক্লাসের জন্য সফটওয়্যার ছাড়াই স্ক্রিন রেকর্ড করুন। বিরতি, মাইক্রোফোন এবং MP4/WebM বেছে নেওয়ার সুবিধা আছে।","স্ক্রিন, উইন্ডো বা ট্যাব|ঐচ্ছিক মাইক্রোফোন|বিরতি ও আবার শুরু","রেকর্ডিং কি আপলোড হয়?","না। MediaRecorder ব্রাউজারেই ফাইল বানায়, ডাউনলোড না করা পর্যন্ত ডিভাইসেই থাকে।"],
+webcam:["অনলাইন ওয়েবক্যাম রেকর্ডার — ক্যামেরা ও মাইক দিয়ে ভিডিও","ক্লাস, প্রেজেন্টেশন ও ভিডিও বার্তার জন্য ব্রাউজার থেকেই রেকর্ড করুন। কোয়ালিটি ও মাইক বেছে নিন, অ্যাপ লাগবে না।","480p, 720p ও 1080p|ক্যামেরা ও ঐচ্ছিক মাইক|MP4 বা WebM","ক্যামেরা কেন চালু হচ্ছে না?","ব্রাউজারের ঠিকানা বারে ক্যামেরা অনুমতি চালু আছে কি না দেখুন, অন্য অ্যাপ ক্যামেরা ধরে থাকলেও বন্ধ করুন।"],
+voice:["অনলাইন ভয়েস চেঞ্জার — গভীর, চিপমাঙ্ক, রোবট ও ইকো","অডিও বা ভিডিওর গলা বদলে মজার ক্লিপ ও চরিত্রের আওয়াজ বানান। পুরো ফাইলের আগে ১০ সেকেন্ডের প্রিভিউ শুনুন।","চারটি ইফেক্ট|১০ সেকেন্ড প্রিভিউ|অডিও ও ভিডিও, গতিসহ","ভিডিওর সিঙ্ক থাকবে?","হ্যাঁ। গতি বদলালে ছবি ও শব্দ একসঙ্গে বদলায়।"]},
+en:{
+trim:["Online Video Trimmer — Cut the Part You Need Free","The best moment from a long recording, the useful part of a class, or a short Reels clip — set a start and end and the rest goes. Exact cut honours the times; fast copy keeps quality exact.","Exact cut and fast copy|Play and capture the current time|Clean MP4 with sound","Which cut should I use?","Exact when the first second matters. Fast copy for speed and untouched quality, though the start may move to a keyframe."],
+crop:["Crop Video Online — 9:16, 1:1, 4:5 and Free Crop","Remove black bars or distractions and focus on the subject. Ready-made ratios plus free width, height and position, with a live crop box.","16:9, 9:16, 1:1, 4:5 and free|Precise slider position|Live preview box","Will cropping stretch the picture?","No. Only the chosen area remains and its proportions are not distorted."],
+resize:["Resize Video Online — 16:9, 9:16, 1:1, 4:5, 4:3","Prepare one video for YouTube, Reels, Shorts and feeds. Fit cuts nothing; fill covers the whole frame.","Five aspect ratios|480p, 720p and 1080p|Fit and fill modes","Fit or fill?","Fit to keep every person and caption. Fill for a frame with no black bars."],
+mute:["Mute Video Online — Remove Sound from Video","Drop the wrong song, background noise or unwanted speech in one step. The result has no audio track at all.","Sound removed completely|Fast exact copy|Compatible MP4 mode","Will picture quality drop?","Not with fast copy — the picture is exact and only the sound goes."],
+text:["Add Text to Video Online — Captions and Titles with Timing","Show a title, name, caption or announcement for exactly the right seconds. Bengali, Hindi and English render correctly, with your colour and position.","Start and end timing|Bengali, English and Hindi|Colour, size and seven positions","Must text stay for the whole video?","No. Set a start and end to show it only where it belongs."],
+thumbnail:["Thumbnail Maker Online — YouTube Covers from Video Frames","Put a bold title on the best frame without a separate editor. Exact YouTube and vertical cover sizes, as JPG or PNG.","1280×720 and 1080×1920|Title and shade|JPG or PNG","Best choice for YouTube?","1280×720 JPG is usually best — the exact size with a small file."],
+slideshow:["Slideshow Maker Online — Photos and Music to MP4","Arrange travel, family, product or class photos into a video with fades and music. Landscape, vertical and square sizes are included.","Up to 30 photos|Optional music and soft fades|16:9, 9:16 and 1:1","What if the music is short?","It loops until the slideshow ends."],
+screen:["Online Screen Recorder — Screen, Window or Tab with Mic","Record tutorials and classes with no software to install. Pause, add your microphone, and choose MP4 or WebM where the browser supports it.","Screen, window or tab|Optional microphone|Pause and resume","Is the recording uploaded?","No. MediaRecorder makes the file in your browser and it stays on your device."],
+webcam:["Online Webcam Recorder — Record Camera and Microphone","Record classes, presentations and video messages from the browser. Choose quality and microphone, with no app needed.","480p, 720p and 1080p|Camera and optional mic|MP4 or WebM","Why will the camera not start?","Check camera permission in the address bar, and close any other app using the camera."],
+voice:["Online Voice Changer — Deep, Chipmunk, Robot and Echo","Change the voice in audio or video for funny clips and characters. Hear a 10-second preview before making the full file.","Four effects|10-second preview|Audio and video, with speed","Will video stay in sync?","Yes. Picture and sound change speed together."]},
+hi:{
+trim:["ऑनलाइन वीडियो ट्रिमर — वीडियो का ज़रूरी हिस्सा काटें फ़्री","लंबी रिकॉर्डिंग का सबसे अच्छा पल, क्लास का काम का हिस्सा या Reels का छोटा क्लिप — शुरू व अंत दें, बाक़ी हट जाएगा। सटीक कट में समय ठीक, तेज़ कॉपी में क्वालिटी हूबहू।","सटीक कट व तेज़ कॉपी|चलाकर ठीक समय बैठाना|आवाज़ समेत साफ़ MP4","कौन-सा कट अच्छा है?","ठीक सेकंड से शुरू चाहिए तो सटीक कट। गति व हूबहू क्वालिटी के लिए तेज़ कॉपी, पर शुरू पास के कीफ़्रेम पर जा सकता है।"],
+crop:["ऑनलाइन वीडियो क्रॉप — 9:16, 1:1, 4:5 व फ़्री माप","काली पट्टियाँ या किनारे की भीड़ हटाकर मुख्य दृश्य पर ध्यान दें। तैयार अनुपात के साथ फ़्री चौड़ाई, ऊँचाई व स्थिति, लाइव क्रॉप बॉक्स समेत।","16:9, 9:16, 1:1, 4:5 व फ़्री|स्लाइडर से ठीक स्थिति|लाइव प्रीव्यू बॉक्स","क्रॉप से तस्वीर खिंचेगी?","नहीं। चुना हिस्सा ही रहता है, अनुपात नहीं बिगड़ता।"],
+resize:["ऑनलाइन वीडियो रीसाइज़ — 16:9, 9:16, 1:1, 4:5, 4:3","एक वीडियो को YouTube, Reels, Shorts व फ़ीड के माप में सजाएँ। फ़िट में कुछ नहीं कटता, फ़िल में फ़्रेम पूरा भरता है।","पाँच अनुपात|480p, 720p व 1080p|फ़िट व फ़िल मोड","फ़िट या फ़िल?","सब लोग व टेक्स्ट रखने के लिए फ़िट। बिना काली पट्टी भरे फ़्रेम के लिए फ़िल।"],
+mute:["ऑनलाइन वीडियो म्यूट — वीडियो से आवाज़ हटाएँ","ग़लत गाना, पीछे का शोर या बेकार बात एक कदम में हटाएँ। तैयार फ़ाइल में ऑडियो ट्रैक ही नहीं होगा।","आवाज़ पूरी तरह हटाना|तेज़ हूबहू कॉपी|अनुकूल MP4 मोड","तस्वीर की क्वालिटी घटेगी?","तेज़ कॉपी में नहीं — तस्वीर हूबहू रहती है, सिर्फ़ आवाज़ जाती है।"],
+text:["वीडियो पर टेक्स्ट लगाएँ ऑनलाइन — समय के साथ कैप्शन व शीर्षक","शीर्षक, नाम, कैप्शन या घोषणा ठीक समय पर दिखाएँ। बांग्ला, हिन्दी व English ठीक बैठते हैं, रंग व जगह अपने हिसाब से।","शुरू-अंत समय तय करना|बांग्ला, English व हिन्दी|रंग, आकार व सात जगहें","टेक्स्ट पूरे वीडियो में रहना ज़रूरी है?","नहीं। शुरू व अंत देकर सिर्फ़ ज़रूरी हिस्से में दिखा सकते हैं।"],
+thumbnail:["थंबनेल मेकर ऑनलाइन — वीडियो फ़्रेम से YouTube कवर","अलग एडिटर के बिना वीडियो के सबसे अच्छे फ़्रेम पर बड़ा शीर्षक लगाएँ। YouTube व वर्टिकल कवर का ठीक माप, JPG या PNG।","1280×720 व 1080×1920|शीर्षक व छाया|JPG या PNG","YouTube के लिए कौन-सा?","1280×720 JPG आम तौर पर सबसे अच्छा — ठीक माप, छोटी फ़ाइल।"],
+slideshow:["स्लाइडशो मेकर ऑनलाइन — तस्वीरों व गाने से MP4 वीडियो","यात्रा, परिवार, उत्पाद या क्लास की तस्वीरें सजाकर फ़ेड व गाने के साथ वीडियो बनाएँ। लैंडस्केप, वर्टिकल व स्क्वायर माप हैं।","30 तक तस्वीरें|वैकल्पिक गाना व मुलायम फ़ेड|16:9, 9:16 व 1:1","गाना छोटा हो तो?","गाना लूप होकर स्लाइडशो के अंत तक चलेगा।"],
+screen:["ऑनलाइन स्क्रीन रिकॉर्डर — माइक के साथ स्क्रीन, विंडो या टैब","ट्यूटोरियल व क्लास के लिए बिना सॉफ़्टवेयर स्क्रीन रिकॉर्ड करें। विराम, माइक्रोफ़ोन और MP4/WebM चुनने की सुविधा है।","स्क्रीन, विंडो या टैब|वैकल्पिक माइक्रोफ़ोन|विराम व फिर शुरू","रिकॉर्डिंग अपलोड होती है?","नहीं। MediaRecorder ब्राउज़र में ही फ़ाइल बनाता है, डिवाइस पर ही रहती है।"],
+webcam:["ऑनलाइन वेबकैम रिकॉर्डर — कैमरा व माइक से वीडियो","क्लास, प्रेज़ेंटेशन व वीडियो संदेश ब्राउज़र से रिकॉर्ड करें। क्वालिटी व माइक चुनें, ऐप नहीं चाहिए।","480p, 720p व 1080p|कैमरा व वैकल्पिक माइक|MP4 या WebM","कैमरा क्यों नहीं चल रहा?","एड्रेस बार में कैमरा अनुमति देखें, कैमरा इस्तेमाल करने वाला दूसरा ऐप बंद करें।"],
+voice:["ऑनलाइन वॉइस चेंजर — गहरी, चिपमंक, रोबोट व इको","ऑडियो या वीडियो की आवाज़ बदलकर मज़ेदार क्लिप व किरदार की आवाज़ बनाएँ। पूरी फ़ाइल से पहले 10 सेकंड प्रीव्यू सुनें।","चार इफ़ेक्ट|10 सेकंड प्रीव्यू|ऑडियो व वीडियो, गति समेत","वीडियो सिंक रहेगा?","हाँ। गति बदलने पर तस्वीर व आवाज़ साथ बदलते हैं।"]}};
+["bn","en","hi"].forEach(function(l){ for(var k in YSEO[l]) SEO[l][k]=YSEO[l][k]; });
 function seoUi(){ return SEO_UI[LANG]||SEO_UI.bn; }
 function seoFill(s,vals){ return s.replace(/\{(\w+)\}/g,function(m,n){ return vals[n]!=null?vals[n]:m; }); }
 function toolCat(id){ for(var i=0;i<TOOL_CATS.length;i++) if(TOOL_CATS[i].tools.indexOf(id)>=0) return TOOL_CATS[i]; return TOOL_CATS[0]; }
@@ -4434,7 +5503,8 @@ function renderToolsMenu(){
           '<span><b>'+esc(tt(id+"Name"))+'</b><small>'+esc(tt(id+"Short"))+'</small></span></a>';
       }).join("")+'</div>';
     }).join("")+'</div>' +
-    '<div class="mega-foot"><span>'+esc(tt("freeLocal"))+'</span><span>·</span><span>বাংলা · English · हिन्दी</span></div>';
+    '<div class="mega-foot"><span>'+esc(tt("freeLocal"))+'</span><span>·</span><span>বাংলা · English · हिन्दी</span>' +
+    '<a href="'+pageUrl("all-tools")+'">'+esc(dirUi().menuLink)+' →</a></div>';
   $$("a",$("tools-panel")).forEach(function(a){ a.addEventListener("click", closeToolsMenu); });
 }
 function renderToolsLanding(){
@@ -4442,12 +5512,22 @@ function renderToolsLanding(){
   $("tools-land").innerHTML=
     '<div class="land-head"><div><h2>'+esc(tt("toolsTitle"))+'</h2><p>'+esc(tt("toolsSub"))+'</p></div>' +
     '<span class="tools-count">'+esc(u.toolsN)+'</span></div>' +
-    '<div class="tool-grid">'+TOOL_DEFS.map(toolCardHtml).join("")+'</div>';
+    '<div class="tool-grid">'+TOOL_DEFS.map(toolCardHtml).join("")+'</div>'+dirBannerHtml();
+  /* footer widget area: six section cards covering all 25 tools */
+  var fc=$("foot-tools-count");
+  if(fc) fc.textContent=u.toolsN;
   var ft=$("foot-tools-grid");
   if(ft) ft.innerHTML=TOOL_CATS.map(function(c){
-    return '<div class="foot-cat"><h4>'+esc(u.cats[c.id])+'</h4><ul>'+c.tools.map(function(id){
-      return '<li><a href="'+pageUrl(id)+'" data-tool="'+id+'"><i aria-hidden="true"></i>'+esc(tt(id+"Name"))+'</a></li>';
-    }).join("")+'</ul></div>';
+    return '<section class="foot-cat" data-cat="'+c.id+'">' +
+      '<div class="foot-cat-head"><span class="ic" aria-hidden="true">'+TOOL_ICONS[CAT_ICON[c.id]]+'</span>' +
+      '<div><h3>'+esc(u.cats[c.id])+'</h3>' +
+      '<small>'+esc(seoFill(u.footCount,{n:num(c.tools.length)}))+'</small></div></div>' +
+      '<p class="cat-desc">'+esc(u.catDesc[c.id])+'</p><ul>'+c.tools.map(function(id){
+        return '<li><a href="'+pageUrl(id)+'" data-tool="'+id+'">' +
+          '<span class="tic" aria-hidden="true">'+TOOL_ICONS[id]+'</span>' +
+          '<span>'+esc(tt(id+"Name"))+'</span>' +
+          '<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>';
+      }).join("")+'</ul></section>';
   }).join("");
   var fb=$("foot-badges");
   if(fb) fb.innerHTML=u.badges.map(function(b){ return '<span>'+esc(b)+'</span>'; }).join("");
@@ -4472,20 +5552,23 @@ function seoToolInfo(id){
   var step2=id==="split" ? u.splitStep2 : tt(id+"Step2");
   var sub=id==="split" ? "" : tt(id+"Sub");
   var feats=s[2].split("|").concat([u.priv]);
+  var isRec=id==="screen"||id==="webcam";
+  var step1T=isRec?tt("recStep1T"):tt("step1T"), step1P=isRec?tt("recStep1P"):tt("step1P");
+  var localP=(isRec||id==="thumbnail")?tt("yLocalP"):tt("localP");
   var faqs=[[s[3],s[4]],
-    [seoFill(u.fmtQ,{name:name}),seoFill(u.fmtA,{fmts:fmts})],
-    [seoFill(u.freeQ,{name:name}),u.freeA],[u.upQ,u.upA]];
+    [seoFill(u.fmtQ,{name:name}),seoFill((isRec||id==="slideshow")?tt("yFmtA"):u.fmtA,{fmts:fmts})],
+    [seoFill(u.freeQ,{name:name}),u.freeA],[u.upQ,(isRec||id==="thumbnail")?tt("yLocalP"):u.upA]];
   var rel=toolCat(id).tools.filter(function(x){return x!==id;});
   TOOL_DEFS.forEach(function(d){ if(rel.length<4 && d.id!==id && rel.indexOf(d.id)<0) rel.push(d.id); });
   return '<section class="seo-info" data-tool="'+id+'">' +
     '<div class="land-head"><h2>'+esc(tt("howTitle"))+'</h2></div><div class="how-grid">' +
-      '<div class="how-step"><span class="no">01</span><h3>'+esc(tt("step1T"))+'</h3><p>'+esc(tt("step1P"))+'</p></div>' +
+      '<div class="how-step"><span class="no">01</span><h3>'+esc(step1T)+'</h3><p>'+esc(step1P)+'</p></div>' +
       '<div class="how-step"><span class="no">02</span><h3>'+esc(tt("step2T"))+'</h3><p>'+esc(step2)+'</p></div>' +
       '<div class="how-step"><span class="no">03</span><h3>'+esc(tt("step3T"))+'</h3><p>'+esc(tt("step3P"))+'</p></div></div>' +
     '<div class="seo-about"><div class="copy"><h2>'+esc(seoFill(u.about,{name:name}))+'</h2>' +
       (sub?'<p>'+esc(sub)+'</p>':"")+'<p>'+esc(s[1])+'</p>' +
       '<div class="tool-local"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.6 7 9.3 4.1-1.7 7-4.9 7-9.3V5.8Z"/><path d="m9 11.8 2.2 2.2L15.5 9.7"/></svg></span>' +
-      '<p><b>'+esc(tt("localT"))+'</b> '+esc(tt("localP"))+'</p></div></div>' +
+      '<p><b>'+esc(tt("localT"))+'</b> '+esc(localP)+'</p></div></div>' +
       '<div><h2>'+esc(u.feats)+'</h2><ul class="seo-feats">'+feats.map(function(f){
         return '<li><span class="ck" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>'+esc(f)+'</li>';
       }).join("")+'</ul></div></div>' +
@@ -4504,6 +5587,9 @@ function updateSeo(page){
   if(s){
     title=s[0]+" | "+u.brand;
     desc=tt(page+"Short")+" "+tt("freeLocal")+" — "+u.brand+".";
+  }else if(page==="all-tools" && typeof DIR_UI!=="undefined" && DIR_UI){
+    title=dirUi().seoTitle+" | "+u.brand;
+    desc=seoFill(dirUi().sub,{live:num(TOOL_DEFS.length)});
   }else{
     title=TITLES[LANG];
     desc=tt("toolsSub");
@@ -4530,7 +5616,509 @@ function updateSeo(page){
   });
 }
 
+/* ---------- light / dark theme ----------
+   The head script has already set data-theme from the system setting, so
+   there is no flash. The header pill overrides it for the whole session,
+   every page included; until it is touched the site keeps following the
+   system. Nothing is stored — the cookie policy promises no cookies or
+   local storage for settings, the theme included. */
+var THEME_STR={
+  bn:{theme:"থিম", light:"লাইট মোড", dark:"ডার্ক মোড"},
+  en:{theme:"Theme", light:"Light mode", dark:"Dark mode"},
+  hi:{theme:"थीम", light:"लाइट मोड", dark:"डार्क मोड"}
+};
+var themeChosen=false;
+function syncTheme(){
+  if(typeof THEME_STR==="undefined" || !THEME_STR) return;
+  var s=THEME_STR[LANG]||THEME_STR.bn;
+  var cur=document.documentElement.dataset.theme==="dark" ? "dark" : "light";
+  var g=$("theme"); if(!g) return;
+  g.setAttribute("aria-label", s.theme);
+  $$("[data-theme-set]",g).forEach(function(b){
+    var m=b.dataset.themeSet;
+    b.setAttribute("aria-pressed", m===cur ? "true" : "false");
+    b.setAttribute("aria-label", s[m]);
+    b.title=s[m];
+  });
+}
+function setTheme(m){
+  document.documentElement.dataset.theme = m==="dark" ? "dark" : "light";
+  syncTheme();
+}
+$$("[data-theme-set]").forEach(function(b){
+  b.addEventListener("click",function(){ themeChosen=true; setTheme(b.dataset.themeSet); });
+});
+if(window.matchMedia){
+  var themeMq=matchMedia("(prefers-color-scheme: dark)");
+  var onSystemTheme=function(e){ if(!themeChosen) setTheme(e.matches ? "dark" : "light"); };
+  if(themeMq.addEventListener) themeMq.addEventListener("change",onSystemTheme);
+  else if(themeMq.addListener) themeMq.addListener(onSystemTheme);
+}
+
+
+/* ===== all-tools directory (#all-tools): the 25 live tools first, then the
+   whole planned list as cards, niche by niche. A card is only a link when
+   the job can really be done today -- the live tools, plus a few named
+   jobs an existing tool already covers (MP4 to MP3 is the converter,
+   Mirror is Rotate & Flip). Everything else is a plain card badged
+   "coming soon", or "AI" where a server or an API will probably be
+   needed, so nothing here pretends to work before it does. Tool names
+   stay in English (that is what people search for); the descriptions,
+   headings and controls are in all three languages. ===== */
+var DIR_UI={
+bn:{title:"সব টুল এক জায়গায়",
+ sub:"এখন চালু {live}টি টুল, আর তার পরের পুরো পরিকল্পনা — নিশ অনুযায়ী সাজানো তালিকা। সবুজ “চালু” কার্ডে ক্লিক করলেই সরাসরি কাজ শুরু করা যাবে। “আসছে” কার্ডগুলো এখনো তৈরি হয়নি, আর AI চিহ্নিতগুলোতে সার্ভার বা API লাগতে পারে বলে সেগুলো পরে আসবে।",
+ seoTitle:"সব টুল — চালু ও আসন্ন টুলের তালিকা",
+ liveT:"এখনই ব্যবহার করুন",liveD:"চালু টুলগুলো — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
+ searchL:"টুল খুঁজুন",searchP:"টুলের নাম লিখুন — যেমন GIF, রিংটোন, calculator…",
+ statusL:"অবস্থা",jumpL:"নিশে যান",
+ fAll:"সব",fAvailable:"চালু",fSoon:"আসছে",fAi:"AI",
+ bAvailable:"চালু",bSoon:"আসছে",bAi:"AI · পরে",
+ toolsN:"{n}টি টুল",showing:"{n}টি কার্ড দেখানো হচ্ছে",
+ stLive:"চালু টুল",stPlanned:"পরিকল্পনায়",stAi:"AI টুল",stNiches:"নিশ",
+ emptyT:"কোনো টুল মিলল না",emptyP:"অন্য নাম দিয়ে খুঁজে দেখুন, কিংবা ফিল্টার সরিয়ে পুরো তালিকাটা দেখুন।",
+ clear:"ফিল্টার সরান",
+ bannerT:"আরও {n}টি টুল পরিকল্পনায়",
+ bannerP:"কনভার্টার, অডিও, ইফেক্ট, টেমপ্লেট, ডিজাইন, ছবি, AI আর ক্যালকুলেটর — নিশ অনুযায়ী সাজানো পুরো তালিকাটা এক পেজে দেখুন, কোনটা চালু আর কোনটা আসছে তাও চিহ্নিত করা আছে।",
+ bannerB:"সব টুলের তালিকা দেখুন",menuLink:"সব টুলের তালিকা",
+ niches:{converter:["কনভার্টার","এক ফরম্যাট থেকে আরেক ফরম্যাট — ভিডিও, অডিও, GIF, PDF আর ছবি।"],
+  audio:["অডিও","রিংটোন, গান জোড়া দেওয়া, বেস, নয়েজ আর ইকুয়ালাইজার।"],
+  effects:["ইফেক্ট ও ফিল্টার","ভিডিওর লুক বদলানো — ফিল্টার, জুম, ওভারলে আর স্টাইল।"],
+  templates:["টেমপ্লেট ভিডিও","তৈরি কাঠামোতে নিজের ছবি আর লেখা বসিয়েই ভিডিও।"],
+  design:["ডিজাইন","কভার, ব্যানার, পোস্টার, কার্ড আর কাগজপত্রের ডিজাইন।"],
+  image:["ছবি","ব্যাকগ্রাউন্ড সরানো, মাপ বদল, QR আর ছবি ঠিক করা।"],
+  aitext:["AI ও লেখা","কথা থেকে লেখা, ফন্ট, অনুবাদ আর লেখার টুল।"],
+  utility:["ইউটিলিটি ও ক্যালকুলেটর","PDF, হিসাব, মাপ বদল আর ছোটখাটো দরকারি টুল।"]}},
+en:{title:"All the tools, in one place",
+ sub:"The {live} tools that work today, and the whole plan after them — the full list, niche by niche. A green “Available” card goes straight to the tool. “Coming soon” cards are not built yet, and the ones marked AI may need a server or an API, so they come later.",
+ seoTitle:"All tools — available and upcoming",
+ liveT:"Use them now",liveD:"The live tools — all free, in your browser, with no upload.",
+ searchL:"Search tools",searchP:"Type a tool name — GIF, ringtone, calculator…",
+ statusL:"Status",jumpL:"Jump to",
+ fAll:"All",fAvailable:"Available",fSoon:"Coming soon",fAi:"AI",
+ bAvailable:"Available",bSoon:"Coming soon",bAi:"AI · later",
+ toolsN:"{n} tools",showing:"Showing {n} cards",
+ stLive:"Live tools",stPlanned:"Planned",stAi:"AI tools",stNiches:"Niches",
+ emptyT:"No tool matches",emptyP:"Try another name, or clear the filters to see the whole list.",
+ clear:"Clear filters",
+ bannerT:"{n} more tools in the plan",
+ bannerP:"Converters, audio, effects, templates, design, images, AI and calculators — the whole list on one page, niche by niche, with what is live and what is coming marked on every card.",
+ bannerB:"See the full tool list",menuLink:"Full tool list",
+ niches:{converter:["Converters","One format to another — video, audio, GIF, PDF and images."],
+  audio:["Audio","Ringtones, joining songs, bass, noise and equalizers."],
+  effects:["Effects & Filters","Change how a video looks — filters, zooms, overlays and styles."],
+  templates:["Template Videos","Drop your photos and words into a ready-made frame."],
+  design:["Design","Covers, banners, posters, cards and paperwork."],
+  image:["Images","Backgrounds, resizing, QR codes and fixing photos."],
+  aitext:["AI & Text","Speech to text, fonts, translation and writing tools."],
+  utility:["Utility & Calculators","PDFs, sums, unit changes and small handy tools."]}},
+hi:{title:"सारे टूल, एक ही जगह",
+ sub:"अभी चल रहे {live} टूल, और उसके बाद की पूरी योजना — निश के हिसाब से सजी पूरी सूची। हरे “चालू” कार्ड पर क्लिक करते ही सीधे काम शुरू कर सकते हैं। “आ रहा है” कार्ड अभी बने नहीं हैं, और AI वाले में सर्वर या API लग सकता है, इसलिए वे बाद में आएँगे।",
+ seoTitle:"सभी टूल — चालू और आने वाले टूल की सूची",
+ liveT:"अभी इस्तेमाल करें",liveD:"चालू टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+ searchL:"टूल खोजें",searchP:"टूल का नाम लिखें — जैसे GIF, रिंगटोन, calculator…",
+ statusL:"स्थिति",jumpL:"निश पर जाएँ",
+ fAll:"सब",fAvailable:"चालू",fSoon:"आ रहा है",fAi:"AI",
+ bAvailable:"चालू",bSoon:"आ रहा है",bAi:"AI · बाद में",
+ toolsN:"{n} टूल",showing:"{n} कार्ड दिख रहे हैं",
+ stLive:"चालू टूल",stPlanned:"योजना में",stAi:"AI टूल",stNiches:"निश",
+ emptyT:"कोई टूल नहीं मिला",emptyP:"दूसरे नाम से खोजकर देखें, या फ़िल्टर हटाकर पूरी सूची देखें।",
+ clear:"फ़िल्टर हटाएँ",
+ bannerT:"और {n} टूल योजना में",
+ bannerP:"कन्वर्टर, ऑडियो, इफ़ेक्ट, टेम्पलेट, डिज़ाइन, तस्वीर, AI और कैलकुलेटर — निश के हिसाब से सजी पूरी सूची एक पेज पर देखें, कौन-सा चालू है और कौन-सा आ रहा है, वह भी हर कार्ड पर लिखा है।",
+ bannerB:"सारे टूल की सूची देखें",menuLink:"सारे टूल की सूची",
+ niches:{converter:["कन्वर्टर","एक फ़ॉर्मैट से दूसरा फ़ॉर्मैट — वीडियो, ऑडियो, GIF, PDF और तस्वीर।"],
+  audio:["ऑडियो","रिंगटोन, गाने जोड़ना, बेस, नॉइज़ और इक्वलाइज़र।"],
+  effects:["इफ़ेक्ट और फ़िल्टर","वीडियो का लुक बदलना — फ़िल्टर, ज़ूम, ओवरले और स्टाइल।"],
+  templates:["टेम्पलेट वीडियो","तैयार ढाँचे में अपनी तस्वीर और शब्द रखकर वीडियो।"],
+  design:["डिज़ाइन","कवर, बैनर, पोस्टर, कार्ड और कागज़ात का डिज़ाइन।"],
+  image:["तस्वीर","बैकग्राउंड हटाना, माप बदलना, QR और तस्वीर ठीक करना।"],
+  aitext:["AI और लेखन","बात से लेख, फ़ॉन्ट, अनुवाद और लिखने के टूल।"],
+  utility:["यूटिलिटी और कैलकुलेटर","PDF, हिसाब, माप बदलना और छोटे ज़रूरी टूल।"]}}};
+function dirUi(){ return DIR_UI[LANG]||DIR_UI.bn; }
+function dirSvg(p){ return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+var DIR_ICONS={
+ video:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10.4 9.4 4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/>',
+ film:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M7 5v14M17 5v14M2.5 9.5H7M2.5 14.5H7M17 9.5h4.5M17 14.5h4.5"/>',
+ audio:'<path d="M3.5 10v4M7.5 7v10M11.5 4.5v15M15.5 8v8M19.5 10.5v3"/>',
+ music:'<path d="M9 18.5V6l11-2.2V16"/><circle cx="6.2" cy="18.5" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/>',
+ mic:'<rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/>',
+ image:'<rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 18 5.2-5.2 3.4 3.4 3-3L20 17.6"/>',
+ text:'<path d="M5 6.5V4.8h14v1.7M12 4.8v14.4M9 19.2h6"/>',
+ calc:'<rect x="5.5" y="3" width="13" height="18" rx="2.5"/><path d="M8.8 7.2h6.4M8.8 11.4h.1M12 11.4h.1M15.2 11.4h.1M8.8 14.8h.1M12 14.8h.1M15.2 14.8h.1M8.8 18.2h.1M12 18.2h.1M15.2 18.2h.1"/>',
+ convert:'<path d="M4 7.5h13M13.5 3.8 17.2 7.5l-3.7 3.7M20 16.5H7M10.5 12.8l-3.7 3.7 3.7 3.7"/>',
+ spark:'<path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9Z"/><path d="M18.6 16.4l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z"/>',
+ layers:'<path d="m12 3.5 9 4.8-9 4.8-9-4.8Z"/><path d="m3.6 12.8 8.4 4.5 8.4-4.5M3.6 16.8l8.4 4.5 8.4-4.5"/>',
+ palette:'<circle cx="12" cy="12" r="8.8"/><circle cx="8.2" cy="9.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.4" cy="7.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="10.2" r="1.1" fill="currentColor" stroke="none"/><path d="M12 20.8c-1.4 0-2-.8-2-1.8 0-1.6 1.8-1.8 3-1.8h2.2a5.6 5.6 0 0 0 5.6-5.4"/>',
+ qr:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><path d="M13.5 13.5h3.2v3.2h-3.2zM20.5 13.5v.1M13.5 20.5h.1M17.2 17.2h3.3v3.3h-3.3z"/>',
+ lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7M12 14.4v2.2"/>',
+ file:'<path d="M6.5 3h7l4.5 4.5V21h-11.5Z"/><path d="M13.2 3.2v4.6h4.6M9.2 13h5.6M9.2 16.6h5.6"/>',
+ clock:'<circle cx="12" cy="12" r="8.8"/><path d="M12 7.2V12l3.4 2"/>',
+ globe:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.4 2.5 3.7 5.6 3.7 8.8s-1.3 6.3-3.7 8.8c-2.4-2.5-3.7-5.6-3.7-8.8s1.3-6.3 3.7-8.8Z"/>',
+ code:'<path d="m8.2 7-4.4 5 4.4 5M15.8 7l4.4 5-4.4 5"/>',
+ link:'<path d="M10.2 13.8a4.4 4.4 0 0 0 6.2 0l3-3a4.4 4.4 0 0 0-6.2-6.2l-1.4 1.4M13.8 10.2a4.4 4.4 0 0 0-6.2 0l-3 3a4.4 4.4 0 0 0 6.2 6.2l1.4-1.4"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.4" cy="10.6" r="2"/><path d="M5.4 16.6c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.4 9.4h4.2M14.4 13h4.2"/>',
+ grid:'<rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2"/>',
+ download:'<path d="M12 3.8v11M7.2 10.4 12 15.2l4.8-4.8M4 19.4h16"/>',
+ scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+ ruler:'<rect x="2.8" y="8.5" width="18.4" height="7" rx="1.8"/><path d="M7 8.5v3M11 8.5v3.8M15 8.5v3M19 8.5v3.8"/>',
+ eye:'<path d="M2.8 12S6 5.2 12 5.2 21.2 12 21.2 12 18 18.8 12 18.8 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3.2"/>'
+};
+function dirIcon(name, niche){
+  var n=name.toLowerCase();
+  function has(){ for(var i=0;i<arguments.length;i++) if(n.indexOf(arguments[i])>=0) return true; return false; }
+  if(has("calculator","bitrate","aspect ratio")) return dirSvg(DIR_ICONS.calc);
+  if(has("qr code","barcode")) return dirSvg(DIR_ICONS.qr);
+  if(has("password","remove metadata")) return dirSvg(DIR_ICONS.lock);
+  if(has("json")) return dirSvg(DIR_ICONS.code);
+  if(has("url")) return dirSvg(DIR_ICONS.link);
+  if(has("color picker","duotone","colorize","neon","hdr","vignette","gradient")) return dirSvg(DIR_ICONS.palette);
+  if(has("time zone","translator","dictionary","subtitle translator")) return dirSvg(DIR_ICONS.globe);
+  if(has("countdown","timer","time-lapse","age calculator","date","script timer","clock")) return dirSvg(DIR_ICONS.clock);
+  if(has("downloader")) return dirSvg(DIR_ICONS.download);
+  if(has("metadata viewer","screenshot","blur face","face")) return dirSvg(DIR_ICONS.eye);
+  if(has("unit converter","image resizer","size guide","upscaler","frame rate")) return dirSvg(DIR_ICONS.ruler);
+  if(has("voice","speech","karaoke","teleprompter")) return dirSvg(DIR_ICONS.mic);
+  if(has("ringtone","bass","music","lyrics","beat")) return dirSvg(DIR_ICONS.music);
+  if(has("audio","mp3","denoise","equalizer","sync")) return dirSvg(DIR_ICONS.audio);
+  if(has("pdf","invoice","receipt","resume","certificate","essay","plagiarism")) return dirSvg(DIR_ICONS.file);
+  if(has("card","id card","label","price tag","stamp","menu maker","dp maker")) return dirSvg(DIR_ICONS.card);
+  if(has("collage","split screen","picture in picture","grid","icon generator","favicon")) return dirSvg(DIR_ICONS.grid);
+  if(has("overlay","border","shadow","rounded","green screen","background","layers","logo","watermark")) return dirSvg(DIR_ICONS.layers);
+  if(has("font","text","typing","keyboard","case ","lorem","word","calligraphy","stylish","fancy","caption","bio ","hashtag","title","subtitle","bangla","banglish","hindi","urdu","grammar","paraphras","quote","ticker","lower third","meme","signature")) return dirSvg(DIR_ICONS.text);
+  if(has("image","photo","png","jpg","heic","thumbnail","cover","poster","flyer","banner","story","og image","cartoon","sketch","painting","pixel","anime","enhancer","restorer")) return dirSvg(DIR_ICONS.image);
+  if(has("gif","film","vhs","boomerang","reverse","loop")) return dirSvg(DIR_ICONS.film);
+  if(has(" to ","converter","compress")) return dirSvg(DIR_ICONS.convert);
+  if(has("glitch","spark","confetti","fireworks","heart","snow","rain","light leak","thermal","night vision","tilt","zoom","ken burns","sharpen","stabilizer","filter","effect","intro","subscribe","breaking","motivational")) return dirSvg(DIR_ICONS.spark);
+  return dirSvg(DIR_ICONS[{converter:"convert",audio:"audio",effects:"spark",templates:"film",
+    design:"palette",image:"image",aitext:"text",utility:"calc"}[niche]||"video"]);
+}
+var DIR_NICHE_ICON={live:"scissors",converter:"convert",audio:"audio",effects:"spark",
+  templates:"film",design:"palette",image:"image",aitext:"text",utility:"calc"};
+/* [name, বাংলা, English, हिन्दी, live tool id | "ai"] -- no fifth item = coming soon */
+var DIR_NICHES=[
+{id:"converter",tools:[
+["MP4 to MP3","ভিডিও থেকে শুধু গান বা শব্দ MP3 করে নিন।","Take just the music or sound out of a video as MP3.","वीडियो से सिर्फ़ गाना या आवाज़ MP3 में निकालें।","convert"],
+["MOV to MP4","iPhone-এর MOV ভিডিও সব জায়গায় চলা MP4 করুন।","Turn an iPhone MOV into an MP4 that plays anywhere.","iPhone का MOV वीडियो हर जगह चलने वाला MP4 बनाएँ।","convert"],
+["WebM to MP4","WebM ভিডিও MP4 করে ফোন আর এডিটরে চালান।","Convert WebM to MP4 for phones and editors.","WebM वीडियो को MP4 करके फ़ोन और एडिटर में चलाएँ।","convert"],
+["GIF to MP4","GIF অ্যানিমেশন ছোট MP4 ভিডিওতে বদলানো।","Turn a GIF animation into a small MP4 video.","GIF एनिमेशन को छोटे MP4 वीडियो में बदलना।"],
+["Compress MP4","মান যতটা পারা যায় রেখে MP4 ফাইল ছোট করুন।","Shrink an MP4 while keeping as much quality as possible.","क्वालिटी जितनी हो सके रखकर MP4 फ़ाइल छोटी करें।","compress"],
+["Video Speed Changer","ভিডিও ধীর বা দ্রুত করা — 0.5x থেকে 4x পর্যন্ত।","Slow a video down or speed it up, 0.5x to 4x.","वीडियो धीमा या तेज़ करना — 0.5x से 4x तक।"],
+["Add Music to Video","ভিডিওতে নিজের গান বা ব্যাকগ্রাউন্ড মিউজিক বসান।","Put your own song or background music on a video.","वीडियो में अपना गाना या बैकग्राउंड म्यूज़िक लगाएँ।","soundtrack"],
+["Blur Face","ভিডিওতে মুখ চিনে নিজে থেকে ঝাপসা করে দেওয়া।","Find faces in a video and blur them automatically.","वीडियो में चेहरा पहचानकर अपने-आप धुंधला करना।","ai"],
+["Add Subtitles","SRT ফাইল বা নিজের লেখা সাবটাইটেল ভিডিওতে বসানো।","Burn an SRT file or your own subtitles into a video.","SRT फ़ाइल या अपने लिखे सबटाइटल वीडियो में लगाना।"],
+["Image Compressor","ছবির ফাইল ছোট করা, দেখতে প্রায় একই রেখে।","Make image files smaller, looking much the same.","तस्वीर की फ़ाइल छोटी करना, दिखने में लगभग वैसी ही रखकर।"],
+["Video to Audio Converter","যেকোনো ভিডিও থেকে শব্দ বের করে MP3 নিন।","Pull the sound out of any video as MP3.","किसी भी वीडियो से आवाज़ निकालकर MP3 लें।","audio"],
+["Audio to Video","গান আর একটা ছবি দিয়ে আপলোডের মতো ভিডিও।","A song plus one picture, made into an uploadable video.","गाने और एक तस्वीर से अपलोड लायक़ वीडियो।"],
+["Image to Video","ছবি সাজিয়ে গানসহ ভিডিও বানান।","Arrange photos into a video, with music if you like.","तस्वीरें सजाकर गाने के साथ वीडियो बनाएँ।","slideshow"],
+["Text to Video","লেখা থেকে লাইন ধরে ধরে চলা ভিডিও।","A video that plays your text line by line.","लेख से लाइन-दर-लाइन चलता वीडियो।"],
+["PPT to Video","প্রেজেন্টেশনের স্লাইড দিয়ে ভিডিও বানানো।","Make a video out of presentation slides.","प्रेज़ेंटेशन की स्लाइडों से वीडियो बनाना।"],
+["PDF to Video","PDF-এর পেজগুলো পরপর দেখানো ভিডিও।","A video that shows the pages of a PDF in order.","PDF के पेज एक-एक करके दिखाता वीडियो।"],
+["Video to PDF","ভিডিওর ফ্রেমগুলো একটা PDF-এ সাজানো।","The frames of a video, laid out in one PDF.","वीडियो के फ़्रेम एक PDF में सजाना।"],
+["GIF Compressor","GIF-এর ফাইল ছোট করা যাতে আপলোডের সীমায় ঢোকে।","Shrink a GIF so it fits an upload limit.","GIF की फ़ाइल छोटी करना ताकि अपलोड की सीमा में आए।"],
+["GIF Speed Changer","GIF অ্যানিমেশন ধীর বা দ্রুত করা।","Slow a GIF down or speed it up.","GIF एनिमेशन धीमा या तेज़ करना।"],
+["GIF Reverse","GIF উল্টো দিকে চালানো।","Play a GIF backwards.","GIF को उल्टी दिशा में चलाना।"]]},
+{id:"audio",tools:[
+["Ringtone Maker","গানের পছন্দের অংশ কেটে ফোনের রিংটোন।","Cut the best part of a song into a phone ringtone.","गाने का पसंदीदा हिस्सा काटकर फ़ोन की रिंगटोन।"],
+["Audio Merger","কয়েকটা গান বা ভয়েস পরপর জুড়ে এক ফাইল।","Join several songs or voice clips into one file.","कई गाने या वॉइस क्लिप जोड़कर एक फ़ाइल।"],
+["Bass Booster","গানে বেস বাড়িয়ে ভারী শব্দ।","Lift the bass in a song for a heavier sound.","गाने में बेस बढ़ाकर भारी आवाज़।"],
+["Audio Denoise","রেকর্ডিংয়ের পেছনের নয়েজ আর হিস্‌ কমানো।","Reduce the background noise and hiss in a recording.","रिकॉर्डिंग के पीछे का नॉइज़ और हिस कम करना।"],
+["Karaoke Maker","গান থেকে গলার স্বর সরিয়ে শুধু বাজনা।","Remove the singing from a song, leaving the music.","गाने से गले की आवाज़ हटाकर सिर्फ़ बाजा।","ai"],
+["Audio Equalizer","বেস, মিড আর ট্রেবল নিজের মতো সাজানো।","Shape the bass, mids and treble your own way.","बेस, मिड और ट्रेबल अपने हिसाब से सजाना।"]]},
+{id:"effects",tools:[
+["Video Filters","সাদা-কালো, সেপিয়া, ভিনটেজসহ তৈরি ফিল্টার।","Ready-made filters — black and white, sepia, vintage.","काला-सफ़ेद, सेपिया, विंटेज समेत तैयार फ़िल्टर।"],
+["Meme Maker","ভিডিও বা ছবির ওপরে-নিচে মিমের লেখা।","Meme text above and below a video or picture.","वीडियो या तस्वीर के ऊपर-नीचे मीम का लेख।"],
+["Intro Maker","চ্যানেলের নাম দিয়ে ছোট YouTube ইন্ট্রো।","A short YouTube intro with your channel name.","चैनल के नाम के साथ छोटा YouTube इंट्रो।"],
+["Add Logo","ভিডিওর কোণে নিজের লোগো বসানো।","Put your own logo in the corner of a video.","वीडियो के कोने में अपना लोगो लगाना।"],
+["Video to Images","প্রতি সেকেন্ডের ছবি বের করে ZIP-এ নিন।","One picture every second, all together in a ZIP.","हर सेकंड की तस्वीर निकालकर ZIP में लें।","frames"],
+["Sharpen Video","ঝাপসা ভিডিও একটু পরিষ্কার আর ধারালো করা।","Make a soft video a little clearer and crisper.","धुंधले वीडियो को थोड़ा साफ़ और तीखा करना।"],
+["Video Upscaler","480p ভিডিও 720p বা 1080p মাপে তোলা।","Bring a 480p video up to 720p or 1080p.","480p वीडियो को 720p या 1080p माप तक ले जाना।"],
+["Frame Rate Changer","30fps থেকে 60fps, কিংবা উল্টোটা।","30fps to 60fps, or the other way round.","30fps से 60fps, या उल्टा।"],
+["Video Stabilizer","হাতে তোলা কাঁপা ভিডিও স্থির করা।","Steady a shaky handheld video.","हाथ से लिया काँपता वीडियो स्थिर करना।"],
+["Green Screen Remover","সবুজ পর্দা সরিয়ে পেছনে অন্য ছবি বা ভিডিও।","Remove the green screen and put something else behind.","हरी स्क्रीन हटाकर पीछे दूसरी तस्वीर या वीडियो।"],
+["Picture in Picture","ভিডিওর কোণে ছোট আরেকটা ভিডিও।","A second, smaller video in the corner.","वीडियो के कोने में छोटा दूसरा वीडियो।"],
+["Split Screen","দুটো ভিডিও পাশাপাশি বা ওপরে-নিচে।","Two videos side by side, or one above the other.","दो वीडियो अगल-बगल या ऊपर-नीचे।"],
+["Video Collage","অনেকগুলো ক্লিপ এক পর্দায় একসঙ্গে।","Several clips playing together on one screen.","कई क्लिप एक स्क्रीन पर एक साथ।"],
+["Boomerang Maker","সামনে-পেছনে চলা ছোট লুপ ক্লিপ।","A short clip that plays forwards, then backwards.","आगे-पीछे चलती छोटी लूप क्लिप।"],
+["Time-lapse Maker","লম্বা ভিডিও দ্রুতগতির টাইম-ল্যাপস করা।","Turn a long video into a fast time-lapse.","लंबे वीडियो को तेज़ टाइम-लैप्स बनाना।"],
+["Beat Sync Editor","গানের তাল ধরে ক্লিপ কাটা।","Cut clips on the beat of the music.","गाने की ताल पर क्लिप काटना।"],
+["Auto Captions","কথা শুনে নিজে থেকে সাবটাইটেল বসানো।","Captions written and placed from the speech itself.","बात सुनकर अपने-आप सबटाइटल लगाना।","ai"],
+["Zoom Effect","ক্লিপে ধীরে ধীরে জুম ইন বা জুম আউট।","A slow zoom in or out across a clip.","क्लिप में धीरे-धीरे ज़ूम इन या ज़ूम आउट।"],
+["Ken Burns Effect","স্থির ছবিতে সিনেমার মতো ধীর গতি।","Slow, cinematic movement across a still photo.","स्थिर तस्वीर में सिनेमा जैसी धीमी गति।"],
+["Video Border / Frame","ভিডিওর চারপাশে রঙিন ফ্রেম বা বর্ডার।","A coloured frame or border around a video.","वीडियो के चारों ओर रंगीन फ़्रेम या बॉर्डर।"],
+["Rounded Corners","ভিডিওর চার কোণ গোল করা।","Round off the four corners of a video.","वीडियो के चारों कोने गोल करना।"],
+["Video Shadow","ভিডিওর পেছনে নরম ছায়া যোগ করা।","A soft shadow behind the video.","वीडियो के पीछे नरम छाया जोड़ना।"],
+["Mirror Video","আয়নার মতো বাম-ডান উল্টে দিন।","Flip a video left to right, like a mirror.","आईने की तरह बाएँ-दाएँ पलट दें।","rotate"],
+["Tilt-Shift Effect","আসল দৃশ্যকে ছোট মডেলের মতো দেখানো।","Make a real scene look like a tiny model.","असली दृश्य को छोटे मॉडल जैसा दिखाना।"],
+["Vignette Effect","কিনারা অন্ধকার করে মাঝখানে চোখ টানা।","Darken the edges so the eye goes to the middle.","किनारे अँधेरे करके नज़र बीच में खींचना।"],
+["Slow Zoom Loop","শেষ না হওয়া ধীর জুম লুপ।","A slow zoom that loops without an end.","ख़त्म न होने वाला धीमा ज़ूम लूप।"],
+["Glitch Effect","ডিজিটাল গ্লিচ স্টাইলের ঝাঁকুনি লুক।","A digital glitch look with jumps and colour splits.","डिजिटल ग्लिच स्टाइल का झटकेदार लुक।"],
+["VHS Effect","পুরনো ক্যাসেটের দাগ আর রঙের লুক।","The marks and colours of an old cassette.","पुरानी कैसेट के दाग और रंगों का लुक।"],
+["Film Grain","সিনেমার ফিল্মের দানা দানা ভাব।","The grain of real cinema film.","सिनेमा फ़िल्म का दानेदार भाव।"],
+["Light Leak Overlay","আলোর ঝলক ভিডিওর ওপর দিয়ে যাওয়া।","Flashes of light drifting across the video.","रोशनी की झलक वीडियो के ऊपर से गुज़रना।"],
+["Snow / Rain Overlay","ভিডিওতে তুষার বা বৃষ্টি যোগ করা।","Add falling snow or rain to a video.","वीडियो में बर्फ़ या बारिश जोड़ना।"],
+["Confetti Overlay","উৎসবের রঙিন কনফেটি ঝরা।","Coloured confetti falling over the clip.","जश्न की रंगीन कन्फ़ेटी गिरना।"],
+["Fireworks Overlay","আকাশে আতশবাজির অ্যানিমেশন।","Fireworks going off over your video.","आसमान में आतिशबाज़ी का एनिमेशन।"],
+["Heart Animation","ভাসমান হার্টের ভালোবাসার অ্যানিমেশন।","Floating hearts for a romantic clip.","तैरते दिलों का प्यार भरा एनिमेशन।"],
+["Subscribe Button Animation","YouTube সাবস্ক্রাইব বাটনের তৈরি অ্যানিমেশন।","A ready-made YouTube subscribe button animation.","YouTube सब्सक्राइब बटन का तैयार एनिमेशन।"],
+["Cartoonify Video","আসল ভিডিওকে কার্টুনের মতো করা।","Make a real video look like a cartoon.","असली वीडियो को कार्टून जैसा करना।","ai"],
+["Anime Filter","ভিডিও বা ছবিতে অ্যানিমে স্টাইল।","An anime style for a video or a photo.","वीडियो या तस्वीर में एनीमे स्टाइल।","ai"],
+["Sketch Effect","পেন্সিল স্কেচের মতো লুক।","A pencil-sketch look.","पेंसिल स्केच जैसा लुक।"],
+["Oil Painting Effect","তেলরঙে আঁকা ছবির মতো করা।","Like a picture painted in oils.","तेल-रंग से बनी तस्वीर जैसा करना।"],
+["Pixel Art Maker","ছবি বা ক্লিপকে পিক্সেল আর্ট করা।","Turn a picture or clip into pixel art.","तस्वीर या क्लिप को पिक्सेल आर्ट करना।"],
+["Neon Effect","অন্ধকারে নিয়ন আলোর রেখা।","Neon lines of light on a dark frame.","अँधेरे में नियॉन रोशनी की लकीरें।"],
+["Duotone Effect","শুধু দুটো রঙের স্টাইলিশ লুক।","A stylish look in just two colours.","सिर्फ़ दो रंगों का स्टाइलिश लुक।"],
+["HDR Effect","আলো-ছায়া জোরালো HDR লুক।","A punchy HDR look for light and shadow.","रोशनी-छाया का ज़ोरदार HDR लुक।"],
+["Night Vision Effect","সবুজ রাতের দৃষ্টির ক্যামেরা লুক।","The green look of a night-vision camera.","हरा नाइट-विज़न कैमरा लुक।"],
+["Thermal Effect","তাপীয় ক্যামেরার রঙিন লুক।","The colours of a thermal camera.","थर्मल कैमरे का रंगीन लुक।"]]},
+{id:"templates",tools:[
+["Lower Third Maker","নাম আর পরিচয়ের প্লেট অ্যানিমেশন।","An animated name plate at the bottom of the screen.","नाम और परिचय की प्लेट का एनिमेशन।"],
+["News Ticker Maker","খবরের চ্যানেলের মতো নিচে স্ক্রল লেখা।","Scrolling text along the bottom, like a news channel.","न्यूज़ चैनल की तरह नीचे स्क्रॉल होता लेख।"],
+["Breaking News Template","ব্রেকিং নিউজের ফ্রেম আর শিরোনাম।","A breaking-news frame with its headline bar.","ब्रेकिंग न्यूज़ का फ़्रेम और शीर्षक।"],
+["Birthday Video Maker","ছবি, গান আর শুভেচ্ছা দিয়ে জন্মদিনের ভিডিও।","A birthday video from photos, a song and a wish.","तस्वीर, गाने और शुभकामना से जन्मदिन का वीडियो।"],
+["Wedding Slideshow","বিয়ের ছবির সাজানো স্লাইডশো ভিডিও।","Wedding photos in a dressed-up slideshow.","शादी की तस्वीरों का सजा हुआ स्लाइडशो वीडियो।"],
+["Invitation Video Maker","দাওয়াতের তারিখ আর জায়গাসহ ভিডিও কার্ড।","A video invitation with the date and place.","दावत की तारीख़ और जगह के साथ वीडियो कार्ड।"],
+["Product Promo Maker","পণ্যের ছবি আর দাম দিয়ে বিজ্ঞাপন ভিডিও।","An ad video from a product photo and its price.","उत्पाद की तस्वीर और दाम से विज्ञापन वीडियो।"],
+["Quote Video Maker","উক্তি আর পেছনের ছবি দিয়ে ছোট ভিডিও।","A short video from a quote and a background.","उक्ति और पीछे की तस्वीर से छोटा वीडियो।"],
+["Motivational Video Maker","অনুপ্রেরণার লেখা আর গানসহ ভিডিও।","Motivational words with music behind them.","प्रेरणा के शब्द और गाने के साथ वीडियो।"],
+["Status Video Maker","WhatsApp স্ট্যাটাসের মাপে তৈরি ভিডিও।","A video made to WhatsApp status size.","WhatsApp स्टेटस के माप में तैयार वीडियो।"],
+["Lyrics Video Maker","গানের লেখা লাইন ধরে ভিডিওতে দেখানো।","Song lyrics shown line by line over a video.","गाने के शब्द लाइन-दर-लाइन वीडियो में दिखाना।"],
+["Countdown Timer Video","৫, ১০ বা ৩০ সেকেন্ডের টাইমার ভিডিও।","A 5, 10 or 30 second countdown video.","5, 10 या 30 सेकंड का टाइमर वीडियो।"]]},
+{id:"design",tools:[
+["Reels Cover Maker","Instagram Reels-এর কভার ছবি সাজানো।","Design a cover picture for an Instagram Reel.","Instagram Reels की कवर तस्वीर सजाना।"],
+["Story Maker","9:16 স্টোরির ডিজাইন, লেখা আর স্টিকারসহ।","A 9:16 story design with text and stickers.","9:16 स्टोरी का डिज़ाइन, लेख और स्टिकर के साथ।"],
+["DP Maker","প্রোফাইল ছবিতে ফ্রেম আর লেখা বসানো।","A frame and words around a profile picture.","प्रोफ़ाइल तस्वीर में फ़्रेम और लेख लगाना।"],
+["YouTube Banner Maker","চ্যানেলের ব্যানার ঠিক মাপে বানানো।","A channel banner at exactly the right size.","चैनल का बैनर ठीक माप में बनाना।"],
+["Logo Maker","নাম আর চিহ্ন দিয়ে সহজ লোগো।","A simple logo from a name and a mark.","नाम और चिह्न से आसान लोगो।"],
+["Poster Maker","অনুষ্ঠান বা দোকানের পোস্টার ডিজাইন।","A poster for an event or a shop.","कार्यक्रम या दुकान का पोस्टर डिज़ाइन।"],
+["Flyer Maker","ছাপার মতো লিফলেটের কাঠামো।","A leaflet layout ready to print.","छपने लायक़ लीफ़लेट का ढाँचा।"],
+["Certificate Maker","নাম আর তারিখ বসিয়ে সার্টিফিকেট।","A certificate with the name and date filled in.","नाम और तारीख़ भरकर सर्टिफ़िकेट।"],
+["ID Card Maker","ছবি আর তথ্যসহ পরিচয়পত্রের কার্ড।","An identity card with photo and details.","तस्वीर और जानकारी के साथ पहचान-पत्र।"],
+["Resume Maker","সাজানো কাঠামোতে সিভি তৈরি।","A CV in a tidy, ready-made layout.","सजे हुए ढाँचे में सीवी तैयार।"],
+["Invoice Generator","পণ্য, পরিমাণ আর মোটসহ বিল।","A bill with items, quantities and the total.","सामान, मात्रा और कुल के साथ बिल।"],
+["Receipt Maker","টাকা পাওয়ার রসিদ বানানো।","Make a receipt for money received.","पैसे मिलने की रसीद बनाना।"],
+["Business Card Maker","ভিজিটিং কার্ডের ডিজাইন, ছাপার মাপে।","A visiting card design at print size.","विज़िटिंग कार्ड का डिज़ाइन, छपाई के माप में।"],
+["Menu Maker","রেস্টুরেন্ট বা চায়ের দোকানের মেনু।","A menu for a restaurant or a tea stall.","रेस्टोरेंट या चाय की दुकान का मेनू।"],
+["Price Tag Maker","পণ্যের দামের ট্যাগ একসঙ্গে অনেকগুলো।","Price tags for products, many at a time.","उत्पादों के दाम के टैग, एक साथ कई।"],
+["Label Maker","জার, বোতল বা প্যাকেটের লেবেল।","Labels for jars, bottles and packets.","जार, बोतल या पैकेट के लेबल।"],
+["Barcode Generator","পণ্যের নম্বর থেকে বারকোড ছবি।","A barcode picture from a product number.","उत्पाद के नंबर से बारकोड तस्वीर।"],
+["Signature Maker","হাতে এঁকে বা টাইপ করে ডিজিটাল সই।","A digital signature, drawn or typed.","हाथ से बनाकर या टाइप करके डिजिटल हस्ताक्षर।"],
+["Stamp Maker","দোকান বা অফিসের গোল সিলের ডিজাইন।","A round stamp design for a shop or office.","दुकान या दफ़्तर की गोल मुहर का डिज़ाइन।"],
+["Favicon Generator","এক ছবি থেকে ওয়েবসাইটের আইকন সব মাপে।","Website icons in every size from one picture.","एक तस्वीर से वेबसाइट के आइकन हर माप में।"],
+["App Icon Generator","অ্যাপ আইকন দরকারি সব মাপে একসঙ্গে।","An app icon in all the sizes you need, at once.","ऐप आइकन ज़रूरी हर माप में एक साथ।"],
+["OG Image Generator","লিংক শেয়ার করলে দেখানো ছবিটা বানানো।","The picture that shows when a link is shared.","लिंक साझा करने पर दिखने वाली तस्वीर बनाना।"],
+["Social Media Size Guide","সব প্ল্যাটফর্মের ছবি আর ভিডিওর মাপের তালিকা।","Picture and video sizes for every platform, in one list.","हर प्लेटफ़ॉर्म की तस्वीर और वीडियो के माप की सूची।"]]},
+{id:"image",tools:[
+["Background Remover","ছবির ব্যাকগ্রাউন্ড সরিয়ে স্বচ্ছ PNG।","Remove a photo background and keep a clear PNG.","तस्वीर का बैकग्राउंड हटाकर पारदर्शी PNG।","ai"],
+["Image Resizer","ছবির মাপ পিক্সেল বা শতকরায় বদলানো।","Change an image size by pixels or percent.","तस्वीर का माप पिक्सेल या प्रतिशत में बदलना।"],
+["PNG / JPG Converter","PNG থেকে JPG, JPG থেকে PNG — দুদিকেই।","PNG to JPG and JPG to PNG, both ways.","PNG से JPG, JPG से PNG — दोनों तरफ़।"],
+["HEIC to JPG","iPhone-এর HEIC ছবি সবার চলা JPG করা।","Turn iPhone HEIC photos into JPGs that open anywhere.","iPhone की HEIC तस्वीर सबके चलने वाली JPG करना।"],
+["Image Upscaler","ছোট ছবি বড় করেও ধারালো রাখা।","Make a small picture bigger and still sharp.","छोटी तस्वीर बड़ी करके भी तीखी रखना।","ai"],
+["Image Enhancer","ঝাপসা বা অন্ধকার ছবি পরিষ্কার করা।","Clean up a soft or dark photo.","धुंधली या अँधेरी तस्वीर साफ़ करना।","ai"],
+["Old Photo Restorer","পুরনো ছবির দাগ আর ভাঁজ ঠিক করা।","Repair the marks and folds on an old photo.","पुरानी तस्वीर के दाग और सलवट ठीक करना।","ai"],
+["Colorize Photo","সাদা-কালো ছবিতে রঙ ফেরানো।","Bring colour back to a black-and-white photo.","काली-सफ़ेद तस्वीर में रंग लौटाना।","ai"],
+["Face Swap","এক ছবির মুখ আরেক ছবিতে বসানো।","Put the face from one photo into another.","एक तस्वीर का चेहरा दूसरी में लगाना।","ai"],
+["Age Filter","ছবিতে বয়স কম বা বেশি দেখানো।","Look younger or older in a photo.","तस्वीर में उम्र कम या ज़्यादा दिखाना।","ai"],
+["Photo to Cartoon","ছবিকে কার্টুন ছবি করা।","Turn a photo into a cartoon.","तस्वीर को कार्टून तस्वीर करना।","ai"],
+["Watermark Remover","নিজের ছবির জলছাপ বা দাগ মোছা।","Clean a watermark or mark off your own picture.","अपनी तस्वीर का वॉटरमार्क या दाग मिटाना।","ai"],
+["QR Code Generator","লিংক, নম্বর বা লেখা থেকে QR কোড।","A QR code from a link, a number or any text.","लिंक, नंबर या लेख से QR कोड।"],
+["Password Generator","শক্তিশালী পাসওয়ার্ড, নিজের নিয়মে।","A strong password, by your own rules.","मज़बूत पासवर्ड, अपने नियमों से।"]]},
+{id:"aitext",tools:[
+["Video Transcriber","ভিডিওর কথা পুরোটা লেখায় বদলানো।","The whole speech of a video, written out.","वीडियो की पूरी बात लेख में बदलना।","ai"],
+["Subtitle Translator","সাবটাইটেল ফাইল অন্য ভাষায় অনুবাদ।","Translate a subtitle file into another language.","सबटाइटल फ़ाइल दूसरी भाषा में अनुवाद।","ai"],
+["AI Voiceover","লেখা থেকে স্বাভাবিক গলার ভয়েসওভার।","A natural-sounding voiceover from your text.","लेख से स्वाभाविक गले का वॉइसओवर।","ai"],
+["Text to Speech","লেখা পড়ে শোনানো, ব্রাউজারের গলায়।","Have text read aloud in the browser's voice.","लेख पढ़कर सुनाना, ब्राउज़र की आवाज़ में।"],
+["Speech to Text","মুখে বললে লেখা হয়ে যাওয়া।","Speak, and watch it turn into text.","बोलने पर लेख बन जाना।","ai"],
+["Video Summarizer","লম্বা ভিডিওর ছোট সারাংশ।","A short summary of a long video.","लंबे वीडियो का छोटा सार।","ai"],
+["Thumbnail Downloader","YouTube ভিডিওর থাম্বনেইল ছবি নামানো।","Download the thumbnail picture of a YouTube video.","YouTube वीडियो की थंबनेल तस्वीर उतारना।"],
+["Hashtag Generator","Reels আর Shorts-এর জন্য হ্যাশট্যাগের তালিকা।","A list of hashtags for Reels and Shorts.","Reels और Shorts के लिए हैशटैग की सूची।"],
+["Caption Generator","পোস্টের বিষয় ধরে ক্যাপশনের খসড়া।","Caption drafts from what your post is about.","पोस्ट के विषय से कैप्शन के मसौदे।","ai"],
+["Bio Generator","প্রোফাইলের ছোট বায়ো কয়েক রকমে।","A short profile bio, in a few different tones.","प्रोफ़ाइल की छोटी बायो, कई अंदाज़ में।","ai"],
+["3D Text Maker","ত্রিমাত্রিক লেখার ছবি বানানো।","Make a picture of three-dimensional text.","त्रि-आयामी लेख की तस्वीर बनाना।"],
+["Neon Text Maker","অন্ধকারে জ্বলা নিয়ন লেখা।","Neon writing glowing in the dark.","अँधेरे में जलता नियॉन लेख।"],
+["Gradient Text","এক রঙ থেকে আরেক রঙে ঢালু লেখা।","Text that shades from one colour to another.","एक रंग से दूसरे रंग में ढलता लेख।"],
+["Calligraphy Maker","ক্যালিগ্রাফি ধাঁচের সুন্দর হরফে লেখা।","Writing in a calligraphy style.","कैलीग्राफ़ी अंदाज़ के सुंदर अक्षरों में लेख।"],
+["Signature Text","হাতে সই করার মতো লেখার স্টাইল।","Text that looks like a handwritten signature.","हाथ के हस्ताक्षर जैसा लेख का स्टाइल।"],
+["Stylish Name Generator","গেম আর প্রোফাইলের স্টাইলিশ নাম।","Stylish names for games and profiles.","गेम और प्रोफ़ाइल के स्टाइलिश नाम।"],
+["Fancy Font Generator","এক লেখা অনেক রকম ফ্যান্সি হরফে।","One line of text in many fancy alphabets.","एक लेख कई तरह के फ़ैंसी अक्षरों में।"],
+["Text Repeater","একই লেখা যতবার চান বারবার।","The same text repeated as many times as you like.","वही लेख जितनी बार चाहें बार-बार।"],
+["Case Converter","বড় হরফ, ছোট হরফ, শিরোনামের ধাঁচ।","Upper case, lower case, title case and more.","बड़े अक्षर, छोटे अक्षर, शीर्षक का अंदाज़।"],
+["Lorem Ipsum Generator","ডিজাইনের জন্য ডেমো লেখা।","Placeholder text for a design.","डिज़ाइन के लिए डेमो लेख।"],
+["Bangla Font Converter","বিজয় লেখা ইউনিকোডে, ইউনিকোড বিজয়ে।","Bijoy text to Unicode, and Unicode back to Bijoy.","बिजॉय लेख यूनिकोड में, यूनिकोड बिजॉय में।"],
+["Banglish to Bangla","ইংরেজি হরফে লিখলেই বাংলা হরফ।","Type in English letters, get Bengali script.","अंग्रेज़ी अक्षरों में लिखते ही बांग्ला अक्षर।"],
+["Hindi Typing Tool","ব্রাউজারেই হিন্দি লেখার কিবোর্ড।","A Hindi keyboard right in the browser.","ब्राउज़र में ही हिन्दी लिखने का कीबोर्ड।"],
+["Urdu Keyboard","উর্দু হরফে লেখার অনলাইন কিবোর্ড।","An online keyboard for Urdu script.","उर्दू अक्षरों में लिखने का ऑनलाइन कीबोर्ड।"],
+["Translator","বাংলা, ইংরেজি, হিন্দিসহ ভাষা অনুবাদ।","Translate between Bengali, English, Hindi and more.","बांग्ला, अंग्रेज़ी, हिन्दी समेत भाषा अनुवाद।","ai"],
+["Dictionary","শব্দের অর্থ, উচ্চারণ আর উদাহরণ।","Word meanings, pronunciation and examples.","शब्द का अर्थ, उच्चारण और उदाहरण।"],
+["Grammar Checker","লেখার ব্যাকরণ আর বানান যাচাই।","Check the grammar and spelling of a text.","लेख का व्याकरण और वर्तनी जाँचना।","ai"],
+["Paraphrasing Tool","একই কথা ঘুরিয়ে অন্য ভাষায় বলা।","Say the same thing in different words.","वही बात घुमाकर दूसरे शब्दों में कहना।","ai"],
+["Plagiarism Checker","লেখা অন্য কোথাও আছে কি না যাচাই।","Check whether a text appears somewhere else.","लेख कहीं और है या नहीं, यह जाँचना।","ai"],
+["Essay Generator","বিষয় ধরে রচনার খসড়া তৈরি।","A draft essay from a topic.","विषय से निबंध का मसौदा तैयार।","ai"]]},
+{id:"utility",tools:[
+["PDF to Image","PDF-এর প্রতিটি পেজ ছবি করা।","Every page of a PDF as a picture.","PDF का हर पेज तस्वीर करना।"],
+["Image to PDF","কয়েকটা ছবি সাজিয়ে একটা PDF।","Several pictures arranged into one PDF.","कई तस्वीरें सजाकर एक PDF।"],
+["PDF Compressor","PDF ফাইল ছোট করে পাঠানোর মতো করা।","Shrink a PDF so it is easy to send.","PDF फ़ाइल छोटी करके भेजने लायक़ करना।"],
+["Word Counter","শব্দ, হরফ আর লাইন গোনা।","Count words, characters and lines.","शब्द, अक्षर और लाइन गिनना।"],
+["Age Calculator","জন্মতারিখ থেকে ঠিক বয়স।","Exact age from a date of birth.","जन्म-तारीख़ से ठीक उम्र।"],
+["EMI Calculator","ঋণের মাসিক কিস্তির হিসাব।","The monthly instalment on a loan.","ऋण की मासिक किश्त का हिसाब।"],
+["Percentage Calculator","শতকরা, বাড়া-কমা আর নম্বরের হিসাব।","Percents, rises, falls and marks.","प्रतिशत, बढ़त-घटत और नंबरों का हिसाब।"],
+["BMI Calculator","উচ্চতা আর ওজন থেকে শরীরের সূচক।","Body mass index from height and weight.","क़द और वज़न से शरीर का सूचक।"],
+["Date Calculator","দুটো তারিখের মাঝের দিন গোনা।","The days between two dates.","दो तारीख़ों के बीच के दिन गिनना।"],
+["Loan Calculator","সুদসহ ঋণের পুরো হিসাব।","A loan worked out in full, interest included.","ब्याज समेत ऋण का पूरा हिसाब।"],
+["SIP Calculator","মাসিক বিনিয়োগে কত জমবে তার হিসাব।","What a monthly investment grows to.","मासिक निवेश से कितना जमा होगा, इसका हिसाब।"],
+["GST Calculator","দামের সঙ্গে বা ভেতরে GST-এর হিসাব।","GST added to a price, or taken out of it.","दाम के साथ या अंदर GST का हिसाब।"],
+["Discount Calculator","ছাড়ের পর দাম কত দাঁড়ায়।","What a price comes to after a discount.","छूट के बाद दाम कितना रहता है।"],
+["Scientific Calculator","ত্রিকোণমিতি, লগসহ পুরো ক্যালকুলেটর।","A full calculator with trigonometry and logs.","त्रिकोणमिति, लॉग समेत पूरा कैलकुलेटर।"],
+["Unit Converter","দৈর্ঘ্য, ওজন, তাপসহ মাপ বদলানো।","Length, weight, temperature and other units.","लंबाई, वज़न, ताप समेत माप बदलना।"],
+["Currency Converter","টাকা, ডলারসহ মুদ্রা বদলের হিসাব।","Rupees, dollars and other currencies converted.","रुपया, डॉलर समेत मुद्रा बदलने का हिसाब।"],
+["Time Zone Converter","এক দেশের সময় আরেক দেশে কত।","What a time in one country is in another.","एक देश का समय दूसरे देश में कितना।"],
+["Color Picker","ছবি থেকে রঙের কোড বের করা।","Pick the colour code out of a picture.","तस्वीर से रंग का कोड निकालना।"],
+["JSON Formatter","JSON সাজানো, যাচাই আর ছোট করা।","Tidy, check and shrink JSON.","JSON सजाना, जाँचना और छोटा करना।"],
+["URL Shortener","লম্বা লিংক ছোট করে শেয়ার করা।","Shorten a long link for sharing.","लंबा लिंक छोटा करके साझा करना।"],
+["Video Metadata Viewer","ভিডিওর মাপ, কোডেক আর ভেতরের তথ্য।","A video's size, codec and inner details.","वीडियो का माप, कोडेक और अंदर की जानकारी।"],
+["Remove Metadata","ভিডিওর গোপন তথ্য মুছে ফেলা।","Wipe the hidden details out of a video.","वीडियो की छिपी जानकारी मिटाना।"],
+["Video Bitrate Calculator","মাপ আর মান ধরে বিটরেটের হিসাব।","Bitrate worked out from size and quality.","माप और गुणवत्ता से बिटरेट का हिसाब।"],
+["Aspect Ratio Calculator","16:9, 9:16 — অনুপাত ধরে মাপ।","Sizes from a ratio — 16:9, 9:16 and the rest.","16:9, 9:16 — अनुपात से माप।"],
+["YouTube Title Generator","ভিডিওর বিষয় ধরে শিরোনামের আইডিয়া।","Title ideas from what your video is about.","वीडियो के विषय से शीर्षक के विचार।"],
+["Script Timer","স্ক্রিপ্ট পড়তে কতক্ষণ লাগবে তার হিসাব।","How long a script takes to read aloud.","स्क्रिप्ट पढ़ने में कितना समय लगेगा, इसका हिसाब।"],
+["Teleprompter","ক্যামেরার সামনে পড়ার জন্য চলা লেখা।","Scrolling text to read in front of the camera.","कैमरे के सामने पढ़ने के लिए चलता लेख।"],
+["Audio Sync","শব্দ আর ভিডিওর এগিয়ে-পিছিয়ে থাকা মেলানো।","Line the sound back up with the picture.","आवाज़ और वीडियो का आगे-पीछे होना मिलाना।"],
+["Video Screenshot","ভিডিওর ফ্রেম ছবি হিসেবে বের করে নিন।","Take the frames of a video out as pictures.","वीडियो के फ़्रेम तस्वीर के रूप में निकाल लें।","frames"],
+["Animated Text Maker","নড়াচড়া করা লেখার ছোট ক্লিপ।","A short clip of text in motion.","हिलते-डुलते लेख की छोटी क्लिप।"]]}
+];
+var dirQuery="", dirStatus="all";
+function dirCounts(){
+  var planned=0, ai=0;
+  DIR_NICHES.forEach(function(c){ c.tools.forEach(function(x){
+    if(x[4]==="ai"){ ai++; planned++; } else if(!x[4]) planned++;
+  }); });
+  return {live:TOOL_DEFS.length, planned:planned, ai:ai, niches:DIR_NICHES.length};
+}
+function dirBannerHtml(){
+  var u=dirUi(), c=dirCounts();
+  return '<div class="dir-banner"><div><h3>'+esc(seoFill(u.bannerT,{n:num(c.planned)}))+'</h3>' +
+    '<p>'+esc(u.bannerP)+'</p></div>' +
+    '<a href="'+pageUrl("all-tools")+'">'+esc(u.bannerB) +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>';
+}
+function dirBadge(u, status){
+  return '<span class="badge '+status+'"><i aria-hidden="true"></i>' +
+    esc(status==="available" ? u.bAvailable : status==="ai" ? u.bAi : u.bSoon)+'</span>';
+}
+function dirLiveCard(u, d){
+  var search=[d.id];
+  ["bn","en","hi"].forEach(function(l){
+    if(TT[l][d.id+"Name"]) search.push(TT[l][d.id+"Name"]);
+    if(TT[l][d.id+"Short"]) search.push(TT[l][d.id+"Short"]);
+  });
+  return '<a class="tool-card dir-card" href="'+pageUrl(d.id)+'" data-tool="'+d.id+'" data-status="available"' +
+    ' data-search="'+esc(search.join(" ").toLowerCase())+'">' +
+    '<span class="top"><span class="ic" aria-hidden="true">'+TOOL_ICONS[d.id]+'</span>'+dirBadge(u,"available")+'</span>' +
+    '<h3>'+esc(tt(d.id+"Name"))+'</h3><p>'+esc(tt(d.id+"Short"))+'</p>' +
+    '<span class="tags">'+d.tags.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join("")+'</span></a>';
+}
+function dirCard(u, niche, x){
+  var status=x[4]==="ai" ? "ai" : x[4] ? "available" : "soon";
+  var desc=x[{bn:1,en:2,hi:3}[LANG]||1]||x[1];
+  var inner='<span class="top"><span class="ic" aria-hidden="true">'+dirIcon(x[0],niche)+'</span>' +
+    dirBadge(u,status)+'</span><h3>'+esc(x[0])+'</h3><p>'+esc(desc)+'</p>';
+  var attrs=' class="tool-card dir-card is-'+status+'" data-status="'+status+'"' +
+    ' data-search="'+esc(x.slice(0,4).join(" ").toLowerCase())+'"';
+  return status==="available"
+    ? '<a'+attrs+' href="'+pageUrl(x[4])+'">'+inner+'</a>'
+    : '<article'+attrs+'>'+inner+'</article>';
+}
+function dirSectHead(u, id, title, desc, n){
+  return '<div class="dir-sect-head"><div class="t"><span class="ic" aria-hidden="true">' +
+    dirSvg(DIR_ICONS[DIR_NICHE_ICON[id]])+'</span><div><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p></div></div>' +
+    '<span class="tools-count">'+esc(seoFill(u.toolsN,{n:num(n)}))+'</span></div>';
+}
+function renderAllTools(){
+  var page=$("page-all-tools"); if(!page) return;
+  var u=dirUi(), c=dirCounts();
+  var stats=[[c.live,u.stLive,"var(--good)"],[c.planned,u.stPlanned,"var(--accent)"],
+             [c.ai,u.stAi,"#7a68c4"],[c.niches,u.stNiches,"var(--teal)"]];
+  var jumps=[["live",u.liveT]].concat(DIR_NICHES.map(function(x){ return [x.id,u.niches[x.id][0]]; }));
+  page.innerHTML=
+    '<div class="dir-head"><h1>'+esc(u.title)+'</h1><p>'+esc(seoFill(u.sub,{live:num(c.live)}))+'</p></div>' +
+    '<div class="dir-stats">'+stats.map(function(s){
+      return '<div class="dir-stat" style="--dot:'+s[2]+'"><i aria-hidden="true"></i>' +
+        '<div><b>'+esc(num(s[0]))+'</b><span>'+esc(s[1])+'</span></div></div>';
+    }).join("")+'</div>' +
+    '<div class="dir-controls"><div class="dir-search">' +
+      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>' +
+      '<label class="sr" for="dir-q">'+esc(u.searchL)+'</label>' +
+      '<input id="dir-q" type="search" autocomplete="off" placeholder="'+esc(u.searchP)+'" value="'+esc(dirQuery)+'"></div>' +
+      '<div class="dir-row" role="group" aria-label="'+esc(u.statusL)+'"><span class="lbl">'+esc(u.statusL)+'</span>' +
+      [["all",u.fAll],["available",u.fAvailable],["soon",u.fSoon],["ai",u.fAi]].map(function(f){
+        return '<button class="chip" data-dir-status="'+f[0]+'" aria-pressed="'+(dirStatus===f[0])+'">'+esc(f[1])+'</button>';
+      }).join("")+'</div>' +
+      '<div class="dir-row dir-jump"><span class="lbl">'+esc(u.jumpL)+'</span>' +
+      jumps.map(function(j){
+        return '<button class="chip" data-niche="'+j[0]+'" data-dir-jump="'+j[0]+'">'+esc(j[1])+'</button>';
+      }).join("")+'</div>' +
+      '<p class="dir-showing" id="dir-showing" aria-live="polite"></p></div>' +
+    '<section class="dir-sect" id="dir-live" data-niche="live">' +
+      dirSectHead(u,"live",u.liveT,u.liveD,c.live) +
+      '<div class="tool-grid">'+TOOL_DEFS.map(function(d){ return dirLiveCard(u,d); }).join("")+'</div></section>' +
+    DIR_NICHES.map(function(x){
+      return '<section class="dir-sect" id="dir-'+x.id+'" data-niche="'+x.id+'">' +
+        dirSectHead(u,x.id,u.niches[x.id][0],u.niches[x.id][1],x.tools.length) +
+        '<div class="tool-grid">'+x.tools.map(function(t){ return dirCard(u,x.id,t); }).join("")+'</div></section>';
+    }).join("") +
+    '<div class="dir-empty" id="dir-empty" hidden><h2>'+esc(u.emptyT)+'</h2><p>'+esc(u.emptyP)+'</p>' +
+      '<button class="btn btn-primary" id="dir-clear">'+esc(u.clear)+'</button></div>';
+  $("dir-q").addEventListener("input",function(){ dirQuery=this.value; applyDirFilter(); });
+  $$("[data-dir-status]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      dirStatus=b.dataset.dirStatus;
+      $$("[data-dir-status]",page).forEach(function(x){
+        x.setAttribute("aria-pressed", x===b ? "true" : "false");
+      });
+      applyDirFilter();
+    });
+  });
+  $$("[data-dir-jump]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var sect=$("dir-"+b.dataset.dirJump); if(!sect) return;
+      if(sect.hidden) clearDirFilters();
+      sect.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  $("dir-clear").addEventListener("click",clearDirFilters);
+  applyDirFilter();
+}
+function clearDirFilters(){
+  dirQuery=""; dirStatus="all";
+  var q=$("dir-q"); if(q) q.value="";
+  $$("[data-dir-status]").forEach(function(x){
+    x.setAttribute("aria-pressed", x.dataset.dirStatus==="all" ? "true" : "false");
+  });
+  applyDirFilter();
+}
+function applyDirFilter(){
+  var page=$("page-all-tools"); if(!page) return;
+  var words=dirQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  var visible=0;
+  $$(".dir-sect",page).forEach(function(sect){
+    var here=0;
+    $$(".dir-card",sect).forEach(function(card){
+      var ok=(dirStatus==="all" || card.dataset.status===dirStatus) &&
+        words.every(function(w){ return card.dataset.search.indexOf(w)>=0; });
+      card.hidden=!ok;
+      if(ok) here++;
+    });
+    sect.hidden=here===0;
+    visible+=here;
+  });
+  var sh=$("dir-showing");
+  if(sh) sh.textContent=seoFill(dirUi().showing,{n:num(visible)});
+  var em=$("dir-empty");
+  if(em) em.hidden=visible>0;
+}
+
 collectI18n();
+syncTheme();
 initTools();
 $("lang").addEventListener("change",function(){ applyLanguage(this.value); });
 var initHash=location.hash.replace("#","");
