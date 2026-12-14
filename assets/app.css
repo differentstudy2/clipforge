@@ -2115,3 +2115,13 @@
     background:linear-gradient(92deg,#db2777,#ea580c);border-radius:999px;padding:3px 9px}
   .wt-arr{flex:none;color:var(--muted);display:grid;place-items:center}
   .widget-tile:hover .wt-arr{color:var(--cat-a,var(--accent))}
+
+  /* Widget rows of five (owner direction 2026-12-15): first row 5 widgets,
+     next row 5 more below, growing row by row as tools/categories increase
+     instead of squeezing everything into one row. */
+  @media(min-width:1100px){.foot-tools-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  @media(min-width:1380px){
+    .foot-tools-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .widget-cats{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .widget-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+  }
