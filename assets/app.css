@@ -1815,3 +1815,5 @@
      only animates background-position. */
   .vol-hero .hero h1 .vol-word{animation:none!important}
   .vol-hero .hero h1 .cut .vol-word{animation:volShine 3.6s ease-in-out infinite!important}
+
+  .vol-hero .hero h1 .vol-word{display:inline-block!important;position:relative}

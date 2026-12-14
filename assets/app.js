@@ -5705,19 +5705,19 @@ function initVolumeAnim(page, skipEnter){
   tick(); volAnimTimer=setInterval(tick,200);
   /* Headline word wave driven by JS so it visibly loops on every machine,
      including ones with animation effects turned off in the OS. */
-  var volWordsEls=page.querySelectorAll(".vol-hero .hero h1 .vol-word");
+  /* Query fresh every tick: if the page re-renders, the wave follows the
+     new headline instead of transforming detached nodes. */
   if(volWaveTimer){ clearInterval(volWaveTimer); volWaveTimer=null; }
-  if(volWordsEls.length){
-    var volWaveStart=Date.now();
-    volWaveTimer=setInterval(function(){
-      if(!page.isConnected){ clearInterval(volWaveTimer); volWaveTimer=null; return; }
-      var t=(Date.now()-volWaveStart)/1000;
-      for(var i=0;i<volWordsEls.length;i++){
-        var y=Math.sin(t*2.4-i*0.55)*8;
-        volWordsEls[i].style.transform="translateY("+y.toFixed(1)+"px)";
-      }
-    },50);
-  }
+  var volWaveStart=Date.now();
+  volWaveTimer=setInterval(function(){
+    var els=document.querySelectorAll("#page-volume .vol-hero .hero h1 .vol-word");
+    if(!els.length) return;
+    var t=(Date.now()-volWaveStart)/1000;
+    for(var i=0;i<els.length;i++){
+      var y=Math.sin(t*2.4-i*0.55)*9;
+      els[i].style.transform="translateY("+y.toFixed(1)+"px)";
+    }
+  },50);
   if(!("IntersectionObserver" in window)) return;
   /* Scroll reveal, added by JS only: without JS (or without IO) every
      section stays visible. Demo animations pause while off screen. */
