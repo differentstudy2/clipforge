@@ -911,6 +911,7 @@
   .tool-page input:focus{border-color:var(--tool)}
   .tool-src-media{background:#000;min-height:150px;display:grid;place-items:center}
   .tool-src-media video{width:100%;display:block;background:#000;max-height:300px}
+  .tool-src-media img{width:100%;display:block;background:#000;max-height:300px;object-fit:contain}
   .tool-src-media .audio-box{width:100%;padding:26px 18px;text-align:center;color:#9fb0c1}
   .tool-src-media .audio-box .ic{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;
     background:rgba(255,255,255,.09);color:#c7d3df;display:grid;place-items:center}

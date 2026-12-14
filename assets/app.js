@@ -429,7 +429,7 @@ ctaBtn:"Choose a video",
 pageAbout:"About us", pagePrivacy:"Privacy Policy", pageTerms:"Terms of Service",
 pageContact:"Contact", pageDisclaimer:"Disclaimer", pageCookies:"Cookie Policy",
 updated:"Last updated: 14 December 2026",
-footDesc:"25 free online video tools — split, merge, compress, GIF, convert formats, 9:16 blur background and more. Everything runs in your browser; your file is never uploaded to a server.",
+footDesc:"34 free online video tools — split, merge, compress, GIF, convert formats, 9:16 blur background and more. Everything runs in your browser; your file is never uploaded to a server.",
 footTool:"All tools", footToolsSub:"Arranged in six sections by the job you need done — start straight from the one you want. All free, in your browser, with no upload.",
 footSite:"Site", footLegal:"Legal", footRights:"© 2026 ClipForge",
 aboutLead:"ClipForge is a free online tool that divides a long video into equal parts of a chosen duration — with no software to install and no account to open.",
@@ -605,7 +605,7 @@ ctaBtn:"वीडियो चुनें",
 pageAbout:"हमारे बारे में", pagePrivacy:"गोपनीयता नीति", pageTerms:"उपयोग की शर्तें",
 pageContact:"संपर्क", pageDisclaimer:"अस्वीकरण", pageCookies:"कुकी नीति",
 updated:"अंतिम अपडेट: 14 दिसंबर 2026",
-footDesc:"25 फ़्री ऑनलाइन वीडियो टूल — काटना, जोड़ना, कंप्रेस, GIF, फ़ॉर्मैट बदलना, 9:16 ब्लर बैकग्राउंड और बहुत कुछ। सब काम आपके ब्राउज़र में होता है, फ़ाइल सर्वर पर अपलोड नहीं होती।",
+footDesc:"34 फ़्री ऑनलाइन वीडियो टूल — काटना, जोड़ना, कंप्रेस, GIF, फ़ॉर्मैट बदलना, 9:16 ब्लर बैकग्राउंड और बहुत कुछ। सब काम आपके ब्राउज़र में होता है, फ़ाइल सर्वर पर अपलोड नहीं होती।",
 footTool:"सभी टूल", footToolsSub:"काम के हिसाब से छह सेक्शन में सजाए गए — जो चाहिए, वहीं से सीधे शुरू करें। सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
 footSite:"साइट", footLegal:"कानूनी", footRights:"© 2026 ClipForge",
 aboutLead:"ClipForge एक फ़्री ऑनलाइन टूल है, जिससे लंबे वीडियो को तय अवधि के बराबर हिस्सों में बाँटा जा सकता है — कोई सॉफ़्टवेयर लगाए या अकाउंट खोले बिना।",
@@ -857,8 +857,8 @@ var state={
 var ffmpeg=null, ffmpegReady=false, ffLogs=[];
 
 /* ---------- routing ---------- */
-var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","all-tools","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
-var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","all-tools":"all-tools","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
+var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","all-tools","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
+var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","all-tools":"all-tools","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
 function siteRoot(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(!slug)continue;var suf="/"+slug+"/";if(p.slice(-suf.length)===suf)return p.slice(0,p.length-suf.length+1);var suf2="/"+slug;if(p.slice(-suf2.length)===suf2)return p.slice(0,p.length-suf2.length+1);}return p.charAt(p.length-1)==="/"?p:p.replace(/[^/]*$/,"");}
 function pageUrl(page){if(!(page in PAGE_SLUGS))return location.pathname+"#"+page;var slug=PAGE_SLUGS[page];return siteRoot()+(slug?slug+"/":"");}
 function pageFromPath(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(slug&&(p.slice(-slug.length-2)==="/"+slug+"/"||p.slice(-slug.length-1)==="/"+slug))return k;}return "home";}
@@ -2355,6 +2355,8 @@ var GIF_MAX=20;
 var progressTool=null;
 
 function toolAcceptAttr(def){
+  if(def.accept==="gif") return "image/gif,.gif";
+  if(def.accept==="image") return "image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp";
   var v="video/*,.mkv,.avi,.ts,.wmv,.flv";
   return def.accept==="video" ? v : v+",audio/*,.flac,.ogg,.opus,.wma,.m4a";
 }
@@ -2463,7 +2465,9 @@ function toolControlsHtml(id, st){
 }
 function toolSourceHtml(id, st){
   var media;
-  if(st.preview && st.media==="video")
+  if(id==="gifmp4" && st.preview)
+    media='<img src="'+st.url+'" alt="" />';
+  else if(st.preview && st.media==="video")
     media='<video id="'+id+'-media" controls playsinline preload="metadata" src="'+st.url+'"></video>';
   else if(st.preview)
     media='<div class="audio-box"><span class="ic" aria-hidden="true">'+TOOL_ICONS.audio+'</span>' +
@@ -2487,6 +2491,7 @@ function toolSourceHtml(id, st){
 function renderToolPage(id){
   if(id==="merge") return renderMergePage();
   if(typeof ySpecial==="function" && ySpecial(id)) return renderYPage(id);
+  if(typeof zSpecial==="function" && zSpecial(id)) return renderImgCompressPage();
   var def=toolDef(id), st=toolState[id], page=$("page-"+id);
   if(!page) return;
   var head=seoCrumb(id)+'<div class="tool-head"><span class="ic" aria-hidden="true">'+TOOL_ICONS[id]+'</span>' +
@@ -2498,7 +2503,7 @@ function renderToolPage(id){
   if(!st.file){
     body='<div class="drop" id="'+id+'-drop">' +
       '<div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m7 9.5 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>' +
-      '<h2>'+esc(tt(def.accept==="video" ? "dropVideo" : "dropMedia"))+'</h2>' +
+      '<h2>'+esc(tt(def.accept==="gif" ? "dropGif" : def.accept==="video" ? "dropVideo" : "dropMedia"))+'</h2>' +
       '<p>'+esc(tt("dropSub"))+'</p>' +
       '<button class="btn btn-primary" data-pick="1">'+esc(tt("chooseFile"))+'</button>' +
       '<div class="fmts">'+esc(def.formats)+'</div></div>' +
@@ -2552,10 +2557,11 @@ function toolValidation(id, st){
 function updateToolUi(id){
   if(id==="merge") return updateMergeUi();
   if(typeof ySpecial==="function" && ySpecial(id)) return updateYUi(id);
+  if(typeof zSpecial==="function" && zSpecial(id)) return updateImgCompressUi();
   var st=toolState[id];
   if(!st.file || !$(id+"-summary")) return;
   var r=toolRange(st), summary="";
-  if(id==="compress"){
+  if(id==="compress" || id==="compressmp4"){
     summary='<b>'+esc(tt({light:"qLight",balanced:"qBalanced",small:"qSmall",tiny:"qTiny"}[st.quality]))+'</b><span>·</span><span>' +
       esc(tt("compressSummary",{size:sizeText(st.file.size),
         res:st.res ? st.res+"p" : (st.width ? st.width+"×"+st.height : tt("original"))}))+'</span>';
@@ -2613,7 +2619,7 @@ function bindToolPage(id){
   $$("[data-setting]",page).forEach(function(b){
     b.addEventListener("click",function(){
       var k=b.dataset.setting;
-      st[k]=["res","gifWidth","fps","bitrate","vsize","blurAmt","musicVol","origVol","vol","loopTimes","loopTarget","revRes","fadeIn","fadeOut","frameEvery","frameWidth","resizeSize","voiceSpeed"].indexOf(k)>=0 ? +b.dataset.value : b.dataset.value;
+      st[k]=["res","gifWidth","fps","bitrate","vsize","blurAmt","musicVol","origVol","vol","loopTimes","loopTarget","revRes","fadeIn","fadeOut","frameEvery","frameWidth","resizeSize","voiceSpeed","gifLoop","speedVal","imgWidth"].indexOf(k)>=0 ? +b.dataset.value : b.dataset.value;
       $$('[data-setting="'+k+'"]',page).forEach(function(x){
         x.setAttribute("aria-pressed", x.dataset.value===b.dataset.value ? "true" : "false");
       });
@@ -2662,7 +2668,8 @@ function loadToolFile(id, file){
   var def=toolDef(id), st=toolState[id];
   var m=/\.([a-z0-9]+)$/i.exec(file.name);
   var ext=m ? m[1].toLowerCase() : "";
-  var media = VIDEO_EXTS.indexOf(ext)>=0 ? "video"
+  var media = (id==="gifmp4" && ext==="gif") ? "video"
+            : VIDEO_EXTS.indexOf(ext)>=0 ? "video"
             : AUDIO_EXTS.indexOf(ext)>=0 ? "audio"
             : /^video\//.test(file.type||"") ? "video"
             : /^audio\//.test(file.type||"") ? "audio" : "";
@@ -2674,6 +2681,26 @@ function loadToolFile(id, file){
   }
   if(!ext) ext=media==="video" ? "mp4" : "mp3";
   var url=URL.createObjectURL(file);
+  if(id==="gifmp4"){
+    var gimg=new Image();
+    gimg.onload=function(){
+      if(st.url) URL.revokeObjectURL(st.url);
+      if(st.result) URL.revokeObjectURL(st.result.url);
+      st.file=file; st.url=url; st.ext="gif"; st.media="video";
+      st.duration=0; st.width=gimg.naturalWidth; st.height=gimg.naturalHeight;
+      st.preview=true; st.result=null; st.error=null; st.invalid="";
+      st.progress=null; st.start=0; st.end=null;
+      renderToolPage(id);
+    };
+    gimg.onerror=function(){
+      URL.revokeObjectURL(url);
+      st.invalid="zGifNeed";
+      if(!st.file) renderToolPage(id);
+      else{ st.error={msg:tt("zGifNeed"), log:""}; renderToolError(id); }
+    };
+    gimg.src=url;
+    return;
+  }
   var probe=document.createElement(media==="video" ? "video" : "audio");
   probe.preload="metadata"; probe.muted=true;
   if(media==="video") probe.playsInline=true;
@@ -2840,11 +2867,12 @@ function runTool(id){
   if(id==="frames") return runFrames();
   if(id==="thumbnail") return runThumbnail();
   if(id==="slideshow") return runSlideshow();
+  if(id==="imgcompress") return runImgCompress();
   var st=toolState[id];
   if(state.running || !st.file || toolValidation(id, st)) return;
   var inName="tool_in."+st.ext;
   var job=toolJob(id, st, inName, "tool_out."+
-    (id==="gif" ? "gif" : id==="audio" || ((id==="volume" || id==="voice") && st.media==="audio") ? "mp3"
+    (id==="gif" ? "gif" : id==="audio" || id==="mp4mp3" || ((id==="volume" || id==="voice") && st.media==="audio") ? "mp3"
     : id==="convert" ? st.format : "mp4"));
   var outName="tool_out."+job.ext;
   st.running=true; state.running=true; progressTool=id;
@@ -2919,7 +2947,7 @@ function runTool(id){
 function toolMetaText(x){
   var xm=xMeta(x);
   if(xm) return xm;
-  if(x.tool==="compress"){
+  if(x.tool==="compress" || x.tool==="compressmp4" || x.tool==="imgcompress"){
     var p=Math.round((1-x.blob.size/x.srcSize)*100);
     return sizeText(x.srcSize)+" → "+sizeText(x.blob.size)+
       (p>0 ? " · "+tt("saved",{p:num(p)}) : "");
@@ -2946,7 +2974,7 @@ function renderToolResult(id){
     ? '<div class="file-box"><b>'+esc(x.ext.toUpperCase())+'</b><p>'+esc(tt("noPreview"))+'</p></div>'
     : '<video controls playsinline preload="metadata" src="'+x.url+'"></video>';
   var detail;
-  if(id==="compress"){
+  if(id==="compress" || id==="compressmp4" || id==="imgcompress"){
     var p=Math.round((1-x.blob.size/x.srcSize)*100);
     detail='<div class="size-compare">' +
       '<div class="box"><small>'+esc(tt("before"))+'</small><b>'+sizeText(x.srcSize)+'</b></div>' +
@@ -3019,7 +3047,7 @@ function initTools(){
    makes Bengali and Hindi watermark text come out right. */
 var XT={
 bn:{
-  toolsSub:"স্প্লিটের পাশাপাশি কমপ্রেস, GIF, জোড়া দেওয়া, 9:16 ব্লার, গান বদল, ওয়াটারমার্ক, লুপ, রিভার্সসহ মোট ২৫টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
+  toolsSub:"স্প্লিটের পাশাপাশি কমপ্রেস, GIF, জোড়া দেওয়া, 9:16 ব্লার, গান বদল, ওয়াটারমার্ক, লুপ, রিভার্সসহ মোট ৩৪টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
   mergeName:"ভিডিও জোড়া দেওয়া",
   mergeShort:"একাধিক ক্লিপ সাজিয়ে একসঙ্গে জুড়ে একটা ভিডিও বানান — মাপ আলাদা হলেও চলবে।",
   mergeSub:"যত খুশি ক্লিপ দিন, ওপরে-নিচে করে ক্রম ঠিক করুন, তারপর জুড়ে দিন। মাপ বা ফরম্যাট আলাদা হলে সবগুলো এক মাপে এনে জোড়া হবে, শব্দসহ।",
@@ -3153,7 +3181,7 @@ bn:{
   xSummaryMp4:"MP4 হয়ে বেরোবে"
 },
 en:{
-  toolsSub:"Alongside the splitter: compress, GIF, merge, 9:16 blur, replace audio, watermark, loop, reverse and more — 25 tools in all, free, in your browser, with no upload.",
+  toolsSub:"Alongside the splitter: compress, GIF, merge, 9:16 blur, replace audio, watermark, loop, reverse and more — 34 tools in all, free, in your browser, with no upload.",
   mergeName:"Video Merge",
   mergeShort:"Arrange several clips and join them into one video — different sizes are fine.",
   mergeSub:"Add as many clips as you like, move them up and down into order, then join them. Clips of different sizes or formats are brought to one size first, sound included.",
@@ -3287,7 +3315,7 @@ en:{
   xSummaryMp4:"Comes out as MP4"
 },
 hi:{
-  toolsSub:"स्प्लिटर के साथ कंप्रेस, GIF, जोड़ना, 9:16 ब्लर, गाना बदलना, वॉटरमार्क, लूप, रिवर्स समेत कुल 25 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+  toolsSub:"स्प्लिटर के साथ कंप्रेस, GIF, जोड़ना, 9:16 ब्लर, गाना बदलना, वॉटरमार्क, लूप, रिवर्स समेत कुल 34 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
   mergeName:"वीडियो जोड़ना",
   mergeShort:"कई क्लिप सजाकर एक साथ जोड़कर एक वीडियो बनाएँ — अलग-अलग साइज़ भी चलेंगे।",
   mergeSub:"जितनी चाहें क्लिप दें, ऊपर-नीचे करके क्रम ठीक करें, फिर जोड़ दें। साइज़ या फ़ॉर्मैट अलग हो तो सब एक साइज़ में आकर जुड़ेंगी, आवाज़ समेत।",
@@ -3496,6 +3524,7 @@ function xFrameCount(st){
 }
 function xValidation(id, st){
   if(typeof yIs==="function" && yIs(id)) return yValidation(id, st);
+  if(typeof zIs==="function" && zIs(id)) return zValidation(id, st);
   if(id==="soundtrack" && !st.music) return tt("sndNeed");
   if(id==="watermark" && !st.wmText.trim()) return tt("wmNeed");
   if(id==="loop"){
@@ -3519,6 +3548,7 @@ function xValidation(id, st){
 }
 function xSummary(id, st){
   if(typeof yIs==="function" && yIs(id)) return ySummary(id, st);
+  if(typeof zIs==="function" && zIs(id)) return zSummary(id, st);
   var bits=[];
   if(id==="vertical"){
     var d=xVerticalDims(st);
@@ -3558,6 +3588,7 @@ function xSummary(id, st){
 }
 function xMeta(x){
   if(typeof yIs==="function" && yIs(x.tool)) return yMeta(x);
+  if(typeof zIs==="function" && zIs(x.tool)) return zMeta(x);
   var size=sizeText(x.blob.size);
   if(x.tool==="merge")
     return tt("mergeClips",{n:num(x.clips)})+" · "+x.dims+" · "+size;
@@ -3719,6 +3750,7 @@ function wmRefresh(st){
 }
 function xSync(id, st){
   if(typeof yIs==="function" && yIs(id)) return ySync(id, st);
+  if(typeof zIs==="function" && zIs(id)) return zSync(id, st);
   if(id==="loop"){
     if($("loop-times-fld")) $("loop-times-fld").hidden=st.loopMode!=="times";
     if($("loop-target-fld")) $("loop-target-fld").hidden=st.loopMode!=="target";
@@ -3734,6 +3766,7 @@ function xSync(id, st){
 }
 function xBind(id, page, st){
   if(typeof yIs==="function" && yIs(id)) return yBind(id, page, st);
+  if(typeof zIs==="function" && zIs(id)) return zBind(id, page, st);
   if(id==="watermark" && $("wm-text"))
     $("wm-text").addEventListener("input",function(){
       st.wmText=this.value; updateToolUi(id);
@@ -3787,6 +3820,7 @@ function xDeleteExtras(ff, job){
    the re-encode is only the fallback. */
 function xJob(id, st, inName, outName){
   if(typeof yIs==="function" && yIs(id)) return yJob(id, st, inName, outName);
+  if(typeof zIs==="function" && zIs(id)) return zJob(id, st, inName, outName);
   if(!XCONTROLS[id] || id==="frames") return null;
   var job=xJobBase(id, st), base=xBase(st), dur=st.duration;
   if(id==="vertical"){
@@ -4347,7 +4381,7 @@ function renderFramesResult(){
    MediaRecorder directly; every result still goes through the download page. */
 var YT={
 bn:{
-  toolsSub:"স্প্লিট, ট্রিম, ক্রপ, রিসাইজ, কমপ্রেস, GIF, থাম্বনেইল, স্লাইডশো, স্ক্রিন ও ওয়েবক্যাম রেকর্ডারসহ মোট ২৫টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
+  toolsSub:"স্প্লিট, ট্রিম, ক্রপ, রিসাইজ, কমপ্রেস, GIF, থাম্বনেইল, স্লাইডশো, স্ক্রিন ও ওয়েবক্যাম রেকর্ডারসহ মোট ৩৪টা টুল — সবই ফ্রি, ব্রাউজারেই, ফাইল আপলোড ছাড়া।",
   trimName:"ভিডিও ট্রিমার",trimShort:"শুরু আর শেষ ঠিক করে ভিডিওর শুধু দরকারি অংশটুকু রাখুন।",
   trimSub:"অপ্রয়োজনীয় শুরু-শেষ বাদ দিয়ে পছন্দের অংশটুকু একটা পরিষ্কার MP4 হিসেবে নিন। নির্ভুল কাটে সময় একদম ঠিক থাকবে; দ্রুত কপিতে কোয়ালিটি হুবহু থাকবে।",
   trimStep2:"শুরু ও শেষের সময় দিন, তারপর নির্ভুল কাট নাকি দ্রুত কপি বেছে নিন।",
@@ -4444,7 +4478,7 @@ bn:{
   voiceHelp:"ভিডিওতে গতি বদলালে ছবি ও শব্দ একসঙ্গে বদলাবে, তাই সিঙ্ক থাকবে। অডিও ফাইল MP3 হয়ে বেরোবে।"
 },
 en:{
-  toolsSub:"25 tools in all — split, trim, crop, resize, compress, GIF, thumbnails, slideshows, screen and webcam recording and more. Free, in your browser, with no upload.",
+  toolsSub:"34 tools in all — split, trim, crop, resize, compress, GIF, thumbnails, slideshows, screen and webcam recording and more. Free, in your browser, with no upload.",
   trimName:"Video Trimmer",trimShort:"Keep only the part of a video you need, from a chosen start to end.",
   trimSub:"Remove an unwanted beginning or ending and save the useful piece as a clean MP4. Exact cut honours your times; fast copy keeps the quality untouched.",
   trimStep2:"Set the start and end, then choose an exact cut or a fast copy.",
@@ -4541,7 +4575,7 @@ en:{
   voiceHelp:"On video, picture and sound change speed together so they stay in sync. Audio files come out as MP3."
 },
 hi:{
-  toolsSub:"स्प्लिट, ट्रिम, क्रॉप, रीसाइज़, कंप्रेस, GIF, थंबनेल, स्लाइडशो, स्क्रीन व वेबकैम रिकॉर्डर समेत कुल 25 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
+  toolsSub:"स्प्लिट, ट्रिम, क्रॉप, रीसाइज़, कंप्रेस, GIF, थंबनेल, स्लाइडशो, स्क्रीन व वेबकैम रिकॉर्डर समेत कुल 34 टूल — सब फ़्री, ब्राउज़र में ही, बिना अपलोड।",
   trimName:"वीडियो ट्रिमर",trimShort:"शुरू और अंत तय करके वीडियो का सिर्फ़ ज़रूरी हिस्सा रखें।",
   trimSub:"बेकार शुरू-अंत हटाकर काम का हिस्सा साफ़ MP4 में लें। सटीक कट में समय बिल्कुल ठीक रहेगा; तेज़ कॉपी में क्वालिटी हूबहू रहेगी।",
   trimStep2:"शुरू व अंत का समय दें, फिर सटीक कट या तेज़ कॉपी चुनें।",
@@ -5360,34 +5394,34 @@ var CAT_ICON={cut:"split",size:"compress",social:"vertical",sound:"audio",effect
 var SEO_UI={
 bn:{brand:"ClipForge",home:"হোম",cats:{cut:"কাটা ও জোড়া",size:"মাপ ও ফরম্যাট",social:"Reels ও সোশ্যাল",sound:"শব্দ",effects:"ইফেক্ট",create:"তৈরি ও রেকর্ড"},
  catDesc:{cut:"ক্লিপ ভাগ করা, এক করা আর ছোট অংশ বের করা",size:"ফাইল ছোট, ক্রপ, রিসাইজ আর ফরম্যাট",social:"Reels, Shorts আর সোশ্যাল পোস্টের জন্য",sound:"গান, ভলিউম, মিউট আর ভয়েস",effects:"ঘোরানো, লুপ, রিভার্স আর ফেড",create:"থাম্বনেইল, স্লাইডশো আর রেকর্ডিং"},footCount:"{n}টি টুল",
- toolsN:"২৫টি ফ্রি টুল",megaSub:"সব টুল ব্রাউজারেই চলে — আপলোড ছাড়া, অ্যাকাউন্ট ছাড়া",
+ toolsN:"৩৪টি ফ্রি টুল",megaSub:"সব টুল ব্রাউজারেই চলে — আপলোড ছাড়া, অ্যাকাউন্ট ছাড়া",
  about:"{name} সম্পর্কে",feats:"যা যা পাবেন",faq:"সাধারণ প্রশ্ন",related:"আরও কাজের টুল",
  priv:"ফাইল সার্ভারে আপলোড হয় না — সব কাজ আপনার ডিভাইসের ব্রাউজারেই",
  freeQ:"{name} কি সত্যিই ফ্রি?",freeA:"হ্যাঁ, সম্পূর্ণ ফ্রি। অ্যাকাউন্ট, সাইন-আপ বা ওয়াটারমার্ক নেই, আর কতবার ব্যবহার করবেন তারও সীমা নেই।",
  upQ:"আমার ফাইল কি সার্ভারে আপলোড হয়?",upA:"না। FFmpeg ইঞ্জিনটা WebAssembly হিসেবে আপনার ব্রাউজারেই চলে, তাই ভিডিও বা অডিও ডিভাইস ছেড়ে কোথাও যায় না। ব্যক্তিগত ফাইলেও নিশ্চিন্তে কাজ করা যায়।",
  fmtQ:"কোন কোন ফরম্যাট চলবে?",fmtA:"{fmts} — এই ফরম্যাটগুলো সরাসরি চলবে। ফোনে তোলা MP4 বা MOV-ই সাধারণত সবচেয়ে দ্রুত কাজ করে।",
  splitStep2:"ডিউরেশন বা অংশের সংখ্যা, শব্দসহ নাকি শব্দ ছাড়া, দ্রুত কপি নাকি নির্ভুল কাট — সব ঠিক করে নিন।",
- badges:["২৫টি ফ্রি টুল","আপলোড ছাড়া","অ্যাকাউন্ট লাগে না"]},
+ badges:["৩৪টি ফ্রি টুল","আপলোড ছাড়া","অ্যাকাউন্ট লাগে না"]},
 en:{brand:"ClipForge",home:"Home",cats:{cut:"Cut & Join",size:"Size & Format",social:"Reels & Social",sound:"Sound",effects:"Effects",create:"Create & Record"},
  catDesc:{cut:"Split clips apart, join them, pull out short pieces",size:"Smaller files, crop, resize and formats",social:"For Reels, Shorts and social posts",sound:"Music, volume, mute and voices",effects:"Rotate, loop, reverse and fade",create:"Thumbnails, slideshows and recording"},footCount:"{n} tools",
- toolsN:"25 free tools",megaSub:"Every tool runs in your browser — no upload, no account",
+ toolsN:"34 free tools",megaSub:"Every tool runs in your browser — no upload, no account",
  about:"About the {name}",feats:"What you get",faq:"Frequently asked questions",related:"More useful tools",
  priv:"Nothing is uploaded — all processing happens in your browser",
  freeQ:"Is the {name} really free?",freeA:"Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.",
  upQ:"Is my file uploaded to a server?",upA:"No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.",
  fmtQ:"Which formats are supported?",fmtA:"{fmts} work directly. MP4 or MOV files straight from a phone are usually the fastest.",
  splitStep2:"Pick the part length or number of parts, sound or no sound, fast copy or exact cut.",
- badges:["25 free tools","No upload","No account"]},
+ badges:["34 free tools","No upload","No account"]},
 hi:{brand:"ClipForge",home:"होम",cats:{cut:"काटना और जोड़ना",size:"साइज़ और फ़ॉर्मैट",social:"Reels और सोशल",sound:"आवाज़",effects:"इफ़ेक्ट",create:"बनाएँ और रिकॉर्ड करें"},
  catDesc:{cut:"क्लिप बाँटना, जोड़ना और छोटे हिस्से निकालना",size:"फ़ाइल छोटी, क्रॉप, रीसाइज़ व फ़ॉर्मैट",social:"Reels, Shorts और सोशल पोस्ट के लिए",sound:"गाना, वॉल्यूम, म्यूट व आवाज़",effects:"घुमाना, लूप, रिवर्स और फ़ेड",create:"थंबनेल, स्लाइडशो और रिकॉर्डिंग"},footCount:"{n} टूल",
- toolsN:"25 फ़्री टूल",megaSub:"हर टूल ब्राउज़र में चलता है — अपलोड नहीं, अकाउंट नहीं",
+ toolsN:"34 फ़्री टूल",megaSub:"हर टूल ब्राउज़र में चलता है — अपलोड नहीं, अकाउंट नहीं",
  about:"{name} के बारे में",feats:"क्या-क्या मिलेगा",faq:"आम सवाल",related:"और काम के टूल",
  priv:"फ़ाइल सर्वर पर अपलोड नहीं होती — सब काम आपके ब्राउज़र में",
  freeQ:"क्या {name} सच में फ़्री है?",freeA:"हाँ, पूरी तरह फ़्री। अकाउंट, साइन-अप या वॉटरमार्क नहीं, और कितनी बार इस्तेमाल करें इसकी भी कोई सीमा नहीं।",
  upQ:"क्या मेरी फ़ाइल सर्वर पर अपलोड होती है?",upA:"नहीं। FFmpeg इंजन WebAssembly के रूप में आपके ब्राउज़र में चलता है, इसलिए वीडियो या ऑडियो डिवाइस से बाहर नहीं जाता।",
  fmtQ:"कौन-से फ़ॉर्मैट चलेंगे?",fmtA:"{fmts} सीधे चलेंगे। फ़ोन से लिया MP4 या MOV आम तौर पर सबसे तेज़ रहता है।",
  splitStep2:"हिस्से की लंबाई या संख्या, आवाज़ के साथ या बिना, तेज़ कॉपी या सटीक कट — सब तय कर लें।",
- badges:["25 फ़्री टूल","अपलोड नहीं","अकाउंट नहीं"]}
+ badges:["34 फ़्री टूल","अपलोड नहीं","अकाउंट नहीं"]}
 };
 /* per tool: [search title phrase, about, features | separated, faq q, faq a] */
 var SEO={
@@ -5513,7 +5547,7 @@ function renderToolsLanding(){
     '<div class="land-head"><div><h2>'+esc(tt("toolsTitle"))+'</h2><p>'+esc(tt("toolsSub"))+'</p></div>' +
     '<span class="tools-count">'+esc(u.toolsN)+'</span></div>' +
     '<div class="tool-grid">'+TOOL_DEFS.map(toolCardHtml).join("")+'</div>'+dirBannerHtml();
-  /* footer widget area: six section cards covering all 25 tools */
+  /* footer widget area: six section cards covering all 34 tools */
   var fc=$("foot-tools-count");
   if(fc) fc.textContent=u.toolsN;
   var ft=$("foot-tools-grid");
@@ -5656,7 +5690,819 @@ if(window.matchMedia){
 }
 
 
-/* ===== all-tools directory (#all-tools): the 25 live tools first, then the
+/* ---------- batch 2: nine search-demand tools ----------
+   MP4 to MP3, MOV to MP4, WebM to MP4, GIF to MP4, Compress MP4,
+   Video Speed Changer, Add Music to Video, Add Subtitles (SRT burn-in:
+   each cue is drawn on a canvas with the page fonts -- the same method
+   as Add Text, so Bengali/Hindi subtitles render correctly -- and
+   overlaid with enable='between(t,...)'), Image Compressor (canvas,
+   no FFmpeg). They plug into the same framework as the other tools. */
+var ZT={
+bn:{
+  mp4mp3Name:"MP4 থেকে MP3", mp4mp3Short:"ভিডিও থেকে শুধু গান বা শব্দ MP3 করে নিন — 128, 192 বা 320 kbps।",
+  mp4mp3Sub:"ভিডিওটা দিন, MP3-র কোয়ালিটি বেছে নিন — গান, বক্তৃতা বা যেকোনো শব্দ আলাদা MP3 ফাইল হয়ে বেরোবে।",
+  mp4mp3Step2:"MP3-র কোয়ালিটি বেছে নিন। 192 kbps বেশিরভাগ কাজের জন্য যথেষ্ট।",
+  mp4mp3Run:"MP3 তৈরি করুন", mp4mp3Working:"MP3 তৈরি হচ্ছে…",
+  mp4mp3Error:"MP3 তৈরি করা গেল না", mp4mp3Failed:"MP3 বানাতে গিয়ে FFmpeg থেমে গেছে। অন্য ফাইল দিয়ে আবার চেষ্টা করুন।",
+  movmp4Name:"MOV থেকে MP4", movmp4Short:"iPhone-এর MOV ভিডিও সব জায়গায় চলা MP4 করুন — মানের পছন্দসহ।",
+  movmp4Sub:"iPhone বা ক্যামেরার MOV ফাইল অনেক জায়গায় চলে না। এখানে সেটা MP4 হয়ে যাবে — দ্রুত কপি নিলে কোয়ালিটি একদম আসলের মতো, আবার এনকোড নিলে ফাইল ছোট হবে।",
+  movmp4Step2:"মান বেছে নিন। দ্রুত কপি সবচেয়ে তাড়াতাড়ি হয় আর কোয়ালিটি বদলায় না।",
+  movmp4Run:"MP4 তৈরি করুন", movmp4Working:"MP4 তৈরি হচ্ছে…",
+  movmp4Error:"MP4 তৈরি করা গেল না", movmp4Failed:"MOV বদলাতে গিয়ে FFmpeg থেমে গেছে। অন্য মান বা ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  webmmp4Name:"WebM থেকে MP4", webmmp4Short:"WebM ভিডিও MP4 করে ফোন, এডিটর আর সব জায়গায় চালান।",
+  webmmp4Sub:"স্ক্রিন রেকর্ডিং বা ওয়েব থেকে নামানো WebM অনেক ফোনে আর এডিটরে চলে না। মান বেছে নিলেই সেটা সাধারণ MP4 হয়ে যাবে।",
+  webmmp4Step2:"মান বেছে নিন। ভারসাম্যপূর্ণ মানেই সাধারণত যথেষ্ট।",
+  webmmp4Run:"MP4 তৈরি করুন", webmmp4Working:"MP4 তৈরি হচ্ছে…",
+  webmmp4Error:"MP4 তৈরি করা গেল না", webmmp4Failed:"WebM বদলাতে গিয়ে FFmpeg থেমে গেছে। অন্য মান বা ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  gifmp4Name:"GIF থেকে MP4", gifmp4Short:"GIF অ্যানিমেশন ছোট MP4 ভিডিওতে বদলান — Reels, Shorts আর শেয়ারের জন্য।",
+  gifmp4Sub:"GIF ফাইল বড় হয় আর অনেক জায়গায় আপলোডও হয় না। MP4 করলে একই অ্যানিমেশন অনেক ছোট ফাইলে চলবে, চাইলে কয়েকবার লুপও করা যাবে।",
+  gifmp4Step2:"কতবার চলবে সেটা বেছে নিন। একবারই সাধারণত যথেষ্ট।",
+  gifmp4Run:"MP4 তৈরি করুন", gifmp4Working:"MP4 তৈরি হচ্ছে…",
+  gifmp4Error:"MP4 তৈরি করা গেল না", gifmp4Failed:"GIF বদলাতে গিয়ে FFmpeg থেমে গেছে। অন্য GIF দিয়ে আবার চেষ্টা করুন।",
+  gifLoop:"কতবার চলবে?", gifLoopOnce:"একবার", gifLoopHelp:"MP4-তে শব্দ থাকে না, GIF-এর মতোই। বিজোড় মাপের GIF-এ পাশে সামান্য কালো জায়গা যোগ হয়ে জোড় মাপ হবে।",
+  zGifNeed:"এই টুলে GIF ফাইল লাগবে।", dropGif:"GIF ফাইল এখানে টেনে আনুন",
+  compressmp4Name:"MP4 কমপ্রেসর", compressmp4Short:"মান যতটা পারা যায় রেখে MP4 ফাইল ছোট করুন — মাত্রা ও রেজোলিউশন বেছে।",
+  compressmp4Sub:"MP4 ফাইলটা আবার এনকোড করে মাপ কমানো হয়। হোয়াটসঅ্যাপে পাঠানো, ইমেল বা আপলোডের আগে ফাইল ছোট করে নিন; তৈরি হলে আগের আর পরের মাপ পাশাপাশি দেখবেন।",
+  compressmp4Step2:"কমপ্রেসনের মাত্রা আর রেজোলিউশন বেছে নিন। 720p আর ভারসাম্যপূর্ণ মাত্রা সাধারণত যথেষ্ট।",
+  compressmp4Run:"MP4 কমপ্রেস করুন", compressmp4Working:"কমপ্রেস হচ্ছে…",
+  compressmp4Error:"কমপ্রেস করা গেল না", compressmp4Failed:"কমপ্রেস করতে গিয়ে FFmpeg থেমে গেছে। কম রেজোলিউশনে বা ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  speedName:"ভিডিও স্পিড চেঞ্জার", speedShort:"ভিডিও ধীর বা দ্রুত করুন — 0.25x থেকে 4x, গলার পিচ ঠিক রেখে।",
+  speedSub:"স্লো-মোশনের জন্য গতি কমান, টাইম-ল্যাপসের জন্য বাড়ান। শব্দের পিচ ঠিক থাকবে, চাইলে শব্দ বাদও দেওয়া যাবে।",
+  speedStep2:"প্রিসেট বাটন বা স্লাইডার দিয়ে গতি ঠিক করুন, তারপর শব্দ রাখবেন কি না বেছে নিন।",
+  speedRun:"গতি বদলান", speedWorking:"গতি বদলানো হচ্ছে…",
+  speedError:"গতি বদলানো গেল না", speedFailed:"গতি বদলাতে গিয়ে FFmpeg থেমে গেছে। অন্য গতি বা ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  speedLabel:"গতি", speedAudio:"শব্দ", speedKeep:"পিচ ঠিক রেখে শব্দ", speedMute:"শব্দ ছাড়া",
+  speedHelp:"0.5x মানে অর্ধেক গতি (দ্বিগুণ লম্বা), 2x মানে দ্বিগুণ গতি (অর্ধেক লম্বা)। আবার এনকোড হবে বলে সময় লাগতে পারে।",
+  speedSummary:"{x}× গতি", speedNewDur:"নতুন দৈর্ঘ্য প্রায় {dur}",
+  addmusicName:"ভিডিওতে গান যোগ করুন", addmusicShort:"ভিডিওতে নিজের গান বসান — আসল শব্দ রেখে বা বাদ দিয়ে, ভলিউম মিলিয়ে।",
+  addmusicSub:"ভিডিও আর গানের ফাইল দিন। গান ছোট হলে লুপ হয়ে ভিডিওর শেষ পর্যন্ত চলবে, লম্বা হলে ভিডিওর দৈর্ঘ্যেই কেটে যাবে। আসল শব্দ হালকা করে রাখাও যাবে।",
+  addmusicStep2:"গান বেছে নিন, আসল শব্দ রাখবেন কি না ঠিক করুন, দুই ভলিউম মিলিয়ে নিন।",
+  addmusicRun:"গান বসান", addmusicWorking:"গান বসানো হচ্ছে…",
+  addmusicError:"গান বসানো গেল না", addmusicFailed:"গান বসাতে গিয়ে FFmpeg থেমে গেছে। অন্য গান বা ছোট ফাইল দিয়ে আবার চেষ্টা করুন।",
+  zMusicMode:"আসল শব্দ", zMusicMix:"আসল শব্দ রেখে গান", zMusicMixSub:"কথা বা আসল শব্দের নিচে হালকা গান",
+  zMusicReplace:"আসল শব্দ বাদ দিয়ে গান", zMusicReplaceSub:"শুধু নতুন গানটাই থাকবে",
+  subtitlesName:"সাবটাইটেল যোগ করুন", subtitlesShort:"SRT ফাইল দিয়ে ভিডিওতে সাবটাইটেল বসান — বাংলা সাবটাইটেলও চলবে।",
+  subtitlesSub:"ভিডিও আর SRT সাবটাইটেল ফাইল দিন। লেখা ভিডিওর ছবির ওপরেই বসে যাবে (burn-in), তাই যেকোনো প্লেয়ারেই দেখা যাবে — বাংলা আর হিন্দি লেখাও ঠিকঠাক আসবে।",
+  subtitlesStep2:"SRT ফাইল বেছে নিন, লেখার আকার আর রঙ ঠিক করুন।",
+  subtitlesRun:"সাবটাইটেল বসান", subtitlesWorking:"সাবটাইটেল বসানো হচ্ছে…",
+  subtitlesError:"সাবটাইটেল বসানো গেল না", subtitlesFailed:"সাবটাইটেল বসাতে গিয়ে FFmpeg থেমে গেছে। ছোট ফাইল বা কম সাবটাইটেল দিয়ে আবার চেষ্টা করুন।",
+  subFile:"SRT সাবটাইটেল ফাইল", subChoose:"SRT ফাইল বেছে নিন", subChange:"অন্য SRT নিন",
+  subNone:"এখনো SRT বেছে নেওয়া হয়নি।", subCues:"{n}টি সাবটাইটেল লাইন পাওয়া গেছে।",
+  subNeed:"আগে SRT সাবটাইটেল ফাইলটা বেছে নিন।",
+  subBad:"এই SRT ফাইলে কোনো সাবটাইটেল লাইন পাওয়া গেল না। ফাইলটা ঠিক আছে কি না দেখুন।",
+  subTooMany:"একবারে সর্বোচ্চ {n}টি সাবটাইটেল লাইন বসানো যায় — এই ফাইলে তার বেশি আছে।",
+  subHelp:"সাবটাইটেল ভিডিওর নিচে, ছবির ওপরে বসবে (burn-in)। একবারে সর্বোচ্চ 250 লাইন।",
+  imgcompressName:"ছবি কমপ্রেসর", imgcompressShort:"ছবির ফাইল ছোট করুন — কোয়ালিটি আর প্রস্থ বেছে, JPG বা WebP-তে।",
+  imgcompressSub:"ছবিটা দিন, কোয়ালিটি আর সর্বোচ্চ প্রস্থ ঠিক করুন — আগের আর পরের মাপ পাশাপাশি দেখে ডাউনলোড করুন। কাজটা ব্রাউজারের canvas দিয়েই হয়, আপলোড ছাড়া।",
+  imgcompressStep2:"কোয়ালিটি স্লাইডার আর সর্বোচ্চ প্রস্থ বেছে নিন, তারপর JPG বা WebP নিন।",
+  imgcompressRun:"ছবি ছোট করুন", imgcompressWorking:"ছবি ছোট হচ্ছে…",
+  imgcompressError:"ছবি ছোট করা গেল না", imgcompressFailed:"এই ছবিটা পড়া গেল না। JPG, PNG বা WebP ছবি দিয়ে আবার চেষ্টা করুন।",
+  dropImage:"ছবি এখানে টেনে আনুন", imgQuality:"কোয়ালিটি", imgMaxWidth:"সর্বোচ্চ প্রস্থ",
+  imgFormat:"আউটপুট ফরম্যাট", imgHelp:"কোয়ালিটি কমালে ফাইল ছোট হবে, ছবি একটু নরম হতে পারে। WebP সাধারণত JPG-র চেয়ে ছোট হয়।",
+  imgInvalid:"এই টুলে ছবির ফাইল লাগবে — JPG, PNG, WebP, GIF বা BMP দিয়ে আবার চেষ্টা করুন।",
+  imgDims:"মাপ", zQuality:"মান", zQCopy:"দ্রুত কপি", zQCopySub:"কোয়ালিটি একদম আসলের মতো, সবচেয়ে তাড়াতাড়ি",
+  zQHigh:"উচ্চ মান", zQHighSub:"ছবি প্রায় আসলের মতো, ফাইল বড় হতে পারে",
+  zQBalanced:"ভারসাম্যপূর্ণ", zQBalancedSub:"বেশিরভাগ কাজের জন্য ঠিক",
+  zQSmall:"ছোট ফাইল", zQSmallSub:"শেয়ার করার জন্য, ছবি একটু নরম হবে",
+  zConvHelp:"আবার এনকোড হলে লম্বা ভিডিওতে সময় লাগতে পারে — পেজটা খোলা রাখুন।"
+},
+en:{
+  mp4mp3Name:"MP4 to MP3", mp4mp3Short:"Take just the music or sound out of a video as MP3 — 128, 192 or 320 kbps.",
+  mp4mp3Sub:"Give it a video, pick the MP3 quality — the song, speech or any sound comes out as its own MP3 file.",
+  mp4mp3Step2:"Pick the MP3 quality. 192 kbps is enough for most uses.",
+  mp4mp3Run:"Make the MP3", mp4mp3Working:"Making the MP3…",
+  mp4mp3Error:"Could not make the MP3", mp4mp3Failed:"FFmpeg stopped while making the MP3. Try another file.",
+  movmp4Name:"MOV to MP4", movmp4Short:"Turn an iPhone MOV into an MP4 that plays anywhere, with quality choices.",
+  movmp4Sub:"MOV files from an iPhone or camera refuse to play in many places. Here they become MP4 — a fast copy keeps the exact quality, re-encoding makes the file smaller.",
+  movmp4Step2:"Pick the quality. Fast copy is quickest and changes nothing.",
+  movmp4Run:"Make the MP4", movmp4Working:"Making the MP4…",
+  movmp4Error:"Could not make the MP4", movmp4Failed:"FFmpeg stopped while converting the MOV. Try another quality or a smaller file.",
+  webmmp4Name:"WebM to MP4", webmmp4Short:"Convert WebM to MP4 for phones, editors and everywhere else.",
+  webmmp4Sub:"WebM from screen recordings or the web often will not play on phones or in editors. Pick a quality and it becomes a plain MP4.",
+  webmmp4Step2:"Pick the quality. Balanced is usually enough.",
+  webmmp4Run:"Make the MP4", webmmp4Working:"Making the MP4…",
+  webmmp4Error:"Could not make the MP4", webmmp4Failed:"FFmpeg stopped while converting the WebM. Try another quality or a smaller file.",
+  gifmp4Name:"GIF to MP4", gifmp4Short:"Turn a GIF animation into a small MP4 video for Reels, Shorts and sharing.",
+  gifmp4Sub:"GIF files are heavy and many places will not accept them. As MP4 the same animation plays from a much smaller file, looped a few times if you like.",
+  gifmp4Step2:"Pick how many times it plays. Once is usually enough.",
+  gifmp4Run:"Make the MP4", gifmp4Working:"Making the MP4…",
+  gifmp4Error:"Could not make the MP4", gifmp4Failed:"FFmpeg stopped while converting the GIF. Try another GIF.",
+  gifLoop:"How many times?", gifLoopOnce:"Once", gifLoopHelp:"MP4 has no sound here, just like the GIF. An odd-sized GIF gets a sliver of black padding to make the sides even.",
+  zGifNeed:"This tool needs a GIF file.", dropGif:"Drag your GIF file here",
+  compressmp4Name:"Compress MP4", compressmp4Short:"Shrink an MP4 while keeping as much quality as possible — level and resolution choices.",
+  compressmp4Sub:"The MP4 is re-encoded smaller. Shrink it before WhatsApp, email or uploading, then compare the before and after sizes side by side.",
+  compressmp4Step2:"Pick the compression level and resolution. 720p at the balanced level is usually enough.",
+  compressmp4Run:"Compress the MP4", compressmp4Working:"Compressing…",
+  compressmp4Error:"Could not compress", compressmp4Failed:"FFmpeg stopped while compressing. Try a lower resolution or a smaller file.",
+  speedName:"Video Speed Changer", speedShort:"Slow a video down or speed it up — 0.25x to 4x, with the pitch kept.",
+  speedSub:"Slow down for slow motion, speed up for a time-lapse. The sound keeps its pitch, or you can drop the sound entirely.",
+  speedStep2:"Set the speed with the preset buttons or the slider, then choose what happens to the sound.",
+  speedRun:"Change the speed", speedWorking:"Changing the speed…",
+  speedError:"Could not change the speed", speedFailed:"FFmpeg stopped while changing the speed. Try another speed or a smaller file.",
+  speedLabel:"Speed", speedAudio:"Sound", speedKeep:"Keep sound, pitch fixed", speedMute:"No sound",
+  speedHelp:"0.5x is half speed (twice as long), 2x is double speed (half as long). It re-encodes, so it can take a while.",
+  speedSummary:"{x}× speed", speedNewDur:"new length about {dur}",
+  addmusicName:"Add Music to Video", addmusicShort:"Put your own song on a video — keep or drop the original sound, balance the volumes.",
+  addmusicSub:"Give it a video and a song. A short song loops to the end of the video, a long one is trimmed to fit. The original sound can stay, turned down under the music.",
+  addmusicStep2:"Choose the song, decide about the original sound, and balance the two volumes.",
+  addmusicRun:"Add the music", addmusicWorking:"Adding the music…",
+  addmusicError:"Could not add the music", addmusicFailed:"FFmpeg stopped while adding the music. Try another song or a smaller file.",
+  zMusicMode:"Original sound", zMusicMix:"Keep original, add music", zMusicMixSub:"Soft music under the speech or original sound",
+  zMusicReplace:"Replace with music", zMusicReplaceSub:"Only the new song stays",
+  subtitlesName:"Add Subtitles", subtitlesShort:"Burn subtitles from an SRT file into a video — Bengali subtitles work too.",
+  subtitlesSub:"Give it a video and an SRT subtitle file. The text is burned into the picture, so it shows in every player — Bengali and Hindi text render correctly too.",
+  subtitlesStep2:"Choose the SRT file, then set the text size and colour.",
+  subtitlesRun:"Burn the subtitles", subtitlesWorking:"Burning the subtitles…",
+  subtitlesError:"Could not add the subtitles", subtitlesFailed:"FFmpeg stopped while burning the subtitles. Try a smaller file or fewer subtitle lines.",
+  subFile:"SRT subtitle file", subChoose:"Choose an SRT file", subChange:"Choose another SRT",
+  subNone:"No SRT chosen yet.", subCues:"{n} subtitle lines found.",
+  subNeed:"Choose the SRT subtitle file first.",
+  subBad:"No subtitle lines were found in this SRT file. Check the file and try again.",
+  subTooMany:"At most {n} subtitle lines can be burned at once — this file has more.",
+  subHelp:"Subtitles sit at the bottom, burned into the picture. Up to 250 lines at a time.",
+  imgcompressName:"Image Compressor", imgcompressShort:"Make image files smaller — quality and width choices, JPG or WebP out.",
+  imgcompressSub:"Give it a picture, set the quality and maximum width, compare the before and after sizes, then download. It runs on the browser canvas, with no upload.",
+  imgcompressStep2:"Set the quality slider and maximum width, then pick JPG or WebP.",
+  imgcompressRun:"Compress the image", imgcompressWorking:"Compressing the image…",
+  imgcompressError:"Could not compress the image", imgcompressFailed:"This picture could not be read. Try a JPG, PNG or WebP image.",
+  dropImage:"Drag your image here", imgQuality:"Quality", imgMaxWidth:"Maximum width",
+  imgFormat:"Output format", imgHelp:"Lower quality means a smaller file and a slightly softer picture. WebP is usually smaller than JPG.",
+  imgInvalid:"This tool needs an image file — try JPG, PNG, WebP, GIF or BMP.",
+  imgDims:"Size", zQuality:"Quality", zQCopy:"Fast copy", zQCopySub:"Exact original quality, the quickest way",
+  zQHigh:"High quality", zQHighSub:"Picture almost like the original, file may be large",
+  zQBalanced:"Balanced", zQBalancedSub:"Right for most uses",
+  zQSmall:"Small file", zQSmallSub:"For sharing, picture a little softer",
+  zConvHelp:"Re-encoding a long video can take a while — keep this page open."
+},
+hi:{
+  mp4mp3Name:"MP4 से MP3", mp4mp3Short:"वीडियो से सिर्फ़ गाना या आवाज़ MP3 में निकालें — 128, 192 या 320 kbps।",
+  mp4mp3Sub:"वीडियो दें, MP3 क्वालिटी चुनें — गाना, भाषण या कोई भी आवाज़ अलग MP3 फ़ाइल बनकर निकलेगी।",
+  mp4mp3Step2:"MP3 क्वालिटी चुनें। 192 kbps ज़्यादातर कामों के लिए काफ़ी है।",
+  mp4mp3Run:"MP3 बनाएँ", mp4mp3Working:"MP3 बन रहा है…",
+  mp4mp3Error:"MP3 नहीं बन सका", mp4mp3Failed:"MP3 बनाते समय FFmpeg रुक गया। दूसरी फ़ाइल से कोशिश करें।",
+  movmp4Name:"MOV से MP4", movmp4Short:"iPhone का MOV वीडियो हर जगह चलने वाला MP4 बनाएँ, क्वालिटी विकल्पों के साथ।",
+  movmp4Sub:"iPhone या कैमरे की MOV फ़ाइल कई जगह नहीं चलती। यहाँ वह MP4 बन जाएगी — तेज़ कॉपी में क्वालिटी बिल्कुल वैसी ही, फिर एनकोड करने पर फ़ाइल छोटी।",
+  movmp4Step2:"क्वालिटी चुनें। तेज़ कॉपी सबसे जल्दी होती है और क्वालिटी नहीं बदलती।",
+  movmp4Run:"MP4 बनाएँ", movmp4Working:"MP4 बन रहा है…",
+  movmp4Error:"MP4 नहीं बन सका", movmp4Failed:"MOV बदलते समय FFmpeg रुक गया। दूसरी क्वालिटी या छोटी फ़ाइल से कोशिश करें।",
+  webmmp4Name:"WebM से MP4", webmmp4Short:"WebM वीडियो को MP4 करके फ़ोन, एडिटर और हर जगह चलाएँ।",
+  webmmp4Sub:"स्क्रीन रिकॉर्डिंग या वेब से उतारा WebM अक्सर फ़ोन और एडिटर में नहीं चलता। क्वालिटी चुनते ही वह साधारण MP4 बन जाएगा।",
+  webmmp4Step2:"क्वालिटी चुनें। संतुलित क्वालिटी आम तौर पर काफ़ी है।",
+  webmmp4Run:"MP4 बनाएँ", webmmp4Working:"MP4 बन रहा है…",
+  webmmp4Error:"MP4 नहीं बन सका", webmmp4Failed:"WebM बदलते समय FFmpeg रुक गया। दूसरी क्वालिटी या छोटी फ़ाइल से कोशिश करें।",
+  gifmp4Name:"GIF से MP4", gifmp4Short:"GIF एनिमेशन को छोटा MP4 वीडियो बनाएँ — Reels, Shorts और साझा करने के लिए।",
+  gifmp4Sub:"GIF फ़ाइल भारी होती है और कई जगह अपलोड भी नहीं होती। MP4 करने पर वही एनिमेशन बहुत छोटी फ़ाइल में चलेगा, चाहें तो कई बार लूप भी होगा।",
+  gifmp4Step2:"कितनी बार चले, यह चुनें। एक बार आम तौर पर काफ़ी है।",
+  gifmp4Run:"MP4 बनाएँ", gifmp4Working:"MP4 बन रहा है…",
+  gifmp4Error:"MP4 नहीं बन सका", gifmp4Failed:"GIF बदलते समय FFmpeg रुक गया। दूसरे GIF से कोशिश करें।",
+  gifLoop:"कितनी बार चले?", gifLoopOnce:"एक बार", gifLoopHelp:"MP4 में आवाज़ नहीं रहेगी, GIF की तरह ही। विषम माप के GIF में किनारे थोड़ी काली जगह जुड़कर माप सम होगा।",
+  zGifNeed:"इस टूल में GIF फ़ाइल चाहिए।", dropGif:"GIF फ़ाइल यहाँ खींचकर लाएँ",
+  compressmp4Name:"MP4 कंप्रेसर", compressmp4Short:"क्वालिटी जितनी हो सके रखकर MP4 फ़ाइल छोटी करें — मात्रा व रिज़ॉल्यूशन चुनकर।",
+  compressmp4Sub:"MP4 फ़ाइल फिर एनकोड करके छोटी की जाती है। WhatsApp, ईमेल या अपलोड से पहले फ़ाइल छोटी कर लें; तैयार होने पर पहले और बाद का साइज़ साथ-साथ दिखेगा।",
+  compressmp4Step2:"कंप्रेशन मात्रा और रिज़ॉल्यूशन चुनें। 720p और संतुलित मात्रा आम तौर पर काफ़ी है।",
+  compressmp4Run:"MP4 कंप्रेस करें", compressmp4Working:"कंप्रेस हो रहा है…",
+  compressmp4Error:"कंप्रेस नहीं हो सका", compressmp4Failed:"कंप्रेस करते समय FFmpeg रुक गया। कम रिज़ॉल्यूशन या छोटी फ़ाइल से कोशिश करें।",
+  speedName:"वीडियो स्पीड चेंजर", speedShort:"वीडियो धीमा या तेज़ करें — 0.25x से 4x, आवाज़ की पिच ठीक रखकर।",
+  speedSub:"स्लो-मोशन के लिए गति घटाएँ, टाइम-लैप्स के लिए बढ़ाएँ। आवाज़ की पिच ठीक रहेगी, चाहें तो आवाज़ हटा भी सकते हैं।",
+  speedStep2:"प्रीसेट बटन या स्लाइडर से गति तय करें, फिर आवाज़ का विकल्प चुनें।",
+  speedRun:"गति बदलें", speedWorking:"गति बदली जा रही है…",
+  speedError:"गति नहीं बदल सकी", speedFailed:"गति बदलते समय FFmpeg रुक गया। दूसरी गति या छोटी फ़ाइल से कोशिश करें।",
+  speedLabel:"गति", speedAudio:"आवाज़", speedKeep:"पिच ठीक रखकर आवाज़", speedMute:"आवाज़ के बिना",
+  speedHelp:"0.5x मतलब आधी गति (दोगुनी लंबाई), 2x मतलब दोगुनी गति (आधी लंबाई)। फिर एनकोड होगा, इसलिए समय लग सकता है।",
+  speedSummary:"{x}× गति", speedNewDur:"नई लंबाई लगभग {dur}",
+  addmusicName:"वीडियो में गाना जोड़ें", addmusicShort:"वीडियो में अपना गाना लगाएँ — असली आवाज़ रखकर या हटाकर, वॉल्यूम मिलाकर।",
+  addmusicSub:"वीडियो और गाने की फ़ाइल दें। छोटा गाना लूप होकर वीडियो के अंत तक चलेगा, लंबा गाना वीडियो की लंबाई पर कटेगा। असली आवाज़ हल्की करके रखी भी जा सकती है।",
+  addmusicStep2:"गाना चुनें, असली आवाज़ का विकल्प तय करें, दोनों वॉल्यूम मिला लें।",
+  addmusicRun:"गाना लगाएँ", addmusicWorking:"गाना लगाया जा रहा है…",
+  addmusicError:"गाना नहीं लग सका", addmusicFailed:"गाना लगाते समय FFmpeg रुक गया। दूसरे गाने या छोटी फ़ाइल से कोशिश करें।",
+  zMusicMode:"असली आवाज़", zMusicMix:"असली आवाज़ रखकर गाना", zMusicMixSub:"बात या असली आवाज़ के नीचे हल्का गाना",
+  zMusicReplace:"असली आवाज़ हटाकर गाना", zMusicReplaceSub:"सिर्फ़ नया गाना रहेगा",
+  subtitlesName:"सबटाइटल जोड़ें", subtitlesShort:"SRT फ़ाइल से वीडियो में सबटाइटल लगाएँ — बांग्ला सबटाइटल भी चलेगा।",
+  subtitlesSub:"वीडियो और SRT सबटाइटल फ़ाइल दें। लेख तस्वीर के ऊपर ही बैठ जाएगा (burn-in), इसलिए हर प्लेयर में दिखेगा — बांग्ला और हिन्दी लेख भी सही आएगा।",
+  subtitlesStep2:"SRT फ़ाइल चुनें, लेख का आकार और रंग तय करें।",
+  subtitlesRun:"सबटाइटल लगाएँ", subtitlesWorking:"सबटाइटल लगाए जा रहे हैं…",
+  subtitlesError:"सबटाइटल नहीं लग सके", subtitlesFailed:"सबटाइटल लगाते समय FFmpeg रुक गया। छोटी फ़ाइल या कम सबटाइटल लाइन से कोशिश करें।",
+  subFile:"SRT सबटाइटल फ़ाइल", subChoose:"SRT फ़ाइल चुनें", subChange:"दूसरी SRT लें",
+  subNone:"अभी SRT नहीं चुनी गई।", subCues:"{n} सबटाइटल लाइन मिलीं।",
+  subNeed:"पहले SRT सबटाइटल फ़ाइल चुनें।",
+  subBad:"इस SRT फ़ाइल में कोई सबटाइटल लाइन नहीं मिली। फ़ाइल जाँचकर फिर कोशिश करें।",
+  subTooMany:"एक बार में अधिकतम {n} सबटाइटल लाइन लग सकती हैं — इस फ़ाइल में उससे ज़्यादा हैं।",
+  subHelp:"सबटाइटल वीडियो के नीचे, तस्वीर के ऊपर बैठेंगे (burn-in)। एक बार में अधिकतम 250 लाइन।",
+  imgcompressName:"तस्वीर कंप्रेसर", imgcompressShort:"तस्वीर की फ़ाइल छोटी करें — क्वालिटी व चौड़ाई चुनकर, JPG या WebP में।",
+  imgcompressSub:"तस्वीर दें, क्वालिटी और अधिकतम चौड़ाई तय करें, पहले और बाद का साइज़ देखकर डाउनलोड करें। काम ब्राउज़र के canvas से होता है, बिना अपलोड।",
+  imgcompressStep2:"क्वालिटी स्लाइडर और अधिकतम चौड़ाई चुनें, फिर JPG या WebP लें।",
+  imgcompressRun:"तस्वीर छोटी करें", imgcompressWorking:"तस्वीर छोटी हो रही है…",
+  imgcompressError:"तस्वीर छोटी नहीं हो सकी", imgcompressFailed:"यह तस्वीर पढ़ी नहीं जा सकी। JPG, PNG या WebP तस्वीर से कोशिश करें।",
+  dropImage:"तस्वीर यहाँ खींचकर लाएँ", imgQuality:"क्वालिटी", imgMaxWidth:"अधिकतम चौड़ाई",
+  imgFormat:"आउटपुट फ़ॉर्मैट", imgHelp:"क्वालिटी घटाने से फ़ाइल छोटी होगी, तस्वीर थोड़ी नरम हो सकती है। WebP आम तौर पर JPG से छोटा होता है।",
+  imgInvalid:"इस टूल में तस्वीर की फ़ाइल चाहिए — JPG, PNG, WebP, GIF या BMP से कोशिश करें।",
+  imgDims:"माप", zQuality:"क्वालिटी", zQCopy:"तेज़ कॉपी", zQCopySub:"बिल्कुल असली क्वालिटी, सबसे तेज़ तरीका",
+  zQHigh:"ऊँची क्वालिटी", zQHighSub:"तस्वीर लगभग असली जैसी, फ़ाइल बड़ी हो सकती है",
+  zQBalanced:"संतुलित", zQBalancedSub:"ज़्यादातर कामों के लिए ठीक",
+  zQSmall:"छोटी फ़ाइल", zQSmallSub:"साझा करने के लिए, तस्वीर थोड़ी नरम",
+  zConvHelp:"लंबे वीडियो को फिर एनकोड करने में समय लग सकता है — यह पेज खुला रखें।"
+}};
+["bn","en","hi"].forEach(function(l){ for(var k in ZT[l]) TT[l][k]=ZT[l][k]; });
+
+TOOL_ICONS.mp4mp3=xIcon('<path d="M9 18.5V6l10-2v12.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="m2.8 3.2 3.4 2.6-3.4 2.6z" fill="currentColor" stroke="none"/>');
+TOOL_ICONS.movmp4=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10.4 9.4 4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/><path d="M18.5 2.8v3M17 4.3h3"/>');
+TOOL_ICONS.webmmp4=xIcon('<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.4 2.5 3.7 5.6 3.7 8.8s-1.3 6.3-3.7 8.8c-2.4-2.5-3.7-5.6-3.7-8.8s1.3-6.3 3.7-8.8Z"/>');
+TOOL_ICONS.gifmp4=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 9.5h4M6 14.5h4M14.5 9.5 18 12l-3.5 2.5z" fill="currentColor" stroke="none"/>');
+TOOL_ICONS.compressmp4=TOOL_ICONS.compress;
+TOOL_ICONS.speed=xIcon('<path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14 16.5 8.5"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/><path d="M4.5 18.5h15"/>');
+TOOL_ICONS.addmusic=xIcon('<rect x="2.5" y="5" width="13" height="14" rx="3"/><path d="m7.5 9.4 4 2.6-4 2.6z" fill="currentColor" stroke="none"/><path d="M18.5 15.5v-6l3-1v6"/><circle cx="16.3" cy="15.5" r="2.2"/>');
+TOOL_ICONS.subtitles=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 15.5h5M13.5 15.5H18M8 12h8"/>');
+TOOL_ICONS.imgcompress=xIcon('<rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.6" r="1.8"/><path d="m4 18 5.2-5.2 3.4 3.4 3-3L20 17.6"/><path d="M17.5 2.8v3M16 4.3h3"/>');
+var Z_IDS=["mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress"];
+function zIs(id){ return Z_IDS.indexOf(id)>=0; }
+function zSpecial(id){ return id==="imgcompress"; }
+[
+  {id:"mp4mp3",tags:["MP3","192 kbps","320 kbps"],accept:"video",formats:"MP4 · MOV · WEBM · MKV · AVI · M4V"},
+  {id:"movmp4",tags:["MOV","MP4","iPhone"],accept:"video",formats:"MOV · MP4 · M4V"},
+  {id:"webmmp4",tags:["WEBM","MP4"],accept:"video",formats:"WEBM · MP4 · MKV"},
+  {id:"gifmp4",tags:["GIF","MP4","LOOP"],accept:"gif",formats:"GIF"},
+  {id:"compressmp4",tags:["MP4","720p","480p"],accept:"video",formats:"MP4 · MOV · WEBM · MKV · AVI · M4V"},
+  {id:"speed",tags:["0.5×","2×","4×"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"addmusic",tags:["MP3","WAV","M4A"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"subtitles",tags:["SRT","বাংলা","MP4"],accept:"video",formats:X_VIDEO_FMTS},
+  {id:"imgcompress",tags:["JPG","WEBP","KB"],accept:"image",formats:"JPG · PNG · WEBP · GIF · BMP"}
+].forEach(function(d){
+  TOOL_DEFS.push(d); TOOL_IDS.push(d.id);
+  toolState[d.id]={file:null,url:null,ext:"",media:"video",duration:0,width:0,height:0,
+    preview:false,start:0,end:null,result:null,error:null,invalid:"",
+    running:false,progress:null,seq:0,quality:"balanced",res:0,gifWidth:480,fps:15,
+    bitrate:192,format:"mp4",
+    zQuality:d.id==="movmp4" ? "copy" : "balanced", gifLoop:1,
+    speedVal:1.5, speedAudio:"keep",
+    music:null, musicMode:"mix", musicVol:0.8, origVol:0.5,
+    subFile:null, subCues:[], subBad:false, subSize:"m", subColor:"#ffffff",
+    imgQuality:80, imgWidth:0, imgFmt:"jpg"};
+});
+/* categories for the mega menu / footer / breadcrumb */
+TOOL_CATS.forEach(function(c){
+  if(c.id==="size") c.tools.push("movmp4","webmmp4","gifmp4","compressmp4","imgcompress");
+  if(c.id==="sound") c.tools.push("mp4mp3","addmusic");
+  if(c.id==="effects") c.tools.push("speed");
+  if(c.id==="social") c.tools.push("subtitles");
+});
+
+function zQualityOpts(st, withCopy){
+  var items=(withCopy ? [["copy","zQCopy"]] : [])
+    .concat([["high","zQHigh"],["balanced","zQBalanced"],["small","zQSmall"]]);
+  return yOpts("zQuality", items, st.zQuality);
+}
+XCONTROLS.mp4mp3=function(st){
+  return xFld("bitrate", toolChips("bitrate",
+    [128,192,320].map(function(b){ return {v:b,label:b+" kbps"}; }), st.bitrate), "audioHelp");
+};
+XCONTROLS.movmp4=function(st){ return xFld("zQuality", zQualityOpts(st,true), "zConvHelp"); };
+XCONTROLS.webmmp4=function(st){ return xFld("zQuality", zQualityOpts(st,false), "zConvHelp"); };
+XCONTROLS.gifmp4=function(st){
+  return xFld("gifLoop", toolChips("gifLoop",
+    [{v:1,label:tt("gifLoopOnce")}].concat([2,3,5].map(function(n){
+      return {v:n,label:num(n)+"×"}; })), st.gifLoop), "gifLoopHelp");
+};
+XCONTROLS.compressmp4=function(st){
+  var qs=[["light","qLight"],["balanced","qBalanced"],["small","qSmall"],["tiny","qTiny"]];
+  return '<div class="fld"><span class="lab">'+esc(tt("quality"))+'</span>' +
+    '<div class="opts c2">'+qs.map(function(q){
+      return '<button class="opt" data-setting="quality" data-value="'+q[0]+'" aria-pressed="'+(st.quality===q[0])+'">' +
+        '<b><span class="radio"></span>'+esc(tt(q[1]))+'</b><small>'+esc(tt(q[1]+"Sub"))+'</small></button>';
+    }).join("")+'</div></div>' +
+    '<div class="fld"><span class="lab">'+esc(tt("resolution"))+'</span>' +
+    toolChips("res", [{v:0,label:tt("original")}].concat([1080,720,480,360].map(function(r){
+      return {v:r, label:r+"p", disabled:!!(st.height && r>=st.height)};
+    })), st.res) +
+    '<p class="hint">'+esc(tt("compressResHelp"))+'</p></div>';
+};
+XCONTROLS.speed=function(st){
+  return xFld("speedLabel",
+      toolChips("speedVal",[0.25,0.5,0.75,1.5,2,3,4].map(function(n){
+        return {v:n,label:num(n)+"×"}; }), st.speedVal) +
+      '<div class="y-slider"><div><label for="speed-slider">'+esc(tt("speedLabel"))+'</label>' +
+      '<b id="speed-slider-v">'+num(st.speedVal)+'×</b></div>' +
+      '<input type="range" id="speed-slider" min="0.25" max="4" step="0.05" value="'+st.speedVal+'" /></div>') +
+    xFld("speedAudio", toolChips("speedAudio",
+      [{v:"keep",label:tt("speedKeep")},{v:"mute",label:tt("speedMute")}], st.speedAudio),
+      "speedHelp");
+};
+XCONTROLS.addmusic=function(st){
+  var picked=st.music
+    ? '<div class="snd-picked"><span class="ic" aria-hidden="true">'+TOOL_ICONS.addmusic+'</span>' +
+      '<span class="nm"><b>'+esc(st.music.file.name)+'</b><small>'+sizeText(st.music.file.size)+
+      (st.music.duration ? " · "+tcDec(st.music.duration) : "")+'</small></span>' +
+      '<button class="btn btn-ghost btn-sm" data-music="1">'+esc(tt("sndChange"))+'</button></div>'
+    : '<button class="btn btn-ghost" data-music="1">'+esc(tt("sndChoose"))+'</button>' +
+      '<p class="hint">'+esc(tt("sndNone"))+'</p>';
+  return '<input type="file" id="addmusic-music" class="sr" aria-label="'+esc(tt("sndFile"))+'"' +
+      ' accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus,.mkv,.avi" />' +
+    xFld("sndFile", picked) +
+    xFld("zMusicMode", yOpts("musicMode",
+      [["mix","zMusicMix"],["replace","zMusicReplace"]], st.musicMode)) +
+    xFld("musicVol", xPctChips("musicVol",[0.5,0.8,1,1.5],st.musicVol)) +
+    xFld("origVol", xPctChips("origVol",[0.15,0.3,0.5,1],st.origVol), "sndHelp", "addmusic-orig-fld");
+};
+XCONTROLS.subtitles=function(st){
+  var picked=st.subFile
+    ? '<div class="snd-picked"><span class="ic" aria-hidden="true">'+TOOL_ICONS.subtitles+'</span>' +
+      '<span class="nm"><b>'+esc(st.subFile.name)+'</b><small>'+sizeText(st.subFile.size)+
+      (st.subCues.length ? " · "+esc(tt("subCues",{n:num(st.subCues.length)})) : "")+'</small></span>' +
+      '<button class="btn btn-ghost btn-sm" data-srt="1">'+esc(tt("subChange"))+'</button></div>'
+    : '<button class="btn btn-ghost" data-srt="1">'+esc(tt("subChoose"))+'</button>' +
+      '<p class="hint">'+esc(tt("subNone"))+'</p>';
+  var colors=[["#ffffff","colorWhite"],["#ffd23f","colorYellow"]];
+  return '<input type="file" id="subtitles-srt" class="sr" aria-label="'+esc(tt("subFile"))+'"' +
+      ' accept=".srt,text/plain" />' +
+    xFld("subFile", picked) +
+    xFld("wmSize", toolChips("subSize",
+      [["s","sizeS"],["m","sizeM"],["l","sizeL"]].map(function(o){
+        return {v:o[0],label:tt(o[1])}; }), st.subSize)) +
+    xFld("textColor", '<div class="y-swatches">'+colors.map(function(c){
+      return '<button class="y-swatch" data-setting="subColor" data-value="'+c[0]+'" aria-pressed="'+(st.subColor===c[0])+
+        '" aria-label="'+esc(tt(c[1]))+'" title="'+esc(tt(c[1]))+'" style="--sw:'+c[0]+'"></button>';
+    }).join("")+'</div>', "subHelp");
+};
+
+var SUB_MAX=250;
+function zValidation(id, st){
+  if(id==="addmusic" && !st.music) return tt("sndNeed");
+  if(id==="subtitles"){
+    if(!st.subFile) return tt("subNeed");
+    if(st.subBad || !st.subCues.length) return tt("subBad");
+    if(st.subCues.length>SUB_MAX) return tt("subTooMany",{n:num(SUB_MAX)});
+  }
+  if(id==="gifmp4" && st.ext!=="gif") return tt("zGifNeed");
+  return "";
+}
+function zSummary(id, st){
+  var bits=[];
+  if(id==="mp4mp3") bits=["<b>MP3</b>", st.bitrate+" kbps"];
+  else if(id==="movmp4" || id==="webmmp4")
+    bits=["<b>"+esc(tt({copy:"zQCopy",high:"zQHigh",balanced:"zQBalanced",small:"zQSmall"}[st.zQuality]))+"</b>",
+      tt("xSummaryMp4")];
+  else if(id==="gifmp4") bits=["<b>GIF → MP4</b>", num(st.gifLoop)+"×"];
+  else if(id==="compressmp4")
+    bits=["<b>"+esc(tt({light:"qLight",balanced:"qBalanced",small:"qSmall",tiny:"qTiny"}[st.quality]))+"</b>",
+      esc(tt("compressSummary",{size:sizeText(st.file.size),
+        res:st.res ? st.res+"p" : (st.width ? st.width+"×"+st.height : tt("original"))}))];
+  else if(id==="speed"){
+    bits=["<b>"+esc(tt("speedSummary",{x:num(st.speedVal)}))+"</b>"];
+    if(st.duration) bits.push(esc(tt("speedNewDur",{dur:durText(st.duration/st.speedVal)})));
+  }
+  else if(id==="addmusic")
+    bits=["<b>"+esc(st.music ? st.music.file.name : tt("sndFile"))+"</b>",
+      tt(st.musicMode==="mix" ? "zMusicMix" : "zMusicReplace")];
+  else if(id==="subtitles")
+    bits=["<b>"+esc(st.subFile ? st.subFile.name : tt("subFile"))+"</b>",
+      st.subCues.length ? esc(tt("subCues",{n:num(st.subCues.length)})) : ""];
+  return bits.filter(Boolean).map(function(b,i){
+    return (i ? "<span>·</span>" : "")+"<span>"+b+"</span>";
+  }).join("");
+}
+function zMeta(x){
+  var size=sizeText(x.blob.size);
+  if(x.tool==="mp4mp3") return "MP3 · "+x.bitrate+" kbps · "+size;
+  if(x.tool==="speed") return num(x.speedVal)+"× · "+(x.dur ? durText(x.dur)+" · " : "")+"MP4 · "+size;
+  if(x.tool==="subtitles") return tt("subCues",{n:num(x.cues)})+" · MP4 · "+size;
+  if(x.tool==="imgcompress") return x.dims+" · "+x.ext.toUpperCase()+" · "+size;
+  if(["movmp4","webmmp4","gifmp4","addmusic"].indexOf(x.tool)>=0)
+    return (x.dur ? durText(x.dur)+" · " : "")+"MP4 · "+size;
+  return "";
+}
+function zSync(id, st){
+  if(id==="speed"){
+    if($("speed-slider")) $("speed-slider").value=st.speedVal;
+    if($("speed-slider-v")) $("speed-slider-v").textContent=num(st.speedVal)+"×";
+  }
+  if(id==="addmusic" && $("addmusic-orig-fld"))
+    $("addmusic-orig-fld").classList.toggle("off", st.musicMode!=="mix");
+}
+function zBind(id, page, st){
+  if(id==="speed" && $("speed-slider"))
+    $("speed-slider").addEventListener("input",function(){
+      st.speedVal=+this.value;
+      $$('[data-setting="speedVal"]',page).forEach(function(x){
+        x.setAttribute("aria-pressed", +x.dataset.value===st.speedVal ? "true" : "false");
+      });
+      updateToolUi(id);
+    });
+  if(id==="addmusic" && $("addmusic-music")){
+    var input=$("addmusic-music");
+    $$("[data-music]",page).forEach(function(b){
+      b.addEventListener("click",function(){ if(!state.running) input.click(); });
+    });
+    input.addEventListener("change",function(){
+      var f=input.files && input.files[0];
+      input.value="";
+      if(!f) return;
+      var m=/\.([a-z0-9]+)$/i.exec(f.name);
+      var ext=m ? m[1].toLowerCase() : "mp3";
+      if(VIDEO_EXTS.indexOf(ext)<0 && AUDIO_EXTS.indexOf(ext)<0) ext="mp3";
+      st.music={file:f, ext:ext, duration:0};
+      var url=URL.createObjectURL(f), probe=document.createElement("audio");
+      probe.preload="metadata";
+      probe.addEventListener("loadedmetadata",function(){
+        if(isFinite(probe.duration)) st.music.duration=probe.duration;
+        URL.revokeObjectURL(url);
+        if(toolState.addmusic.music && toolState.addmusic.music.file===f)
+          renderToolPage("addmusic");
+      });
+      probe.addEventListener("error",function(){ URL.revokeObjectURL(url); });
+      probe.src=url;
+      renderToolPage("addmusic");
+    });
+  }
+  if(id==="subtitles" && $("subtitles-srt")){
+    var sinput=$("subtitles-srt");
+    $$("[data-srt]",page).forEach(function(b){
+      b.addEventListener("click",function(){ if(!state.running) sinput.click(); });
+    });
+    sinput.addEventListener("change",function(){
+      var f=sinput.files && sinput.files[0];
+      sinput.value="";
+      if(!f) return;
+      st.subFile=f; st.subCues=[]; st.subBad=false;
+      f.text().then(function(txt){
+        st.subCues=zParseSrt(txt);
+        st.subBad=!st.subCues.length;
+        renderToolPage("subtitles");
+      },function(){ st.subBad=true; renderToolPage("subtitles"); });
+      renderToolPage("subtitles");
+    });
+  }
+}
+/* SRT parsing: tolerant of dot/comma milliseconds, position tags and
+   simple HTML styling tags, which are stripped. */
+function zParseSrt(txt){
+  var cues=[];
+  String(txt||"").replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n")
+    .split(/\n{2,}/).forEach(function(block){
+      var lines=block.split("\n").filter(function(l){ return l.trim()!==""; });
+      var ti=-1;
+      for(var i=0;i<lines.length;i++)
+        if(/-->/.test(lines[i])){ ti=i; break; }
+      if(ti<0) return;
+      var m=/(\d+):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d+):(\d{2}):(\d{2})[,.](\d{1,3})/
+        .exec(lines[ti]);
+      if(!m) return;
+      function sec(h,mi,s,ms){
+        return (+h)*3600+(+mi)*60+(+s)+(+("0."+ms));
+      }
+      var start=sec(m[1],m[2],m[3],m[4]), end=sec(m[5],m[6],m[7],m[8]);
+      var text=lines.slice(ti+1).join("\n")
+        .replace(/\{[^}]*\}/g,"").replace(/<[^>]+>/g,"").trim();
+      if(text && end>start) cues.push({start:start, end:end, text:text});
+    });
+  cues.sort(function(a,b){ return a.start-b.start; });
+  return cues;
+}
+/* One subtitle cue drawn with the page fonts (Bengali/Hindi safe), the
+   same canvas method as Add Text, as a transparent PNG for overlay. */
+function zSubCanvas(st, text){
+  var W=st.width||1280, H=st.height||720;
+  var fs=Math.max(15, Math.round(H*{s:.038,m:.05,l:.068}[st.subSize]));
+  var c=document.createElement("canvas"), g=c.getContext("2d");
+  function font(){ g.font='700 '+fs+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif'; }
+  font();
+  var lines=[];
+  String(text).split("\n").forEach(function(part){
+    yWrap(g, part, W*.84).forEach(function(l){ lines.push(l); });
+  });
+  lines=lines.slice(0,3);
+  var tw=Math.max.apply(null, lines.map(function(l){
+    return g.measureText(l).width; }).concat([1]));
+  var px=fs*.65, py=fs*.34, lh=fs*1.3;
+  c.width=Math.ceil(Math.min(W*.96, tw+px*2))+2;
+  c.height=Math.ceil(lines.length*lh+py*2);
+  g=c.getContext("2d"); font();
+  g.textAlign="center"; g.textBaseline="middle";
+  var r=Math.min(22, c.height/3);
+  g.beginPath();
+  g.moveTo(r,1); g.lineTo(c.width-r,1); g.quadraticCurveTo(c.width-1,1,c.width-1,r);
+  g.lineTo(c.width-1,c.height-r); g.quadraticCurveTo(c.width-1,c.height-1,c.width-r,c.height-1);
+  g.lineTo(r,c.height-1); g.quadraticCurveTo(1,c.height-1,1,c.height-r);
+  g.lineTo(1,r); g.quadraticCurveTo(1,1,r,1); g.closePath();
+  g.fillStyle="rgba(8,11,16,.66)"; g.fill();
+  g.strokeStyle="rgba(255,255,255,.22)"; g.lineWidth=Math.max(1,fs*.03); g.stroke();
+  g.fillStyle=st.subColor;
+  lines.forEach(function(l,i){
+    g.fillText(l, c.width/2, py+lh*(i+.5)+fs*.03);
+  });
+  return c;
+}
+function zPngBytes(canvas){
+  var png=canvas.toDataURL("image/png").split(",")[1];
+  var bin=atob(png), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+/* atempo only accepts 0.5-100 per stage in this core, so chain stages
+   for slow speeds; pitch is preserved by atempo itself. */
+function zAtempo(speed){
+  var parts=[], s=speed;
+  while(s<0.5){ parts.push("atempo=0.5"); s/=0.5; }
+  while(s>2){ parts.push("atempo=2"); s/=2; }
+  parts.push("atempo="+s.toFixed(4).replace(/0+$/,"").replace(/\.$/,""));
+  return parts.join(",");
+}
+function zJob(id, st, inName, outName){
+  var job=xJobBase(id, st), base=xBase(st), dur=st.duration;
+  if(id==="mp4mp3"){
+    job.ext="mp3"; job.name=base+".mp3"; job.bitrate=st.bitrate; job.audioOut=true;
+    job.attempts=[["-y","-i",inName,"-vn","-sn","-dn"]
+      .concat(audioCodecArgs("mp3", st.bitrate),[outName])];
+  }else if(id==="movmp4" || id==="webmmp4"){
+    job.name=base+".mp4";
+    var crf={high:18,balanced:23,small:28}[st.zQuality]||23;
+    var enc=["-y","-i",inName,"-sn","-dn","-vf",toolScale(st,0),
+      "-c:v","libx264","-preset","veryfast","-crf",String(crf),"-pix_fmt","yuv420p",
+      "-c:a","aac","-b:a","160k","-movflags","+faststart",outName];
+    var silent=["-y","-i",inName,"-sn","-dn","-vf",toolScale(st,0),
+      "-c:v","libx264","-preset","veryfast","-crf",String(crf),"-pix_fmt","yuv420p",
+      "-an","-movflags","+faststart",outName];
+    if(st.zQuality==="copy")
+      job.attempts=[["-y","-i",inName,"-sn","-dn","-c","copy",
+        "-movflags","+faststart",outName], enc, silent];
+    else job.attempts=[enc, silent];
+  }else if(id==="gifmp4"){
+    job.name=base+".mp4"; job.dur=null;
+    var loopArgs=st.gifLoop>1 ? ["-stream_loop",String(st.gifLoop-1)] : [];
+    job.attempts=[["-y"].concat(loopArgs,["-i",inName,"-an","-sn","-dn",
+      "-vf","pad=ceil(iw/2)*2:ceil(ih/2)*2,format=yuv420p",
+      "-c:v","libx264","-preset","veryfast","-crf","20",
+      "-movflags","+faststart",outName])];
+  }else if(id==="compressmp4"){
+    var q={light:[23,128],balanced:[28,96],small:[32,80],tiny:[36,64]}[st.quality];
+    job.name=base+"_compressed.mp4"; job.quality=st.quality; job.res=st.res;
+    job.attempts=[["-y","-i",inName,"-sn","-dn"].concat(h264Args(st, st.res, q[0], q[1]),
+      ["-movflags","+faststart",outName]),
+      ["-y","-i",inName,"-sn","-dn","-vf",toolScale(st,st.res),
+        "-c:v","libx264","-preset","veryfast","-crf",String(q[0]),
+        "-pix_fmt","yuv420p","-an","-movflags","+faststart",outName]];
+  }else if(id==="speed"){
+    job.name=base+"_speed-"+st.speedVal+"x.mp4";
+    job.speedVal=st.speedVal;
+    job.dur=dur ? dur/st.speedVal : null;
+    var vf=toolScale(st,0)+",setpts="+(1/st.speedVal).toFixed(6)+"*PTS";
+    var silentS=["-y","-i",inName,"-sn","-dn","-vf",vf,"-an",
+      "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
+      "-movflags","+faststart",outName];
+    job.attempts=st.speedAudio==="mute" ? [silentS]
+      : [["-y","-i",inName,"-sn","-dn","-vf",vf,"-af",zAtempo(st.speedVal)]
+          .concat(xEnc(),[outName]), silentS];
+  }else if(id==="addmusic"){
+    var mus="tool_music."+st.music.ext;
+    job.name=base+"_with-music.mp4";
+    job.extraFiles=[{name:mus, file:st.music.file}];
+    var limit=dur ? ["-t",dur.toFixed(3)] : ["-shortest"];
+    var inputs=["-y","-i",inName,"-stream_loop","-1","-i",mus];
+    var replace=function(enc){
+      return inputs.concat(["-map","0:v:0","-map","1:a:0","-sn","-dn"],
+        enc ? ["-vf",toolScale(st,0),"-c:v","libx264","-preset","veryfast","-crf","21",
+               "-pix_fmt","yuv420p"]
+            : ["-c:v","copy"],
+        ["-af","volume="+st.musicVol,"-c:a","aac","-b:a","192k"],
+        limit,["-movflags","+faststart",outName]);
+    };
+    if(st.musicMode==="mix"){
+      var mixChain="[0:a]volume="+st.origVol+"[a0];[1:a]volume="+st.musicVol+"[a1];" +
+        "[a0][a1]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]";
+      var mix=function(enc){
+        return inputs.concat(["-filter_complex",
+          mixChain+(enc ? ";[0:v]"+toolScale(st,0)+"[v]" : ""),
+          "-map",enc ? "[v]" : "0:v:0","-map","[a]","-sn","-dn"],
+          enc ? ["-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p"]
+              : ["-c:v","copy"],
+          ["-c:a","aac","-b:a","192k"],limit,["-movflags","+faststart",outName]);
+      };
+      job.attempts=[mix(false), mix(true), replace(false), replace(true)];
+    }else job.attempts=[replace(false), replace(true)];
+  }else if(id==="subtitles"){
+    job.name=base+"_subtitled.mp4"; job.cues=st.subCues.length;
+    job.extraFiles=st.subCues.map(function(cue,i){
+      return {name:"tool_sub_"+i+".png", bytes:zPngBytes(zSubCanvas(st, cue.text))};
+    });
+    var margin=Math.round((st.height||720)*0.045);
+    var chain="[0:v]scale=trunc(iw/2)*2:trunc(ih/2)*2[v0]";
+    st.subCues.forEach(function(cue,i){
+      chain+=";[v"+i+"]["+(i+1)+":v]overlay=(W-w)/2:H-h-"+margin+
+        ":enable='between(t,"+cue.start.toFixed(3)+","+cue.end.toFixed(3)+")'[v"+(i+1)+"]";
+    });
+    var args=["-y","-i",inName];
+    job.extraFiles.forEach(function(x){ args=args.concat(["-i",x.name]); });
+    job.attempts=[args.concat(["-filter_complex",chain,
+      "-map","[v"+st.subCues.length+"]","-map","0:a?","-sn","-dn"],
+      xEnc(),[outName])];
+  }
+  job.kind=toolKind(job.ext);
+  return job;
+}
+
+/* ---------- Image Compressor: canvas only, no FFmpeg ---------- */
+function renderImgCompressPage(){
+  var st=toolState.imgcompress, page=$("page-imgcompress");
+  if(!page) return;
+  var head=xToolHead("imgcompress",
+    '<input type="file" id="imgcompress-file" class="sr" aria-label="'+esc(tt("imgcompressName"))+'"' +
+    ' accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" />');
+  var body;
+  if(!st.file){
+    body='<div class="drop" id="imgcompress-drop">' +
+      '<div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m7 9.5 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>' +
+      '<h2>'+esc(tt("dropImage"))+'</h2><p>'+esc(tt("dropSub"))+'</p>' +
+      '<button class="btn btn-primary" data-pick="1">'+esc(tt("chooseFile"))+'</button>' +
+      '<div class="fmts">'+esc(toolDef("imgcompress").formats)+'</div></div>' +
+      (st.invalid ? '<div class="err on"><h3>'+esc(tt("imgcompressError"))+'</h3><p>'+esc(tt(st.invalid))+'</p></div>' : "");
+  }else{
+    var rows='<div><span>'+esc(tt("imgDims"))+'</span><b class="mono">'+st.width+"×"+st.height+'</b></div>' +
+      '<div><span>'+esc(tt("fileSize"))+'</span><b>'+sizeText(st.file.size)+'</b></div>' +
+      '<div><span>'+esc(tt("format"))+'</span><b class="mono">'+esc(st.ext.toUpperCase())+'</b></div>';
+    body='<div class="split-grid">' +
+      '<div class="card src"><div class="tool-src-media"><img src="'+st.url+'" alt="" /></div>' +
+      '<div class="in"><h3>'+esc(st.file.name)+'</h3><div class="rows">'+rows+'</div>' +
+      '<button class="btn btn-ghost btn-sm" data-pick="1" style="margin-top:14px">'+esc(tt("changeFile"))+'</button>' +
+      '</div></div>' +
+      '<div class="card controls">' +
+      '<div class="fld"><div class="y-slider"><div><label for="img-quality">'+esc(tt("imgQuality"))+'</label>' +
+      '<b id="img-quality-v">'+num(st.imgQuality)+'</b></div>' +
+      '<input type="range" id="img-quality" min="10" max="100" step="1" value="'+st.imgQuality+'" /></div></div>' +
+      xFld("imgMaxWidth", toolChips("imgWidth",
+        [{v:0,label:tt("original")}].concat([1920,1280,800].map(function(w){
+          return {v:w,label:w+"px", disabled:!!(st.width && w>=st.width)}; })), st.imgWidth)) +
+      xFld("imgFormat", toolChips("imgFmt",
+        [{v:"jpg",label:"JPG"},{v:"webp",label:"WebP"}], st.imgFmt, "fmt"), "imgHelp") +
+      '<div class="tool-summary" id="imgcompress-summary"></div>' +
+      '<div class="tool-go"><button class="btn btn-primary" id="imgcompress-run">'+TOOL_ICONS.imgcompress +
+      '<span>'+esc(tt("imgcompressRun"))+'</span></button>' +
+      '<p class="note">'+esc(tt("freeLocal"))+'</p></div>' +
+      '</div></div>' +
+      '<div id="imgcompress-error"></div><div id="imgcompress-result"></div>';
+  }
+  page.innerHTML=head+body+seoToolInfo("imgcompress");
+  bindImgCompressPage();
+  if(st.file){
+    updateImgCompressUi();
+    renderToolError("imgcompress");
+    renderToolResult("imgcompress");
+  }
+}
+function updateImgCompressUi(){
+  var st=toolState.imgcompress;
+  if(!st.file || !$("imgcompress-summary")) return;
+  var w=st.imgWidth && st.imgWidth<st.width ? st.imgWidth : st.width;
+  var h=Math.max(1, Math.round(st.height*w/st.width));
+  $("imgcompress-summary").innerHTML="<span><b>"+w+"×"+h+"</b></span><span>·</span><span>"+
+    esc(st.imgFmt.toUpperCase())+" · "+esc(tt("imgQuality"))+" "+num(st.imgQuality)+"</span>";
+  if($("img-quality-v")) $("img-quality-v").textContent=num(st.imgQuality);
+}
+function loadImgCompressFile(file){
+  var st=toolState.imgcompress;
+  var m=/\.([a-z0-9]+)$/i.exec(file.name);
+  var ext=m ? m[1].toLowerCase() : "";
+  if(!/^image\//.test(file.type||"") &&
+     ["jpg","jpeg","png","webp","gif","bmp"].indexOf(ext)<0){
+    st.invalid="imgInvalid";
+    if(!st.file) renderImgCompressPage();
+    else{ st.error={msg:tt("imgInvalid"), log:""}; renderToolError("imgcompress"); }
+    return;
+  }
+  var url=URL.createObjectURL(file), img=new Image();
+  img.onload=function(){
+    if(st.url) URL.revokeObjectURL(st.url);
+    if(st.result) URL.revokeObjectURL(st.result.url);
+    st.file=file; st.url=url; st.ext=ext||"jpg"; st.media="image";
+    st.width=img.naturalWidth; st.height=img.naturalHeight;
+    st.preview=true; st.result=null; st.error=null; st.invalid="";
+    if(st.imgWidth && st.imgWidth>=st.width) st.imgWidth=0;
+    renderImgCompressPage();
+  };
+  img.onerror=function(){
+    URL.revokeObjectURL(url);
+    st.invalid="imgcompressFailed";
+    if(!st.file) renderImgCompressPage();
+    else{ st.error={msg:tt("imgcompressFailed"), log:""}; renderToolError("imgcompress"); }
+  };
+  img.src=url;
+}
+function bindImgCompressPage(){
+  var st=toolState.imgcompress, page=$("page-imgcompress"), input=$("imgcompress-file");
+  if(!input) return;
+  $$("[data-pick]",page).forEach(function(b){
+    b.addEventListener("click",function(){ input.click(); });
+  });
+  input.addEventListener("change",function(){
+    if(input.files && input.files[0]) loadImgCompressFile(input.files[0]);
+    input.value="";
+  });
+  var drop=$("imgcompress-drop");
+  if(drop){
+    ["dragenter","dragover"].forEach(function(e){
+      drop.addEventListener(e,function(ev){ ev.preventDefault(); drop.classList.add("over"); });
+    });
+    ["dragleave","drop"].forEach(function(e){
+      drop.addEventListener(e,function(ev){ ev.preventDefault(); drop.classList.remove("over"); });
+    });
+    drop.addEventListener("drop",function(ev){
+      var f=ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if(f) loadImgCompressFile(f);
+    });
+  }
+  $$("[data-setting]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.dataset.setting;
+      st[k]=k==="imgWidth" ? +b.dataset.value : b.dataset.value;
+      $$('[data-setting="'+k+'"]',page).forEach(function(x){
+        x.setAttribute("aria-pressed", x.dataset.value===b.dataset.value ? "true" : "false");
+      });
+      updateImgCompressUi();
+    });
+  });
+  if($("img-quality"))
+    $("img-quality").addEventListener("input",function(){
+      st.imgQuality=+this.value; updateImgCompressUi();
+    });
+  if($("imgcompress-run"))
+    $("imgcompress-run").addEventListener("click", runImgCompress);
+}
+function runImgCompress(){
+  var st=toolState.imgcompress;
+  if(!st.file) return;
+  var img=new Image();
+  img.onload=function(){
+    var w=st.imgWidth && st.imgWidth<st.width ? st.imgWidth : st.width;
+    var h=Math.max(1, Math.round(st.height*w/st.width));
+    var c=document.createElement("canvas");
+    c.width=w; c.height=h;
+    var g=c.getContext("2d");
+    if(st.imgFmt==="jpg"){ g.fillStyle="#ffffff"; g.fillRect(0,0,w,h); }
+    g.drawImage(img,0,0,w,h);
+    var mime=st.imgFmt==="webp" ? "image/webp" : "image/jpeg";
+    c.toBlob(function(blob){
+      if(!blob){
+        st.error={msg:tt("imgcompressFailed"), log:""};
+        renderToolError("imgcompress");
+        return;
+      }
+      /* some browsers silently fall back to PNG for WebP */
+      var ext=blob.type==="image/webp" ? "webp"
+            : blob.type==="image/png" ? "png" : "jpg";
+      if(st.result) URL.revokeObjectURL(st.result.url);
+      st.error=null; renderToolError("imgcompress");
+      st.result={tool:"imgcompress", name:xBase(st)+"_compressed."+ext, ext:ext,
+        kind:"image", blob:blob, url:URL.createObjectURL(blob),
+        srcSize:st.file.size, srcExt:st.ext, dur:null, dims:w+"×"+h};
+      renderToolResult("imgcompress");
+      var box=$("imgcompress-result");
+      if(box) box.scrollIntoView({behavior:"smooth",block:"center"});
+    }, mime, st.imgQuality/100);
+  };
+  img.onerror=function(){
+    st.error={msg:tt("imgcompressFailed"), log:""};
+    renderToolError("imgcompress");
+  };
+  img.src=st.url;
+}
+
+/* ---------- SEO copy for the nine new tools ---------- */
+var ZSEO={
+bn:{
+mp4mp3:["MP4 থেকে MP3 কনভার্টার অনলাইন — ফ্রি","ভিডিওর গানটা শুধু শুনতে চান, বা বক্তৃতার অডিও আলাদা করে রাখতে চান — MP4 বা যেকোনো ভিডিও থেকে শব্দ বের করে MP3 বানিয়ে নিন। 128, 192 বা 320 kbps কোয়ালিটি বেছে নেওয়া যায়, ফাইল ব্রাউজারেই থাকে।","128 / 192 / 320 kbps কোয়ালিটি|MP4, MOV, WebM, MKV সব ভিডিও থেকে|শুধু শব্দ, ভিডিও ছাড়া ছোট ফাইল","MP3-র কোয়ালিটি কত রাখব?","গানের জন্য 192 বা 320 kbps, কথা বা বক্তৃতার জন্য 128 kbps-ই যথেষ্ট।"],
+movmp4:["MOV থেকে MP4 কনভার্টার অনলাইন — ফ্রি","iPhone-এ তোলা MOV ভিডিও Windows, Android বা পুরনো প্লেয়ারে চলতে চায় না। এখানে সেটা MP4 হয়ে যাবে — দ্রুত কপিতে কোয়ালিটি একদম আসলের মতো থাকে, আবার এনকোড নিলে ফাইলও ছোট হয়।","দ্রুত কপি — কোয়ালিটি না বদলে|তিন মাত্রার মানের পছন্দ|iPhone ও ক্যামেরার MOV-র জন্য","দ্রুত কপি আর এনকোডের পার্থক্য কী?","দ্রুত কপিতে ছবি-শব্দ হুবহু থাকে, শুধু খোলস বদলায় — কয়েক সেকেন্ডেই হয়। এনকোডে নতুন করে তৈরি হয় বলে ফাইল ছোট করা যায়, তবে সময় লাগে।"],
+webmmp4:["WebM থেকে MP4 কনভার্টার অনলাইন — ফ্রি","স্ক্রিন রেকর্ডিং, ওয়েব থেকে নামানো ক্লিপ বা Chrome-এর WebM ফাইল ফোনে আর এডিটরে প্রায়ই চলে না। মান বেছে নিলেই সেটা সাধারণ MP4 হয়ে যাবে, শব্দসহ।","তিন মাত্রার মানের পছন্দ|শব্দসহ MP4|ফোন ও এডিটরে চলার মতো","WebM বদলাতে সময় লাগে কেন?","WebM-এর ভিডিও কোডেক MP4-তে সরাসরি বসে না, তাই পুরোটা আবার এনকোড করতে হয়। লম্বা ফাইলে একটু সময় দিন।"],
+gifmp4:["GIF থেকে MP4 কনভার্টার অনলাইন — ফ্রি","GIF অ্যানিমেশন ফাইল হিসেবে ভারী, আর Instagram বা অনেক সাইটে সরাসরি আপলোডও হয় না। MP4 করলে একই অ্যানিমেশন অনেক ছোট ফাইলে Reels, Shorts বা চ্যাটে চলবে।","এক থেকে পাঁচবার লুপ|বিজোড় মাপে নিজে থেকে প্যাড|GIF-এর চেয়ে অনেক ছোট ফাইল","MP4-তে শব্দ থাকবে কি?","না, GIF-এ শব্দ থাকে না বলে MP4-তেও থাকবে না। গান যোগ করতে চাইলে ভিডিওতে গান যোগ করার টুলটা ব্যবহার করুন।"],
+compressmp4:["MP4 কমপ্রেসর অনলাইন — ফ্রি","MP4 ফাইল হোয়াটসঅ্যাপে পাঠাতে গিয়ে বড়, ইমেলে আটকে যাচ্ছে বা আপলোড ধীর — মাত্রা আর রেজোলিউশন বেছে ফাইল ছোট করে নিন। তৈরি হলে আগের আর পরের মাপ পাশাপাশি দেখতে পাবেন।","চার মাত্রার কমপ্রেশন|1080p থেকে 360p রেজোলিউশন|আগের ও পরের মাপের তুলনা","কতটা ছোট হবে?","ভারসাম্যপূর্ণ মাত্রায় ফাইল প্রায়ই অর্ধেকের কম হয়ে যায়, ফোনের পর্দায় পার্থক্য প্রায় বোঝা যায় না।"],
+speed:["ভিডিও স্পিড চেঞ্জার অনলাইন — 0.25x থেকে 4x ফ্রি","খেলার মুহূর্ত স্লো-মোশনে, লম্বা প্রক্রিয়া টাইম-ল্যাপসে — গতি 0.25x থেকে 4x পর্যন্ত বদলান। শব্দের পিচ ঠিক থাকবে, তাই গলা মোটা বা চিকন শোনাবে না; চাইলে শব্দ বাদও দেওয়া যাবে।","0.25x থেকে 4x গতি|প্রিসেট বাটন ও স্লাইডার|পিচ ঠিক রেখে শব্দ, বা শব্দ ছাড়া","গতি বদলালে শব্দের কী হবে?","শব্দ রাখলে পিচ ঠিক রেখে গতি মেলানো হয়। খুব ধীর বা খুব দ্রুত গতিতে শব্দ একটু কৃত্রিম শোনাতে পারে — তখন শব্দ ছাড়া নেওয়াই ভালো।"],
+addmusic:["ভিডিওতে গান যোগ করুন অনলাইন — ফ্রি","নীরব ক্লিপে ব্যাকগ্রাউন্ড গান, বা কথার নিচে হালকা মিউজিক — ভিডিও আর গান দিন, ভলিউম মিলিয়ে নিন। গান ছোট হলে লুপ হবে, লম্বা হলে ভিডিওর দৈর্ঘ্যে কেটে যাবে।","আসল শব্দ রেখে বা বাদ দিয়ে|দুই ভলিউমের ব্যালান্স|গান নিজে থেকে লুপ / ট্রিম","গান ভিডিওর চেয়ে ছোট হলে কী হবে?","গানটা লুপ হয়ে ভিডিওর শেষ পর্যন্ত চলবে। লম্বা হলে ভিডিও শেষ হলেই গানও থেমে যাবে।"],
+subtitles:["ভিডিওতে সাবটাইটেল যোগ করুন — SRT burn-in, বাংলা চলবে","SRT ফাইলের সাবটাইটেল ভিডিওর ছবির ওপরেই বসিয়ে দিন, যাতে যেকোনো প্লেয়ার, ফোন বা সোশ্যাল সাইটেই লেখা দেখা যায়। বাংলা আর হিন্দি লেখা পেজের ফন্ট দিয়ে আঁকা হয় বলে ভাঙে না।","SRT ফাইল থেকে সরাসরি|বাংলা ও হিন্দি লেখা ঠিকঠাক|লেখার আকার ও রঙের পছন্দ","burn-in মানে কী?","সাবটাইটেল ছবির অংশ হয়ে যায় — আলাদা করে বন্ধ করা যায় না, কিন্তু সব জায়গায় দেখা যায়। সোশ্যাল মিডিয়ার জন্য এটাই সবচেয়ে নির্ভরযোগ্য।"],
+imgcompress:["ছবি কমপ্রেসর অনলাইন — JPG ও WebP, ফ্রি","ওয়েবসাইট, ফর্ম বা মেসেজের জন্য ছবি ছোট করতে হবে — কোয়ালিটি আর সর্বোচ্চ প্রস্থ বেছে JPG বা WebP বানিয়ে নিন। আগের আর পরের মাপ পাশাপাশি দেখা যাবে, ছবি ব্রাউজার ছেড়ে কোথাও যাবে না।","কোয়ালিটি স্লাইডার 10–100|সর্বোচ্চ প্রস্থের পছন্দ|JPG বা আরও ছোট WebP","JPG নাকি WebP নেব?","WebP সাধারণত একই মানে JPG-র চেয়ে ছোট হয় আর সব আধুনিক ব্রাউজারে চলে। পুরনো সফটওয়্যারে পাঠাতে হলে JPG নিরাপদ।"]
+},
+en:{
+mp4mp3:["MP4 to MP3 Converter Online — Free","Want just the song from a video, or the speech saved on its own? Pull the sound out of an MP4 or any video as an MP3, at 128, 192 or 320 kbps. The file never leaves your browser.","128 / 192 / 320 kbps quality|From MP4, MOV, WebM, MKV and more|Sound only — a much smaller file","Which MP3 quality should I pick?","192 or 320 kbps for music, 128 kbps is plenty for speech and lectures."],
+movmp4:["MOV to MP4 Converter Online — Free","MOV videos from an iPhone or camera refuse to play on Windows, Android and older players. Turn them into MP4 here — a fast copy keeps the exact quality, re-encoding makes the file smaller.","Fast copy with no quality loss|Three quality levels|Made for iPhone and camera MOV files","Fast copy or re-encode — what is the difference?","Fast copy keeps the picture and sound exactly as they are and only changes the wrapper, so it takes seconds. Re-encoding rebuilds the video, which can shrink it but takes longer."],
+webmmp4:["WebM to MP4 Converter Online — Free","WebM from screen recordings, web downloads or Chrome often will not play on phones or in editors. Pick a quality and it becomes a plain MP4, sound included.","Three quality levels|MP4 with sound|Plays on phones and in editors","Why does WebM take a while to convert?","The WebM video codec cannot sit inside MP4 as it is, so the whole video is re-encoded. Give long files a little time."],
+gifmp4:["GIF to MP4 Converter Online — Free","GIF animations are heavy files, and Instagram and many sites will not take them directly. As MP4 the same animation plays in Reels, Shorts and chats from a far smaller file.","Loop it one to five times|Odd sizes padded automatically|Far smaller than the GIF","Will the MP4 have sound?","No — a GIF has no sound, so neither does the MP4. Use Add Music to Video if you want a song on it."],
+compressmp4:["Compress MP4 Online — Free","An MP4 too big for WhatsApp, stuck in email or slow to upload — pick a level and resolution and shrink it. When it is done you see the before and after sizes side by side.","Four compression levels|1080p down to 360p resolution|Before and after size comparison","How much smaller will it get?","At the balanced level the file often drops below half, with barely any visible difference on a phone screen."],
+speed:["Video Speed Changer Online — 0.25x to 4x, Free","A sporting moment in slow motion, a long process as a time-lapse — change the speed from 0.25x to 4x. The sound keeps its pitch, so voices do not go deep or squeaky, or drop the sound entirely.","0.25x to 4x speed|Preset buttons and a slider|Pitch-kept sound, or no sound","What happens to the sound?","Kept sound is time-stretched with its pitch preserved. At very slow or fast speeds it can sound artificial — muting is often better there."],
+addmusic:["Add Music to Video Online — Free","Background music on a silent clip, or soft music under speech — give it a video and a song and balance the volumes. A short song loops, a long one is trimmed to the video.","Keep or drop the original sound|Balance both volumes|Song loops or trims itself","What if the song is shorter than the video?","It loops until the video ends. A longer song simply stops when the video does."],
+subtitles:["Add Subtitles to Video — SRT Burn-In, Bengali Works","Burn the subtitles from an SRT file into the picture itself, so they show in every player, phone and social site. Bengali and Hindi text is drawn with the page fonts, so it never breaks.","Straight from an SRT file|Bengali and Hindi render correctly|Text size and colour choices","What does burn-in mean?","The subtitles become part of the picture — they cannot be switched off, but they show everywhere. For social media that is the most reliable way."],
+imgcompress:["Image Compressor Online — JPG and WebP, Free","Shrink a picture for a website, a form or a message — set the quality and maximum width and take a JPG or WebP. You see the before and after sizes side by side, and the picture never leaves your browser.","Quality slider from 10 to 100|Maximum width choices|JPG, or even smaller WebP","JPG or WebP?","WebP is usually smaller than JPG at the same quality and works in every modern browser. JPG is safer for older software."]
+},
+hi:{
+mp4mp3:["MP4 से MP3 कन्वर्टर ऑनलाइन — फ़्री","वीडियो का सिर्फ़ गाना चाहिए, या भाषण की आवाज़ अलग रखनी है — MP4 या किसी भी वीडियो से आवाज़ निकालकर MP3 बनाएँ। 128, 192 या 320 kbps क्वालिटी चुन सकते हैं, फ़ाइल ब्राउज़र में ही रहेगी।","128 / 192 / 320 kbps क्वालिटी|MP4, MOV, WebM, MKV सब वीडियो से|सिर्फ़ आवाज़, बहुत छोटी फ़ाइल","MP3 क्वालिटी कितनी रखूँ?","गाने के लिए 192 या 320 kbps, बात या भाषण के लिए 128 kbps काफ़ी है।"],
+movmp4:["MOV से MP4 कन्वर्टर ऑनलाइन — फ़्री","iPhone से लिया MOV वीडियो Windows, Android या पुराने प्लेयर में नहीं चलता। यहाँ वह MP4 बन जाएगा — तेज़ कॉपी में क्वालिटी बिल्कुल वैसी ही, फिर एनकोड करने पर फ़ाइल भी छोटी।","तेज़ कॉपी — क्वालिटी बदले बिना|तीन मात्रा की क्वालिटी|iPhone व कैमरे के MOV के लिए","तेज़ कॉपी और एनकोड में क्या फ़र्क़ है?","तेज़ कॉपी में तस्वीर-आवाज़ हूबहू रहती है, सिर्फ़ खोल बदलता है — कुछ सेकंड में हो जाता है। एनकोड में नया बनता है, फ़ाइल छोटी हो सकती है पर समय लगता है।"],
+webmmp4:["WebM से MP4 कन्वर्टर ऑनलाइन — फ़्री","स्क्रीन रिकॉर्डिंग, वेब से उतरी क्लिप या Chrome की WebM फ़ाइल फ़ोन और एडिटर में अक्सर नहीं चलती। क्वालिटी चुनते ही वह साधारण MP4 बन जाएगी, आवाज़ समेत।","तीन मात्रा की क्वालिटी|आवाज़ समेत MP4|फ़ोन व एडिटर में चलने लायक़","WebM बदलने में समय क्यों लगता है?","WebM का वीडियो कोडेक MP4 में सीधे नहीं बैठता, इसलिए पूरा वीडियो फिर एनकोड करना पड़ता है। लंबी फ़ाइल को थोड़ा समय दें।"],
+gifmp4:["GIF से MP4 कन्वर्टर ऑनलाइन — फ़्री","GIF एनिमेशन फ़ाइल के रूप में भारी होता है, और Instagram व कई साइटों पर सीधे अपलोड भी नहीं होता। MP4 करने पर वही एनिमेशन बहुत छोटी फ़ाइल में Reels, Shorts या चैट में चलेगा।","एक से पाँच बार लूप|विषम माप में अपने-आप पैड|GIF से बहुत छोटी फ़ाइल","MP4 में आवाज़ रहेगी क्या?","नहीं, GIF में आवाज़ नहीं होती इसलिए MP4 में भी नहीं रहेगी। गाना जोड़ना हो तो वीडियो में गाना जोड़ने वाला टूल इस्तेमाल करें।"],
+compressmp4:["MP4 कंप्रेसर ऑनलाइन — फ़्री","MP4 फ़ाइल WhatsApp के लिए बड़ी, ईमेल में अटक रही है या अपलोड धीमा — मात्रा और रिज़ॉल्यूशन चुनकर फ़ाइल छोटी कर लें। तैयार होने पर पहले और बाद का साइज़ साथ-साथ दिखेगा।","चार मात्रा का कंप्रेशन|1080p से 360p रिज़ॉल्यूशन|पहले और बाद के साइज़ की तुलना","कितनी छोटी होगी?","संतुलित मात्रा में फ़ाइल अक्सर आधी से भी कम हो जाती है, फ़ोन की स्क्रीन पर फ़र्क़ लगभग दिखता नहीं।"],
+speed:["वीडियो स्पीड चेंजर ऑनलाइन — 0.25x से 4x फ़्री","खेल का पल स्लो-मोशन में, लंबी प्रक्रिया टाइम-लैप्स में — गति 0.25x से 4x तक बदलें। आवाज़ की पिच ठीक रहेगी, इसलिए गला भारी या पतला नहीं सुनाई देगा; चाहें तो आवाज़ हटा भी सकते हैं।","0.25x से 4x गति|प्रीसेट बटन व स्लाइडर|पिच ठीक रखकर आवाज़, या बिना आवाज़","गति बदलने पर आवाज़ का क्या होगा?","आवाज़ रखने पर पिच ठीक रखकर गति मिलाई जाती है। बहुत धीमी या तेज़ गति पर आवाज़ थोड़ी कृत्रिम लग सकती है — तब बिना आवाज़ बेहतर है।"],
+addmusic:["वीडियो में गाना जोड़ें ऑनलाइन — फ़्री","चुप क्लिप में बैकग्राउंड गाना, या बात के नीचे हल्का म्यूज़िक — वीडियो और गाना दें, वॉल्यूम मिला लें। छोटा गाना लूप होगा, लंबा गाना वीडियो की लंबाई पर कटेगा।","असली आवाज़ रखकर या हटाकर|दोनों वॉल्यूम का संतुलन|गाना अपने-आप लूप / ट्रिम","गाना वीडियो से छोटा हो तो क्या होगा?","गाना लूप होकर वीडियो के अंत तक चलेगा। लंबा हो तो वीडियो ख़त्म होते ही गाना भी रुकेगा।"],
+subtitles:["वीडियो में सबटाइटल जोड़ें — SRT burn-in, बांग्ला चलेगा","SRT फ़ाइल के सबटाइटल तस्वीर के ऊपर ही बैठा दें, ताकि हर प्लेयर, फ़ोन या सोशल साइट पर लेख दिखे। बांग्ला और हिन्दी लेख पेज के फ़ॉन्ट से बनता है, इसलिए टूटता नहीं।","SRT फ़ाइल से सीधे|बांग्ला व हिन्दी सही आता है|लेख के आकार व रंग का विकल्प","burn-in का मतलब क्या है?","सबटाइटल तस्वीर का हिस्सा बन जाता है — अलग से बंद नहीं होता, लेकिन हर जगह दिखता है। सोशल मीडिया के लिए यही सबसे भरोसेमंद है।"],
+imgcompress:["तस्वीर कंप्रेसर ऑनलाइन — JPG व WebP, फ़्री","वेबसाइट, फ़ॉर्म या संदेश के लिए तस्वीर छोटी करनी है — क्वालिटी और अधिकतम चौड़ाई चुनकर JPG या WebP बनाएँ। पहले और बाद का साइज़ साथ-साथ दिखेगा, तस्वीर ब्राउज़र से बाहर नहीं जाएगी।","क्वालिटी स्लाइडर 10–100|अधिकतम चौड़ाई का विकल्प|JPG या और छोटा WebP","JPG लूँ या WebP?","WebP आम तौर पर उसी क्वालिटी में JPG से छोटा होता है और हर आधुनिक ब्राउज़र में चलता है। पुराने सॉफ़्टवेयर के लिए JPG सुरक्षित है।"]
+}};
+["bn","en","hi"].forEach(function(l){
+  for(var k in ZSEO[l]) SEO[l][k]=ZSEO[l][k];
+});
+
+/* ===== all-tools directory (#all-tools): the 34 live tools first, then the
    whole planned list as cards, niche by niche. A card is only a link when
    the job can really be done today -- the live tools, plus a few named
    jobs an existing tool already covers (MP4 to MP3 is the converter,
@@ -5918,16 +6764,16 @@ var DIR_NICHE_ICON={live:"scissors",converter:"convert",audio:"audio",effects:"s
 /* [name, বাংলা, English, हिन्दी, live tool id | "ai"] -- no fifth item = coming soon */
 var DIR_NICHES=[
 {id:"converter",tools:[
-["MP4 to MP3","ভিডিও থেকে শুধু গান বা শব্দ MP3 করে নিন।","Take just the music or sound out of a video as MP3.","वीडियो से सिर्फ़ गाना या आवाज़ MP3 में निकालें।","convert"],
-["MOV to MP4","iPhone-এর MOV ভিডিও সব জায়গায় চলা MP4 করুন।","Turn an iPhone MOV into an MP4 that plays anywhere.","iPhone का MOV वीडियो हर जगह चलने वाला MP4 बनाएँ।","convert"],
-["WebM to MP4","WebM ভিডিও MP4 করে ফোন আর এডিটরে চালান।","Convert WebM to MP4 for phones and editors.","WebM वीडियो को MP4 करके फ़ोन और एडिटर में चलाएँ।","convert"],
-["GIF to MP4","GIF অ্যানিমেশন ছোট MP4 ভিডিওতে বদলানো।","Turn a GIF animation into a small MP4 video.","GIF एनिमेशन को छोटे MP4 वीडियो में बदलना।"],
-["Compress MP4","মান যতটা পারা যায় রেখে MP4 ফাইল ছোট করুন।","Shrink an MP4 while keeping as much quality as possible.","क्वालिटी जितनी हो सके रखकर MP4 फ़ाइल छोटी करें।","compress"],
-["Video Speed Changer","ভিডিও ধীর বা দ্রুত করা — 0.5x থেকে 4x পর্যন্ত।","Slow a video down or speed it up, 0.5x to 4x.","वीडियो धीमा या तेज़ करना — 0.5x से 4x तक।"],
-["Add Music to Video","ভিডিওতে নিজের গান বা ব্যাকগ্রাউন্ড মিউজিক বসান।","Put your own song or background music on a video.","वीडियो में अपना गाना या बैकग्राउंड म्यूज़िक लगाएँ।","soundtrack"],
+["MP4 to MP3","ভিডিও থেকে শুধু গান বা শব্দ MP3 করে নিন।","Take just the music or sound out of a video as MP3.","वीडियो से सिर्फ़ गाना या आवाज़ MP3 में निकालें।","mp4mp3"],
+["MOV to MP4","iPhone-এর MOV ভিডিও সব জায়গায় চলা MP4 করুন।","Turn an iPhone MOV into an MP4 that plays anywhere.","iPhone का MOV वीडियो हर जगह चलने वाला MP4 बनाएँ।","movmp4"],
+["WebM to MP4","WebM ভিডিও MP4 করে ফোন আর এডিটরে চালান।","Convert WebM to MP4 for phones and editors.","WebM वीडियो को MP4 करके फ़ोन और एडिटर में चलाएँ।","webmmp4"],
+["GIF to MP4","GIF অ্যানিমেশন ছোট MP4 ভিডিওতে বদলানো।","Turn a GIF animation into a small MP4 video.","GIF एनिमेशन को छोटे MP4 वीडियो में बदलना।","gifmp4"],
+["Compress MP4","মান যতটা পারা যায় রেখে MP4 ফাইল ছোট করুন।","Shrink an MP4 while keeping as much quality as possible.","क्वालिटी जितनी हो सके रखकर MP4 फ़ाइल छोटी करें।","compressmp4"],
+["Video Speed Changer","ভিডিও ধীর বা দ্রুত করা — 0.5x থেকে 4x পর্যন্ত।","Slow a video down or speed it up, 0.5x to 4x.","वीडियो धीमा या तेज़ करना — 0.5x से 4x तक।","speed"],
+["Add Music to Video","ভিডিওতে নিজের গান বা ব্যাকগ্রাউন্ড মিউজিক বসান।","Put your own song or background music on a video.","वीडियो में अपना गाना या बैकग्राउंड म्यूज़िक लगाएँ।","addmusic"],
 ["Blur Face","ভিডিওতে মুখ চিনে নিজে থেকে ঝাপসা করে দেওয়া।","Find faces in a video and blur them automatically.","वीडियो में चेहरा पहचानकर अपने-आप धुंधला करना।","ai"],
-["Add Subtitles","SRT ফাইল বা নিজের লেখা সাবটাইটেল ভিডিওতে বসানো।","Burn an SRT file or your own subtitles into a video.","SRT फ़ाइल या अपने लिखे सबटाइटल वीडियो में लगाना।"],
-["Image Compressor","ছবির ফাইল ছোট করা, দেখতে প্রায় একই রেখে।","Make image files smaller, looking much the same.","तस्वीर की फ़ाइल छोटी करना, दिखने में लगभग वैसी ही रखकर।"],
+["Add Subtitles","SRT ফাইল বা নিজের লেখা সাবটাইটেল ভিডিওতে বসানো।","Burn an SRT file or your own subtitles into a video.","SRT फ़ाइल या अपने लिखे सबटाइटल वीडियो में लगाना।","subtitles"],
+["Image Compressor","ছবির ফাইল ছোট করা, দেখতে প্রায় একই রেখে।","Make image files smaller, looking much the same.","तस्वीर की फ़ाइल छोटी करना, दिखने में लगभग वैसी ही रखकर।","imgcompress"],
 ["Video to Audio Converter","যেকোনো ভিডিও থেকে শব্দ বের করে MP3 নিন।","Pull the sound out of any video as MP3.","किसी भी वीडियो से आवाज़ निकालकर MP3 लें।","audio"],
 ["Audio to Video","গান আর একটা ছবি দিয়ে আপলোডের মতো ভিডিও।","A song plus one picture, made into an uploadable video.","गाने और एक तस्वीर से अपलोड लायक़ वीडियो।"],
 ["Image to Video","ছবি সাজিয়ে গানসহ ভিডিও বানান।","Arrange photos into a video, with music if you like.","तस्वीरें सजाकर गाने के साथ वीडियो बनाएँ।","slideshow"],
