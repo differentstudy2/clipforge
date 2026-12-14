@@ -1808,3 +1808,10 @@
     55%{transform:translateY(3px)}}
 
   .vol-hero .hero h1 .vol-word{animation-delay:var(--d,0s),var(--d,0s)!important}
+
+  /* Word wave is JS-driven (transform set inline each frame); a CSS
+     animation on the same element would override the inline transform,
+     so keep CSS animation off the words except the accent shine, which
+     only animates background-position. */
+  .vol-hero .hero h1 .vol-word{animation:none!important}
+  .vol-hero .hero h1 .cut .vol-word{animation:volShine 3.6s ease-in-out infinite!important}
