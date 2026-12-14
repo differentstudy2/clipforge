@@ -139,6 +139,7 @@ not deployed).
   `tools-build/build_volume_home.py`; checked by
   `tools-build/verify_volume_home.js`.
 
+- **Volume Adjust animation layer** (2026-12-15): staggered hero entrance, drifting orbs/particles, livelier editor demo (wave bars, pulsing arcs, JS timecode + % label synced to the slider), IntersectionObserver scroll reveal, hover micro-interactions — scoped to `/volume-adjust/` only, `prefers-reduced-motion` safe.
 - **Richer, colour-graded landing pages** (2026-12-15): each of the 34 tool
   pages now carries its category's colour palette (cut = violet→blue,
   size/format = teal→green, Reels/social = magenta→violet, sound =

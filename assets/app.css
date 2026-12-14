@@ -1603,3 +1603,151 @@
     .vol-arcs i,.vol-fill,.vol-knob,.vol-speaker::after{animation:none!important}
     .vol-fill{width:62%}.vol-knob{left:62%}
   }
+
+  /* ===== Volume Adjust: premium animation layer (2026-12-15) =====
+     Transform/opacity only. Everything scoped to the volume page;
+     prefers-reduced-motion turns it all off (block at the end). */
+
+  /* hero entrance: copy rises in stagger, demo slides in from the side */
+  .vol-hero .hero-copy{animation:none}
+  .vol-hero .hero-copy>*{animation:volRise .75s cubic-bezier(.2,.7,.2,1) both}
+  .vol-hero .hero-copy>*:nth-child(2){animation-delay:.09s}
+  .vol-hero .hero-copy>*:nth-child(3){animation-delay:.18s}
+  .vol-hero .hero-copy>*:nth-child(4){animation-delay:.27s}
+  .vol-hero .hero-copy>*:nth-child(5){animation-delay:.36s}
+  .vol-hero .trust li{animation:volRise .6s cubic-bezier(.2,.7,.2,1) both}
+  .vol-hero .trust li:nth-child(1){animation-delay:.42s}
+  .vol-hero .trust li:nth-child(2){animation-delay:.5s}
+  .vol-hero .trust li:nth-child(3){animation-delay:.58s}
+  .vol-hero .trust li:nth-child(4){animation-delay:.66s}
+  @keyframes volRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .vol-demo-wrap{animation:volDemoIn .95s .22s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes volDemoIn{from{opacity:0;transform:translateX(44px) scale(.965)}
+    to{opacity:1;transform:none}}
+  .vol-hero .float-chip.a{animation:volPop .55s .85s cubic-bezier(.2,1.4,.4,1) both,
+    floaty 4.5s 1.5s ease-in-out infinite}
+  .vol-hero .float-chip.b{animation:volPop .55s 1.05s cubic-bezier(.2,1.4,.4,1) both,
+    floaty 5s 1.7s ease-in-out infinite}
+  @keyframes volPop{from{opacity:0;transform:scale(.6) translateY(10px)}
+    to{opacity:1;transform:scale(1) translateY(0)}}
+  #page-volume.vol-noenter .vol-hero .hero-copy>*,
+  #page-volume.vol-noenter .vol-hero .trust li,
+  #page-volume.vol-noenter .vol-demo-wrap,
+  #page-volume.vol-noenter .vol-hero .float-chip{animation:none}
+  #page-volume.vol-noenter .vol-hero .float-chip.a{animation:floaty 4.5s ease-in-out infinite}
+  #page-volume.vol-noenter .vol-hero .float-chip.b{animation:floaty 5s 1.4s ease-in-out infinite}
+
+  /* living background: drifting colour orbs + rising sound particles */
+  .vol-orbs{position:absolute;inset:-30px -10px 0;overflow:hidden;pointer-events:none}
+  .vol-orbs i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5}
+  .vol-orbs i:nth-child(1){width:340px;height:340px;left:-90px;top:-70px;
+    background:radial-gradient(circle,rgba(219,39,119,.55),transparent 68%);
+    animation:volOrb 13s ease-in-out infinite alternate}
+  .vol-orbs i:nth-child(2){width:300px;height:300px;right:-60px;top:6%;
+    background:radial-gradient(circle,rgba(234,88,12,.5),transparent 68%);
+    animation:volOrb 16s ease-in-out infinite alternate-reverse}
+  .vol-orbs i:nth-child(3){width:220px;height:220px;left:38%;bottom:-110px;
+    background:radial-gradient(circle,rgba(162,28,175,.42),transparent 68%);
+    animation:volOrb 19s ease-in-out infinite alternate}
+  @keyframes volOrb{from{transform:translate(0,0) scale(1)}
+    to{transform:translate(46px,30px) scale(1.14)}}
+  .vol-orbs i:nth-child(n+4){width:7px;height:7px;filter:none;opacity:0;
+    background:linear-gradient(180deg,#f472b6,#ea580c);border-radius:999px;
+    animation:volMote 7s ease-in infinite}
+  .vol-orbs i:nth-child(4){left:12%;bottom:8%}
+  .vol-orbs i:nth-child(5){left:47%;bottom:2%;animation-delay:2.3s;width:5px;height:5px}
+  .vol-orbs i:nth-child(6){left:84%;bottom:14%;animation-delay:4.1s}
+  @keyframes volMote{0%{opacity:0;transform:translateY(0)}
+    18%{opacity:.75}80%{opacity:.35}
+    100%{opacity:0;transform:translateY(-190px) translateX(14px)}}
+  :root[data-theme="dark"] .vol-orbs i:nth-child(-n+3){opacity:.62}
+
+  /* demo panel, livelier: breathing speaker, glowing arcs, wave bars,
+     % label riding the knob, glowing playhead */
+  .vol-speaker{animation:volSpeaker 2.6s ease-in-out infinite}
+  @keyframes volSpeaker{0%,100%{transform:translate(-50%,-50%) scale(1)}
+    50%{transform:translate(-50%,-50%) scale(1.055)}}
+  .vol-arcs i{box-shadow:0 0 18px rgba(244,114,182,.35),inset 0 0 18px rgba(234,88,12,.22)}
+  .vol-pct{position:absolute;bottom:52px;left:59.8%;transform:translateX(-50%);z-index:3;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700;color:#fff;
+    background:linear-gradient(115deg,#db2777,#ea580c);border-radius:999px;padding:3px 11px;
+    box-shadow:0 8px 18px -6px rgba(219,39,119,.8);white-space:nowrap;
+    animation:volPctPop .6s 1.15s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes volPctPop{from{opacity:0;margin-bottom:-8px}to{opacity:1;margin-bottom:0}}
+  .vol-knob{box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 5px rgba(244,114,182,.28)}
+  .vol-demo .demo-wave i{animation:volWave 1.5s ease-in-out infinite alternate;
+    transform-origin:center}
+  .vol-demo .demo-wave i:nth-child(3n){animation-duration:1.15s}
+  .vol-demo .demo-wave i:nth-child(4n){animation-duration:1.9s}
+  .vol-demo .demo-wave i:nth-child(5n){animation-duration:1.3s}
+  @keyframes volWave{from{transform:scaleY(.32);opacity:.55}
+    to{transform:scaleY(1.12);opacity:1}}
+  .vol-demo .demo-playhead{box-shadow:0 0 12px rgba(255,111,46,.85)}
+  .vol-demo .demo-track span{animation-duration:5s}
+  .vol-demo-wrap.vol-paused .demo *, .vol-demo-wrap.vol-paused .float-chip{
+    animation-play-state:paused!important}
+
+  /* scroll reveal (class added by JS only; no JS = everything visible) */
+  .vol-reveal{opacity:0;transform:translateY(28px);
+    transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+  .vol-reveal.vol-in{opacity:1;transform:none}
+
+  /* micro-interactions */
+  .seo-info.vol-home .feat-card,.seo-info.vol-home .fmt-card,
+  .seo-info.vol-home .tips-list li,.seo-info.vol-home .how-step,
+  .seo-info.vol-home .use-row,.seo-info.vol-home .related-grid .tool-card{
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+  .seo-info.vol-home .feat-card:hover,.seo-info.vol-home .fmt-card:hover,
+  .seo-info.vol-home .tips-list li:hover,
+  .seo-info.vol-home .related-grid .tool-card:hover{
+    transform:translateY(-5px);box-shadow:0 20px 38px -18px rgba(190,24,93,.38);
+    border-color:#db2777}
+  .seo-info.vol-home .use-row:hover{transform:translateX(6px)}
+  .seo-info.vol-home .use-row .tag{transition:transform .35s}
+  .seo-info.vol-home .use-row:hover .tag{transform:scale(1.09) rotate(-2deg)}
+  .seo-info.vol-home .how-step:hover{transform:translateY(-4px)}
+  .seo-info.vol-home .how-step .no{display:inline-block;transition:transform .35s}
+  .seo-info.vol-home .how-step:hover .no{transform:scale(1.18)}
+  .seo-info.vol-home .feat-card .ic{
+    background-size:220% 220%;transition:background-position .6s,transform .35s}
+  .seo-info.vol-home .feat-card:hover .ic{transform:scale(1.1) rotate(-4deg);
+    background-image:linear-gradient(130deg,#fde7f1,#fde7f1 40%,#ffe4d1);
+    background-position:100% 100%}
+  :root[data-theme="dark"] .seo-info.vol-home .feat-card:hover .ic{
+    background-image:linear-gradient(130deg,#38182a,#38182a 40%,#3d2413)}
+  .vol-formats span{transition:transform .3s,border-color .3s,color .3s}
+  .vol-formats span:hover{transform:translateY(-3px);border-color:#db2777;color:#be185d}
+  :root[data-theme="dark"] .vol-formats span:hover{color:#f9a8d4}
+  .seo-info.vol-home .why-table tbody tr{transition:background .3s}
+  .seo-info.vol-home .why-table tbody tr:hover{background:rgba(219,39,119,.06)}
+  .seo-info.vol-home .seo-faq details{transition:border-color .3s,box-shadow .3s}
+  .seo-info.vol-home .seo-faq details:hover{border-color:rgba(219,39,119,.55)}
+  .seo-info.vol-home .seo-faq summary::after{content:"+";transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .seo-info.vol-home .seo-faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+  .seo-info.vol-home .seo-faq details[open] p{animation:volFaqIn .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes volFaqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  #page-volume .btn-primary{position:relative;overflow:hidden;
+    transition:transform .3s,box-shadow .3s,filter .3s}
+  #page-volume .btn-primary::after{content:"";position:absolute;top:0;bottom:0;width:55%;
+    left:-70%;transform:skewX(-22deg);pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+    transition:left .65s ease}
+  #page-volume .btn-primary:hover{transform:translateY(-2px);
+    box-shadow:0 18px 34px -12px rgba(219,39,119,.75)}
+  #page-volume .btn-primary:hover::after{left:125%}
+  #page-volume .btn-primary:active{transform:translateY(0) scale(.985)}
+  .vol-cta .holes{animation:volHoles 1.6s linear infinite}
+  @keyframes volHoles{to{background-position-x:26px}}
+
+  @media (prefers-reduced-motion: reduce){
+    .vol-hero .hero-copy>*,.vol-hero .trust li,.vol-demo-wrap,
+    .vol-hero .float-chip,.vol-orbs i,.vol-speaker,.vol-pct,
+    .vol-demo .demo-wave i,.vol-cta .holes,
+    .seo-info.vol-home .seo-faq details[open] p{animation:none!important}
+    .vol-reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .seo-info.vol-home .feat-card,.seo-info.vol-home .fmt-card,
+    .seo-info.vol-home .tips-list li,.seo-info.vol-home .how-step,
+    .seo-info.vol-home .use-row,.seo-info.vol-home .related-grid .tool-card,
+    .vol-formats span,#page-volume .btn-primary{transition:none!important}
+    #page-volume .btn-primary::after{display:none}
+  }

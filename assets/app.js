@@ -2599,6 +2599,7 @@ function bindToolPage(id){
   });
   if(id==="volume"){
     var volHow=page.querySelector("[data-vol-how]");
+    initVolumeAnim(page, !!st.file);
     if(volHow) volHow.addEventListener("click",function(){
       var steps=page.querySelector(".land-how, .how-grid");
       if(steps) steps.scrollIntoView({behavior:
@@ -5674,6 +5675,63 @@ function volumeFormatStrip(){
   return '<div class="format-strip vol-formats"><b>'+esc(volUi().fmt)+'</b>'+
     def.formats.split("·").map(function(x){ return '<span>'+esc(x.trim())+'</span>'; }).join("")+'</div>';
 }
+var volAnimTimer=null, volAnimObs=null;
+function initVolumeAnim(page, skipEnter){
+  if(volAnimTimer){ clearInterval(volAnimTimer); volAnimTimer=null; }
+  if(volAnimObs){ volAnimObs.disconnect(); volAnimObs=null; }
+  page.classList.toggle("vol-noenter", !!skipEnter);
+  var pct=page.querySelector("[data-vol-pct]"), tc=page.querySelector("[data-vol-tc]");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){
+    if(pct){ pct.textContent="200%"; pct.style.left="59.8%"; }
+    if(tc) tc.textContent="00:01:07";
+    return;
+  }
+  /* % label + timecode follow the CSS slider (5s alternate, 22%->88% fill
+     mapped to 50%->300%) and playhead (7s cycle, 88% travel of 107s). */
+  var start=Date.now();
+  function ease(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+  function tick(){
+    if(!page.isConnected){ clearInterval(volAnimTimer); volAnimTimer=null; return; }
+    if(document.hidden) return;
+    var el=Date.now()-start;
+    if(pct){
+      var ph=(el%10000)/5000, w=22+66*ease(ph<1 ? ph : 2-ph);
+      pct.textContent=(Math.round((50+(w-22)*250/66)/5)*5)+"%";
+      pct.style.left=(9+0.82*w)+"%";
+    }
+    if(tc){
+      var sec=Math.round(ease(Math.min((el%7000)/7000/0.88,1))*107);
+      var mm=Math.floor(sec/60), ss=sec%60;
+      tc.textContent="00:"+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
+    }
+  }
+  tick(); volAnimTimer=setInterval(tick,200);
+  if(!("IntersectionObserver" in window)) return;
+  /* Scroll reveal, added by JS only: without JS (or without IO) every
+     section stays visible. Demo animations pause while off screen. */
+  var demo=page.querySelector(".vol-demo-wrap");
+  volAnimObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.target===demo){ demo.classList.toggle("vol-paused", !en.isIntersecting); return; }
+      if(en.isIntersecting){ en.target.classList.add("vol-in"); volAnimObs.unobserve(en.target); }
+    });
+  },{threshold:.1,rootMargin:"0px 0px -36px 0px"});
+  if(demo) volAnimObs.observe(demo);
+  var sel=".vol-formats,.seo-info.vol-home .land-head,.seo-info.vol-home .feat-card,"+
+    ".seo-info.vol-home .vol-why .copy,.seo-info.vol-home .use-row,"+
+    ".seo-info.vol-home .how-step,.seo-info.vol-home .fmt-card,"+
+    ".seo-info.vol-home .seo-about,.seo-info.vol-home .tips-list li,"+
+    ".seo-info.vol-home .why-wrap,.seo-info.vol-home .seo-faq details,"+
+    ".seo-info.vol-home .related-grid .tool-card,.seo-info.vol-home .vol-cta";
+  page.querySelectorAll(sel).forEach(function(el){
+    var idx=0, p=el.parentElement;
+    if(p){ for(var j=0;j<p.children.length;j++) if(p.children[j]===el){ idx=j; break; } }
+    el.style.transitionDelay=(Math.min(idx,5)*70)+"ms";
+    el.classList.add("vol-reveal");
+    volAnimObs.observe(el);
+  });
+}
 function volumeHero(){
   var lu=landUi(), vu=volUi(), s=(SEO[LANG]||SEO.bn)["volume"];
   var h1=s ? s[0] : tt("volumeName");
@@ -5688,6 +5746,7 @@ function volumeHero(){
   var speaker='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18 7a7.2 7.2 0 0 1 0 10"/></svg>';
   return seoCrumb("volume")+
    '<section class="landing-hero vol-hero" id="hero-volume" data-tool="volume" data-cat="sound">'+
+   '<div class="vol-orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
    '<div class="hero hero-copy">'+
    '<span class="hero-pill"><i></i><span>'+esc(vu.pill)+'</span></span>'+
    '<h1>'+h1Html+'</h1>'+
@@ -5704,10 +5763,11 @@ function volumeHero(){
    '<span>'+esc(vu.chip1)+'</span></span>'+
    '<div class="demo vol-demo">'+
    '<div class="demo-top"><span class="dots"><i></i><i></i><i></i></span>'+
-   '<b>class-video.mp4</b><span class="tc">00:01:07</span></div>'+
+   '<b>class-video.mp4</b><span class="tc" data-vol-tc="1">00:00:00</span></div>'+
    '<div class="demo-screen vol-screen">'+
    '<span class="vol-speaker">'+speaker+'</span>'+
    '<span class="vol-arcs"><i></i><i></i><i></i></span>'+
+   '<span class="vol-pct" data-vol-pct="1">200%</span>'+
    '<div class="vol-slider"><span class="vol-fill"></span><span class="vol-knob"></span></div>'+
    '<div class="vol-scale"><span>50%</span><span>100%</span><span>200%</span><span>300%</span></div>'+
    '<span class="demo-badge">1080p</span></div>'+
