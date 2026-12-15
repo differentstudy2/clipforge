@@ -142,6 +142,32 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio export freeze fix** (v2.7.1, 2026-12-16): owner bug —
+  5:38 clip export → Chrome "Page Unresponsive", progress 0%.
+  Cause: the FFmpeg core `exec()` is synchronous on the main
+  thread; one exec re-encoding the whole clip blocks JS for
+  minutes, so progress callbacks cannot paint and Cancel cannot be
+  clicked. Fix: (1) stream-copy fast path when nothing changes the
+  media (single full clip, no trim/filter/fade/anim/speed/volume/
+  text/caption/music/logo — `-c copy`, falls back to rendering if
+  the codec/container cannot copy into MP4); (2) chunked rendering
+  — clips render in ≤8s pieces over 2 min (10s over 1 min, 15s
+  otherwise), each piece a separate exec with paint/yield between,
+  real per-piece progress ("Part i of n") on both the top bar and
+  the Export screen, Cancel checked between pieces (button on the
+  Export screen too); pieces concat-copy per clip, transitions and
+  the text/music final pass unchanged; animated clips are not
+  chunked (animation spans the clip); (3) long videos (>2 min) use
+  x264 `ultrafast`/CRF 24/`-threads 1`; (4) Export screen long-
+  video warning (chunked rendering, keep tab open, trim/720p
+  finishes sooner) in bn/en/hi + core labels in 7 languages;
+  (5) FS cleanup of inputs/pieces/joined/final after export to
+  bound memory. APP_VERSION 2.7.0 → 2.7.1 with timeline entry;
+  cache `?v=20261216-exportfix`; SW cache
+  `clipforge-shell-v2.7.1`. QC 10/10
+  (`tools-build/verify_exportfix.js`, incl. 5:38 piece plan +
+  native-FFmpeg chunk concat).
+
 - **Studio professional screens with useful data** (v2.7.0,
   2026-12-16): owner instruction — every Studio page professional UI
   with useful data inside; where real data/content does not exist
@@ -916,6 +942,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio export freeze fix (v2.7.1): 5:38 clip export
+  froze page at 0% (synchronous main-thread exec). Stream-copy
+  fast path, chunked piece rendering with real progress + cancel
+  between pieces, ultrafast preset + warning over 2 min, FS
+  cleanup. QC 10/10. Cache `?v=20261216-exportfix`.
 - 2026-12-16 Studio professional screens (v2.7.0): every screen
   professional UI with useful data; real data first, mock content
   always labelled Upcoming/শীঘ্রই (dashboard stats/continue/

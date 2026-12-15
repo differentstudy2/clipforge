@@ -3548,3 +3548,14 @@ a.st-seg-btn{display:inline-flex;align-items:center}
 @media(max-width:640px){.st-app .st-pro-screen{padding:14px}
  .st-q-grid{grid-template-columns:1fr}.st-chart-bars{gap:7px;height:150px}
  .st-plat-card{flex-wrap:wrap}.st-dash-hero h3{font-size:22px}}
+
+
+/* Export freeze fix (v2.7.1): long-video warning + progress label. */
+.st-long-warn{border:1.5px solid #f5c48a;background:#fff8ef;color:#7c4a03;
+ border-radius:14px;padding:14px 16px;margin:14px 0}
+:root[data-theme="dark"] .st-long-warn{background:#2e2113;color:#ffcf9e;
+ border-color:#7a5526}
+.st-long-warn .hint{margin:5px 0 0;color:inherit;opacity:.85}
+.st-prog{display:flex;align-items:center;gap:12px}
+#st-prog-label{font-size:13px;font-weight:700;white-space:nowrap}
+.st-exp-prog .bar{flex:1}

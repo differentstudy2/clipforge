@@ -13128,7 +13128,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.7.0";
+var APP_VERSION="2.7.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13214,6 +13214,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.7.1","2026-12-16","fix",{
+  bn:["লম্বা ভিডিও export-এ page আটকাবে না","৫ মিনিটের বেশি clip export করতে গেলে page জমে যেত আর progress ০%-এ আটকে থাকত — কারণ পুরো render একবারে চলত। এখন লম্বা clip ছোট ছোট টুকরোয় render হয়: progress সত্যিই এগোয়, Cancel কাজ করে, page সাড়া দেয়। বদল না থাকলে আসল ফাইল copy হয়ে প্রায় সঙ্গে সঙ্গে শেষ। ২ মিনিটের বেশি হলে Export screen-এ সতর্কতা আর fast preset।"],
+  en:["Long-video export no longer freezes the page","Exporting a clip over five minutes used to freeze the page with progress stuck at 0% — the whole render ran in one blocking pass. Long clips now render in small pieces: progress really moves, Cancel works, and the page stays responsive. With no changes, the original file is copied almost instantly. Over two minutes, the Export screen warns and uses a fast preset."],
+  hi:["लंबे वीडियो export में page नहीं अटकेगा","पाँच मिनट से लंबे clip export करने पर page जम जाता था और progress 0% पर अटकता था — पूरा render एक बार में चलता था। अब लंबे clip छोटे टुकड़ों में render होते हैं: progress सच में बढ़ता है, Cancel काम करता है, page जवाब देता रहता है। बदलाव न हो तो असली फ़ाइल copy होकर लगभग तुरंत खत्म। दो मिनट से ज़्यादा पर Export screen चेतावनी व fast preset देता है।"]}],
  ["2.7.0","2026-12-16","design",{
   bn:["Studio-র প্রতিটা screen-এ professional UI আর দরকারি তথ্য","Dashboard-এ greeting, আসল stat card, Continue editing project card, template, আসন্ন publish আর সাম্প্রতিক কাজ; Publish-এ platform card ও schedule সারাংশ; Analytics-এ আসল সংখ্যা আর chart; Calendar-এ রঙের legend আর আসন্ন তালিকা; Account-এ profile card; Export-এ quality card। যেখানে আসল তথ্য এখনো নেই, সেখানে উদাহরণ content স্পষ্ট 'শীঘ্রই' badge দিয়ে — কখনো আসল বলে চালানো নয়।"],
   en:["Professional UI and useful data on every Studio screen","Dashboard gains a greeting, real stat cards, Continue editing project cards, templates, upcoming publishes and recent activity; Publish gets platform cards and a schedule summary; Analytics real numbers with a chart; Calendar a colour legend and upcoming list; Account a profile card; Export quality cards. Where real data does not exist yet, example content is clearly labelled 'Upcoming' — never passed off as real."],
@@ -14089,6 +14093,29 @@ Object.assign(STUDIO_UI.hi,{stUpcoming:"जल्द",stUpcomingNote:"आगे 
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
+/* Export freeze fix (v2.7.1): long-video warning + piece progress. */
+Object.assign(STUDIO_UI.en,{stLongWarn:"Long video — chunked rendering",
+ stLongNote:"Videos over 2 minutes render in small pieces so the page stays responsive and progress keeps moving. Keep this tab open; a fast preset is used to save time and memory. Trimming the clip or using the 720p canvas finishes sooner.",
+ stPartOf:"Part",stOfWord:"of",stCopyFast:"No changes to render — copying the original file, almost instant."});
+Object.assign(STUDIO_UI.bn,{stLongWarn:"লম্বা ভিডিও — টুকরো টুকরো render হবে",
+ stLongNote:"২ মিনিটের বেশি ভিডিও ছোট ছোট টুকরোয় render হয়, যাতে page আটকে না যায় আর progress চলতে থাকে। এই tab খোলা রাখুন; সময় ও memory বাঁচাতে fast preset ব্যবহার হবে। Clip ছোট করলে বা 720p canvas নিলে তাড়াতাড়ি শেষ হবে।",
+ stPartOf:"অংশ",stOfWord:"/",stCopyFast:"Render করার মতো বদল নেই — আসল ফাইলটাই copy হচ্ছে, প্রায় সঙ্গে সঙ্গে।"});
+Object.assign(STUDIO_UI.hi,{stLongWarn:"लंबा वीडियो — टुकड़ों में render होगा",
+ stLongNote:"2 मिनट से लंबे वीडियो छोटे टुकड़ों में render होते हैं, ताकि page अटके नहीं और progress चलता रहे। यह tab खुला रखें; समय व memory बचाने के लिए fast preset लगेगा। Clip छोटा करने या 720p canvas से जल्दी खत्म होगा।",
+ stPartOf:"हिस्सा",stOfWord:"/",stCopyFast:"Render जैसा बदलाव नहीं — असली फ़ाइल ही copy हो रही है, लगभग तुरंत।"});
+[["es",{stLongWarn:"Vídeo largo: renderizado por partes",stPartOf:"Parte",stOfWord:"de"}],
+ ["pt",{stLongWarn:"Vídeo longo: renderização por partes",stPartOf:"Parte",stOfWord:"de"}],
+ ["fr",{stLongWarn:"Vidéo longue : rendu par morceaux",stPartOf:"Partie",stOfWord:"sur"}],
+ ["de",{stLongWarn:"Langes Video: Rendern in Teilen",stPartOf:"Teil",stOfWord:"von"}],
+ ["ar",{stLongWarn:"فيديو طويل: تصيير على أجزاء",stPartOf:"جزء",stOfWord:"من"}],
+ ["id",{stLongWarn:"Video panjang: render per bagian",stPartOf:"Bagian",stOfWord:"dari"}],
+ ["ur",{stLongWarn:"لمبی ویڈیو: ٹکڑوں میں render",stPartOf:"حصہ",stOfWord:"از"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
 function stUi(){ return STUDIO_UI[LANG]||STUDIO_UI.en; }
 function stT(k){ var u=stUi(); return u[k]||STUDIO_UI.en[k]||k; }
 Object.keys(STUDIO_UI).forEach(function(l){
@@ -14395,7 +14422,7 @@ function stAtempo(speed){
   return parts.join(",");
 }
 /* Pure export-plan builders (unit + native-FFmpeg tested). */
-function stSegArgs(clip,canvas,inName,outName,withAudio,origMuted){
+function stSegArgs(clip,canvas,inName,outName,withAudio,origMuted,fast){
   var dur=stClipDur(clip), W=canvas[0], H=canvas[1];
   var vf=["trim=start="+clip.start.toFixed(3)+":end="+clip.end.toFixed(3),
     "setpts=(PTS-STARTPTS)/"+(clip.speed||1),
@@ -14423,7 +14450,8 @@ function stSegArgs(clip,canvas,inName,outName,withAudio,origMuted){
     graph+=";anullsrc=channel_layout=stereo:sample_rate=48000,atrim=0:"+dur.toFixed(3)+"[a]";
   }
   args.push(graph,"-map","[v]","-map","[a]","-t",dur.toFixed(3),
-    "-c:v","libx264","-preset","veryfast","-crf","23",
+    "-c:v","libx264","-preset",fast?"ultrafast":"veryfast",
+    "-crf",fast?"24":"23","-threads","1",
     "-c:a","aac","-b:a","128k","-ar","48000","-ac","2",outName);
   return args;
 }
@@ -14478,7 +14506,9 @@ function stFinalArgs(opts){
     else graph+="[0:a][mus]amix=inputs=2:duration=first:normalize=0[a]";
   }else graph+="[0:a]anull[a]";
   args.push("-filter_complex",graph,"-map","["+last+"]","-map","[a]",
-    "-t",opts.total.toFixed(3),"-c:v","libx264","-preset","veryfast","-crf","23",
+    "-t",opts.total.toFixed(3),"-c:v","libx264",
+    "-preset",opts.fast?"ultrafast":"veryfast","-crf",opts.fast?"24":"23",
+    "-threads","1",
     "-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
     "-movflags","+faststart",opts.out);
   return args;
@@ -14580,6 +14610,41 @@ function stSplitAt(t){
   renderStudio();
   return true;
 }
+/* Export plan helpers (pure, unit-tested). The FFmpeg core exec() is
+   synchronous on the main thread, so ONE exec for a long clip freezes
+   the page (progress cannot paint, cancel cannot click, Chrome shows
+   "Page Unresponsive"). Long clips therefore render in small pieces:
+   separate execs with paint/yield between, progress per piece, cancel
+   checked between pieces. Unchanged media takes a stream-copy path. */
+function stClipPieces(clip,chunkSec){
+  var dur=stClipDur(clip);
+  if(dur<=chunkSec||stAnimOf(clip)!=="none") return [clip];
+  var pieces=[], speed=clip.speed||1, done=0;
+  while(done<dur-0.001){
+    var pd=Math.min(chunkSec,dur-done);
+    var sub=JSON.parse(JSON.stringify(clip));
+    sub.start=clip.start+done*speed;
+    sub.end=sub.start+pd*speed;
+    if(done>0) sub.fadeIn=0;
+    if(done+pd<dur-0.001) sub.fadeOut=0;
+    pieces.push(sub);
+    done+=pd;
+  }
+  return pieces;
+}
+function stCopyEligible(clips,mediaById,opts){
+  if(clips.length!==1||opts.muteOriginal||opts.music||opts.texts||
+     opts.captions||opts.logo||opts.intro||opts.outro) return false;
+  var c=clips[0], m=mediaById(c.mediaId);
+  if(!m||!m.file||!m.dur) return false;
+  return c.start<=0.05 && c.end>=m.dur-0.05 && (c.speed||1)===1 &&
+    c.volume===1 && (!c.filter||c.filter==="original") &&
+    !c.fadeIn && !c.fadeOut && stAnimOf(c)==="none" &&
+    !(c.transition&&c.transition.type&&c.transition.type!=="none");
+}
+function stProgFrac(i,frac,steps){
+  return Math.min(1,Math.max(0,(i+Math.min(1,Math.max(0,frac||0)))/steps));
+}
 function stExport(thenPublish){
   if(ST.running) return;
   if(!ST.clips.length){ ST.msg=stT("stNeedClip"); ST.msgKind="err"; renderStudio(); return; }
@@ -14589,144 +14654,80 @@ function stExport(thenPublish){
   var mySeq=++ST.seq;
   function alive(){ return mySeq===ST.seq; }
   var canvas=ST_CANVAS[ST.aspect], total=stTotal();
-  var steps=ST.clips.length+2;
-  function prog(i,frac){
-    ST.progress={label:stT("stExporting"),
-      frac:Math.min(1,(i+Math.min(1,Math.max(0,frac||0)))/steps)};
-    var bar=$("st-prog-fill"), pct=$("st-prog-pct");
-    if(bar) bar.style.width=Math.round(ST.progress.frac*100)+"%";
-    if(pct) pct.textContent=num(Math.round(ST.progress.frac*100))+"%";
+  var fast=total>120;
+  var chunkSec=total>120?8:total>60?10:15;
+  var textsAll=ST.texts.filter(function(t){ return t.text.trim() && t.end>t.start; });
+  var capsAll=ST.captions.filter(function(c){ return c.text.trim()&&c.end>c.start; });
+  var copyPath=stCopyEligible(ST.clips,stMediaById,{
+    muteOriginal:ST.muteOriginal,music:!!(ST.music&&ST.music.file),
+    texts:textsAll.length>0,captions:capsAll.length>0,
+    logo:!!ST.brand.logoFile,intro:!!ST.brand.intro.trim(),
+    outro:!!ST.brand.outro.trim()});
+  /* plan: pieces per clip */
+  var clipPieces=ST.clips.map(function(c){ return stClipPieces(c,chunkSec); });
+  var pieceCount=clipPieces.reduce(function(a,p){ return a+p.length; },0);
+  var steps=copyPath?2:pieceCount+ST.clips.length+1;
+  var pieceIdx=0;
+  function prog(i,frac,label){
+    ST.progress={label:label||stT("stExporting"),frac:stProgFrac(i,frac,steps)};
+    var pctTxt=num(Math.round(ST.progress.frac*100))+"%";
+    [["st-prog-fill","st-prog-pct"],["st-prog-fill2","st-prog-pct2"]]
+    .forEach(function(ids){
+      var bar=$(ids[0]), pct=$(ids[1]);
+      if(bar) bar.style.width=Math.round(ST.progress.frac*100)+"%";
+      if(pct) pct.textContent=pctTxt;
+    });
+    var lab=$("st-prog-label");
+    if(lab&&label) lab.textContent=label;
   }
+  prog(0,0,copyPath?stT("stCopyFast"):stT("stExporting"));
   renderStudio();
+  var fsFiles=[];
   loadEngine().then(function(ff){
     var written={};
+    function track(n){ if(fsFiles.indexOf(n)<0) fsFiles.push(n); return n; }
     function writeMedia(m){
       var ext=(m.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp4";
       var name="st_in_"+m.id+"."+ext;
       if(written[m.id]) return Promise.resolve(name);
-      written[m.id]=name;
+      written[m.id]=name; track(name);
       return fileBytes(m.file).then(function(b){ return ff.writeFile(name,b); })
         .then(function(){ return name; });
     }
-    var segNames=[];
-    var chain=Promise.resolve();
-    ST.clips.forEach(function(clip,i){
-      chain=chain.then(function(){
+    function cleanup(){
+      return Promise.all(fsFiles.map(function(n){
+        return ff.deleteFile(n).catch(function(){}); }));
+    }
+    function finishData(data){
+      return cleanup().then(function(){ return data; });
+    }
+    if(copyPath){
+      var m0=stMediaById(ST.clips[0].mediaId);
+      return writeMedia(m0).then(function(inName){
         if(!alive()) throw new Error("cancelled");
-        var m=stMediaById(clip.mediaId);
-        return writeMedia(m).then(function(inName){
-          var out="st_seg_"+i+".mp4";
-          segNames.push(out);
-          state._onProgress=function(p){ prog(i,p); };
-          return ff.exec(stSegArgs(clip,canvas,inName,out,true,ST.muteOriginal))
-            .then(function(code){
-              if(code!==0){
-                /* clip may have no audio stream: retry with silent track */
-                return ff.exec(stSegArgs(clip,canvas,inName,out,false,ST.muteOriginal));
-              }
-              return code;
-            }).then(function(code){
-              state._onProgress=null;
-              if(code!==0) throw new Error("seg"+i);
-              prog(i,1);
-            });
-        });
-      });
-    });
-    return chain.then(function(){
-      if(!alive()) throw new Error("cancelled");
-      prog(ST.clips.length,0);
-      var hasTrans=ST.clips.some(function(c,i){ return stTransDur(i)>0.05; });
-      if(segNames.length>1 && hasTrans){
-        var durs=ST.clips.map(stClipDur);
-        var trans=ST.clips.map(function(c,i){
-          return {type:(c.transition||{}).type||"none",dur:stTransDur(i)}; });
-        var join=stJoinArgs(segNames,durs,trans,"st_joined.mp4");
-        state._onProgress=function(p){ prog(ST.clips.length,p); };
-        return ff.exec(join.args).then(function(code){
+        state._onProgress=function(p){ prog(0,p,stT("stCopyFast")); };
+        return ff.exec(["-i",inName,"-map","0","-c","copy",
+          "-movflags","+faststart",track("st_final.mp4")])
+        .then(function(code){
           state._onProgress=null;
-          if(code!==0) throw new Error("join");
-          prog(ST.clips.length,1);
+          if(code!==0) throw new Error("copy-fallback");
+          prog(1,1);
+          return ff.readFile("st_final.mp4");
         });
-      }
-      var list=segNames.map(function(n){ return "file '"+n+"'"; }).join("\n");
-      return ff.writeFile("st_list.txt",new TextEncoder().encode(list)).then(function(){
-        return ff.exec(["-f","concat","-safe","0","-i","st_list.txt",
-          "-c","copy","st_joined.mp4"]);
-      }).then(function(code){
-        if(code!==0) throw new Error("concat");
-        prog(ST.clips.length,1);
-      });
-    }).then(function(){
-      if(!alive()) throw new Error("cancelled");
-      var texts=ST.texts.filter(function(t){ return t.text.trim() && t.end>t.start; })
-        .map(function(t){ return {text:t.text,start:t.start,end:t.end,
-          pos:t.pos,size:t.size,color:t.color,anim:stAnimOf(t)}; });
-      var capSt=ST_CAP_STYLES[ST.capStyle]||ST_CAP_STYLES.classic;
-      ST.captions.forEach(function(c){
-        if(c.text.trim()&&c.end>c.start)
-          texts.push({text:c.text,start:c.start,end:c.end,pos:"bottom",
-            size:capSt.size,color:capSt.color});
-      });
-      if(ST.brand.intro.trim())
-        texts.push({text:ST.brand.intro.trim(),start:0,end:Math.min(3,total),
-          pos:"center",size:"l",color:ST.brand.textColor||"#ffffff"});
-      if(ST.brand.outro.trim()&&total>3)
-        texts.push({text:ST.brand.outro.trim(),start:total-3,end:total,
-          pos:"center",size:"l",color:ST.brand.textColor||"#ffffff"});
-      texts.sort(function(a,b){ return a.start-b.start; });
-      var hasLogo=!!(ST.brand.logoFile);
-      if(!texts.length && !ST.music && !hasLogo){
-        return ff.readFile("st_joined.mp4");
-      }
-      var pngs=[];
-      var pchain=Promise.resolve();
-      texts.forEach(function(t,i){
-        pchain=pchain.then(function(){
-          var name="st_text_"+i+".png";
-          pngs.push({name:name,start:t.start,end:t.end,anim:stAnimOf(t)});
-          return new Promise(function(resolve){
-            stTextCanvas(t,canvas).toBlob(function(b){
-              fileBytes(b).then(function(bytes){
-                return ff.writeFile(name,bytes);
-              }).then(resolve,resolve);
-            },"image/png");
-          });
-        });
-      });
-      return pchain.then(function(){
-        var musicName=null;
-        var mp=Promise.resolve();
-        if(ST.music && ST.music.file){
-          var ext=(ST.music.name.split(".").pop()||"mp3").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp3";
-          musicName="st_music."+ext;
-          mp=fileBytes(ST.music.file).then(function(b){
-            return ff.writeFile(musicName,b); });
+      }).then(finishData,function(e){
+        if(e&&e.message==="copy-fallback"){
+          /* codec/container cannot stream-copy into MP4: render normally */
+          copyPath=false; steps=pieceCount+ST.clips.length+1;
+          return renderPieces(ff,writeMedia,track,prog,alive,clipPieces,
+            canvas,total,fast,textsAll,capsAll,function(){ return pieceIdx; },
+            function(v){ pieceIdx=v; }).then(finishData);
         }
-        var logoName=null;
-        var lp=Promise.resolve();
-        if(hasLogo){
-          var lext=(ST.brand.logoName.split(".").pop()||"png").toLowerCase()
-            .replace(/[^a-z0-9]/g,"")||"png";
-          logoName="st_logo."+lext;
-          lp=fileBytes(ST.brand.logoFile).then(function(b){
-            return ff.writeFile(logoName,b); });
-        }
-        return mp.then(function(){ return lp; }).then(function(){
-          state._onProgress=function(p){ prog(ST.clips.length+1,p); };
-          return ff.exec(stFinalArgs({joined:"st_joined.mp4",total:total,
-            textPngs:pngs,musicName:musicName,musicVol:ST.musicVol,
-            origMuted:ST.muteOriginal,out:"st_final.mp4",
-            logoName:logoName,logoPos:ST.brand.logoPos,
-            logoSize:ST.brand.logoSize,canvasW:canvas[0],canvasH:canvas[1]}))
-            .then(function(code){
-              state._onProgress=null;
-              if(code!==0) throw new Error("final");
-              return ff.readFile("st_final.mp4");
-            });
-        });
+        throw e;
       });
-    });
+    }
+    return renderPieces(ff,writeMedia,track,prog,alive,clipPieces,
+      canvas,total,fast,textsAll,capsAll,function(){ return pieceIdx; },
+      function(v){ pieceIdx=v; }).then(finishData);
   }).then(function(data){
     if(!alive()) return;
     var blob=new Blob([data],{type:"video/mp4"});
@@ -14746,6 +14747,175 @@ function stExport(thenPublish){
     if(e && e.message==="cancelled"){ ST.msg=stT("stCancel"); ST.msgKind=""; }
     else { ST.msg=stT("stExportErr"); ST.msgKind="err"; }
     renderStudio();
+  });
+}
+function renderPieces(ff,writeMedia,track,prog,alive,clipPieces,
+    canvas,total,fast,textsAll,capsAll,getIdx,setIdx){
+  var segNames=[];
+  var chain=Promise.resolve();
+  clipPieces.forEach(function(pieces,ci){
+    var pieceNames=[];
+    pieces.forEach(function(piece,pi){
+      chain=chain.then(function(){
+        if(!alive()) throw new Error("cancelled");
+        var m=stMediaById(piece.mediaId);
+        return writeMedia(m).then(function(inName){
+          if(!alive()) throw new Error("cancelled");
+          var out=track("st_seg_"+ci+"_"+pi+".mp4");
+          pieceNames.push(out);
+          var idx=getIdx();
+          var label=stT("stExporting")+" · "+stT("stPartOf")+" "+
+            num(idx+1)+" "+stT("stOfWord")+" "+
+            num(clipPieces.reduce(function(a,p){return a+p.length;},0));
+          prog(idx,0,label);
+          return paint().then(function(){
+            state._onProgress=function(p){ prog(idx,p,label); };
+            return ff.exec(stSegArgs(piece,canvas,inName,out,true,
+              ST.muteOriginal,fast));
+          }).then(function(code){
+            if(code!==0){
+              /* clip may have no audio stream: retry with silent track */
+              return ff.exec(stSegArgs(piece,canvas,inName,out,false,
+                ST.muteOriginal,fast));
+            }
+            return code;
+          }).then(function(code){
+            state._onProgress=null;
+            if(code!==0) throw new Error("seg"+ci+"_"+pi);
+            setIdx(idx+1);
+            prog(idx,1,label);
+            return paint();
+          });
+        });
+      });
+    });
+    chain=chain.then(function(){
+      if(!alive()) throw new Error("cancelled");
+      if(pieceNames.length===1){ segNames.push(pieceNames[0]); return; }
+      var list=pieceNames.map(function(n){ return "file '"+n+"'"; }).join("\n");
+      var joined=track("st_clip_"+ci+".mp4");
+      return ff.writeFile(track("st_list_"+ci+".txt"),
+        new TextEncoder().encode(list)).then(function(){
+        return ff.exec(["-f","concat","-safe","0","-i","st_list_"+ci+".txt",
+          "-c","copy",joined]);
+      }).then(function(code){
+        if(code!==0) throw new Error("clipconcat"+ci);
+        segNames.push(joined);
+        return paint();
+      });
+    });
+  });
+  return chain.then(function(){
+    if(!alive()) throw new Error("cancelled");
+    var base=getIdx();
+    prog(base,0);
+    var hasTrans=ST.clips.some(function(c,i){ return stTransDur(i)>0.05; });
+    if(segNames.length>1 && hasTrans){
+      var durs=ST.clips.map(stClipDur);
+      var trans=ST.clips.map(function(c,i){
+        return {type:(c.transition||{}).type||"none",dur:stTransDur(i)}; });
+      var join=stJoinArgs(segNames,durs,trans,"st_joined.mp4");
+      track("st_joined.mp4");
+      state._onProgress=function(p){ prog(base,p); };
+      return ff.exec(join.args).then(function(code){
+        state._onProgress=null;
+        if(code!==0) throw new Error("join");
+        prog(base,1);
+        return paint();
+      });
+    }
+    if(segNames.length===1){
+      return ff.exec(["-i",segNames[0],"-c","copy",track("st_joined.mp4")])
+      .then(function(code){
+        if(code!==0) throw new Error("concat");
+        prog(base,1);
+        return paint();
+      });
+    }
+    var list=segNames.map(function(n){ return "file '"+n+"'"; }).join("\n");
+    return ff.writeFile(track("st_list.txt"),
+      new TextEncoder().encode(list)).then(function(){
+      return ff.exec(["-f","concat","-safe","0","-i","st_list.txt",
+        "-c","copy",track("st_joined.mp4")]);
+    }).then(function(code){
+      if(code!==0) throw new Error("concat");
+      prog(base,1);
+      return paint();
+    });
+  }).then(function(){
+    if(!alive()) throw new Error("cancelled");
+    var texts=textsAll.map(function(t){
+      return {text:t.text,start:t.start,end:t.end,
+        pos:t.pos,size:t.size,color:t.color,anim:stAnimOf(t)}; });
+    var capSt=ST_CAP_STYLES[ST.capStyle]||ST_CAP_STYLES.classic;
+    capsAll.forEach(function(c){
+      texts.push({text:c.text,start:c.start,end:c.end,pos:"bottom",
+        size:capSt.size,color:capSt.color});
+    });
+    if(ST.brand.intro.trim())
+      texts.push({text:ST.brand.intro.trim(),start:0,end:Math.min(3,total),
+        pos:"center",size:"l",color:ST.brand.textColor||"#ffffff"});
+    if(ST.brand.outro.trim()&&total>3)
+      texts.push({text:ST.brand.outro.trim(),start:total-3,end:total,
+        pos:"center",size:"l",color:ST.brand.textColor||"#ffffff"});
+    texts.sort(function(a,b){ return a.start-b.start; });
+    var hasLogo=!!(ST.brand.logoFile);
+    if(!texts.length && !ST.music && !hasLogo){
+      prog(getIdx()+1,1);
+      return ff.readFile("st_joined.mp4");
+    }
+    var pngs=[];
+    var pchain=Promise.resolve();
+    texts.forEach(function(t,i){
+      pchain=pchain.then(function(){
+        var name=track("st_text_"+i+".png");
+        pngs.push({name:name,start:t.start,end:t.end,anim:stAnimOf(t)});
+        return new Promise(function(resolve){
+          stTextCanvas(t,canvas).toBlob(function(b){
+            fileBytes(b).then(function(bytes){
+              return ff.writeFile(name,bytes);
+            }).then(resolve,resolve);
+          },"image/png");
+        });
+      });
+    });
+    return pchain.then(function(){
+      var musicName=null;
+      var mp=Promise.resolve();
+      if(ST.music && ST.music.file){
+        var ext=(ST.music.name.split(".").pop()||"mp3").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp3";
+        musicName=track("st_music."+ext);
+        mp=fileBytes(ST.music.file).then(function(b){
+          return ff.writeFile(musicName,b); });
+      }
+      var logoName=null;
+      var lp=Promise.resolve();
+      if(hasLogo){
+        var lext=(ST.brand.logoName.split(".").pop()||"png").toLowerCase()
+          .replace(/[^a-z0-9]/g,"")||"png";
+        logoName=track("st_logo."+lext);
+        lp=fileBytes(ST.brand.logoFile).then(function(b){
+          return ff.writeFile(logoName,b); });
+      }
+      return mp.then(function(){ return lp; }).then(function(){
+        if(!alive()) throw new Error("cancelled");
+        var fi=getIdx()+1;
+        prog(fi,0);
+        return paint().then(function(){
+          state._onProgress=function(p){ prog(fi,p); };
+          return ff.exec(stFinalArgs({joined:"st_joined.mp4",total:total,
+            textPngs:pngs,musicName:musicName,musicVol:ST.musicVol,
+            origMuted:ST.muteOriginal,out:track("st_final.mp4"),fast:fast,
+            logoName:logoName,logoPos:ST.brand.logoPos,
+            logoSize:ST.brand.logoSize,canvasW:canvas[0],canvasH:canvas[1]}));
+        }).then(function(code){
+          state._onProgress=null;
+          if(code!==0) throw new Error("final");
+          prog(fi,1);
+          return ff.readFile("st_final.mp4");
+        });
+      });
+    });
   });
 }
 function stProjectJson(){
@@ -15451,9 +15621,13 @@ function stExportHtml(total){
    '<div class="st-q-grid">'+qCard(cv[1]+"p",cv[0]+"×"+cv[1],"on")+
    qCard("1080p","1920×1080","soon")+qCard("4K","3840×2160","soon")+'</div>'+
    '<p class="hint">'+esc(stT("stQualityNote"))+'</p>'+
-   (ST.running?'<div class="st-exp-prog"><div class="bar"><i style="width:'+
-     Math.round((ST.progress?ST.progress.frac:0)*100)+'%"></i></div><b>'+
-     num(Math.round((ST.progress?ST.progress.frac:0)*100))+'%</b></div>':"")+
+   (total>120?'<div class="st-long-warn"><b>⚠ '+esc(stT("stLongWarn"))+
+     '</b><p class="hint">'+esc(stT("stLongNote"))+'</p></div>':"")+
+   (ST.running?'<div class="st-exp-prog"><div class="bar"><i id="st-prog-fill2" style="width:'+
+     Math.round((ST.progress?ST.progress.frac:0)*100)+'%"></i></div><b id="st-prog-pct2">'+
+     num(Math.round((ST.progress?ST.progress.frac:0)*100))+'%</b>'+
+     '<button class="btn btn-ghost btn-sm" data-st-cancel="1">'+
+     esc(stT("stCancel"))+'</button></div>':"")+
    (ST.result?'<div class="st-result"><b>'+esc(stT("stExportDone"))+'</b><span>'+
      esc(ST.result.name)+' · '+sizeText(ST.result.blob.size)+'</span>'+
      '<button class="btn btn-primary btn-sm" data-st-dl="1">'+esc(stT("stDownload"))+'</button>'+
@@ -15869,7 +16043,9 @@ function renderStudio(){
    '</select>'+
    '<button class="st-theme-btn" id="st-theme" aria-label="Theme">◐</button></div>'+
    (ST.msg?'<p class="st-msg st-msg-'+ST.msgKind+'" role="status">'+esc(ST.msg)+'</p>':"")+
-   (ST.running?'<div class="st-prog"><div class="bar"><i id="st-prog-fill" style="width:'+
+   (ST.running?'<div class="st-prog"><span id="st-prog-label">'+
+     esc((ST.progress&&ST.progress.label)||stT("stExporting"))+'</span>'+
+     '<div class="bar"><i id="st-prog-fill" style="width:'+
      Math.round((ST.progress?ST.progress.frac:0)*100)+'%"></i></div>'+
      '<span id="st-prog-pct">'+num(Math.round((ST.progress?ST.progress.frac:0)*100))+'%</span>'+
      '<button class="btn btn-ghost btn-sm" id="st-export-cancel">'+esc(stT("stCancel"))+'</button></div>':"")+
@@ -16098,6 +16274,8 @@ function stBind(page){
     });
   });
   on("st-export-cancel","click",function(){ ST.seq++; });
+  $$("[data-st-cancel]",page).forEach(function(b){
+    b.addEventListener("click",function(){ ST.seq++; }); });
   on("st-publish-btn","click",function(ev){ ev.preventDefault(); stGo("publish"); });
   on("st-pub-close","click",function(){ stGo("editor"); });
   on("st-pub-yt","click",function(){
