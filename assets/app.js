@@ -9981,7 +9981,7 @@ function ytIsVideoResult(x){
   return !!(x&&x.blob&&(x.kind==="video"||x.kind==="file")&&
     YT_VIDEO_EXTS[ytExtOf(x.name||("x."+(x.ext||"mp4")))]);
 }
-function ytSendToYt(items){
+function ytSendToYt(items,scheduleIso){
   var files=(items||[]).filter(ytIsVideoResult).map(function(x){
     try{
       return new File([x.blob],x.name,
@@ -9990,6 +9990,7 @@ function ytSendToYt(items){
   });
   if(!files.length) return;
   ytAddFiles(files);
+  if(scheduleIso) toolState.ytup.ytSchedule=scheduleIso;
   go("ytup");
   ytSetBanner("ok",tt("ytImported")+
     (files.length>1?" ("+num(files.length)+")":"")+
@@ -13046,7 +13047,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.1.1";
+var APP_VERSION="2.2.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13132,6 +13133,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.2.0","2026-12-16","tool",{
+  bn:["Studio Phase 3 — analytics, ক্যালেন্ডার, keyframe","নিজের YouTube channel-এর আসল analytics, publish ক্যালেন্ডার (YouTube-এ আসল scheduled publish, বাকি platform plan entry), clip ও লেখায় keyframe animation (zoom/slide/fade) preview ও export-এ, আর preview-তে transition crossfade। Facebook/Instagram/TikTok publish-এর review শর্ত সৎভাবে লেখা।"],
+  en:["Studio Phase 3 — analytics, calendar, keyframes","Real analytics for your own YouTube channel, a publish calendar (real scheduled publish on YouTube, plan entries for other platforms), keyframe animation on clips and text (zoom/slide/fade) in preview and export, and transition crossfades in the preview. Facebook/Instagram/TikTok review requirements stated honestly."],
+  hi:["Studio Phase 3 — analytics, कैलेंडर, keyframe","अपने YouTube channel के असली analytics, publish कैलेंडर (YouTube पर असली scheduled publish, बाकी platform plan entry), clip व text पर keyframe animation (zoom/slide/fade) preview व export में, और preview में transition crossfade। Facebook/Instagram/TikTok review शर्तें ईमानदारी से लिखीं।"]}],
  ["2.1.1","2026-12-16","launch",{
   bn:["Cloudflare Pages-এর জন্য তৈরি","Site এখন Cloudflare Pages-এও deploy করা যাবে — GitHub push-এই auto-deploy, Archive.org import proxy-সহ। Vercel-ও আগের মতো চলবে।"],
   en:["Ready for Cloudflare Pages","The site can now also deploy on Cloudflare Pages — auto-deploy on every GitHub push, Archive.org import proxy included. Vercel keeps working as before."],
@@ -13768,6 +13773,75 @@ Object.assign(STUDIO_UI.hi,{stTransition:"Transition (आने पर)",stTrans
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
+
+/* Studio Phase 3 strings: analytics, calendar, keyframe-lite. */
+Object.assign(STUDIO_UI.en,{stAnalytics:"Analytics",stCalendar:"Calendar",
+ stAnTitle:"Channel analytics",stAnNote:"Real numbers from your own YouTube channel, read with the same Google sign-in as the YouTube Uploader. Nothing is invented — connect to see them.",
+ stAnConnect:"Connect YouTube",stAnRefresh:"Refresh",stAnLoading:"Loading channel data…",
+ stAnErr:"Could not load channel data. Check the connection and try again.",
+ stAnEmpty:"No uploads on this channel yet.",
+ stSubs:"Subscribers",stViews:"Total views",stVideos:"Videos",
+ stRecentUploads:"Recent uploads",stViewsWord:"views",
+ stCalTitle:"Publish calendar",stCalNote:"Plan publish dates here. YouTube entries upload with a real scheduled publish time; other platforms are local plan entries until their review passes. Entries live in this session and in the saved project JSON — no browser storage.",
+ stCalAdd:"Add entry",stCalTitleFld:"Title",stCalWhen:"Date & time",stCalPlatform:"Platform",
+ stCalPlan:"plan only",stCalReal:"real schedule",stCalEmpty:"No scheduled entries this month.",
+ stCalUpload:"Upload scheduled",stCalNeedResult:"Export the video first, then upload it scheduled from here.",
+ stCalPast:"Pick a future date and time.",stCalToday:"Today",
+ stKeyframe:"Keyframe animation",stAnimNone:"None",stAnimZoomIn:"Zoom in",
+ stAnimZoomOut:"Zoom out",stAnimSlide:"Slide in",stAnimFade:"Fade in/out",
+ stAnimNote:"Animation runs across the whole clip/text in preview and export.",
+ stFbReview:"Needs Meta app review: a Meta developer app, publish permissions (pages_manage_posts / instagram_content_publish) approved in App Review, and a Facebook Page / Instagram professional account. Until then, export here and post manually — or keep a plan entry in the calendar.",
+ stTtReview:"Needs a TikTok app audit: a TikTok developer app with the Content Posting API approved in audit. Unaudited apps can only post privately. Until then, export here and post manually — or keep a plan entry in the calendar.",
+ stEditor:"Editor"});
+Object.assign(STUDIO_UI.bn,{stAnalytics:"Analytics",stCalendar:"ক্যালেন্ডার",
+ stAnTitle:"Channel analytics",stAnNote:"আপনার নিজের YouTube channel-এর আসল সংখ্যা, YouTube Uploader-এর একই Google sign-in দিয়ে পড়া। কিছুই বানানো নয় — দেখতে connect করুন।",
+ stAnConnect:"YouTube connect করুন",stAnRefresh:"Refresh",stAnLoading:"Channel-এর তথ্য আসছে…",
+ stAnErr:"Channel-এর তথ্য আনা গেল না। Connection দেখে আবার চেষ্টা করুন।",
+ stAnEmpty:"এই channel-এ এখনো কোনো upload নেই।",
+ stSubs:"Subscriber",stViews:"মোট view",stVideos:"ভিডিও",
+ stRecentUploads:"সাম্প্রতিক upload",stViewsWord:"view",
+ stCalTitle:"Publish ক্যালেন্ডার",stCalNote:"এখানে publish-এর তারিখ সাজান। YouTube entry আসল scheduled publish time-সহ upload হবে; বাকি platform review না পাওয়া পর্যন্ত শুধু local plan entry। Entry এই session আর save করা project JSON-এ থাকে — browser storage নয়।",
+ stCalAdd:"Entry যোগ করুন",stCalTitleFld:"শিরোনাম",stCalWhen:"তারিখ ও সময়",stCalPlatform:"Platform",
+ stCalPlan:"শুধু plan",stCalReal:"আসল schedule",stCalEmpty:"এই মাসে কোনো scheduled entry নেই।",
+ stCalUpload:"Scheduled upload করুন",stCalNeedResult:"আগে ভিডিও export করুন, তারপর এখান থেকে scheduled upload করুন।",
+ stCalPast:"ভবিষ্যতের তারিখ ও সময় বাছুন।",stCalToday:"আজ",
+ stKeyframe:"Keyframe animation",stAnimNone:"নেই",stAnimZoomIn:"Zoom in",
+ stAnimZoomOut:"Zoom out",stAnimSlide:"Slide in",stAnimFade:"Fade in/out",
+ stAnimNote:"Animation পুরো clip/text জুড়ে preview ও export দুটোতেই চলবে।",
+ stFbReview:"Meta app review লাগবে: Meta developer app, App Review-তে publish permission (pages_manage_posts / instagram_content_publish) অনুমোদন, আর Facebook Page / Instagram professional account। ততদিন এখানে export করে নিজে post করুন — বা ক্যালেন্ডারে plan entry রাখুন।",
+ stTtReview:"TikTok app audit লাগবে: Content Posting API-সহ TikTok developer app audit-এ অনুমোদন। Audit ছাড়া শুধু private post হয়। ততদিন এখানে export করে নিজে post করুন — বা ক্যালেন্ডারে plan entry রাখুন।",
+ stEditor:"Editor"});
+Object.assign(STUDIO_UI.hi,{stAnalytics:"Analytics",stCalendar:"कैलेंडर",
+ stAnTitle:"Channel analytics",stAnNote:"आपके अपने YouTube channel के असली आँकड़े, YouTube Uploader वाले ही Google sign-in से। कुछ भी बनाया नहीं — देखने के लिए connect करें।",
+ stAnConnect:"YouTube connect करें",stAnRefresh:"Refresh",stAnLoading:"Channel जानकारी आ रही है…",
+ stAnErr:"Channel जानकारी नहीं आई। Connection देखकर फिर कोशिश करें।",
+ stAnEmpty:"इस channel पर अभी कोई upload नहीं।",
+ stSubs:"Subscriber",stViews:"कुल view",stVideos:"वीडियो",
+ stRecentUploads:"हाल के upload",stViewsWord:"view",
+ stCalTitle:"Publish कैलेंडर",stCalNote:"यहाँ publish तारीख़ सजाएँ। YouTube entry असली scheduled publish time के साथ upload होगी; बाकी platform review तक सिर्फ़ local plan entry हैं। Entry इस session और save किए project JSON में रहती है — browser storage नहीं।",
+ stCalAdd:"Entry जोड़ें",stCalTitleFld:"शीर्षक",stCalWhen:"तारीख़ व समय",stCalPlatform:"Platform",
+ stCalPlan:"सिर्फ़ plan",stCalReal:"असली schedule",stCalEmpty:"इस महीने कोई scheduled entry नहीं।",
+ stCalUpload:"Scheduled upload करें",stCalNeedResult:"पहले वीडियो export करें, फिर यहाँ से scheduled upload करें।",
+ stCalPast:"आने वाली तारीख़ व समय चुनें।",stCalToday:"आज",
+ stKeyframe:"Keyframe animation",stAnimNone:"नहीं",stAnimZoomIn:"Zoom in",
+ stAnimZoomOut:"Zoom out",stAnimSlide:"Slide in",stAnimFade:"Fade in/out",
+ stAnimNote:"Animation पूरे clip/text पर preview और export दोनों में चलेगा।",
+ stFbReview:"Meta app review चाहिए: Meta developer app, App Review में publish permission (pages_manage_posts / instagram_content_publish) की मंज़ूरी, और Facebook Page / Instagram professional account। तब तक यहाँ export करके खुद post करें — या कैलेंडर में plan entry रखें।",
+ stTtReview:"TikTok app audit चाहिए: Content Posting API वाला TikTok developer app audit में मंज़ूर। Audit बिना सिर्फ़ private post होता है। तब तक यहाँ export करके खुद post करें — या कैलेंडर में plan entry रखें।",
+ stEditor:"Editor"});
+[["es",{stAnalytics:"Analíticas",stCalendar:"Calendario",stSubs:"Suscriptores",stViews:"Vistas totales",stVideos:"Vídeos",stRecentUploads:"Subidas recientes",stCalAdd:"Añadir entrada",stKeyframe:"Animación keyframe",stAnimNone:"Ninguna",stEditor:"Editor"}],
+ ["pt",{stAnalytics:"Análises",stCalendar:"Calendário",stSubs:"Inscritos",stViews:"Visualizações",stVideos:"Vídeos",stRecentUploads:"Envios recentes",stCalAdd:"Adicionar entrada",stKeyframe:"Animação keyframe",stAnimNone:"Nenhuma",stEditor:"Editor"}],
+ ["fr",{stAnalytics:"Statistiques",stCalendar:"Calendrier",stSubs:"Abonnés",stViews:"Vues totales",stVideos:"Vidéos",stRecentUploads:"Mises en ligne récentes",stCalAdd:"Ajouter une entrée",stKeyframe:"Animation keyframe",stAnimNone:"Aucune",stEditor:"Éditeur"}],
+ ["de",{stAnalytics:"Statistiken",stCalendar:"Kalender",stSubs:"Abonnenten",stViews:"Aufrufe gesamt",stVideos:"Videos",stRecentUploads:"Neueste Uploads",stCalAdd:"Eintrag hinzufügen",stKeyframe:"Keyframe-Animation",stAnimNone:"Keine",stEditor:"Editor"}],
+ ["ar",{stAnalytics:"التحليلات",stCalendar:"التقويم",stSubs:"المشتركون",stViews:"إجمالي المشاهدات",stVideos:"الفيديوهات",stRecentUploads:"أحدث الرفوعات",stCalAdd:"إضافة إدخال",stKeyframe:"حركة keyframe",stAnimNone:"بدون",stEditor:"المحرر"}],
+ ["id",{stAnalytics:"Analitik",stCalendar:"Kalender",stSubs:"Pelanggan",stViews:"Total tayangan",stVideos:"Video",stRecentUploads:"Unggahan terbaru",stCalAdd:"Tambah entri",stKeyframe:"Animasi keyframe",stAnimNone:"Tidak ada",stEditor:"Editor"}],
+ ["ur",{stAnalytics:"تجزیات",stCalendar:"کیلنڈر",stSubs:"سبسکرائبرز",stViews:"کل views",stVideos:"ویڈیوز",stRecentUploads:"حالیہ uploads",stCalAdd:"اندراج شامل کریں",stKeyframe:"Keyframe animation",stAnimNone:"کوئی نہیں",stEditor:"ایڈیٹر"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
 function stUi(){ return STUDIO_UI[LANG]||STUDIO_UI.en; }
 function stT(k){ var u=stUi(); return u[k]||STUDIO_UI.en[k]||k; }
 Object.keys(STUDIO_UI).forEach(function(l){
@@ -13806,7 +13880,8 @@ var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
  captions:[],selCap:-1,capStyle:"classic",template:"",
  brand:{color:"#ff7a1a",logoName:"",logoFile:null,logoUrl:"",logoPos:"tr",
   logoSize:14,textSize:"m",textColor:"#ffffff",intro:"",outro:""},
- playing:false,recent:[],dash:true,waveNote:""};
+ playing:false,recent:[],dash:true,waveNote:"",screen:"",schedule:[],
+ calOff:0,an:{status:"idle",channel:null,recent:[],msg:""}};
 var ST_CANVAS={"16:9":[1280,720],"9:16":[720,1280],"1:1":[960,960]};
 var ST_FILTERS=["original","gray","sepia","vintage","vivid","warm","cool","blur","sharp","invert"];
 function stFilterChain(name){
@@ -13874,6 +13949,96 @@ function stJoinArgs(segNames,durs,trans,out){
     "-ar","48000","-ac","2",out);
   return {args:args,total:total};
 }
+
+/* ---- Phase 3 pure helpers (unit + native-FFmpeg tested) ---- */
+var ST_ANIMS=["none","zoomin","zoomout","slide","fade"];
+function stAnimOf(x){ var a=x&&x.anim; return (a&&ST_ANIMS.indexOf(a)>0)?a:"none"; }
+/* Preview style for keyframe-lite at progress p (0..1 across clip/text). */
+function stAnimStyle(anim,p){
+  p=Math.max(0,Math.min(1,p||0));
+  if(anim==="zoomin") return {transform:"scale("+(1+0.25*p).toFixed(3)+")",opacity:"1"};
+  if(anim==="zoomout") return {transform:"scale("+(1.25-0.25*p).toFixed(3)+")",opacity:"1"};
+  if(anim==="slide") return {transform:"translateX("+(-12*(1-p)).toFixed(2)+"%)",
+    opacity:Math.min(1,p*3).toFixed(3)};
+  if(anim==="fade") return {transform:"none",
+    opacity:Math.min(1,Math.min(p,1-p)*5).toFixed(3)};
+  return {transform:"none",opacity:"1"};
+}
+/* FFmpeg filter for clip keyframe-lite, appended after scale/pad/fps.
+   dur = clip seconds on timeline. Returns "" for none. */
+function stAnimFilter(anim,W,H,dur){
+  var N=Math.max(2,Math.round(dur*30));
+  if(anim==="zoomin"||anim==="zoomout"){
+    var z=anim==="zoomin"?"1+0.25*on/"+N:"1.25-0.25*on/"+N;
+    return "zoompan=z='"+z+"':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s="+
+      W+"x"+H+":fps=30";
+  }
+  if(anim==="slide"){
+    var sw=Math.ceil(W*1.12/2)*2;
+    return "scale="+sw+":"+H+",crop=w="+W+":h="+H+
+      ":x='(iw-ow)*(1-min(1,n/"+N+"))':y=0";
+  }
+  if(anim==="fade"){
+    var d=Math.min(0.5,dur/3).toFixed(2);
+    return "fade=t=in:st=0:d="+d+",fade=t=out:st="+
+      Math.max(0,dur-+d).toFixed(2)+":d="+d;
+  }
+  return "";
+}
+/* Calendar month grid: weeks of {date:Date|null, key:"YYYY-M-D"} Monday-first. */
+function stCalGrid(year,month){
+  var first=new Date(year,month,1);
+  var lead=(first.getDay()+6)%7; /* Monday = 0 */
+  var days=new Date(year,month+1,0).getDate();
+  var cells=[],i;
+  for(i=0;i<lead;i++) cells.push(null);
+  for(i=1;i<=days;i++) cells.push(new Date(year,month,i));
+  while(cells.length%7) cells.push(null);
+  var weeks=[];
+  for(i=0;i<cells.length;i+=7) weeks.push(cells.slice(i,i+7));
+  return weeks;
+}
+function stDayKey(d){
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+/* Validate a schedule entry; returns error key or "". */
+function stSchedValid(entry,now){
+  if(!entry||!String(entry.title||"").trim()) return "stCalTitleFld";
+  var t=new Date(entry.when).getTime();
+  if(isNaN(t)||t<=(now||Date.now())) return "stCalPast";
+  return "";
+}
+/* Parse YouTube channels+videos API payloads into analytics view model. */
+function stAnParse(chJson,plJson,vidJson){
+  var ch=((chJson&&chJson.items)||[])[0];
+  if(!ch) return null;
+  var views={};
+  ((vidJson&&vidJson.items)||[]).forEach(function(it){
+    views[it.id]=it.statistics?it.statistics.viewCount:null; });
+  return {
+    channel:{id:ch.id,name:(ch.snippet&&ch.snippet.title)||"",
+      avatar:(ch.snippet&&ch.snippet.thumbnails&&ch.snippet.thumbnails.default&&
+        ch.snippet.thumbnails.default.url)||"",
+      subs:ch.statistics?ch.statistics.subscriberCount:null,
+      views:ch.statistics?ch.statistics.viewCount:null,
+      videos:ch.statistics?ch.statistics.videoCount:null,
+      uploads:ch.contentDetails&&ch.contentDetails.relatedPlaylists?
+        ch.contentDetails.relatedPlaylists.uploads:""},
+    recent:((plJson&&plJson.items)||[]).map(function(it){
+      var id=it.contentDetails?it.contentDetails.videoId:"";
+      return {id:id,title:(it.snippet&&it.snippet.title)||"",
+        views:id in views?views[id]:null}; })};
+}
+/* Transition window at playhead: {index,prev,prog,type} or null. */
+function stTransWindow(t){
+  for(var i=1;i<ST.clips.length;i++){
+    var td=stTransDur(i), start=stClipStart(i);
+    if(td>0.05&&t>=start&&t<start+td)
+      return {index:i,prev:i-1,prog:(t-start)/td,
+        type:(ST.clips[i].transition||{}).type||"fade",dur:td};
+  }
+  return null;
+}
 function stParseSrt(text){
   var cues=[];
   String(text||"").replace(/\r/g,"").split(/\n\n+/).forEach(function(block){
@@ -13937,6 +14102,7 @@ function stSnapshot(){
   return JSON.stringify({name:ST.name,aspect:ST.aspect,
     muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
+    schedule:ST.schedule,
     template:ST.template,
     brand:{color:ST.brand.color,logoName:ST.brand.logoName,
      logoPos:ST.brand.logoPos,logoSize:ST.brand.logoSize,
@@ -13957,6 +14123,7 @@ function stRestore(json){
   ST.clips=s.clips||[]; ST.texts=s.texts||[];
   ST.captions=s.captions||[]; ST.capStyle=s.capStyle||"classic";
   ST.template=s.template||"";
+  ST.schedule=Array.isArray(s.schedule)?s.schedule:[];
   if(s.brand) Object.assign(ST.brand,s.brand);
   ST.selClip=ST.clips.length?0:-1; ST.selText=ST.texts.length?0:-1;
   ST.selCap=ST.captions.length?0:-1;
@@ -13989,6 +14156,8 @@ function stSegArgs(clip,canvas,inName,outName,withAudio,origMuted){
   if(clip.fadeIn>0) vf.push("fade=t=in:st=0:d="+Math.min(clip.fadeIn,dur).toFixed(2));
   if(clip.fadeOut>0) vf.push("fade=t=out:st="+Math.max(0,dur-clip.fadeOut).toFixed(2)+
     ":d="+Math.min(clip.fadeOut,dur).toFixed(2));
+  var animF=stAnimFilter(stAnimOf(clip),W,H,dur);
+  if(animF) vf.push(animF);
   var args=["-i",inName,"-filter_complex"];
   var graph="[0:v]"+vf.join(",")+"[v]";
   if(withAudio && !origMuted && clip.volume>0){
@@ -14012,9 +14181,30 @@ function stFinalArgs(opts){
   /* opts: {joined,total,textPngs:[{name,start,end}],musicName,musicVol,origMuted,out} */
   var args=["-i",opts.joined], graph="", last="0:v";
   (opts.textPngs||[]).forEach(function(p,i){
-    args.push("-loop","1","-i",p.name);
-    var out="vt"+i;
-    graph+="["+last+"]["+(i+1)+":v]overlay=0:0:enable='between(t,"+
+    args.push("-framerate","30","-loop","1","-i",p.name);
+    var out="vt"+i, src=(i+1)+":v", anim=p.anim||"none";
+    var span=Math.max(0.2,p.end-p.start);
+    var prog="min(1,max(0,(t-"+p.start.toFixed(2)+")/"+span.toFixed(2)+"))";
+    if(anim==="fade"){
+      var fd=Math.min(0.4,span/3).toFixed(2);
+      graph+="["+src+"]format=rgba,fade=t=in:st="+p.start.toFixed(2)+
+        ":d="+fd+":alpha=1,fade=t=out:st="+Math.max(p.start,p.end-+fd).toFixed(2)+
+        ":d="+fd+":alpha=1[tx"+i+"];";
+      src="tx"+i;
+    }else if(anim==="zoomin"||anim==="zoomout"){
+      var W2=opts.canvasW||1280, H2=opts.canvasH||720;
+      var zf=anim==="zoomin"?"0.85+0.15*min(1,max(0,(n/30-"+
+        p.start.toFixed(2)+")/"+span.toFixed(2)+"))":
+        "1-0.15*min(1,max(0,(n/30-"+p.start.toFixed(2)+")/"+span.toFixed(2)+"))";
+      graph+="["+src+"]scale=w='ceil("+W2+"*("+zf+")/2)*2':h='ceil("+H2+
+        "*("+zf+")/2)*2':eval=frame[tx"+i+"];";
+      src="tx"+i;
+      graph+="["+last+"]["+src+"]overlay=x='(W-w)/2':y='(H-h)/2':enable='between(t,"+
+        p.start.toFixed(2)+","+p.end.toFixed(2)+")'["+out+"];";
+      last=out; return;
+    }
+    var ox=anim==="slide"?"'-0.12*W*(1-"+prog+")'":"0";
+    graph+="["+last+"]["+src+"]overlay=x="+ox+":y=0:enable='between(t,"+
       p.start.toFixed(2)+","+p.end.toFixed(2)+")'["+out+"];";
     last=out;
   });
@@ -14221,7 +14411,7 @@ function stExport(thenPublish){
       if(!alive()) throw new Error("cancelled");
       var texts=ST.texts.filter(function(t){ return t.text.trim() && t.end>t.start; })
         .map(function(t){ return {text:t.text,start:t.start,end:t.end,
-          pos:t.pos,size:t.size,color:t.color}; });
+          pos:t.pos,size:t.size,color:t.color,anim:stAnimOf(t)}; });
       var capSt=ST_CAP_STYLES[ST.capStyle]||ST_CAP_STYLES.classic;
       ST.captions.forEach(function(c){
         if(c.text.trim()&&c.end>c.start)
@@ -14244,7 +14434,7 @@ function stExport(thenPublish){
       texts.forEach(function(t,i){
         pchain=pchain.then(function(){
           var name="st_text_"+i+".png";
-          pngs.push({name:name,start:t.start,end:t.end});
+          pngs.push({name:name,start:t.start,end:t.end,anim:stAnimOf(t)});
           return new Promise(function(resolve){
             stTextCanvas(t,canvas).toBlob(function(b){
               fileBytes(b).then(function(bytes){
@@ -14278,7 +14468,7 @@ function stExport(thenPublish){
             textPngs:pngs,musicName:musicName,musicVol:ST.musicVol,
             origMuted:ST.muteOriginal,out:"st_final.mp4",
             logoName:logoName,logoPos:ST.brand.logoPos,
-            logoSize:ST.brand.logoSize,canvasW:canvas[0]}))
+            logoSize:ST.brand.logoSize,canvasW:canvas[0],canvasH:canvas[1]}))
             .then(function(code){
               state._onProgress=null;
               if(code!==0) throw new Error("final");
@@ -14313,6 +14503,7 @@ function stProjectJson(){
     music:ST.music?{name:ST.music.name}:null,
     media:ST.media.map(function(m){return {id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h};}),
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
+    schedule:ST.schedule,
     template:ST.template,
     brand:{color:ST.brand.color,logoName:ST.brand.logoName,
      logoPos:ST.brand.logoPos,logoSize:ST.brand.logoSize,
@@ -14335,6 +14526,7 @@ function stLoadProject(text){
   ST.clips=s.clips||[]; ST.texts=s.texts||[];
   ST.captions=s.captions||[]; ST.capStyle=s.capStyle||"classic";
   ST.template=s.template||"";
+  ST.schedule=Array.isArray(s.schedule)?s.schedule:[];
   if(s.brand){ var lf=ST.brand.logoFile,lu=ST.brand.logoUrl;
     Object.assign(ST.brand,s.brand);
     if(ST.brand.logoName&&lf){ ST.brand.logoFile=lf; ST.brand.logoUrl=lu; }
@@ -14355,23 +14547,177 @@ function stRememberRecent(){
   ST.recent.unshift(entry);
   ST.recent=ST.recent.slice(0,6);
 }
+
+/* ---- Phase 3 screens: analytics + publish calendar ---- */
+function stAnLoad(){
+  var st=toolState.ytup;
+  if(!st.ytToken){ ST.an.status="idle"; renderStudio(); return; }
+  ST.an.status="loading"; ST.an.msg=""; renderStudio();
+  ytApi("channels?part=snippet,statistics,contentDetails&mine=true&maxResults=50")
+  .then(function(chJson){
+    var ch=((chJson&&chJson.items)||[])[0];
+    var uploads=ch&&ch.contentDetails&&ch.contentDetails.relatedPlaylists?
+      ch.contentDetails.relatedPlaylists.uploads:"";
+    if(!uploads){ ST.an=Object.assign(ST.an,stAnParse(chJson,null,null)||{},
+      {status:"ok"}); renderStudio(); return; }
+    return ytApi("playlistItems?part=snippet,contentDetails&maxResults=8&playlistId="+
+      encodeURIComponent(uploads)).then(function(plJson){
+      var ids=((plJson&&plJson.items)||[]).map(function(it){
+        return it.contentDetails&&it.contentDetails.videoId; })
+        .filter(function(x){ return !!x; });
+      var finish=function(vidJson){
+        var parsed=stAnParse(chJson,plJson,vidJson);
+        if(parsed){ ST.an.channel=parsed.channel; ST.an.recent=parsed.recent; }
+        ST.an.status="ok"; renderStudio();
+      };
+      if(!ids.length){ finish(null); return; }
+      return ytApi("videos?part=statistics&id="+ids.join(",")).then(finish,
+        function(){ finish(null); });
+    });
+  }).catch(function(){
+    ST.an.status="err"; ST.an.msg=stT("stAnErr"); renderStudio();
+  });
+}
+function stAnConnect(){
+  ytLoadGis(function(ok){
+    if(!ok){ ST.an.status="err"; ST.an.msg=stT("stAnErr"); renderStudio(); return; }
+    try{
+      var client=google.accounts.oauth2.initTokenClient({
+        client_id:YT_CLIENT_ID,scope:YT_SCOPE,
+        callback:function(resp){
+          if(!resp||resp.error||!resp.access_token){
+            ST.an.status="err"; ST.an.msg=stT("stAnErr"); renderStudio(); return;
+          }
+          toolState.ytup.ytToken=resp.access_token;
+          stAnLoad();
+        },
+        error_callback:function(){
+          ST.an.status="err"; ST.an.msg=stT("stAnErr"); renderStudio(); }
+      });
+      client.requestAccessToken({prompt:""});
+    }catch(e){ ST.an.status="err"; ST.an.msg=stT("stAnErr"); renderStudio(); }
+  });
+}
+function stAnalyticsHtml(){
+  var an=ST.an, connected=!!toolState.ytup.ytToken;
+  var h='<div class="st-screen"><div class="st-screen-head"><h3>'+
+    esc(stT("stAnTitle"))+'</h3>'+
+    (connected?'<button class="btn btn-ghost btn-sm" id="st-an-refresh">'+
+      esc(stT("stAnRefresh"))+'</button>':"")+'</div>'+
+    '<p class="hint">'+esc(stT("stAnNote"))+'</p>';
+  if(an.msg) h+='<p class="st-msg st-msg-err" role="status">'+esc(an.msg)+'</p>';
+  if(!connected){
+    h+='<button class="btn btn-primary" id="st-an-connect">'+
+      esc(stT("stAnConnect"))+'</button></div>';
+    return h;
+  }
+  if(an.status==="loading"||!an.channel){
+    h+='<p class="hint">'+esc(stT("stAnLoading"))+'</p></div>';
+    return h;
+  }
+  var ch=an.channel;
+  function stat(label,val){
+    return '<div class="st-stat"><small>'+esc(label)+'</small><b>'+
+      (val==null?"—":num((+val).toLocaleString("en-US")))+'</b></div>';
+  }
+  h+='<div class="st-an-chan">'+(ch.avatar?
+      '<img src="'+esc(ch.avatar)+'" alt="" />':"")+
+    '<b>'+esc(ch.name)+'</b></div>'+
+    '<div class="st-stat-grid">'+stat(stT("stSubs"),ch.subs)+
+    stat(stT("stViews"),ch.views)+stat(stT("stVideos"),ch.videos)+'</div>'+
+    '<h4 class="st-grp">'+esc(stT("stRecentUploads"))+'</h4>';
+  if(!an.recent.length) h+='<p class="hint">'+esc(stT("stAnEmpty"))+'</p>';
+  else h+='<ul class="st-an-list">'+an.recent.map(function(r){
+    return '<li><a href="https://youtu.be/'+esc(r.id)+
+      '" target="_blank" rel="noopener">'+esc(r.title||r.id)+'</a>'+
+      '<span>'+(r.views==null?"—":num((+r.views).toLocaleString("en-US")))+' '+
+      esc(stT("stViewsWord"))+'</span></li>';
+  }).join("")+'</ul>';
+  return h+'</div>';
+}
+function stCalendarHtml(){
+  var base=new Date(); base.setDate(1);
+  base.setMonth(base.getMonth()+(ST.calOff||0));
+  var y=base.getFullYear(), mo=base.getMonth();
+  var monthName=base.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  var byDay={};
+  ST.schedule.forEach(function(e,i){
+    var k=stDayKey(new Date(e.when));
+    (byDay[k]=byDay[k]||[]).push({e:e,i:i});
+  });
+  var todayKey=stDayKey(new Date());
+  var weeks=stCalGrid(y,mo);
+  var grid=weeks.map(function(w){
+    return '<div class="st-cal-week">'+w.map(function(d){
+      if(!d) return '<div class="st-cal-day st-cal-off"></div>';
+      var k=stDayKey(d), items=byDay[k]||[];
+      return '<div class="st-cal-day'+(k===todayKey?" st-cal-today":"")+'">'+
+        '<span class="st-cal-num">'+num(d.getDate())+'</span>'+
+        items.map(function(x){
+          var t=new Date(x.e.when);
+          return '<div class="st-cal-item st-cal-'+esc(x.e.platform)+'">'+
+            '<b>'+esc(x.e.title)+'</b><small>'+esc(x.e.platform)+' · '+
+            t.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})+
+            ' · '+esc(x.e.platform==="youtube"?stT("stCalReal"):stT("stCalPlan"))+
+            '</small>'+
+            (x.e.platform==="youtube"?
+              '<button class="btn btn-ghost btn-sm" data-st-cal-upload="'+x.i+'">'+
+              esc(stT("stCalUpload"))+'</button>':"")+
+            '<button class="st-cal-del" data-st-cal-del="'+x.i+
+            '" aria-label="'+esc(stT("stDelete"))+'">×</button></div>';
+        }).join("")+'</div>';
+    }).join("")+'</div>';
+  }).join("");
+  var monthCount=ST.schedule.filter(function(e){
+    var d=new Date(e.when); return d.getFullYear()===y&&d.getMonth()===mo;
+  }).length;
+  return '<div class="st-screen"><div class="st-screen-head"><h3>'+
+    esc(stT("stCalTitle"))+'</h3><span class="st-cal-nav">'+
+    '<button class="btn btn-ghost btn-sm" id="st-cal-prev" aria-label="‹">‹</button>'+
+    '<b>'+esc(monthName)+'</b>'+
+    '<button class="btn btn-ghost btn-sm" id="st-cal-next" aria-label="›">›</button>'+
+    '<button class="btn btn-ghost btn-sm" id="st-cal-today">'+
+    esc(stT("stCalToday"))+'</button></span></div>'+
+    '<p class="hint">'+esc(stT("stCalNote"))+'</p>'+
+    '<div class="st-cal-form">'+
+    '<label class="st-fld"><span>'+esc(stT("stCalTitleFld"))+'</span>'+
+    '<input type="text" id="st-cal-title" class="w-text" value="'+
+    esc(ST.name||"")+'" /></label>'+
+    '<label class="st-fld"><span>'+esc(stT("stCalWhen"))+'</span>'+
+    '<input type="datetime-local" id="st-cal-when" class="w-text" /></label>'+
+    '<label class="st-fld"><span>'+esc(stT("stCalPlatform"))+'</span>'+
+    '<select id="st-cal-platform" class="w-text">'+
+    [["youtube","YouTube"],["facebook","Facebook"],["instagram","Instagram"],
+     ["tiktok","TikTok"]].map(function(o){
+       return '<option value="'+o[0]+'">'+o[1]+'</option>'; }).join("")+
+    '</select></label>'+
+    '<button class="btn btn-primary btn-sm" id="st-cal-add">'+
+    esc(stT("stCalAdd"))+'</button></div>'+
+    (monthCount?"":'<p class="hint">'+esc(stT("stCalEmpty"))+'</p>')+
+    '<div class="st-cal-grid">'+grid+'</div></div>';
+}
 function renderStudio(){
   var page=$("page-studio"); if(!page) return;
   var total=stTotal();
   var sel=ST.clips[ST.selClip]||null;
   var selMedia=sel?stMediaById(sel.mediaId):null;
   var panels=[["media",stT("stMedia")],["text",stT("stText")],["audio",stT("stAudio")],
-    ["effects",stT("stEffects")],["captions",stT("stCaptions")],["templates",stT("stTemplates")]];
+    ["effects",stT("stEffects")],["captions",stT("stCaptions")],["templates",stT("stTemplates")],
+    ["analytics",stT("stAnalytics")],["calendar",stT("stCalendar")]];
   var ST_ICONS={
    media:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
    text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M12 6v13M8 19h8"/></svg>',
    audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>',
    effects:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg>',
    captions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 12h5M13 12h5M6 15.5h8"/></svg>',
-   templates:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>'};
+   templates:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+   analytics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+   calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
   var rail='<span class="st-rail-lab">'+esc(stT("stBuild"))+'</span>'+panels.map(function(p){
-    return '<button class="st-rail-btn'+(ST.panel===p[0]?' on':'')+
-      '" data-st-panel="'+p[0]+'" aria-pressed="'+(ST.panel===p[0])+'">'+
+    var on=(p[0]==="analytics"||p[0]==="calendar")?ST.screen===p[0]:
+      (!ST.screen&&ST.panel===p[0]);
+    return '<button class="st-rail-btn'+(on?' on':'')+
+      '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'">'+
       '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span>'+esc(p[1])+'</button>';
   }).join("")+
   '<span class="st-rail-foot"><b>'+num(ST.clips.length)+'</b> '+esc(stT("stClips"))+
@@ -14484,23 +14830,51 @@ function renderStudio(){
     '<div class="st-frame '+aspectCls+'">'+
     '<span class="st-safe-badge">'+esc(stT("stSafeArea"))+' · '+ST.aspect+'</span>'+
     '<i class="st-safe-box" aria-hidden="true"></i>'+
-    (playMedia&&playMedia.url
-      ?'<video id="st-preview-video" playsinline preload="metadata" src="'+
-        playMedia.url+'#t='+Math.max(0,playSrcT).toFixed(2)+'"></video>'
-      :'<div class="st-frame-empty">'+esc(stT("stNoClip"))+'</div>')+
+    (function(){
+      if(!(playMedia&&playMedia.url))
+        return '<div class="st-frame-empty">'+esc(stT("stNoClip"))+'</div>';
+      var tw=stTransWindow(ST.playhead), overHtml="";
+      var at2=stClipAt(ST.playhead);
+      var prog2=at2&&at2.dur?at2.offset/at2.dur:0;
+      var ks=stAnimStyle(stAnimOf(playClip),prog2);
+      var mainStyle=' style="transform:'+ks.transform+';opacity:'+ks.opacity+'"';
+      if(tw){
+        var nc=ST.clips[tw.index], nm=stMediaById(nc.mediaId);
+        if(nm&&nm.url){
+          var nSrc=nc.start+(ST.playhead-stClipStart(tw.index))*(nc.speed||1);
+          var pr=tw.prog, nStyle="";
+          if(tw.type==="fade") nStyle="opacity:"+pr.toFixed(3);
+          else if(tw.type==="slide")
+            nStyle="transform:translateX("+((1-pr)*100).toFixed(1)+"%)";
+          else if(tw.type==="zoom")
+            nStyle="transform:scale("+(0.7+0.3*pr).toFixed(3)+
+              ");opacity:"+pr.toFixed(3);
+          overHtml='<video id="st-preview-video2" class="st-prev-over" '+
+            'playsinline preload="metadata" muted src="'+nm.url+'#t='+
+            Math.max(0,nSrc).toFixed(2)+'" style="'+nStyle+'"></video>';
+        }
+      }
+      return '<video id="st-preview-video" playsinline '+
+        'preload="metadata" src="'+playMedia.url+'#t='+
+        Math.max(0,playSrcT).toFixed(2)+'"'+mainStyle+'></video>'+overHtml;
+    })()+
     (ST.brand.logoUrl?'<img class="st-logo-ov st-logo-'+ST.brand.logoPos+
       '" src="'+ST.brand.logoUrl+'" alt="" style="width:'+ST.brand.logoSize+'%" />':"")+
     activeTexts.map(function(t){
+      var tp=t.end>t.start?(ST.playhead-t.start)/(t.end-t.start):0;
+      var ts=stAnimStyle(stAnimOf(t),tp);
       return '<span class="st-overlay st-ov-'+t.pos+'" data-st-ov-start="'+t.start+
-        '" data-st-ov-end="'+t.end+'" style="color:'+esc(t.color||"#fff")+'">'+
-        esc(t.text)+'</span>';
+        '" data-st-ov-end="'+t.end+'" data-st-ov-anim="'+stAnimOf(t)+
+        '" style="color:'+esc(t.color||"#fff")+
+        ';transform:translateX(-50%) '+(ts.transform==="none"?"":ts.transform)+
+        ';opacity:'+ts.opacity+'">'+esc(t.text)+'</span>';
     }).join("")+
     ST.captions.filter(function(c){ return c.text.trim(); }).map(function(c){
       var cs=ST_CAP_STYLES[ST.capStyle]||ST_CAP_STYLES.classic;
       return '<span class="st-overlay st-ov-bottom st-cap-ov" data-st-ov-start="'+c.start+
         '" data-st-ov-end="'+c.end+'" style="color:'+cs.color+'">'+esc(c.text)+'</span>';
     }).join("")+'</div>'+
-    '<p class="hint st-seq-note">'+esc(stT("stSeqNote"))+' '+esc(stT("stTransNote"))+'</p>'+
+    '<p class="hint st-seq-note">'+esc(stT("stSeqNote"))+'</p>'+
     '<div class="st-transport">'+
     '<button class="st-play-btn" id="st-play" aria-label="'+esc(stT("stPlay"))+'">'+
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>'+
@@ -14544,6 +14918,14 @@ function renderStudio(){
       '</select></label>'+
       '<label class="st-fld"><span>'+esc(stT("stTextColor"))+'</span>'+
       '<input type="color" id="st-text-color" value="'+esc(t.color||"#ffffff")+'" /></label></div>'+
+      '<label class="st-fld"><span>'+esc(stT("stKeyframe"))+'</span>'+
+      '<select id="st-text-anim" class="w-text">'+
+      [["none",stT("stAnimNone")],["zoomin",stT("stAnimZoomIn")],
+       ["zoomout",stT("stAnimZoomOut")],["slide",stT("stAnimSlide")],
+       ["fade",stT("stAnimFade")]]
+      .map(function(o){ return '<option value="'+o[0]+'"'+
+        (stAnimOf(t)===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'; }).join("")+
+      '</select></label><p class="hint">'+esc(stT("stAnimNote"))+'</p>'+
       '<button class="btn btn-ghost btn-sm" id="st-del-text">'+esc(stT("stDelete"))+'</button>';
   }else if(sel){
     props='<h3 class="st-sec">'+esc(stT("stProps"))+'</h3>'+
@@ -14582,6 +14964,14 @@ function renderStudio(){
       '<label class="st-fld"><span>'+esc(stT("stTransDur"))+'</span>'+
       '<input type="number" id="st-trans-dur" min="0.2" max="2" step="0.1" value="'+
       ((sel.transition||{}).dur||0.5)+'" /></label></div>':"")+
+      '<h4 class="st-grp">'+esc(stT("stKeyframe"))+'</h4>'+
+      '<select id="st-clip-anim" class="w-text">'+
+      [["none",stT("stAnimNone")],["zoomin",stT("stAnimZoomIn")],
+       ["zoomout",stT("stAnimZoomOut")],["slide",stT("stAnimSlide")],
+       ["fade",stT("stAnimFade")]]
+      .map(function(o){ return '<option value="'+o[0]+'"'+
+        (stAnimOf(sel)===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'; }).join("")+
+      '</select><p class="hint">'+esc(stT("stAnimNote"))+'</p>'+
       '<div class="st-btn-row">'+
       '<button class="btn btn-ghost btn-sm" id="st-move-l">'+esc(stT("stMoveL"))+'</button>'+
       '<button class="btn btn-ghost btn-sm" id="st-move-r">'+esc(stT("stMoveR"))+'</button>'+
@@ -14705,9 +15095,9 @@ function renderStudio(){
     '<div class="st-publish card"><h3 class="st-sec">'+esc(stT("stPublishTitle"))+'</h3>'+
     '<div class="st-pub-row"><div><b>YouTube</b><p class="hint">'+esc(stT("stPublishYtNote"))+'</p></div>'+
     '<button class="btn btn-primary btn-sm" id="st-pub-yt">'+esc(stT("stPublishYt"))+'</button></div>'+
-    '<div class="st-pub-row"><div><b>Facebook · Instagram</b><p class="hint">'+esc(stT("stFbNote"))+
+    '<div class="st-pub-row"><div><b>Facebook · Instagram</b><p class="hint">'+esc(stT("stFbReview"))+
     '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
-    '<div class="st-pub-row"><div><b>TikTok</b><p class="hint">'+esc(stT("stTtNote"))+
+    '<div class="st-pub-row"><div><b>TikTok</b><p class="hint">'+esc(stT("stTtReview"))+
     '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
     '<button class="btn btn-ghost btn-sm" id="st-pub-close">'+esc(stT("stClose"))+'</button></div>':"";
   var seo=STUDIO_SEO[LANG]||STUDIO_SEO.en;
@@ -14741,11 +15131,16 @@ function renderStudio(){
      '<button class="btn btn-primary btn-sm" id="st-download">'+esc(stT("stDownload"))+'</button>'+
      '<button class="btn btn-ghost btn-sm" id="st-result-yt">'+esc(stT("stPublishYt"))+'</button></div>':"")+
    exportPanel+publish+startScreen+
-   '<div class="st-work"><nav class="st-rail" aria-label="Studio">'+rail+'</nav>'+
+   (ST.screen?
+     '<div class="st-work st-work-screen"><nav class="st-rail" aria-label="Studio">'+
+     rail+'</nav><section class="st-screen-wrap">'+
+     (ST.screen==="analytics"?stAnalyticsHtml():stCalendarHtml())+
+     '</section></div>'
+   :'<div class="st-work"><nav class="st-rail" aria-label="Studio">'+rail+'</nav>'+
    '<aside class="st-panel">'+panelHtml+'</aside>'+
    '<section class="st-stage"><h2 class="sr">'+esc(stT("stPreview"))+'</h2>'+preview+'</section>'+
    '<aside class="st-props">'+props+'</aside></div>'+
-   timeline+'</div></div>'+
+   timeline)+'</div></div>'+
    '<input type="file" id="st-media-file" class="sr" multiple accept="video/*,.mp4,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.m4v,.3gp" aria-label="'+esc(stT("stAddMedia"))+'" />'+
    '<input type="file" id="st-music-file" class="sr" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" aria-label="'+esc(stT("stMusic"))+'" />'+
    '<input type="file" id="st-srt-file" class="sr" accept=".srt,text/plain" aria-label="'+esc(stT("stCapImport"))+'" />'+
@@ -14757,6 +15152,7 @@ function renderStudio(){
 function stSeqStop(){
   ST.playing=false;
   var v=$("st-preview-video"); if(v) v.pause();
+  var v2=$("st-preview-video2"); if(v2) v2.pause();
   var b=$("st-play");
   if(b) b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 }
@@ -14807,16 +15203,104 @@ function stSeqTick(){
     line.style.left=px+"px";
     if(head) head.style.left=px+"px";
   }
+  /* Phase 3: preview transition crossfade + keyframe-lite styles */
+  var tw=stTransWindow(ST.playhead);
+  var v2=$("st-preview-video2");
+  if(tw){
+    var nc=ST.clips[tw.index], nm=stMediaById(nc.mediaId);
+    if(nm&&nm.url){
+      if(!v2){ renderStudio(); v2=$("st-preview-video2");
+        v=$("st-preview-video");
+        if(v) v.dataset.stClipIdx=String(at.index); }
+      if(v2){
+        if(v2.dataset.stClipIdx!==String(tw.index)){
+          v2.dataset.stClipIdx=String(tw.index);
+          v2.src=nm.url;
+          v2.currentTime=nc.start+
+            (ST.playhead-stClipStart(tw.index))*(nc.speed||1);
+          v2.playbackRate=nc.speed||1; v2.muted=true;
+          v2.play();
+        }
+        v2.style.display="";
+        var pr=tw.prog;
+        if(tw.type==="fade"){ v2.style.opacity=pr.toFixed(3);
+          v2.style.transform="none"; }
+        else if(tw.type==="slide"){
+          v2.style.transform="translateX("+((1-pr)*100).toFixed(1)+"%)";
+          v2.style.opacity="1"; }
+        else if(tw.type==="zoom"){
+          v2.style.transform="scale("+(0.7+0.3*pr).toFixed(3)+")";
+          v2.style.opacity=pr.toFixed(3); }
+      }
+    }
+  }else{
+    if(v2){ v2.style.display="none"; v2.pause();
+      v2.dataset.stClipIdx=""; }
+    if(v){
+      var ks=stAnimStyle(stAnimOf(clip),at.dur?at.offset/at.dur:0);
+      v.style.transform=ks.transform; v.style.opacity=ks.opacity;
+    }
+  }
   $$("[data-st-ov-start]").forEach(function(el){
     var a=+el.dataset.stOvStart, b=+el.dataset.stOvEnd;
-    el.style.display=(ST.playhead>=a&&ST.playhead<=b)?"":"none";
+    var show=ST.playhead>=a&&ST.playhead<=b;
+    el.style.display=show?"":"none";
+    if(show&&el.dataset.stOvAnim){
+      var ts=stAnimStyle(el.dataset.stOvAnim,
+        b>a?(ST.playhead-a)/(b-a):0);
+      el.style.transform="translateX(-50%) "+
+        (ts.transform==="none"?"":ts.transform);
+      el.style.opacity=ts.opacity;
+    }
   });
   requestAnimationFrame(stSeqTick);
 }
 function stBind(page){
   function on(id,ev,fn){ var el=$(id); if(el) el.addEventListener(ev,fn); }
   $$("[data-st-panel]",page).forEach(function(b){
-    b.addEventListener("click",function(){ ST.panel=b.dataset.stPanel; renderStudio(); });
+    b.addEventListener("click",function(){
+      var k=b.dataset.stPanel;
+      if(k==="analytics"||k==="calendar"){
+        ST.screen=k; ST.dash=false; renderStudio();
+        if(k==="analytics"&&toolState.ytup.ytToken&&
+           ST.an.status!=="ok"&&ST.an.status!=="loading") stAnLoad();
+      }else{ ST.screen=""; ST.panel=k; renderStudio(); }
+    });
+  });
+  on("st-an-connect","click",stAnConnect);
+  on("st-an-refresh","click",stAnLoad);
+  on("st-cal-prev","click",function(){ ST.calOff--; renderStudio(); });
+  on("st-cal-next","click",function(){ ST.calOff++; renderStudio(); });
+  on("st-cal-today","click",function(){ ST.calOff=0; renderStudio(); });
+  on("st-cal-add","click",function(){
+    var entry={title:($("st-cal-title")||{}).value||"",
+      when:($("st-cal-when")||{}).value||"",
+      platform:($("st-cal-platform")||{}).value||"youtube"};
+    var err=stSchedValid(entry);
+    if(err){ ST.msg=stT(err); ST.msgKind="err"; renderStudio(); return; }
+    stPushHistory();
+    entry.when=new Date(entry.when).toISOString();
+    ST.schedule.push(entry);
+    ST.schedule.sort(function(a,b){ return a.when<b.when?-1:1; });
+    ST.msg=""; renderStudio();
+  });
+  $$("[data-st-cal-del]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      stPushHistory();
+      ST.schedule.splice(+b.dataset.stCalDel,1);
+      renderStudio();
+    });
+  });
+  $$("[data-st-cal-upload]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var e=ST.schedule[+b.dataset.stCalUpload];
+      if(!e) return;
+      if(!ST.result){
+        ST.msg=stT("stCalNeedResult"); ST.msgKind="err";
+        ST.screen=""; renderStudio(); return;
+      }
+      ytSendToYt([ST.result],e.when);
+    });
   });
   $$("[data-go]",page).forEach(function(a){
     a.addEventListener("click",function(ev){ ev.preventDefault(); go(a.dataset.go); });
@@ -15059,6 +15543,12 @@ function stBind(page){
     ST.selCap=Math.min(ST.selCap,ST.captions.length-1);
     renderStudio();
   });
+  on("st-clip-anim","change",function(){
+    var c=ST.clips[ST.selClip]; if(!c) return;
+    stPushHistory(); c.anim=this.value; renderStudio(); });
+  on("st-text-anim","change",function(){
+    var t=ST.texts[ST.selText]; if(!t) return;
+    stPushHistory(); t.anim=this.value; renderStudio(); });
   on("st-trans-type","change",function(){
     if(!sel) return; stPushHistory();
     sel.transition=sel.transition||{type:"none",dur:0.5};

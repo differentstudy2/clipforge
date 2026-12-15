@@ -140,6 +140,32 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio Phase 3** (v2.2.0, 2026-12-16): analytics screen
+  (concept 04) reading the owner's real YouTube channel stats +
+  recent uploads with views via the existing GIS token flow
+  (shared `toolState.ytup` token, same client/scopes; honest
+  connect/loading/empty/error states, no fake numbers); publish
+  calendar (month grid Monday-first, add title/date-time/platform;
+  YouTube entries upload the exported result with a real
+  `publishAt` schedule through the uploader, Facebook/Instagram/
+  TikTok entries are clearly labelled local plan entries; stored
+  in session + project JSON, no localStorage); keyframe-lite
+  animation on clips and text overlays (zoom in/out, slide, fade)
+  applied in preview (CSS transform/opacity) and export (FFmpeg
+  zoompan / scale+crop per-frame x / fade; text PNG overlay
+  alpha/scale/slide expressions); preview transition crossfade
+  (dual-video fade/slide/zoom during the xfade window, matching
+  export); publish centre states exact Meta App Review /
+  TikTok audit requirements, still no fake publish. Core UI
+  bn/en/hi full + main labels in es/pt/fr/de/ar/id/ur (rest
+  English fallback), light/dark/RTL/mobile. APP_VERSION
+  2.1.1 → 2.2.0 with timeline entry; cache `?v=20261216-studio3`.
+  Quality-gated by `tools-build/verify_studio3.js` (10/10 incl.
+  native FFmpeg keyframe+transition+text-anim export, before
+  publish). Note: YouTube connect on the Cloudflare Pages origin
+  needs that origin added to the OAuth client's authorized
+  JavaScript origins (Google Cloud console, owner account).
+
 - **Cloudflare Pages ready** (v2.1.1, 2026-12-16): owner approved
   moving hosting to Cloudflare Pages (free, commercial/AdSense OK,
   no 100-deployments/day cap like Vercel Hobby). Repo now deploys
@@ -153,7 +179,7 @@ not deployed).
   revalidated by default). No `_redirects` needed: folder
   `index.html` clean URLs, trailing-slash redirects and `404.html`
   are native to Pages. APP_VERSION 2.1.0 → 2.1.1 with timeline
-  entry; cache `?v=20261216-cloudflare`. Quality-gated by
+  entry; cache `?v=20261216-studio3`. Quality-gated by
   `tools-build/verify_cloudflare.js` (10/10 before publish).
   Cloudflare project creation itself is a one-time dashboard step
   (see Deploy section); until it is connected, Vercel keeps
@@ -648,7 +674,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261216-cloudflare`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-studio3`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -673,11 +699,18 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 ClipForge Studio Phase 3 (v2.2.0): channel analytics
+  (real YouTube stats/recent uploads via existing GIS flow),
+  publish calendar (real YouTube publishAt schedule, other
+  platforms plan-only, session + project JSON), keyframe-lite
+  zoom/slide/fade on clips+text in preview and export, preview
+  transition crossfade, honest FB/IG/TikTok review requirements.
+  QC 10/10 gate. Cache `?v=20261216-studio3`.
 - 2026-12-16 Cloudflare Pages ready (v2.1.1): Pages Function twin
   of the Archive.org proxy (`functions/api/fetch.js`, same strict
   allowlist), `_headers` mirroring vercel.json, README deploy
   section; Vercel untouched, both hosts deploy from one push.
-  Cache `?v=20261216-cloudflare`.
+  Cache `?v=20261216-studio3`.
 - 2026-12-15 ClipForge Studio Phase 2 (v2.1.0): transitions
   (fade/slide/zoom xfade), template gallery + brand kit (logo
   overlay, intro/outro), SRT caption track with style presets and
