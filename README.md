@@ -142,6 +142,27 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio VEED-style editor panels** (v2.8.0, 2026-12-16): owner
+  sent 17 VEED screenshots; rail is now AI Tools / Video / Audio /
+  Image / Subtitles / Text / Elements / Brand Kit / Settings
+  (Analytics/Calendar/Account links under the rail). Functional:
+  Remove silences (peak analysis trims quiet gaps), Video upload/
+  record + Archive.org stock search & import via /api/fetch proxy,
+  Audio upload + volume/mute, Image upload to media bin + logo,
+  background gradient swatches (preview + export pad colour),
+  Subtitles manual/SRT, 22 text style presets (Simple/Title/Lower
+  Third/Other, web-safe fonts, click adds editable overlay, font
+  honoured in export canvas), Elements shapes + progress bar as
+  overlays, Brand Kit (templates + brand), Settings size/resize/
+  quality/background colour/duration/soundwave+ghost toggles/FPS/
+  filters. Mock (dashed + Upcoming/শীঘ্রই badge, never fake):
+  AI clean/filler/eye-contact/background/green-screen, Generate
+  (transitions/characters/voice/video/image/dubbing), talking
+  characters, stock music/SFX example rows, stock images/GIFs,
+  version history. APP_VERSION 2.7.1 → 2.8.0, timeline entry,
+  cache `?v=20261216-veedpanels`, SW `clipforge-shell-v2.8.0`.
+  QC 10/10 (`tools-build/verify_veedpanels.js`).
+
 - **Studio export freeze fix** (v2.7.1, 2026-12-16): owner bug —
   5:38 clip export → Chrome "Page Unresponsive", progress 0%.
   Cause: the FFmpeg core `exec()` is synchronous on the main
@@ -942,6 +963,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio VEED-style panels (v2.8.0): rail AI Tools/
+  Video/Audio/Image/Subtitles/Text/Elements/Brand Kit/Settings;
+  functional presets/backgrounds/silence-trim/Archive stock/
+  settings, mock labelled Upcoming. QC 10/10.
+  Cache `?v=20261216-veedpanels`.
 - 2026-12-16 Studio export freeze fix (v2.7.1): 5:38 clip export
   froze page at 0% (synchronous main-thread exec). Stream-copy
   fast path, chunked piece rendering with real progress + cancel

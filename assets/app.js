@@ -3871,7 +3871,9 @@ function wmCanvas(st){
   var W=st.width||1280, H=st.height||720;
   var fs=Math.max(15, Math.round(H*{s:.036,m:.052,l:.078}[st.wmSize]));
   var c=document.createElement("canvas"), g=c.getContext("2d");
-  function setFont(){ g.font='700 '+fs+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif'; }
+  function setFont(){ g.font=text.font?text.font.replace("1em",fs+"px")+
+    ',"Hind Siliguri","Noto Sans Bengali",sans-serif'
+    :'700 '+fs+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif'; }
   setFont();
   var tw=g.measureText(text).width, max=W*0.86;
   if(tw>max){ fs=Math.max(12, Math.floor(fs*max/tw)); setFont(); tw=g.measureText(text).width; }
@@ -13128,7 +13130,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.7.1";
+var APP_VERSION="2.8.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13214,6 +13216,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.8.0","2026-12-16","design",{
+  bn:["Studio editor-এ VEED-ধাঁচের panel","বাঁয়ের rail এখন AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit আর Settings। Text style preset-এ tap করলেই timeline-এ লেখা বসে, background রঙ preview ও export-এ কাজ করে, নীরব অংশ বাদ দেওয়া যায়, Archive.org থেকে stock video খুঁজে যোগ করা যায়, Settings-এ মাপ/রঙ/FPS বদলানো যায়। যেসব AI সুবিধা এখনো নেই, সেগুলো স্পষ্ট 'শীঘ্রই' badge দিয়ে।"],
+  en:["VEED-style panels in the Studio editor","The left rail is now AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit and Settings. Tap a text style preset and it lands on the timeline, background colours work in preview and export, silences can be trimmed out, stock videos can be searched on Archive.org and added, and Settings changes size, colour and FPS. AI features that do not exist yet are clearly badged 'Upcoming'."],
+  hi:["Studio editor में VEED-जैसे panel","बायाँ rail अब AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit और Settings है। Text style preset पर tap करते ही timeline पर text लगता है, background रंग preview व export में काम करता है, खामोशी काटी जा सकती है, Archive.org से stock video खोजकर जोड़ा जा सकता है, Settings में आकार/रंग/FPS बदलता है। जो AI सुविधाएँ अभी नहीं, उन पर साफ़ 'जल्द' badge है।"]}],
  ["2.7.1","2026-12-16","fix",{
   bn:["লম্বা ভিডিও export-এ page আটকাবে না","৫ মিনিটের বেশি clip export করতে গেলে page জমে যেত আর progress ০%-এ আটকে থাকত — কারণ পুরো render একবারে চলত। এখন লম্বা clip ছোট ছোট টুকরোয় render হয়: progress সত্যিই এগোয়, Cancel কাজ করে, page সাড়া দেয়। বদল না থাকলে আসল ফাইল copy হয়ে প্রায় সঙ্গে সঙ্গে শেষ। ২ মিনিটের বেশি হলে Export screen-এ সতর্কতা আর fast preset।"],
   en:["Long-video export no longer freezes the page","Exporting a clip over five minutes used to freeze the page with progress stuck at 0% — the whole render ran in one blocking pass. Long clips now render in small pieces: progress really moves, Cancel works, and the page stays responsive. With no changes, the original file is copied almost instantly. Over two minutes, the Export screen warns and uses a fast preset."],
@@ -14116,6 +14122,166 @@ Object.assign(STUDIO_UI.hi,{stLongWarn:"लंबा वीडियो — ट�
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
+
+/* VEED-style editor panels (v2.8.0): AI Tools/Video/Audio/Image/
+   Subtitles/Text/Elements/Brand Kit/Settings. Mock = Upcoming. */
+Object.assign(STUDIO_UI.en,{stAiTools:"AI Tools",stVideo:"Video",stImage:"Image",
+ stSubtitles:"Subtitles",stElements:"Elements",stSettings:"Settings",
+ stUpload:"Upload",stGenerate:"Generate",stSoundGood:"Sound Good",
+ stLookGood:"Look Good",stCleanAudio:"Clean audio",
+ stRemoveFiller:"Remove filler words",stRemoveSilences:"Remove silences",
+ stEyeContact:"Eye contact correction",stRemoveBg:"Remove background",
+ stGreenScreen:"Green screen",stAiTransitions:"AI Transitions",
+ stCharacters:"Characters",stAiVoice:"AI Voice",stAiVideo:"AI Video",
+ stAiImage:"AI Image",stAiDubbing:"AI Dubbing",
+ stSilenceNote:"Finds quiet gaps in the selected clip and trims them out.",
+ stSilenceDone:"Silences trimmed from the clip.",
+ stSilenceNone:"No long silence found in this clip.",
+ stSilenceNeed:"Add a clip to the timeline first.",
+ stEditWithAi:"Edit with AI",stEditWithAiSub:"Skip the manual edit",
+ stTalkingChars:"Talking Characters",stStockVideos:"Stock Videos",
+ stViewAll:"View all",stYourMedia:"Your media",
+ stStockNote:"Free stock library is coming — search Archive.org now, or upload your own.",
+ stArchiveSearch:"Search Archive.org videos…",stArchiveGo:"Search",
+ stArchiveSearching:"Searching…",stArchiveNone:"No results. Try another word.",
+ stArchiveAdd:"Add",stArchiveErr:"Search failed. Check the connection and try again.",
+ stVoice:"Voice",stVoiceCloning:"Voice Cloning",stVoiceover:"Voiceover",
+ stStockMusic:"Stock Music",stSoundEffects:"Sound Effects",
+ stMusicNote:"Example tracks — a free music library is coming. Upload your own music now, it works today.",
+ stImages:"Images",stStockImages:"Stock Images",stBackgrounds:"Backgrounds",
+ stGifs:"GIFs",stBgNote:"Tap a background — it fills the canvas behind your video in preview and export.",
+ stBgNone:"None",stImgNote:"Uploaded images join your media bin. Stock photos and GIFs are coming.",
+ stSubAddMedia:"Add media with Audio",
+ stSubAddNote:"Your timeline has no clips yet. Add a video, then write subtitles manually or upload an SRT file.",
+ stTranscribeManual:"Transcribe Manually",stUploadSrt:"Upload Subtitles File",
+ stTextAll:"All",stTextSimple:"Simple",stTextTitle:"Title",
+ stTextLower:"Lower Third",stTextOther:"Other",
+ stTextPresetNote:"Tap a style — it lands on the timeline as editable text.",
+ stShapes:"Shapes & stickers",stProgressBar:"Progress bar",
+ stArrow:"Arrow",stStar:"Star",stHeart:"Heart",stCheck:"Check mark",
+ stElemNote:"Tap to add as an overlay. More elements are coming.",
+ stSize:"Size",stResizeSocial:"Resize for social media",
+ stResizeSocialSub:"Create a new version for social media",
+ stExportSettings:"Export Settings",stQuality:"Quality",
+ stQualityStd:"Standard",stQualityHigh:"High",
+ stBackground:"Background",stBgColor:"Colour",stDuration:"Duration",
+ stAutomatic:"Automatic",stFixed:"Fixed",
+ stTimelineSettings:"Timeline Settings",stShowSoundwaves:"Show Soundwaves",
+ stShowGhost:"Show Ghost Playhead",stFps:"Frames Per Second",
+ stVersionHistory:"Version History",
+ stVersionNote:"Restore to a previous version — creates a new project",
+ stAiDubNote:"Translate dialogue to different languages",
+ stCleanNote:"Remove background noise",
+ stFilters:"Filters",stAnalyticsCalAcct:"Analytics · Calendar · Account"});
+Object.assign(STUDIO_UI.bn,{stAiTools:"AI Tools",stVideo:"Video",stImage:"Image",
+ stSubtitles:"Subtitle",stElements:"Elements",stSettings:"Settings",
+ stUpload:"Upload",stGenerate:"Generate",stSoundGood:"শব্দ ভালো করুন",
+ stLookGood:"দেখতে ভালো করুন",stCleanAudio:"শব্দ পরিষ্কার করুন",
+ stRemoveFiller:"অপ্রয়োজনীয় শব্দ বাদ",stRemoveSilences:"নীরব অংশ বাদ",
+ stEyeContact:"চোখের দিকে তাকানো ঠিক",stRemoveBg:"Background সরান",
+ stGreenScreen:"Green screen",stAiTransitions:"AI Transition",
+ stCharacters:"Character",stAiVoice:"AI Voice",stAiVideo:"AI Video",
+ stAiImage:"AI Image",stAiDubbing:"AI Dubbing",
+ stSilenceNote:"বাছাই করা clip-এর নীরব ফাঁক খুঁজে কেটে বাদ দেয়।",
+ stSilenceDone:"Clip থেকে নীরব অংশ বাদ গেছে।",
+ stSilenceNone:"এই clip-এ লম্বা নীরব অংশ পাওয়া যায়নি।",
+ stSilenceNeed:"আগে timeline-এ clip যোগ করুন।",
+ stEditWithAi:"AI দিয়ে edit",stEditWithAiSub:"হাতে edit বাদ দিন",
+ stTalkingChars:"কথা বলা Character",stStockVideos:"Stock Video",
+ stViewAll:"সব দেখুন",stYourMedia:"আপনার media",
+ stStockNote:"Free stock library আসছে — এখন Archive.org-এ খুঁজুন, বা নিজের ফাইল upload করুন।",
+ stArchiveSearch:"Archive.org video খুঁজুন…",stArchiveGo:"খুঁজুন",
+ stArchiveSearching:"খোঁজা হচ্ছে…",stArchiveNone:"কিছু পাওয়া যায়নি। অন্য শব্দ দিন।",
+ stArchiveAdd:"যোগ করুন",stArchiveErr:"খোঁজা যায়নি। Connection দেখে আবার চেষ্টা করুন।",
+ stVoice:"Voice",stVoiceCloning:"Voice Cloning",stVoiceover:"Voiceover",
+ stStockMusic:"Stock Music",stSoundEffects:"Sound Effect",
+ stMusicNote:"উদাহরণ track — free music library আসছে। এখন নিজের গান upload করুন, আজই চলবে।",
+ stImages:"ছবি",stStockImages:"Stock ছবি",stBackgrounds:"Background",
+ stGifs:"GIF",stBgNote:"Background-এ tap করুন — preview আর export-এ video-র পেছনে বসবে।",
+ stBgNone:"নেই",stImgNote:"Upload করা ছবি media bin-এ যোগ হবে। Stock ছবি আর GIF আসছে।",
+ stSubAddMedia:"শব্দসহ media যোগ করুন",
+ stSubAddNote:"Timeline-এ এখনো clip নেই। Video যোগ করে নিজে subtitle লিখুন বা SRT ফাইল upload করুন।",
+ stTranscribeManual:"নিজে লিখুন",stUploadSrt:"Subtitle ফাইল upload",
+ stTextAll:"সব",stTextSimple:"Simple",stTextTitle:"Title",
+ stTextLower:"Lower Third",stTextOther:"অন্যান্য",
+ stTextPresetNote:"Style-এ tap করুন — timeline-এ বদলানো যায় এমন লেখা বসবে।",
+ stShapes:"Shape ও sticker",stProgressBar:"Progress bar",
+ stArrow:"তীর",stStar:"তারা",stHeart:"হৃদয়",stCheck:"টিক চিহ্ন",
+ stElemNote:"Tap করলেই overlay বসবে। আরও element আসছে।",
+ stSize:"মাপ",stResizeSocial:"Social media-র জন্য মাপ বদল",
+ stResizeSocialSub:"Social media-র জন্য নতুন version বানান",
+ stExportSettings:"Export Settings",stQuality:"Quality",
+ stQualityStd:"Standard",stQualityHigh:"High",
+ stBackground:"Background",stBgColor:"রঙ",stDuration:"সময়কাল",
+ stAutomatic:"Automatic",stFixed:"Fixed",
+ stTimelineSettings:"Timeline Settings",stShowSoundwaves:"Soundwave দেখান",
+ stShowGhost:"Ghost playhead দেখান",stFps:"Frames Per Second",
+ stVersionHistory:"Version History",
+ stVersionNote:"আগের version-এ ফিরুন — নতুন project হবে",
+ stAiDubNote:"কথা অন্য ভাষায় অনুবাদ",
+ stCleanNote:"পেছনের শব্দ সরান",
+ stFilters:"Filter",stAnalyticsCalAcct:"Analytics · Calendar · Account"});
+Object.assign(STUDIO_UI.hi,{stAiTools:"AI Tools",stVideo:"Video",stImage:"Image",
+ stSubtitles:"Subtitle",stElements:"Elements",stSettings:"Settings",
+ stUpload:"Upload",stGenerate:"Generate",stSoundGood:"आवाज़ अच्छी करें",
+ stLookGood:"दिखना अच्छा करें",stCleanAudio:"आवाज़ साफ़ करें",
+ stRemoveFiller:"फ़ालतू शब्द हटाएँ",stRemoveSilences:"खामोशी हटाएँ",
+ stEyeContact:"आँखों का संपर्क ठीक",stRemoveBg:"Background हटाएँ",
+ stGreenScreen:"Green screen",stAiTransitions:"AI Transition",
+ stCharacters:"Character",stAiVoice:"AI Voice",stAiVideo:"AI Video",
+ stAiImage:"AI Image",stAiDubbing:"AI Dubbing",
+ stSilenceNote:"चुने clip की खामोश जगहें खोजकर काट देता है।",
+ stSilenceDone:"Clip से खामोशी हट गई।",
+ stSilenceNone:"इस clip में लंबी खामोशी नहीं मिली।",
+ stSilenceNeed:"पहले timeline में clip जोड़ें।",
+ stEditWithAi:"AI से edit",stEditWithAiSub:"हाथ का edit छोड़ें",
+ stTalkingChars:"बोलने वाले Character",stStockVideos:"Stock Video",
+ stViewAll:"सभी देखें",stYourMedia:"आपका media",
+ stStockNote:"Free stock library आ रही है — अभी Archive.org खोजें, या अपनी फ़ाइल upload करें।",
+ stArchiveSearch:"Archive.org video खोजें…",stArchiveGo:"खोजें",
+ stArchiveSearching:"खोज रहे हैं…",stArchiveNone:"कुछ नहीं मिला। दूसरा शब्द दें।",
+ stArchiveAdd:"जोड़ें",stArchiveErr:"खोज नहीं हुई। Connection देखकर फिर कोशिश करें।",
+ stVoice:"Voice",stVoiceCloning:"Voice Cloning",stVoiceover:"Voiceover",
+ stStockMusic:"Stock Music",stSoundEffects:"Sound Effect",
+ stMusicNote:"उदाहरण track — free music library आ रही है। अभी अपना गाना upload करें, आज ही चलेगा।",
+ stImages:"तस्वीरें",stStockImages:"Stock तस्वीरें",stBackgrounds:"Background",
+ stGifs:"GIF",stBgNote:"Background पर tap करें — preview और export में video के पीछे लगेगा।",
+ stBgNone:"नहीं",stImgNote:"Upload की तस्वीर media bin में जुड़ेगी। Stock तस्वीरें और GIF आ रहे हैं।",
+ stSubAddMedia:"आवाज़ वाला media जोड़ें",
+ stSubAddNote:"Timeline में अभी clip नहीं। Video जोड़कर खुद subtitle लिखें या SRT फ़ाइल upload करें।",
+ stTranscribeManual:"खुद लिखें",stUploadSrt:"Subtitle फ़ाइल upload",
+ stTextAll:"सभी",stTextSimple:"Simple",stTextTitle:"Title",
+ stTextLower:"Lower Third",stTextOther:"अन्य",
+ stTextPresetNote:"Style पर tap करें — timeline पर बदलने वाला text लगेगा।",
+ stShapes:"Shape व sticker",stProgressBar:"Progress bar",
+ stArrow:"तीर",stStar:"तारा",stHeart:"दिल",stCheck:"सही निशान",
+ stElemNote:"Tap करते ही overlay लगेगा। और element आ रहे हैं।",
+ stSize:"आकार",stResizeSocial:"Social media के लिए आकार",
+ stResizeSocialSub:"Social media के लिए नया version बनाएँ",
+ stExportSettings:"Export Settings",stQuality:"Quality",
+ stQualityStd:"Standard",stQualityHigh:"High",
+ stBackground:"Background",stBgColor:"रंग",stDuration:"अवधि",
+ stAutomatic:"Automatic",stFixed:"Fixed",
+ stTimelineSettings:"Timeline Settings",stShowSoundwaves:"Soundwave दिखाएँ",
+ stShowGhost:"Ghost playhead दिखाएँ",stFps:"Frames Per Second",
+ stVersionHistory:"Version History",
+ stVersionNote:"पिछले version पर लौटें — नया project बनेगा",
+ stAiDubNote:"बातचीत दूसरी भाषा में अनुवाद",
+ stCleanNote:"पीछे की आवाज़ हटाएँ",
+ stFilters:"Filter",stAnalyticsCalAcct:"Analytics · Calendar · Account"});
+[["es",{stAiTools:"Herramientas IA",stVideo:"Vídeo",stImage:"Imagen",stSubtitles:"Subtítulos",stElements:"Elementos",stSettings:"Ajustes",stUpload:"Subir"}],
+ ["pt",{stAiTools:"Ferramentas IA",stVideo:"Vídeo",stImage:"Imagem",stSubtitles:"Legendas",stElements:"Elementos",stSettings:"Definições",stUpload:"Enviar"}],
+ ["fr",{stAiTools:"Outils IA",stVideo:"Vidéo",stImage:"Image",stSubtitles:"Sous-titres",stElements:"Éléments",stSettings:"Paramètres",stUpload:"Importer"}],
+ ["de",{stAiTools:"KI-Tools",stVideo:"Video",stImage:"Bild",stSubtitles:"Untertitel",stElements:"Elemente",stSettings:"Einstellungen",stUpload:"Hochladen"}],
+ ["ar",{stAiTools:"أدوات الذكاء",stVideo:"فيديو",stImage:"صورة",stSubtitles:"ترجمة",stElements:"عناصر",stSettings:"الإعدادات",stUpload:"رفع"}],
+ ["id",{stAiTools:"Alat AI",stVideo:"Video",stImage:"Gambar",stSubtitles:"Subtitle",stElements:"Elemen",stSettings:"Pengaturan",stUpload:"Unggah"}],
+ ["ur",{stAiTools:"AI Tools",stVideo:"Video",stImage:"Image",stSubtitles:"Subtitle",stElements:"Elements",stSettings:"Settings",stUpload:"Upload"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
 function stUi(){ return STUDIO_UI[LANG]||STUDIO_UI.en; }
 function stT(k){ var u=stUi(); return u[k]||STUDIO_UI.en[k]||k; }
 Object.keys(STUDIO_UI).forEach(function(l){
@@ -14148,7 +14314,9 @@ hi:{h:"ClipForge Studio के बारे में",about:[
 };
 var ST_SEQ=0;
 var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
- muteOriginal:false,aspect:"16:9",panel:"media",selClip:-1,selText:-1,
+ muteOriginal:false,aspect:"16:9",panel:"video",selClip:-1,selText:-1,
+ bg:"",bgColor:"#000000",fps:30,showWave:true,showGhost:true,
+ textCat:"all",stockQ:"",stockRes:null,stockMsg:"",images:[],
  playhead:0,undo:[],redo:[],running:false,seq:0,msg:"",msgKind:"",
  progress:null,result:null,publishOpen:false,zoom:1,exportOpen:false,
  captions:[],selCap:-1,capStyle:"classic",template:"",
@@ -14376,7 +14544,7 @@ function stDecodePeaks(file){
   }).catch(function(){ return null; });
 }
 function stSnapshot(){
-  return JSON.stringify({name:ST.name,aspect:ST.aspect,
+  return JSON.stringify({name:ST.name,aspect:ST.aspect,bg:ST.bg,bgColor:ST.bgColor,fps:ST.fps,
     muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
     schedule:ST.schedule,
@@ -14396,6 +14564,7 @@ function stPushHistory(){
 function stRestore(json){
   var s=JSON.parse(json);
   ST.name=s.name||ST.name; ST.aspect=s.aspect||"16:9";
+  ST.bg=s.bg||""; ST.bgColor=s.bgColor||"#000000"; ST.fps=s.fps||30;
   ST.muteOriginal=!!s.muteOriginal; ST.musicVol=s.musicVol==null?0.6:s.musicVol;
   ST.clips=s.clips||[]; ST.texts=s.texts||[];
   ST.captions=s.captions||[]; ST.capStyle=s.capStyle||"classic";
@@ -14427,7 +14596,10 @@ function stSegArgs(clip,canvas,inName,outName,withAudio,origMuted,fast){
   var vf=["trim=start="+clip.start.toFixed(3)+":end="+clip.end.toFixed(3),
     "setpts=(PTS-STARTPTS)/"+(clip.speed||1),
     "scale="+W+":"+H+":force_original_aspect_ratio=decrease",
-    "pad="+W+":"+H+":(ow-iw)/2:(oh-ih)/2","fps=30","format=yuv420p"];
+    "pad="+W+":"+H+":(ow-iw)/2:(oh-ih)/2:"+
+     ((typeof ST!=="undefined"&&ST.bg)?(ST.bg.match(/#[0-9a-f]{6}/i)||["#000000"])[0].slice(1):
+      (typeof ST!=="undefined"&&ST.bgColor?ST.bgColor.slice(1):"000000")),
+    "fps="+((typeof ST!=="undefined"&&ST.fps)||30),"format=yuv420p"];
   var f=stFilterChain(clip.filter);
   if(f) vf.splice(2,0,f);
   if(clip.fadeIn>0) vf.push("fade=t=in:st=0:d="+Math.min(clip.fadeIn,dur).toFixed(2));
@@ -14633,7 +14805,7 @@ function stClipPieces(clip,chunkSec){
   return pieces;
 }
 function stCopyEligible(clips,mediaById,opts){
-  if(clips.length!==1||opts.muteOriginal||opts.music||opts.texts||
+  if(clips.length!==1||opts.bg||opts.muteOriginal||opts.music||opts.texts||
      opts.captions||opts.logo||opts.intro||opts.outro) return false;
   var c=clips[0], m=mediaById(c.mediaId);
   if(!m||!m.file||!m.dur) return false;
@@ -14659,7 +14831,7 @@ function stExport(thenPublish){
   var textsAll=ST.texts.filter(function(t){ return t.text.trim() && t.end>t.start; });
   var capsAll=ST.captions.filter(function(c){ return c.text.trim()&&c.end>c.start; });
   var copyPath=stCopyEligible(ST.clips,stMediaById,{
-    muteOriginal:ST.muteOriginal,music:!!(ST.music&&ST.music.file),
+    bg:!!ST.bg,muteOriginal:ST.muteOriginal,music:!!(ST.music&&ST.music.file),
     texts:textsAll.length>0,captions:capsAll.length>0,
     logo:!!ST.brand.logoFile,intro:!!ST.brand.intro.trim(),
     outro:!!ST.brand.outro.trim()});
@@ -15635,6 +15807,131 @@ function stExportHtml(total){
    '<div class="st-btn-row"><button class="btn btn-primary" id="st-export-start"'+
    (ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button></div></div>';
 }
+
+/* ---- VEED-style panels (v2.8.0) ---- */
+var ST_BGS=[["","none"],["#000000","#000"],["#ffffff","#fff"],
+ ["linear-gradient(135deg,#7dd3fc,#1d4ed8)","sky"],
+ ["linear-gradient(135deg,#fda4af,#9333ea)","pink"],
+ ["linear-gradient(135deg,#fde68a,#f97316)","sun"],
+ ["linear-gradient(135deg,#6ee7b7,#0f766e)","mint"],
+ ["linear-gradient(135deg,#c4b5fd,#312e81)","violet"],
+ ["linear-gradient(135deg,#111827,#374151)","dark"]];
+var ST_TEXT_PRESETS=[
+ {id:"title",cat:"simple",label:"Title",text:"Your Title",font:'800 1em system-ui,sans-serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"simple",cat:"simple",label:"Simple",text:"Simple text",font:'600 1em system-ui,sans-serif',size:"m",pos:"bottom",color:"#ffffff"},
+ {id:"cursive",cat:"simple",label:"Cursive",text:"Cursive",font:'italic 700 1em "Segoe Script","Brush Script MT",cursive',size:"l",pos:"center",color:"#ffffff"},
+ {id:"serif",cat:"simple",label:"Serif",text:"Serif",font:'700 1em Georgia,"Times New Roman",serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"typewriter",cat:"simple",label:"Typewriter",text:"Typewriter",font:'700 1em "Courier New",monospace',size:"m",pos:"bottom",color:"#ffffff"},
+ {id:"bold",cat:"simple",label:"bold",text:"bold",font:'900 1em system-ui,sans-serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"boldtrad",cat:"title",label:"bold Traditional",text:"bold",font:'900 1em Georgia,serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"editorial",cat:"title",label:"Editorial Classic",text:"Editorial",font:'400 1em Georgia,serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"modern",cat:"title",label:"Modern Bauhaus",text:"Modern",font:'300 1em system-ui,sans-serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"elegant",cat:"title",label:"Elegant Light",text:"Elegant",font:'italic 400 1em Georgia,serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"signature",cat:"title",label:"Signature INDUSTRIAL",text:"INDUSTRIAL",font:'900 1em "Arial Narrow",sans-serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"reliable",cat:"title",label:"RELIABLE Typewriter",text:"RELIABLE",font:'700 1em "Courier New",monospace',size:"m",pos:"center",color:"#ffffff"},
+ {id:"lower1",cat:"lower",label:"Riya Adams · Art Director",text:"Riya Adams — Art Director",font:'italic 600 1em Georgia,serif',size:"m",pos:"bottom",color:"#ffffff"},
+ {id:"lower2",cat:"lower",label:"PAT MORGAN",text:"PAT MORGAN",font:'900 1em system-ui,sans-serif',size:"m",pos:"bottom",color:"#ffffff"},
+ {id:"lower3",cat:"lower",label:"LAURA SIMON",text:"LAURA SIMON",font:'900 1em system-ui,sans-serif',size:"m",pos:"bottom",color:"#fde68a"},
+ {id:"lower4",cat:"lower",label:"OLIVIA HENDERSON",text:"OLIVIA HENDERSON",font:'800 1em system-ui,sans-serif',size:"m",pos:"bottom",color:"#ffffff"},
+ {id:"other1",cat:"other",label:"THIS IS YOUR PRESENTATION TITLE",text:"THIS IS YOUR TITLE",font:'900 1em system-ui,sans-serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"other2",cat:"other",label:"LIVE NOW",text:"LIVE NOW",font:'900 1em system-ui,sans-serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"other3",cat:"other",label:"Candy Shop",text:"Candy Shop",font:'italic 900 1em "Comic Sans MS",cursive',size:"l",pos:"center",color:"#f9a8d4"},
+ {id:"other4",cat:"other",label:"GOOD VIBES",text:"GOOD VIBES",font:'900 1em system-ui,sans-serif',size:"l",pos:"center",color:"#ffffff"},
+ {id:"other5",cat:"other",label:"THANKS FOR WATCHING",text:"THANKS FOR WATCHING",font:'900 1em system-ui,sans-serif',size:"m",pos:"bottom",color:"#ffffff"},
+ {id:"other6",cat:"other",label:"Coffee hour",text:"Coffee hour",font:'italic 800 1em Georgia,serif',size:"l",pos:"center",color:"#ffffff"}];
+function stUpRow(label,icon){
+  return '<div class="st-ai-row st-mock-row"><span class="st-ai-ic" aria-hidden="true">'+icon+'</span>'+
+   '<b>'+esc(label)+'</b>'+stUpBadge()+
+   '<span class="st-toggle" aria-hidden="true"><i></i></span></div>';
+}
+function stPanelHead(title){ return '<h3 class="st-panel-title">'+esc(title)+'</h3>'; }
+function stSecHead(title,mock){
+  return '<div class="st-sec-head"><h4>'+esc(title)+'</h4>'+
+   (mock?stUpBadge():'<span class="st-viewall">'+esc(stT("stViewAll"))+' ›</span>')+'</div>';
+}
+function stMockGrid(n,cls,label){
+  var h='<div class="st-mock-grid '+cls+' st-mock" aria-label="'+esc(label)+'">';
+  for(var i=0;i<n;i++) h+='<span class="st-mock-tile st-mt-'+(i%8)+'"></span>';
+  return h+'</div>';
+}
+function stWaveRow(name,dur){
+  var bars=""; for(var i=0;i<36;i++)
+    bars+='<i style="height:'+(18+((i*37)%70))+'%"></i>';
+  return '<div class="st-wave-row st-mock"><span class="st-wave-play" aria-hidden="true">▶</span>'+
+   '<span class="st-wave-meta"><b>'+esc(name)+'</b><small>'+dur+'</small></span>'+
+   stUpBadge()+'<span class="st-wave-bars" aria-hidden="true">'+bars+'</span></div>';
+}
+function stAddPresetText(p){
+  stPushHistory();
+  var start=Math.min(ST.playhead,Math.max(0,stTotal()-3));
+  ST.texts.push({id:++ST_SEQ,text:p.text,start:Math.round(start*10)/10,
+    end:Math.round((start+3)*10)/10,pos:p.pos,size:p.size,color:p.color,
+    font:p.font});
+  ST.selText=ST.texts.length-1; ST.propsOpen=true;
+  stLogActivity("text",p.label);
+  renderStudio();
+  var inp=$("st-text-val"); if(inp){ inp.focus(); inp.select(); }
+}
+function stRemoveSilences(){
+  var clip=ST.clips[ST.selClip]||ST.clips[0];
+  if(!clip){ ST.msg=stT("stSilenceNeed"); ST.msgKind="err"; renderStudio(); return; }
+  var m=stMediaById(clip.mediaId);
+  if(!m||!m.file){ ST.msg=stT("stSilenceNeed"); ST.msgKind="err"; renderStudio(); return; }
+  ST.msg=stT("stArchiveSearching"); ST.msgKind=""; renderStudio();
+  stDecodePeaks(m.file).then(function(pk){
+    if(!pk||!pk.length){ ST.msg=stT("stSilenceNone"); ST.msgKind="err"; renderStudio(); return; }
+    var dur=m.dur||clip.end, per=dur/pk.length, segs=[],cur=null;
+    for(var i=0;i<pk.length;i++){
+      var loud=pk[i]>0.08, t=i*per;
+      if(loud&&!cur) cur={s:t,e:t+per};
+      else if(loud&&cur) cur.e=t+per;
+      else if(!loud&&cur){ if(t-cur.e>0.7){ segs.push(cur); cur=null; } }
+    }
+    if(cur) segs.push(cur);
+    segs=segs.map(function(s){ return {s:Math.max(clip.start,s.s-0.1),
+      e:Math.min(clip.end,s.e+0.1)}; })
+      .filter(function(s){ return s.e-s.s>0.4; });
+    if(segs.length<2){ ST.msg=stT("stSilenceNone"); ST.msgKind="err"; renderStudio(); return; }
+    stPushHistory();
+    var idx=ST.clips.indexOf(clip), pieces=segs.map(function(s){
+      var c=JSON.parse(JSON.stringify(clip)); c.start=s.s; c.end=s.e;
+      c.transition={type:"none",dur:0.5}; return c; });
+    ST.clips.splice.apply(ST.clips,[idx,1].concat(pieces));
+    ST.selClip=idx; ST.msg=stT("stSilenceDone"); ST.msgKind="ok";
+    stLogActivity("edit","silences");
+    renderStudio();
+  });
+}
+function stStockSearch(q){
+  ST.stockMsg=stT("stArchiveSearching"); ST.stockRes=null; renderStudio();
+  var url="https://archive.org/advancedsearch.php?q="+
+    encodeURIComponent("("+q+") AND mediatype:movies")+
+    "&fl[]=identifier&fl[]=title&fl[]=downloads&rows=9&page=1&output=json";
+  fetch(url).then(function(r){ return r.json(); }).then(function(j){
+    var docs=(j.response&&j.response.docs)||[];
+    ST.stockRes=docs.map(function(d){ return {id:d.identifier,
+      title:d.title||d.identifier}; });
+    ST.stockMsg=ST.stockRes.length?"":stT("stArchiveNone");
+    renderStudio();
+  }).catch(function(){ ST.stockMsg=stT("stArchiveErr"); renderStudio(); });
+}
+function stStockAdd(id,title){
+  ST.stockMsg=stT("stArchiveSearching"); renderStudio();
+  fetch("https://archive.org/metadata/"+encodeURIComponent(id))
+   .then(function(r){ return r.json(); }).then(function(j){
+    var files=(j.files||[]).filter(function(f){
+      return /\.mp4$/i.test(f.name||""); })
+      .sort(function(a,b){ return (+a.size||0)-(+b.size||0); });
+    if(!files.length){ ST.stockMsg=stT("stArchiveNone"); renderStudio(); return; }
+    var f=files[0];
+    var url="/api/fetch?url="+encodeURIComponent(
+      "https://archive.org/download/"+id+"/"+f.name);
+    return fetch(url).then(function(r){ return r.blob(); }).then(function(blob){
+      var file=new File([blob],f.name,{type:"video/mp4"});
+      ST.stockMsg=""; stAddMedia([file]);
+    });
+   }).catch(function(){ ST.stockMsg=stT("stArchiveErr"); renderStudio(); });
+}
 function renderStudio(){
   var page=$("page-studio"); if(!page) return;
   var total=stTotal();
@@ -15646,45 +15943,67 @@ function renderStudio(){
     ST.screen?ST.screen:(ST.dash?"dashboard":"editor");
   var sel=ST.clips[ST.selClip]||null;
   var selMedia=sel?stMediaById(sel.mediaId):null;
-  var panels=[["media",stT("stMedia")],["text",stT("stText")],["audio",stT("stAudio")],
-    ["effects",stT("stEffects")],["captions",stT("stCaptions")],["templates",stT("stTemplates")],
-    ["analytics",stT("stAnalytics")],["calendar",stT("stCalendar")],
-    ["account",stT("stAccount")]];
+  if(ST.panel==="media") ST.panel="video";
+  if(ST.panel==="templates"||ST.panel==="effects") ST.panel="brand";
+  var panels=[["aitools",stT("stAiTools")],["video",stT("stVideo")],
+    ["audio",stT("stAudio")],["image",stT("stImage")],
+    ["captions",stT("stSubtitles")],["text",stT("stText")],
+    ["elements",stT("stElements")],["brand",stT("stBrandKit")],
+    ["settings",stT("stSettings")]];
   var ST_ICONS={
-   media:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
-   text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M12 6v13M8 19h8"/></svg>',
-   audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>',
-   effects:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg>',
+   aitools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
+   video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>',
+   audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>',
+   image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg>',
    captions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 12h5M13 12h5M6 15.5h8"/></svg>',
-   templates:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
-   analytics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
-   calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-   account:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>'};
-  var rail='<span class="st-rail-lab">'+esc(stT("stBuild"))+'</span>'+panels.map(function(p){
-    var on=(p[0]==="analytics"||p[0]==="calendar"||p[0]==="account")?stView===p[0]:
-      (stView==="editor"&&ST.panel===p[0]);
-    var isScreen=(p[0]==="analytics"||p[0]==="calendar"||p[0]==="account");
+   text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M12 6v13M8 19h8"/></svg>',
+   elements:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+   brand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.6-1.6.4-2.4c.8-.7 2-.6 3.1-.6A3.5 3.5 0 0 0 21 12.5C20.7 7.2 16.8 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"/></svg>',
+   settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'};
+  var rail=panels.map(function(p){
+    var on=(stView==="editor"&&ST.panel===p[0]);
     var inner='<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span><span class="st-rail-tx">'+esc(p[1])+'</span>';
-    return isScreen
-      ?'<a class="st-rail-btn'+(on?' on':'')+'" href="'+studioUrl(p[0])+
-        '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'"'+
-        (on?' aria-current="page"':'')+'>'+inner+'</a>'
-      :'<button class="st-rail-btn'+(on?' on':'')+
-        '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'">'+inner+'</button>';
+    return '<button class="st-rail-btn'+(on?' on':'')+
+      '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'">'+inner+'</button>';
   }).join("")+
+  '<span class="st-rail-links">'+
+  [["analytics",stT("stAnalytics")],["calendar",stT("stCalendar")],
+   ["account",stT("stAccount")]].map(function(p){
+    return '<a class="st-rail-link'+(stView===p[0]?' on':'')+'" href="'+
+      studioUrl(p[0])+'" data-st-panel="'+p[0]+'">'+esc(p[1])+'</a>';
+  }).join("")+'</span>'+
   '<span class="st-rail-foot"><b>'+num(ST.clips.length)+'</b> '+esc(stT("stClips"))+
   ' · '+tcDec(total)+'</span>';
   var panelHtml="";
-  if(ST.panel==="media"){
-    panelHtml='<h3 class="st-sec">'+esc(stT("stImportSources"))+
-      (ST.media.length?' <span class="st-count-chip">'+num(ST.media.length)+'</span>':"")+
-      '</h3>'+
-      '<div class="st-src-grid">'+
-      '<button class="st-src" id="st-add-media"><b>+ '+esc(stT("stAddMedia"))+'</b><small>MP4 · MOV · WebM</small></button>'+
-      '<button class="st-src" data-go="ytup"><b>Google Drive</b><small>Archive.org · URL</small></button>'+
-      '<button class="st-src" data-go="screen"><b>'+esc(stT("stRecord"))+'</b><small>Screen · Webcam</small></button>'+
-      '</div>'+
-      (ST.media.length?'<ul class="st-media-list">'+ST.media.map(function(m){
+  var upB=stUpBadge();
+  if(ST.panel==="aitools"){
+    panelHtml=stPanelHead(stT("stAiTools"))+
+     '<h4 class="st-ai-sec">'+esc(stT("stSoundGood"))+'</h4>'+
+     stUpRow(stT("stCleanAudio"),"✦")+stUpRow(stT("stRemoveFiller"),"≋")+
+     '<div class="st-ai-row"><span class="st-ai-ic" aria-hidden="true">🎙</span><b>'+
+      esc(stT("stRemoveSilences"))+'</b>'+
+      '<button class="btn btn-primary btn-sm" id="st-silence">'+esc(stT("stArchiveAdd"))+'</button></div>'+
+     '<p class="hint">'+esc(stT("stSilenceNote"))+'</p>'+
+     '<h4 class="st-ai-sec">'+esc(stT("stLookGood"))+'</h4>'+
+     stUpRow(stT("stEyeContact"),"◉")+stUpRow(stT("stRemoveBg"),"✂")+
+     stUpRow(stT("stGreenScreen"),"▦")+
+     '<button class="st-ai-row st-ai-link" data-st-panel="captions"><span class="st-ai-ic" aria-hidden="true">▤</span><b>'+
+      esc(stT("stSubtitles"))+'</b><span aria-hidden="true">›</span></button>'+
+     '<div class="st-gen-box st-mock"><h4 class="st-ai-sec">✦ '+esc(stT("stGenerate"))+' '+upB+'</h4>'+
+     [stT("stAiTransitions"),stT("stCharacters"),stT("stAiVoice"),
+      stT("stAiVideo"),stT("stAiImage"),stT("stAiDubbing")].map(function(n){
+       return '<div class="st-gen-row"><span aria-hidden="true">✦</span><b>'+esc(n)+'</b></div>';
+     }).join("")+'</div>'+
+     '<p class="hint st-mock-note">'+esc(stT("stUpcomingNote"))+'</p>';
+  }else if(ST.panel==="video"){
+    panelHtml=stPanelHead(stT("stVideo"))+
+     '<button class="btn btn-primary st-upload-btn" id="st-add-media">⬆ '+esc(stT("stUpload"))+'</button>'+
+     '<div class="st-two-btn"><button class="btn btn-ghost st-mock-btn" disabled>'+esc(stT("stGenerate"))+' '+upB+'</button>'+
+     '<button class="btn btn-ghost" data-go="screen">● '+esc(stT("stRecord"))+'</button></div>'+
+     '<div class="st-ai-card st-mock"><b>✦ '+esc(stT("stEditWithAi"))+'</b><small>'+
+      esc(stT("stEditWithAiSub"))+'</small>'+upB+'</div>'+
+     stSecHead(stT("stYourMedia")+(ST.media.length?' ('+num(ST.media.length)+')':""),false)+
+     (ST.media.length?'<ul class="st-media-list">'+ST.media.map(function(m){
         return '<li><span class="st-thumb">'+(m.url?
           '<video muted playsinline preload="metadata" src="'+m.url+'#t=0.5"></video>':
           '<b>'+esc(stT("stMissing"))+'</b>')+
@@ -15697,49 +16016,180 @@ function renderStudio(){
           '</li>';
       }).join("")+'</ul>'
       :'<p class="hint">'+esc(stT("stMediaEmpty"))+'</p>')+
-      '<p class="hint">'+esc(stT("stImportNote"))+'</p>'+
-      '<button class="btn btn-ghost btn-sm" data-go="ytup">'+esc(stT("stOpenUploader"))+'</button>';
+     '<div class="st-src-grid"><button class="st-src" data-go="ytup"><b>Google Drive</b><small>Archive.org · URL</small></button>'+
+     '<button class="st-src" data-go="screen"><b>'+esc(stT("stRecord"))+'</b><small>Screen · Webcam</small></button></div>'+
+     stSecHead(stT("stTalkingChars"),true)+stMockGrid(8,"st-mock-4",stT("stTalkingChars"))+
+     stSecHead(stT("stStockVideos"),false)+
+     '<div class="st-chips"><button class="chip" aria-pressed="true">All</button>'+
+     ["Nature","Business","Travel","Ocean"].map(function(c){
+       return '<button class="chip" data-st-stock-chip="'+c.toLowerCase()+'">'+c+'</button>'; }).join("")+'</div>'+
+     '<div class="st-stock-search"><input type="search" id="st-stock-q" class="w-text" placeholder="'+
+      esc(stT("stArchiveSearch"))+'" value="'+esc(ST.stockQ||"")+'" />'+
+     '<button class="btn btn-primary btn-sm" id="st-stock-go">'+esc(stT("stArchiveGo"))+'</button></div>'+
+     (ST.stockMsg?'<p class="hint" role="status">'+esc(ST.stockMsg)+'</p>':"")+
+     (ST.stockRes&&ST.stockRes.length?'<ul class="st-stock-list">'+ST.stockRes.map(function(r){
+        return '<li><b>'+esc(r.title)+'</b><button class="btn btn-ghost btn-sm" data-st-stock-add="'+
+         esc(r.id)+'" data-st-stock-title="'+esc(r.title)+'">'+esc(stT("stArchiveAdd"))+'</button></li>';
+      }).join("")+'</ul>':stMockGrid(6,"st-mock-3",stT("stStockVideos")))+
+     '<p class="hint">'+esc(stT("stStockNote"))+'</p>'+
+     '<button class="btn btn-ghost btn-sm" data-go="ytup">'+esc(stT("stOpenUploader"))+'</button>';
+  }else if(ST.panel==="audio"){
+    panelHtml=stPanelHead(stT("stAudio"))+
+     '<div class="st-two-btn"><button class="btn btn-ghost st-mock-btn" disabled>✦ '+esc(stT("stAiVoice"))+' '+upB+'</button>'+
+     '<button class="btn btn-primary" id="st-add-music">⬆ '+esc(stT("stUpload"))+'</button></div>'+
+     '<h4 class="st-ai-sec">⚡ '+esc(stT("stVoice"))+'</h4>'+
+     '<div class="st-two-btn"><button class="btn btn-ghost st-mock-btn" disabled>'+esc(stT("stVoiceCloning"))+' '+upB+'</button>'+
+     '<button class="btn btn-ghost" data-go="screen">🎙 '+esc(stT("stVoiceover"))+'</button></div>'+
+     '<h3 class="st-sec">'+esc(stT("stMusic"))+'</h3>'+
+     '<p class="hint">'+esc(ST.music?ST.music.name:stT("stMusicNone"))+'</p>'+
+     (ST.music&&ST.music.file?'<button class="btn btn-ghost btn-sm" id="st-rm-music">'+esc(stT("stRemove"))+'</button>':"")+
+     '<label class="st-fld"><span>'+esc(stT("stMusicVol"))+' <b>'+num(Math.round(ST.musicVol*100))+'%</b></span>'+
+     '<input type="range" id="st-music-vol" min="0" max="1" step="0.05" value="'+ST.musicVol+'" /></label>'+
+     '<label class="st-check"><input type="checkbox" id="st-mute-orig"'+
+     (ST.muteOriginal?' checked':'')+' /> '+esc(stT("stMuteOrig"))+'</label>'+
+     stSecHead(stT("stStockMusic"),true)+
+     '<div class="st-chips"><button class="chip" aria-pressed="true">All</button>'+
+     ["Now Trending","Lifestyle Vlog","Cinematic"].map(function(c){
+       return '<button class="chip" disabled>'+c+'</button>'; }).join("")+'</div>'+
+     stWaveRow("Christmas Magic","3:05")+stWaveRow("I'm Falling In Love","3:04")+
+     stWaveRow("Ultra Supersonic","3:52")+stWaveRow("Chilly","1:42")+
+     stSecHead(stT("stSoundEffects"),true)+
+     '<div class="st-chips"><button class="chip" aria-pressed="true">All</button>'+
+     ["Swooshes","Ambience","Water"].map(function(c){
+       return '<button class="chip" disabled>'+c+'</button>'; }).join("")+'</div>'+
+     stWaveRow("Swoosh, Whoosh, Roll","0:06")+
+     stWaveRow("Ambience, Sci-fi, Alien","1:12")+
+     stWaveRow("Water, Wave, Sea, Beach","3:00")+
+     '<p class="hint">'+esc(stT("stMusicNote"))+'</p>';
+  }else if(ST.panel==="image"){
+    panelHtml=stPanelHead(stT("stImages"))+
+     '<div class="st-two-btn"><button class="btn btn-ghost st-mock-btn" disabled>✦ '+esc(stT("stGenerate"))+' '+upB+'</button>'+
+     '<button class="btn btn-primary" id="st-add-image">⬆ '+esc(stT("stUpload"))+'</button></div>'+
+     (ST.images.length?'<ul class="st-media-list">'+ST.images.map(function(im,i){
+        return '<li><span class="st-thumb"><img src="'+im.url+'" alt="" /></span>'+
+         '<span class="st-media-meta"><b>'+esc(im.name)+'</b></span>'+
+         '<button class="btn btn-ghost btn-sm" data-st-img-logo="'+i+'">'+esc(stT("stLogo"))+'</button></li>';
+      }).join("")+'</ul>':"")+
+     stSecHead(stT("stStockImages"),true)+
+     '<div class="st-chips"><button class="chip" aria-pressed="true">All</button>'+
+     ["Business","Nature","Travel"].map(function(c){
+       return '<button class="chip" disabled>'+c+'</button>'; }).join("")+'</div>'+
+     stMockGrid(6,"st-mock-3",stT("stStockImages"))+
+     stSecHead(stT("stBackgrounds"),false)+
+     '<div class="st-bg-grid">'+ST_BGS.map(function(b){
+        return '<button class="st-bg-sw'+(ST.bg===b[0]?' on':'')+'" data-st-bg="'+esc(b[0])+
+         '" style="background:'+(b[0]||"repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/14px 14px")+
+         '" aria-label="'+esc(b[0]?b[1]:stT("stBgNone"))+'" aria-pressed="'+(ST.bg===b[0])+'">'+
+         (b[0]?"":esc(stT("stBgNone")))+'</button>';
+      }).join("")+'</div>'+
+     '<p class="hint">'+esc(stT("stBgNote"))+'</p>'+
+     stSecHead(stT("stGifs"),true)+stMockGrid(6,"st-mock-3",stT("stGifs"))+
+     '<p class="hint">'+esc(stT("stImgNote"))+'</p>';
+  }else if(ST.panel==="captions"){
+    panelHtml=stPanelHead(stT("stSubtitles"))+
+     (ST.clips.length?"":'<div class="st-sub-empty"><span class="st-sub-ic" aria-hidden="true">∿</span>'+
+      '<b>'+esc(stT("stSubAddMedia"))+'</b><p class="hint">'+esc(stT("stSubAddNote"))+'</p>'+
+      '<button class="btn btn-primary st-upload-btn" data-st-panel="video">+ '+esc(stT("stAddMedia"))+'</button></div>')+
+     '<button class="btn btn-ghost st-wide-btn" id="st-cap-add">⌨ '+esc(stT("stTranscribeManual"))+'</button>'+
+     '<button class="btn btn-ghost st-wide-btn" id="st-cap-import">⬆ '+esc(stT("stUploadSrt"))+'</button>'+
+     '<label class="st-fld"><span>'+esc(stT("stCapStyle"))+'</span>'+
+     '<select id="st-cap-style" class="w-text">'+
+     [["classic",stT("stCapClassic")],["bold",stT("stCapBold")],["minimal",stT("stCapMinimal")]]
+     .map(function(o){ return '<option value="'+o[0]+'"'+(ST.capStyle===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'; }).join("")+
+     '</select></label>'+
+     (ST.captions.length?ST.captions.map(function(c,i){
+        return '<div class="st-text-row'+(i===ST.selCap?' on':'')+'" data-st-capsel="'+i+'">'+
+          '<b>'+esc(c.text||"—")+'</b><small>'+tcDec(c.start)+" – "+tcDec(c.end)+'</small></div>';
+      }).join(""):'<p class="hint">'+esc(stT("stCapEmpty"))+'</p>')+
+     '<p class="hint">'+esc(stT("stCapNote"))+'</p>';
   }else if(ST.panel==="text"){
-    panelHtml='<h3 class="st-sec">'+esc(stT("stText"))+'</h3><button class="btn btn-primary btn-sm st-panel-cta" id="st-add-text">'+esc(stT("stAddText"))+'</button>'+
-      (ST.texts.length?ST.texts.map(function(t,i){
+    var cats=[["all",stT("stTextAll")],["simple",stT("stTextSimple")],
+      ["title",stT("stTextTitle")],["lower",stT("stTextLower")],
+      ["other",stT("stTextOther")]];
+    panelHtml=stPanelHead(stT("stText"))+
+     '<div class="st-chips st-text-cats">'+cats.map(function(c){
+        return '<button class="chip" data-st-textcat="'+c[0]+'" aria-pressed="'+
+         (ST.textCat===c[0])+'">'+esc(c[1])+'</button>'; }).join("")+'</div>'+
+     '<p class="hint">'+esc(stT("stTextPresetNote"))+'</p>'+
+     cats.slice(1).filter(function(c){
+       return ST.textCat==="all"||ST.textCat===c[0]; }).map(function(c){
+       return stSecHead(c[1],false)+'<div class="st-preset-grid">'+
+        ST_TEXT_PRESETS.filter(function(p){ return p.cat===c[0]; })
+        .map(function(p){
+          return '<button class="st-preset" data-st-preset="'+p.id+
+           '" style="font:'+p.font+'">'+esc(p.label)+'</button>';
+        }).join("")+'</div>';
+     }).join("")+
+     '<button class="btn btn-primary btn-sm st-panel-cta" id="st-add-text">'+esc(stT("stAddText"))+'</button>'+
+     (ST.texts.length?ST.texts.map(function(t,i){
         return '<div class="st-text-row'+(i===ST.selText?' on':'')+'" data-st-textsel="'+i+'">'+
           '<b>'+esc(t.text||"—")+'</b><small>'+tcDec(t.start)+" – "+tcDec(t.end)+'</small></div>';
       }).join(""):'<p class="hint">'+esc(stT("stTextEmpty"))+'</p>');
-  }else if(ST.panel==="audio"){
-    panelHtml='<h3 class="st-sec">'+esc(stT("stMusic"))+'</h3>'+
-      '<p class="hint">'+esc(ST.music?ST.music.name:stT("stMusicNone"))+'</p>'+
-      '<button class="btn btn-ghost btn-sm" id="st-add-music">'+esc(stT("stAddMusic"))+'</button>'+
-      (ST.music&&ST.music.file?'<button class="btn btn-ghost btn-sm" id="st-rm-music">'+esc(stT("stRemove"))+'</button>':"")+
-      '<label class="st-fld"><span>'+esc(stT("stMusicVol"))+' <b>'+num(Math.round(ST.musicVol*100))+'%</b></span>'+
-      '<input type="range" id="st-music-vol" min="0" max="1" step="0.05" value="'+ST.musicVol+'" /></label>'+
-      '<label class="st-check"><input type="checkbox" id="st-mute-orig"'+
-      (ST.muteOriginal?' checked':'')+' /> '+esc(stT("stMuteOrig"))+'</label>';
-  }else if(ST.panel==="effects"){
-    panelHtml='<h3 class="st-sec">'+esc(stT("stEffects"))+'</h3><p class="hint">'+esc(stT("stProps"))+'</p>'+(sel?
+  }else if(ST.panel==="elements"){
+    var elems=[["★",stT("stStar"),"#facc15"],["♥",stT("stHeart"),"#f43f5e"],
+      ["➜",stT("stArrow"),"#ffffff"],["✔",stT("stCheck"),"#22c55e"],
+      ["●","Dot","#38bdf8"],["▲","Triangle","#a78bfa"],
+      ["■","Square","#fb923c"],["✦","Sparkle","#fde68a"]];
+    panelHtml=stPanelHead(stT("stElements"))+
+     stSecHead(stT("stShapes"),false)+
+     '<div class="st-elem-grid">'+elems.map(function(e){
+        return '<button class="st-elem" data-st-elem="'+e[0]+'" data-st-elem-color="'+e[2]+
+         '" style="color:'+e[2]+'" aria-label="'+esc(e[1])+'">'+e[0]+'</button>';
+      }).join("")+'</div>'+
+     '<button class="btn btn-ghost st-wide-btn" id="st-progress-bar">▬ '+esc(stT("stProgressBar"))+'</button>'+
+     '<p class="hint">'+esc(stT("stElemNote"))+'</p>'+
+     stSecHead(stT("stCharacters"),true)+stMockGrid(6,"st-mock-3",stT("stCharacters"))+
+     stSecHead(stT("stGifs"),true)+stMockGrid(6,"st-mock-3",stT("stGifs"));
+  }else if(ST.panel==="settings"){
+    panelHtml=stPanelHead(stT("stSettings"))+
+     '<label class="st-fld"><span>'+esc(stT("stSize"))+'</span>'+
+     '<select id="st-set-aspect" class="w-text">'+
+     ["16:9","9:16","1:1"].map(function(a){
+       return '<option value="'+a+'"'+(ST.aspect===a?' selected':'')+'>'+
+        a+" ("+ST_CANVAS[a][0]+"×"+ST_CANVAS[a][1]+')</option>'; }).join("")+
+     '</select></label>'+
+     '<button class="st-set-card" id="st-resize-social"><b>⤢ '+esc(stT("stResizeSocial"))+'</b><small>'+
+      esc(stT("stResizeSocialSub"))+'</small></button>'+
+     '<h4 class="st-ai-sec">'+esc(stT("stExportSettings"))+'</h4>'+
+     '<label class="st-fld"><span>'+esc(stT("stQuality"))+'</span>'+
+     '<select id="st-set-quality" class="w-text">'+
+     '<option value="std">'+esc(stT("stQualityStd"))+'</option>'+
+     '<option value="high">'+esc(stT("stQualityHigh"))+'</option></select></label>'+
+     '<h4 class="st-ai-sec">'+esc(stT("stBackground"))+'</h4>'+
+     '<label class="st-fld"><span>'+esc(stT("stBgColor"))+' <b>'+esc(ST.bgColor)+'</b></span>'+
+     '<input type="color" id="st-set-bgcolor" value="'+esc(ST.bgColor)+'" /></label>'+
+     '<h4 class="st-ai-sec">'+esc(stT("stDuration"))+'</h4>'+
+     '<p class="hint">◉ '+esc(stT("stAutomatic"))+' · '+tcDec(total)+'</p>'+
+     '<h4 class="st-ai-sec">'+esc(stT("stTimelineSettings"))+'</h4>'+
+     '<label class="st-check st-set-row"><span>∿ '+esc(stT("stShowSoundwaves"))+'</span>'+
+     '<input type="checkbox" id="st-set-wave"'+(ST.showWave?' checked':'')+' /></label>'+
+     '<label class="st-check st-set-row"><span>◐ '+esc(stT("stShowGhost"))+'</span>'+
+     '<input type="checkbox" id="st-set-ghost"'+(ST.showGhost?' checked':'')+' /></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stFps"))+'</span>'+
+     '<select id="st-set-fps" class="w-text">'+
+     [24,25,30,60].map(function(f){
+       return '<option value="'+f+'"'+(ST.fps===f?' selected':'')+'>'+f+'</option>'; }).join("")+
+     '</select></label>'+
+     '<h4 class="st-ai-sec">'+esc(stT("stFilters"))+'</h4>'+(sel?
       '<div class="st-chips">'+ST_FILTERS.map(function(f){
         return '<button class="chip" data-st-filter="'+f+'" aria-pressed="'+
           (sel.filter===f)+'">'+esc(tt("flt"+f.charAt(0).toUpperCase()+f.slice(1)))+'</button>';
       }).join("")+'</div>'
-      :'<p class="hint">'+esc(stT("stNoClip"))+'</p>');
-  }else if(ST.panel==="captions"){
-    panelHtml='<h3 class="st-sec">'+esc(stT("stCaptions"))+'</h3>'+
-      '<div class="st-btn-row"><button class="btn btn-primary btn-sm" id="st-cap-import">'+
-      esc(stT("stCapImport"))+'</button>'+
-      '<button class="btn btn-ghost btn-sm" id="st-cap-add">'+esc(stT("stCapAdd"))+'</button></div>'+
-      '<label class="st-fld"><span>'+esc(stT("stCapStyle"))+'</span>'+
-      '<select id="st-cap-style" class="w-text">'+
-      [["classic",stT("stCapClassic")],["bold",stT("stCapBold")],["minimal",stT("stCapMinimal")]]
-      .map(function(o){ return '<option value="'+o[0]+'"'+(ST.capStyle===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'; }).join("")+
-      '</select></label>'+
-      (ST.captions.length?ST.captions.map(function(c,i){
-        return '<div class="st-text-row'+(i===ST.selCap?' on':'')+'" data-st-capsel="'+i+'">'+
-          '<b>'+esc(c.text||"—")+'</b><small>'+tcDec(c.start)+" – "+tcDec(c.end)+'</small></div>';
-      }).join(""):'<p class="hint">'+esc(stT("stCapEmpty"))+'</p>')+
-      '<p class="hint">'+esc(stT("stCapNote"))+'</p>';
+      :'<p class="hint">'+esc(stT("stNoClip"))+'</p>')+
+     '<div class="st-mock st-set-mock"><div class="st-mock-head"><b>'+
+      esc(stT("stVersionHistory"))+'</b>'+upB+'</div>'+
+     '<p class="hint">'+esc(stT("stVersionNote"))+'</p></div>'+
+     '<div class="st-mock st-set-mock"><div class="st-mock-head"><b>'+
+      esc(stT("stAiDubbing"))+'</b>'+upB+'</div>'+
+     '<p class="hint">'+esc(stT("stAiDubNote"))+'</p></div>'+
+     '<div class="st-mock st-set-mock"><div class="st-mock-head"><b>'+
+      esc(stT("stCleanAudio"))+'</b>'+upB+'</div>'+
+     '<p class="hint">'+esc(stT("stCleanNote"))+'</p></div>';
   }else{
+    panelHtml=stPanelHead(stT("stBrandKit"));
     var tplNames={shorts:stT("stTplShorts"),lecture:stT("stTplLecture"),
       story:stT("stTplStory"),promo:stT("stTplPromo")};
-    panelHtml='<h3 class="st-sec">'+esc(stT("stTplGallery"))+'</h3>'+
+    panelHtml+='<h3 class="st-sec">'+esc(stT("stTplGallery"))+'</h3>'+
       '<div class="st-tpl-grid">'+ST_TEMPLATES.map(function(t){
         return '<button class="st-tpl-card'+(ST.template===t.id?' on':'')+'" data-st-template="'+t.id+'">'+
           '<b>'+esc(tplNames[t.id])+'</b><small>'+t.aspect+' · '+esc(stT("stCapStyle"))+': '+
@@ -15782,7 +16232,7 @@ function renderStudio(){
   var preview='<div class="st-stage-head"><b>'+esc(stT("stPreview"))+'</b>'+
     '<span class="st-stage-tools"><span class="st-fit">'+esc(stT("stFit"))+'</span>'+
     '<span class="st-ov-chip">✓ '+esc(stT("stOverlays"))+'</span></span></div>'+
-    '<div class="st-frame '+aspectCls+'">'+
+    '<div class="st-frame '+aspectCls+'"'+(ST.bg?' style="background:'+esc(ST.bg)+'"':'')+'>'+
     '<span class="st-safe-badge">'+esc(stT("stSafeArea"))+' · '+ST.aspect+'</span>'+
     '<i class="st-safe-box" aria-hidden="true"></i>'+
     (function(){
@@ -15820,7 +16270,7 @@ function renderStudio(){
       var ts=stAnimStyle(stAnimOf(t),tp);
       return '<span class="st-overlay st-ov-'+t.pos+'" data-st-ov-start="'+t.start+
         '" data-st-ov-end="'+t.end+'" data-st-ov-anim="'+stAnimOf(t)+
-        '" style="color:'+esc(t.color||"#fff")+
+        '" style="color:'+esc(t.color||"#fff")+(t.font?';font:'+t.font:'')+
         ';transform:translateX(-50%) '+(ts.transform==="none"?"":ts.transform)+
         ';opacity:'+ts.opacity+'">'+esc(t.text)+'</span>';
     }).join("")+
@@ -15978,7 +16428,8 @@ function renderStudio(){
   var waveSrc=ST.music&&ST.music.peaks?ST.music:
     (ST.clips.length&&stMediaById(ST.clips[0].mediaId)&&
      stMediaById(ST.clips[0].mediaId).peaks?stMediaById(ST.clips[0].mediaId):null);
-  if(waveSrc){
+  if(ST.showWave===false){ wave=""; }
+  else if(waveSrc){
     waveReal=true;
     wave=waveSrc.peaks.map(function(pk){
       return '<i style="height:'+Math.max(6,Math.round(pk*100))+'%"></i>'; }).join("");
@@ -16071,6 +16522,7 @@ function renderStudio(){
    '<input type="file" id="st-music-file" class="sr" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" aria-label="'+esc(stT("stMusic"))+'" />'+
    '<input type="file" id="st-srt-file" class="sr" accept=".srt,text/plain" aria-label="'+esc(stT("stCapImport"))+'" />'+
    '<input type="file" id="st-logo-file" class="sr" accept="image/*,.png,.jpg,.jpeg,.webp" aria-label="'+esc(stT("stLogo"))+'" />'+
+   '<input type="file" id="st-image-file" class="sr" multiple accept="image/*,.png,.jpg,.jpeg,.webp,.gif" aria-label="'+esc(stT("stImages"))+'" />'+
    '<input type="file" id="st-project-file" class="sr" accept=".json,application/json" aria-label="'+esc(stT("stLoadProject"))+'" />'+
    '<h1 class="sr">'+esc(stT("stSeoTitle"))+'</h1>';
   stBind(page);
@@ -16192,6 +16644,80 @@ function stBind(page){
     });
   });
 
+  on("st-silence","click",stRemoveSilences);
+  $$("[data-st-preset]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=ST_TEXT_PRESETS.filter(function(x){
+        return x.id===b.dataset.stPreset; })[0];
+      if(p) stAddPresetText(p);
+    });
+  });
+  $$("[data-st-textcat]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.textCat=b.dataset.stTextcat; renderStudio(); });
+  });
+  $$("[data-st-elem]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      stAddPresetText({label:b.getAttribute("aria-label")||"Element",
+        text:b.dataset.stElem,font:'900 1em system-ui,sans-serif',
+        size:"l",pos:"center",color:b.dataset.stElemColor||"#ffffff"});
+    });
+  });
+  on("st-progress-bar","click",function(){
+    stAddPresetText({label:"Progress bar",text:"▬▬▬▬▬▬▬▬▬▬",
+      font:'900 1em system-ui,sans-serif',size:"m",pos:"bottom",
+      color:"#ff7a18"});
+  });
+  $$("[data-st-bg]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      stPushHistory(); ST.bg=b.dataset.stBg; renderStudio(); });
+  });
+  on("st-add-image","click",function(){
+    if($("st-image-file")) $("st-image-file").click(); });
+  on("st-image-file","change",function(){
+    var files=Array.prototype.slice.call(this.files||[]); this.value="";
+    files.forEach(function(f){
+      ST.images.push({file:f,url:URL.createObjectURL(f),name:f.name}); });
+    if(files.length) renderStudio();
+  });
+  $$("[data-st-img-logo]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var im=ST.images[+b.dataset.stImgLogo]; if(!im) return;
+      stPushHistory();
+      ST.brand.logoFile=im.file; ST.brand.logoUrl=im.url;
+      ST.brand.logoName=im.name; renderStudio();
+    });
+  });
+  on("st-stock-go","click",function(){
+    var q=(($("st-stock-q")||{}).value||"").trim();
+    ST.stockQ=q; if(q) stStockSearch(q);
+  });
+  on("st-stock-q","keydown",function(ev){
+    if(ev.key==="Enter"){ ev.preventDefault();
+      var q=this.value.trim(); ST.stockQ=q; if(q) stStockSearch(q); }
+  });
+  $$("[data-st-stock-chip]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.stockQ=b.dataset.stStockChip; stStockSearch(ST.stockQ); });
+  });
+  $$("[data-st-stock-add]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      stStockAdd(b.dataset.stStockAdd,b.dataset.stStockTitle); });
+  });
+  on("st-set-aspect","change",function(){
+    stPushHistory(); ST.aspect=this.value; renderStudio(); });
+  on("st-resize-social","click",function(){
+    stPushHistory();
+    ST.aspect=ST.aspect==="9:16"?"16:9":"9:16"; renderStudio(); });
+  on("st-set-bgcolor","change",function(){
+    stPushHistory(); ST.bgColor=this.value; ST.bg=this.value;
+    renderStudio(); });
+  on("st-set-wave","change",function(){
+    ST.showWave=this.checked; renderStudio(); });
+  on("st-set-ghost","change",function(){
+    ST.showGhost=this.checked; renderStudio(); });
+  on("st-set-fps","change",function(){
+    ST.fps=+this.value||30; renderStudio(); });
   on("st-acct-google","click",cfSignInGoogle);
   on("st-acct-signin","click",function(){ cfSignInEmail(false); });
   on("st-acct-signup","click",function(){ cfSignInEmail(true); });
@@ -16269,7 +16795,7 @@ function stBind(page){
   on("st-export-start","click",function(){ stGo("editor"); stExport(false); });
   $$("[data-st-start]",page).forEach(function(b){
     b.addEventListener("click",function(){
-      ST.aspect=b.dataset.stStart; ST.panel="media"; stGo("editor");
+      ST.aspect=b.dataset.stStart; ST.panel="video"; stGo("editor");
       if($("st-media-file")) $("st-media-file").click();
     });
   });
