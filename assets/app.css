@@ -2784,3 +2784,23 @@ body.studio-mode .st-app .st-work{flex:1}
 .st-app .st-publish{background:var(--st-panel2);border:1px solid var(--st-line);border-radius:14px}
 .st-app .st-pub-row{border-top-color:var(--st-line)}
 @media(max-width:760px){.st-exp-grid,.st-start-grid{grid-template-columns:1fr}}
+
+/* Studio Phase 2 */
+.st-tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.st-tpl-card{text-align:left;background:var(--surface-2,#1a2230);border:1px solid var(--border,#2a3446);border-radius:12px;padding:12px;cursor:pointer;color:inherit;display:flex;flex-direction:column;gap:4px}
+.st-tpl-card.on{border-color:#ff7a1a;box-shadow:0 0 0 1px #ff7a1a inset}
+.st-tpl-card small{opacity:.7}.st-tpl-card span{color:#ff7a1a;font-size:12px;font-weight:700}
+.st-logo-ov{position:absolute;z-index:5;pointer-events:none}
+.st-logo-tl{top:12px;left:12px}.st-logo-tr{top:12px;right:12px}
+.st-logo-bl{bottom:12px;left:12px}.st-logo-br{bottom:12px;right:12px}
+.st-filmstrip{display:flex;height:100%;overflow:hidden}
+.st-filmstrip .st-film{flex:1 1 0;min-width:0;height:100%;object-fit:cover}
+.st-trans-badge{position:absolute;left:2px;top:2px;z-index:3;background:#ff7a1a;color:#14100c;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px;text-transform:capitalize}
+.st-wave-note{font-size:11px;opacity:.65;margin-inline-start:10px}
+.st-seq-note{margin:6px 2px 0;font-size:11px}
+.st-dash{margin-bottom:12px}
+.st-dash-head{display:flex;justify-content:space-between;align-items:center}
+.st-recent{list-style:none;margin:0 0 10px;padding:0}
+.st-recent li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border:1px solid var(--border,#2a3446);border-radius:9px;margin-bottom:6px}
+.st-recent small{opacity:.7}
+@media(max-width:760px){.st-tpl-grid{grid-template-columns:1fr}.st-wave-note{display:none}}
