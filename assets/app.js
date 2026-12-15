@@ -13046,7 +13046,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.1.0";
+var APP_VERSION="2.1.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13132,6 +13132,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.1.1","2026-12-16","launch",{
+  bn:["Cloudflare Pages-এর জন্য তৈরি","Site এখন Cloudflare Pages-এও deploy করা যাবে — GitHub push-এই auto-deploy, Archive.org import proxy-সহ। Vercel-ও আগের মতো চলবে।"],
+  en:["Ready for Cloudflare Pages","The site can now also deploy on Cloudflare Pages — auto-deploy on every GitHub push, Archive.org import proxy included. Vercel keeps working as before."],
+  hi:["Cloudflare Pages के लिए तैयार","Site अब Cloudflare Pages पर भी deploy हो सकेगी — GitHub push पर auto-deploy, Archive.org import proxy सहित। Vercel भी पहले जैसा चलेगा।"]}],
  ["2.1.0","2026-12-15","tool",{
   bn:["Studio Phase 2","Transition (fade/slide/zoom), template gallery ও brand kit, SRT caption track, আসল waveform, পুরো timeline preview আর project dashboard।"],
   en:["Studio Phase 2","Transitions (fade/slide/zoom), template gallery and brand kit, SRT caption track, real waveform, full timeline preview and project dashboard."],

@@ -1,0 +1,10 @@
+# Cloudflare Pages headers — mirrors vercel.json.
+# /assets/* is versioned with ?v= in every page, so a day of cache
+# (plus stale-while-revalidate) is safe; HTML stays revalidated by
+# Cloudflare's default so new deploys show immediately.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

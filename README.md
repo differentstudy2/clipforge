@@ -140,6 +140,25 @@ not deployed).
 
 ## What's new in this update
 
+- **Cloudflare Pages ready** (v2.1.1, 2026-12-16): owner approved
+  moving hosting to Cloudflare Pages (free, commercial/AdSense OK,
+  no 100-deployments/day cap like Vercel Hobby). Repo now deploys
+  on BOTH hosts from the same GitHub push: `functions/api/fetch.js`
+  is the Cloudflare Pages Function twin of the Vercel `api/fetch.js`
+  Archive.org proxy (same strict https archive.org/*.archive.org
+  allowlist, per-hop redirect re-validation, streaming, CORS,
+  range forwarding; route `/api/fetch` unchanged, so app code did
+  not change), and `_headers` mirrors `vercel.json` (assets cached
+  1 day + stale-while-revalidate, nosniff + referrer policy; HTML
+  revalidated by default). No `_redirects` needed: folder
+  `index.html` clean URLs, trailing-slash redirects and `404.html`
+  are native to Pages. APP_VERSION 2.1.0 → 2.1.1 with timeline
+  entry; cache `?v=20261216-cloudflare`. Quality-gated by
+  `tools-build/verify_cloudflare.js` (10/10 before publish).
+  Cloudflare project creation itself is a one-time dashboard step
+  (see Deploy section); until it is connected, Vercel keeps
+  serving the live site.
+
 - **Studio Phase 2** (v2.1.0, 2026-12-15): transitions between
   clips (fade/slide/zoom via FFmpeg xfade + acrossfade, per-join
   selector + length, timeline badge), template gallery (Shorts
@@ -471,6 +490,9 @@ assets/app.js               Shared app (all 45 tools, i18n bn/en/hi, routing)
 assets/favicon.svg
 404.html  sitemap.xml  robots.txt
 vercel.json                 Vercel config (clean URLs, trailing slash, cache/security headers)
+api/fetch.js                Vercel serverless Archive.org import proxy (strict allowlist)
+functions/api/fetch.js      Cloudflare Pages Function twin of the same proxy (/api/fetch)
+_headers                    Cloudflare Pages headers (mirrors vercel.json)
 firebase.json  .firebaserc  Firebase Hosting config
 ```
 
@@ -490,12 +512,16 @@ python3 -m http.server 8000
 Any static file server works. Serve from the repository root — asset paths are relative,
 so the site also works from a sub-path, but canonical/sitemap URLs assume the domain root.
 
-## Deploy: GitHub → Vercel (test) → Firebase Hosting (live)
+## Deploy: GitHub → Cloudflare Pages (chosen host) / Vercel (test)
 
 Current state: the repo is on GitHub (differentstudy2/clipforge) and the Vercel test
 deployment is live at https://clipforge-azure-phi.vercel.app/. Every push to `main`
-redeploys Vercel automatically. Firebase Hosting is the planned final home once a custom
-domain is ready.
+redeploys Vercel automatically. On 2026-12-16 the owner chose **Cloudflare Pages**
+as the hosting platform (free tier allows commercial use/AdSense, unlimited
+bandwidth, far higher deploy limits than Vercel Hobby's 100 deployments/day, which
+blocked a deploy on 2026-12-15). The repo is prepared for both hosts; once the
+Cloudflare project below is connected, every push to `main` auto-deploys there too,
+and the custom domain can be attached in the Cloudflare dashboard (free SSL).
 
 ### 1. Push to GitHub
 
@@ -514,7 +540,26 @@ Already connected. For a fresh setup: vercel.com → **Add New → Project** →
 Test every tool on phone and desktop — especially Screen/Webcam Recorder, which need
 camera/screen permission on a real device.
 
-### 3. Go live on Firebase Hosting
+### 3. Connect Cloudflare Pages (one-time, dashboard)
+
+1. dash.cloudflare.com → **Workers & Pages** → **Create** → **Pages** →
+   **Connect to Git** → authorise GitHub → pick `differentstudy2/clipforge`.
+2. Production branch: `main`. **Build command: none** (leave empty).
+   **Build output directory: `/`** (repository root). No framework preset.
+3. **Save and Deploy.** Pages serves the static site, auto-detects
+   `functions/` (the `/api/fetch` Archive.org proxy) and applies `_headers`.
+   Every later push to `main` redeploys automatically; other branches get
+   preview URLs.
+4. Optional: **Custom domains** tab → add the real domain (free SSL automatic),
+   then replace the `clipforge.example.com` placeholder (checklist below) and
+   add the new origin to the Google OAuth client + Drive Picker key referrers.
+
+Notes: no `_redirects` file is needed — folder `index.html` pages, trailing-slash
+redirects and `404.html` work natively on Pages. The Vercel deployment keeps
+working from the same repo (`api/fetch.js` + `vercel.json` are untouched), so
+both hosts can run side by side during the move.
+
+### 4. Go live on Firebase Hosting (alternative, not chosen)
 
 1. Create a project at console.firebase.google.com and enable **Hosting**.
 2. Put your project ID in `.firebaserc` (replace `YOUR_FIREBASE_PROJECT_ID`).
@@ -603,7 +648,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-studio2`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-cloudflare`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -628,6 +673,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Cloudflare Pages ready (v2.1.1): Pages Function twin
+  of the Archive.org proxy (`functions/api/fetch.js`, same strict
+  allowlist), `_headers` mirroring vercel.json, README deploy
+  section; Vercel untouched, both hosts deploy from one push.
+  Cache `?v=20261216-cloudflare`.
 - 2026-12-15 ClipForge Studio Phase 2 (v2.1.0): transitions
   (fade/slide/zoom xfade), template gallery + brand kit (logo
   overlay, intro/outro), SRT caption track with style presets and
