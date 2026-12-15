@@ -27,9 +27,28 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261216-firebase" />
+<style id="cf-boot-css">/* boot skeleton: covers shell until app.js first render (no header/footer flash) */
+#cf-boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f6f7f9;color:#141a21;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .25s ease}
+html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
+#cf-boot .cfb-brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+#cf-boot .cfb-mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff7a1a,#e04e12);box-shadow:0 10px 28px rgba(224,78,18,.35)}
+#cf-boot .cfb-bar{width:min(300px,70vw);height:6px;border-radius:99px;overflow:hidden;background:rgba(127,140,155,.25)}
+#cf-boot .cfb-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#ffb01a);animation:cfb-slide 1.1s ease-in-out infinite alternate}
+@keyframes cfb-slide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+#cf-boot .cfb-skel{width:min(560px,86vw);display:grid;gap:12px}
+#cf-boot .cfb-skel i{display:block;height:18px;border-radius:8px;background:rgba(127,140,155,.22);animation:cfb-pulse 1.2s ease-in-out infinite alternate}
+#cf-boot .cfb-skel i:nth-child(1){height:34px;width:72%}
+#cf-boot .cfb-skel i:nth-child(2){width:92%}
+#cf-boot .cfb-skel i:nth-child(3){width:58%}
+@keyframes cfb-pulse{from{opacity:.45}to{opacity:1}}
+#cf-boot.cfb-done{opacity:0;pointer-events:none}
+</style>
+<noscript><style>#cf-boot{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../assets/app.css?v=20261216-bootfix" />
 </head>
 <body>
+<div id="cf-boot" role="status" aria-label="ClipForge loading"><div class="cfb-brand"><span class="cfb-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>ClipForge</div><div class="cfb-skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="cfb-bar" aria-hidden="true"><i></i></div></div>
+<script>setTimeout(function(){var b=document.getElementById("cf-boot");if(b&&!window.__cfBooted)b.remove();},15000);</script>
 
 <header>
   <nav class="nav" aria-label="পেজ">
@@ -1312,7 +1331,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
-          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
+          <span class="foot-ver" id="foot-ver">ClipForge v2.3.2</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1325,6 +1344,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Rotate &amp; Flip — ClipForge</h2><p>Straighten a sideways video, or flip it like a mirror.</p><p>A phone video shot sideways, or a selfie video mirrored — rotate 90 degrees either way, 180 degrees, or flip it like a mirror. The result plays correctly in every player.</p><p>Straightening a class recording, family video or selfie clip before sharing makes it far easier to watch. It is the quick fix for phone videos shot on their side or mirrored, and everything runs in your browser with no upload.</p><p>Shooting a phone video in the wrong orientation is very common — the clip lies on its side and viewers have to tilt their heads. Rotating it makes the same video feel normal again. Flipping or mirroring serves a different purpose: a dance or exercise video mirrored like a reflection is easier to follow, because left and right then match your own body.</p><p>Everything runs in your browser and the video is never uploaded. Choose between rotating and flipping with the difference in mind: rotate for a sideways video, flip for a mirror image. Note that mirroring makes on-screen text, number plates and shop signboards read backwards — do it only when that is acceptable. The sound stays exactly as it was; only the picture direction changes.</p><h3>Features</h3><ul><li>Rotate 90° Right — Stand a sideways video upright in one step.</li><li>Rotate 90° Left — Fix clips leaning the opposite way just as easily.</li><li>Full 180° Turn — Turn an upside-down video the right way up at once.</li><li>Mirror-Style Flips — Horizontal and vertical flips fix mirrored selfie videos.</li><li>Plays Upright Everywhere — A truly rotated MP4 looks right on TVs and social media.</li></ul><h3>Who uses it</h3><ul><li>Videos shot sideways by mistake — Straighten a video recorded lying down or held the wrong way so everyone can watch it comfortably.</li><li>YouTubers and Reels creators — Mirror a dance practice video so learners can follow along as if looking in a mirror.</li><li>Teachers — Turn an upside-down recording of a board or notebook the right way up before sending it to students.</li><li>Shopkeepers — Fix a product video that came out rotated and use it in your catalogue.</li></ul><h3>Supported formats</h3><p>Input: Common video formats including MP4, MOV, WebM, MKV and AVI. Output: MP4 (H.264 video + AAC audio), rotated or flipped. The picture is rebuilt, so the whole video is re-encoded; large files take longer.</p><h3>Tips</h3><ul><li>Think about where the video will be watched before rotating — a tall phone screen or YouTube&#x27;s landscape frame.</li><li>Rotating 90 degrees turns landscape into portrait and the other way round; keep that change of shape in mind.</li><li>Mirroring a video with text makes the text read backwards, so avoid it when boards or signboards matter.</li><li>Check once after rotating that heads are at the top; rotating the wrong way means doing it again.</li></ul><h3>Frequently asked questions</h3><dl><dt>Is it really rotated, or just metadata?</dt><dd>Really rotated — so TVs, editors and social media all show it the right way up.</dd><dt>Text looks mirrored in my selfie — what now?</dt><dd>Choose the horizontal mirror flip and the text and scene will read the normal way round.</dd><dt>I cannot tell which way to rotate?</dt><dd>Try turning against the direction heads are leaning; if that is wrong, the other 90° option is the right one.</dd><dt>What is the difference between rotate and flip?</dt><dd>Rotating turns the whole picture by 90 or 180 degrees; flipping swaps left and right like a mirror while top and bottom stay put.</dd><dt>Will a portrait video become landscape?</dt><dd>A 90-degree rotation changes the shape — portrait becomes landscape and vice versa. A 180-degree rotation keeps the same shape.</dd><dt>Does the sound stay intact?</dt><dd>Yes, the audio is unchanged; only the picture direction changes.</dd><dt>Why does text look backwards after mirroring?</dt><dd>Just like in a mirror, text reads in reverse. Avoid mirroring when text in the video matters.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Rotate &amp; Flip really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: a sideways phone video usually straightens with a 90° or 270° rotation. Use flip to fix mirror-reversed text. If black edges appear after rotating, trim them with the Crop tool.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="rotate";</script>
-<script src="../assets/app.js?v=20261216-firebase" defer></script>
+<script src="../assets/app.js?v=20261216-bootfix" defer></script>
 </body>
 </html>

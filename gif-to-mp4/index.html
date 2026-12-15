@@ -27,9 +27,28 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261216-firebase" />
+<style id="cf-boot-css">/* boot skeleton: covers shell until app.js first render (no header/footer flash) */
+#cf-boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f6f7f9;color:#141a21;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .25s ease}
+html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
+#cf-boot .cfb-brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+#cf-boot .cfb-mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff7a1a,#e04e12);box-shadow:0 10px 28px rgba(224,78,18,.35)}
+#cf-boot .cfb-bar{width:min(300px,70vw);height:6px;border-radius:99px;overflow:hidden;background:rgba(127,140,155,.25)}
+#cf-boot .cfb-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#ffb01a);animation:cfb-slide 1.1s ease-in-out infinite alternate}
+@keyframes cfb-slide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+#cf-boot .cfb-skel{width:min(560px,86vw);display:grid;gap:12px}
+#cf-boot .cfb-skel i{display:block;height:18px;border-radius:8px;background:rgba(127,140,155,.22);animation:cfb-pulse 1.2s ease-in-out infinite alternate}
+#cf-boot .cfb-skel i:nth-child(1){height:34px;width:72%}
+#cf-boot .cfb-skel i:nth-child(2){width:92%}
+#cf-boot .cfb-skel i:nth-child(3){width:58%}
+@keyframes cfb-pulse{from{opacity:.45}to{opacity:1}}
+#cf-boot.cfb-done{opacity:0;pointer-events:none}
+</style>
+<noscript><style>#cf-boot{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../assets/app.css?v=20261216-bootfix" />
 </head>
 <body>
+<div id="cf-boot" role="status" aria-label="ClipForge loading"><div class="cfb-brand"><span class="cfb-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>ClipForge</div><div class="cfb-skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="cfb-bar" aria-hidden="true"><i></i></div></div>
+<script>setTimeout(function(){var b=document.getElementById("cf-boot");if(b&&!window.__cfBooted)b.remove();},15000);</script>
 
 <header>
   <nav class="nav" aria-label="পেজ">
@@ -1312,7 +1331,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
-          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
+          <span class="foot-ver" id="foot-ver">ClipForge v2.3.2</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1325,6 +1344,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>GIF to MP4 — ClipForge</h2><p>Turn a GIF animation into a small MP4 video for Reels, Shorts and sharing.</p><p>GIF animations are heavy files, and Instagram and many sites will not take them directly. As MP4 the same animation plays in Reels, Shorts and chats from a far smaller file.</p><p>This conversion helps when a meme, a reaction animation or a short looping clip needs to go into a chat, onto Reels, or onto a web page without weighing it down. A GIF carries no sound, so the MP4 is silent too — add a song afterwards with the Add Music tool if you want one.</p><p>GIFs are fun, but many doors are closed to them — Reels, Status and presentation software all want video. This tool turns a GIF into an MP4 and opens those doors, entirely inside your browser, so your meme or family animation is never uploaded anywhere. It is free, needs no sign-up, and the finished video downloads without a watermark.</p><p>The loop count is the real trick here. A single loop suits a chat, but a one-second GIF on Reels ends before viewers register it. Looping three to five times lets the same animation breathe. Remember that a GIF carries no sound, so the MP4 will be silent too — music has to be added afterwards if you want it.</p><h3>Features</h3><ul><li>Loop it one to five times — Decide yourself how many times the animation plays, from once to five times.</li><li>Far smaller than the GIF — The same animation runs from a much smaller MP4 file, easier to send and upload.</li><li>Fit for Reels and Shorts — Where a GIF will not upload directly, the MP4 goes in as a video instead.</li><li>Odd sizes padded automatically — If the GIF has odd dimensions, the padding MP4 needs is added for you.</li><li>Made in the browser, no sign-up — The MP4 is created in your browser — no account, no upload, no watermark.</li></ul><h3>Who uses it</h3><ul><li>Memes and reaction clips for Reels — GIFs cannot go straight onto Reels; turn one into MP4, loop it three to five times, and the tiny meme becomes a proper Reel.</li><li>A shop&#x27;s flashing offer banner — Shopkeepers can convert an animated offer GIF to MP4 and post it as a WhatsApp Status video.</li><li>Student project presentations — When an animation GIF for a science project will not play inside slides, the MP4 version runs reliably in the presentation.</li><li>Funny moments in the family chat — Convert an old GIF collection to MP4 and each clip can be sent to any phone, in any chat app.</li></ul><h3>Supported formats</h3><p>Input: GIF (.gif) animation. Output: MP4 (.mp4), silent, looped 1–5 times. More loops mean a longer video and a bigger file; since a GIF has no sound, the MP4 is silent too.</p><h3>Tips</h3><ul><li>For Reels or Status, loop three to five times — otherwise a one-second clip ends before anyone blinks.</li><li>For sending in chat, one loop is enough; the file stays small and sends quickly.</li><li>The MP4 can only be as sharp as the GIF, so start with a good-quality GIF rather than expecting a blurry one to sharpen up.</li><li>Want sound? Add music to the finished MP4 afterwards with the add-music tool.</li></ul><h3>Frequently asked questions</h3><dl><dt>Will the MP4 have sound?</dt><dd>No — a GIF has no sound, so neither does the MP4. Use Add Music to Video if you want a song on it.</dd><dt>How many loops should I choose?</dt><dd>Once is usually enough. For a very short animation, two or three loops give viewers time to actually see it.</dd><dt>What if my GIF has odd dimensions?</dt><dd>The tool adds the padding MP4 requires automatically, so you do not need to resize anything yourself.</dd><dt>Will the finished MP4 have sound?</dt><dd>No. A GIF has no audio, so the MP4 is silent. Add a song afterwards with the add-music tool if you want music.</dd><dt>How much bigger does the file get with more loops?</dt><dd>Roughly in proportion — five loops means about five times the length. With a small GIF the file still stays light.</dd><dt>Will the GIF&#x27;s colours change in the MP4?</dt><dd>Generally not. The GIF&#x27;s limited colour palette stays as it is; MP4 cannot invent colours that were never there.</dd><dt>What if I give it a still-image GIF?</dt><dd>A single-frame GIF becomes a video of that one picture. Use a multi-frame GIF if you want movement.</dd><dt>Which formats are supported?</dt><dd>GIF work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the GIF to MP4 really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: one loop makes a short video; 3–5 loops give a longer status clip. MP4 is far lighter than GIF, so it sends easily. A blurry source GIF stays blurry as video.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="gifmp4";</script>
-<script src="../assets/app.js?v=20261216-firebase" defer></script>
+<script src="../assets/app.js?v=20261216-bootfix" defer></script>
 </body>
 </html>

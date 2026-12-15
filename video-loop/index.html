@@ -27,9 +27,28 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261216-firebase" />
+<style id="cf-boot-css">/* boot skeleton: covers shell until app.js first render (no header/footer flash) */
+#cf-boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f6f7f9;color:#141a21;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .25s ease}
+html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
+#cf-boot .cfb-brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+#cf-boot .cfb-mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff7a1a,#e04e12);box-shadow:0 10px 28px rgba(224,78,18,.35)}
+#cf-boot .cfb-bar{width:min(300px,70vw);height:6px;border-radius:99px;overflow:hidden;background:rgba(127,140,155,.25)}
+#cf-boot .cfb-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#ffb01a);animation:cfb-slide 1.1s ease-in-out infinite alternate}
+@keyframes cfb-slide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+#cf-boot .cfb-skel{width:min(560px,86vw);display:grid;gap:12px}
+#cf-boot .cfb-skel i{display:block;height:18px;border-radius:8px;background:rgba(127,140,155,.22);animation:cfb-pulse 1.2s ease-in-out infinite alternate}
+#cf-boot .cfb-skel i:nth-child(1){height:34px;width:72%}
+#cf-boot .cfb-skel i:nth-child(2){width:92%}
+#cf-boot .cfb-skel i:nth-child(3){width:58%}
+@keyframes cfb-pulse{from{opacity:.45}to{opacity:1}}
+#cf-boot.cfb-done{opacity:0;pointer-events:none}
+</style>
+<noscript><style>#cf-boot{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../assets/app.css?v=20261216-bootfix" />
 </head>
 <body>
+<div id="cf-boot" role="status" aria-label="ClipForge loading"><div class="cfb-brand"><span class="cfb-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>ClipForge</div><div class="cfb-skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="cfb-bar" aria-hidden="true"><i></i></div></div>
+<script>setTimeout(function(){var b=document.getElementById("cf-boot");if(b&&!window.__cfBooted)b.remove();},15000);</script>
 
 <header>
   <nav class="nav" aria-label="পেজ">
@@ -1312,7 +1331,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
-          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
+          <span class="foot-ver" id="foot-ver">ClipForge v2.3.2</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1325,6 +1344,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Video Loop — ClipForge</h2><p>Repeat a short clip to make it long — set how many times, or the total length.</p><p>A 10-second clip as a 3-minute background video, a music loop, or a repeating status — say how many times it should play or how long the result should be. The picture is copied exactly, so even long loops are quick.</p><p>Handy for background videos, music loops or a repeating status, turning something like a 10-second clip into a 3-minute video. Quality stays exact and everything happens in your browser, with no upload.</p><p>The real advantage of a looped file is that you no longer depend on a player&#x27;s repeat button. Whether it plays on a shop display, a classroom projector or as a status sent to someone&#x27;s phone, the video comes back round on its own. You can work by repeat count or by total minutes, so there is no guessing at numbers.</p><p>Everything happens in your browser and nothing is uploaded, which matters for personal or business clips. Bear in mind, though, that a loop also repeats the original&#x27;s flaws: a jolt at the start or a cut in the audio returns every time. Clean up the source clip first, and for very long loops make sure your device has room for the download.</p><h3>Features</h3><ul><li>Set the Repeat Count — Say exactly how many times the clip should play.</li><li>Loop by Total Length — Ask for a total number of minutes and skip the maths.</li><li>No Gaps Between Repeats — Copies sit end to end with nothing empty in between.</li><li>Sound Loops Too — The audio comes back with the picture on every repeat.</li><li>Fast Exact Copy — The picture is copied exactly, so long loops stay quick.</li></ul><h3>Who uses it</h3><ul><li>Shop display screens — Turn a short offer or product clip into one long file that can run all day on a shop TV or tablet.</li><li>Reels and status creators — A funny 5–10 second moment holds attention longer when it repeats; set the count or the total length you need.</li><li>Teachers and tutors — Make one long video out of a short pronunciation, tune or step-by-step demo so it replays through the lesson.</li><li>Background and relaxation sounds — Stretch a brief recording of rain, birdsong or a calm scene into an hour of background playback.</li></ul><h3>Supported formats</h3><p>Input: Common video formats including MP4, WebM and MOV. Output: MP4 with sound, repeating the original clip. File size grows roughly in proportion to the repeats — a 10-second clip looped 60 times is about a 10-minute file. It is built by fast copying, so the wait is usually short.</p><h3>Tips</h3><ul><li>For a seamless join, pick a clip whose first and last frames look similar; a sudden jump will show on every repeat.</li><li>Use target length when you need a set duration, and the repeat count when you know exactly how many plays you want.</li><li>If you hear a click or abrupt cut in the audio, trim the silent bits at the clip&#x27;s start and end first.</li><li>Test with a small count before making a very long loop, so you can check the join point first.</li></ul><h3>Frequently asked questions</h3><dl><dt>Will the loop point jump?</dt><dd>Not if the clip&#x27;s start and end match. If they do not, run the Fade tool first to soften the join.</dd><dt>Does the sound repeat on every loop?</dt><dd>Yes, the loop includes sound — audio returns with the picture each time round.</dd><dt>I do not want to count repeats?</dt><dd>Choose the total length in minutes instead and the number of repeats is worked out for you.</dd><dt>Will a target length come out exact?</dt><dd>The total is built from whole repeats of the clip, so the result lands close to your target but may differ by a few seconds. If the timing must be exact, trim the end afterwards.</dd><dt>Why is there a click at each join?</dt><dd>If the audio ends abruptly, it clashes with the start of the next repeat. A tiny fade at both ends, or trimming the silent edges, makes the join far smoother.</dd><dt>Does looping reduce the quality?</dt><dd>The picture is copied from the original clip, so repeats should not lose quality one by one. If the source itself is blurry, though, that blur repeats too.</dd><dt>Can I make an hour-long loop?</dt><dd>Yes, by raising the count or target length, but the file grows in proportion. Check upload or sharing limits before creating something huge.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Video Loop really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: looping a short clip 3–5 times is plenty for a status or background. When the start and end match, the loop is invisible. Longer totals mean bigger files, so loop only as much as you need.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="loop";</script>
-<script src="../assets/app.js?v=20261216-firebase" defer></script>
+<script src="../assets/app.js?v=20261216-bootfix" defer></script>
 </body>
 </html>

@@ -140,6 +140,21 @@ not deployed).
 
 ## What's new in this update
 
+- **First-load flash fixed** (v2.3.2, 2026-12-16): opening a link
+  used to paint the static Bengali header/footer (with a stale
+  v1.4.0 footer badge) over an empty main area until the ~3.4MB
+  `app.js` loaded and rendered the first page (`.page` is
+  `display:none` until JS adds `.on`). Every shell now carries
+  inline critical CSS + a branded boot skeleton (`#cf-boot`,
+  theme-aware, noscript-hidden, 15s safety removal) covering the
+  viewport; `app.js` fades it out right after the first `go()`
+  render. Static footer badge updated to the current version.
+  Service worker cache bumped to `clipforge-shell-v2.3.2`
+  (network-first shell unchanged, so no stale shell is served).
+  APP_VERSION 2.3.1 → 2.3.2 with timeline entry; cache
+  `?v=20261216-bootfix`. QC 10/10
+  (`tools-build/verify_bootfix.js`).
+
 - **Account live — Firebase wired** (v2.3.1, 2026-12-16): the
   optional Studio account is now really on. Firebase project
   **`clipforge-f71da`** (Spark/free only): Google + Email/Password
@@ -759,7 +774,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261216-firebase`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-bootfix`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -784,6 +799,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 First-load flash fixed (v2.3.2): inline critical
+  CSS + branded boot skeleton in all 56 shells covers header/
+  footer/empty-main until first render; static footer badge no
+  longer stale v1.4.0; SW cache `clipforge-shell-v2.3.2`
+  (network-first). QC 10/10. Cache `?v=20261216-bootfix`.
 - 2026-12-16 Account live — Firebase wired (v2.3.1): project
   `clipforge-f71da` (Spark/free), Google + Email/Password auth,
   `clipforge-ais.pages.dev` authorized, Firestore `asia-south1`

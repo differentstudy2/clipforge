@@ -13048,7 +13048,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.3.1";
+var APP_VERSION="2.3.2";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13134,6 +13134,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.3.2","2026-12-16","fix",{
+  bn:["প্রথম লোডের ঝলক ঠিক হলো","Link খুললেই আগে header/footer দেখা যেত, তারপর page আসত — এখন branded loading skeleton প্রথমে আসে, page তৈরি হলেই মিলিয়ে যায়।"],
+  en:["First-load flash fixed","Opening a link used to show the header and footer first, then the page. A branded loading skeleton now covers the shell until the page is ready."],
+  hi:["पहले load की झलक ठीक हुई","Link खोलने पर पहले header/footer दिखता था, फिर page आता था — अब branded loading skeleton पहले आता है, page तैयार होते ही हट जाता है।"]}],
  ["2.3.1","2026-12-16","tool",{
   bn:["Account চালু — Firebase যুক্ত হলো","Studio-র ঐচ্ছিক account এখন সত্যিই চালু: Google বা email দিয়ে sign in করে project cloud-এ save করুন, যেকোনো device-এ খুলুন। Media ফাইল কখনো upload হয় না। Privacy ও Cookie নীতিতে account-এর কথা যোগ হয়েছে।"],
   en:["Account is live — Firebase connected","The optional Studio account is now really on: sign in with Google or email, save projects to the cloud and open them on any device. Media files are never uploaded. The Privacy and Cookie policies now cover the account."],
@@ -15982,6 +15986,11 @@ $("lang").addEventListener("change",function(){ applyLanguage(this.value); });
 var initHash=location.hash.replace("#","");
 go((initHash==="results"||initHash==="download") ? initHash
    : (window.CLIPFORGE_PAGE || (PAGES.indexOf(initHash)>=0 ? initHash : pageFromPath())), false);
+/* first render done: fade out the boot skeleton */
+window.__cfBooted=true;
+var cfBoot=document.getElementById("cf-boot");
+if(cfBoot){ cfBoot.classList.add("cfb-done");
+  setTimeout(function(){ if(cfBoot.parentNode) cfBoot.remove(); },300); }
 })();
 
 /* ---- PWA: install prompt capture + service worker (shell only) ---- */

@@ -27,9 +27,28 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261216-firebase" />
+<style id="cf-boot-css">/* boot skeleton: covers shell until app.js first render (no header/footer flash) */
+#cf-boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f6f7f9;color:#141a21;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .25s ease}
+html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
+#cf-boot .cfb-brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+#cf-boot .cfb-mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff7a1a,#e04e12);box-shadow:0 10px 28px rgba(224,78,18,.35)}
+#cf-boot .cfb-bar{width:min(300px,70vw);height:6px;border-radius:99px;overflow:hidden;background:rgba(127,140,155,.25)}
+#cf-boot .cfb-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#ff7a1a,#ffb01a);animation:cfb-slide 1.1s ease-in-out infinite alternate}
+@keyframes cfb-slide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+#cf-boot .cfb-skel{width:min(560px,86vw);display:grid;gap:12px}
+#cf-boot .cfb-skel i{display:block;height:18px;border-radius:8px;background:rgba(127,140,155,.22);animation:cfb-pulse 1.2s ease-in-out infinite alternate}
+#cf-boot .cfb-skel i:nth-child(1){height:34px;width:72%}
+#cf-boot .cfb-skel i:nth-child(2){width:92%}
+#cf-boot .cfb-skel i:nth-child(3){width:58%}
+@keyframes cfb-pulse{from{opacity:.45}to{opacity:1}}
+#cf-boot.cfb-done{opacity:0;pointer-events:none}
+</style>
+<noscript><style>#cf-boot{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../assets/app.css?v=20261216-bootfix" />
 </head>
 <body>
+<div id="cf-boot" role="status" aria-label="ClipForge loading"><div class="cfb-brand"><span class="cfb-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>ClipForge</div><div class="cfb-skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="cfb-bar" aria-hidden="true"><i></i></div></div>
+<script>setTimeout(function(){var b=document.getElementById("cf-boot");if(b&&!window.__cfBooted)b.remove();},15000);</script>
 
 <header>
   <nav class="nav" aria-label="পেজ">
@@ -1312,7 +1331,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
-          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
+          <span class="foot-ver" id="foot-ver">ClipForge v2.3.2</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1325,6 +1344,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Bass Booster — ClipForge</h2><p>Boost the bass in songs and videos with easy dB presets.</p><p>Make songs and videos sound deeper and fuller with a bass boost you control. Pick a ready preset or set the exact level with a slider, then download the result for your phone, earphones or speaker. Free, private and no sign-up needed.</p><p>Many songs sound thin on a phone, and a little extra bass makes the beat feel alive again. Bass Booster lifts the low end of your audio or video so drums and bass lines hit harder on earphones, Bluetooth speakers and car systems. Choose a preset, download, and compare it with the original.</p><p>The tool decodes your file in the browser, passes the sound through a low-shelf filter that raises the bass frequencies by the amount you chose, and encodes the result back to MP3 for audio or MP4 for video. Because the boost is applied to the whole track, parts that were already bass-heavy become heavier still, which is why a moderate setting often sounds best. No part of the file is sent to a server.</p><p>Be honest with your ears: if the sound turns harsh, crackly or muddy, the boost is too high for that song or speaker. Phone speakers cannot reproduce very deep bass, so a huge boost mostly adds distortion there, while good earphones or a larger speaker show the benefit clearly. Try +10 dB first, then adjust up or down in small steps.</p><h3>What you get</h3><ul><li>+5, +10 and +15 dB presets</li><li>Fine slider from 0 to 20 dB</li><li>Works for audio and video</li></ul><h3>Who uses it</h3><ul><li><b>DJ and dance tracks</b> — Give party songs extra thump for a Bluetooth speaker.</li><li><b>Thin-sounding recordings</b> — Warm up old or flat recordings that lack low-end weight.</li><li><b>Video with weak sound</b> — Boost the audio of a Reels or YouTube clip while keeping the picture.</li><li><b>Car and earphone listening</b> — Make bass lines clearer on the systems you actually listen on.</li></ul><h3>Tips for the best result</h3><ul><li>Start at +10 dB and compare with the original before going higher.</li><li>Lower the boost if vocals start sounding buried or muddy.</li><li>Use less boost for phone speakers and more for earphones or big speakers.</li><li>Keep an unboosted copy of the original file in case you prefer it later.</li></ul><h3>Frequently asked questions</h3><dl><dt>How much bass boost should I use?</dt><dd>Start with +5 or +10 dB for most songs. Higher settings near +15 to 20 dB can distort or clip the sound, especially on small phone speakers, so listen before going higher.</dd><dt>Will bass boost damage my speaker?</dt><dd>A boosted file played at very high volume can stress small speakers and sound distorted. Keep the volume sensible, especially with +15 dB or more.</dd><dt>Can I boost the sound of a video?</dt><dd>Yes. Choose a video file and you will download an MP4 with the same picture and boosted sound.</dd><dt>What does the dB number mean?</dt><dd>It is how much the bass frequencies are raised. +5 dB is a gentle lift, +10 dB is clearly stronger, and +15 to 20 dB is very heavy and may distort.</dd><dt>Why does the boosted song sound distorted?</dt><dd>The original peaks plus a large boost can exceed what the file or speaker can handle, causing clipping. Reduce the boost and try again.</dd><dt>Does the video quality change?</dt><dd>The video is re-encoded into MP4 with the boosted sound, so processing takes a little time and very long videos are slower in the browser.</dd><dt>Can I boost only part of a song?</dt><dd>This tool boosts the whole file. If you need only a section, cut that part first with a trimmer, then boost it here.</dd><dt>Which formats are supported?</dt><dd>You can start from common audio files such as MP3, WAV, M4A, OGG and AAC, or from a video file. Audio is downloaded as MP3, and video as MP4 with the boosted sound.</dd><dt>Is the Bass Booster really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. Your file is processed inside your browser on your own device and never leaves it. ClipForge does not upload, store or listen to your music or video.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: use +5 dB for a gentle warmth on already good recordings, +10 dB as the usual sweet spot for songs, and +15 dB only when the original is very thin or you listen on earphones or a large speaker. The slider from 0 to 20 dB is for fine tuning between presets. If you hear crackling or the vocals get buried, step down a few dB rather than turning the volume up.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="bass";</script>
-<script src="../assets/app.js?v=20261216-firebase" defer></script>
+<script src="../assets/app.js?v=20261216-bootfix" defer></script>
 </body>
 </html>
