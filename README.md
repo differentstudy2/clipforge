@@ -140,6 +140,28 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio VEED-style editor layout** (v2.4.0, 2026-12-16): owner
+  pointed at the VEED editor as the reference. Studio rebuilt in
+  that layout language with ClipForge branding (orange accent, no
+  VEED assets): 62px flat topbar (logo, editable project name,
+  undo/redo, centre floating segmented pill Dashboard/Edit/Publish,
+  primary Export), 64px icon rail (icon + 11px label, light-chip
+  active), 380px white panel (20px title, full-width primary
+  upload, secondary row, 3-column media thumbnail grid), warm
+  off-white canvas stage with centred black canvas and floating
+  white toolbar pill (ratio/Fit/Overlays), timeline only under the
+  canvas column (Split left, centred transport, zoom + duration
+  right, light lanes, thin orange playhead), properties as a
+  contextual right slide-over shown on clip/text/caption selection
+  with close button. Dashboard/analytics/calendar/account/publish/
+  export restyled to the same flat system; dark theme is the
+  matched dark version; mobile stacks rail/canvas/panel. All
+  functionality, IDs and logic kept; minimal DOM restructure
+  (segmented pill, main column wrapper, transport moved into the
+  timeline toolbar). APP_VERSION 2.3.3 → 2.4.0 with timeline
+  entry; cache `?v=20261216-veedui`; SW cache
+  `clipforge-shell-v2.4.0`. QC 10/10 (`tools-build/verify_veed.js`).
+
 - **Studio UI professional polish** (v2.3.3, 2026-12-16): owner
   asked for a more professional Studio UI. Dashboard is now a
   compact centred panel (max 1180px) with smaller template/start
@@ -151,7 +173,7 @@ not deployed).
   timeline/track headers, analytics/calendar/account screens
   matched. CSS override layer only; all IDs/functionality kept.
   APP_VERSION 2.3.2 → 2.3.3 with timeline entry; cache
-  `?v=20261216-studiopro`; SW cache `clipforge-shell-v2.3.3`.
+  `?v=20261216-veedui`; SW cache `clipforge-shell-v2.3.3`.
   QC 10/10 (`tools-build/verify_studiopro.js`).
 
 - **First-load flash fixed** (v2.3.2, 2026-12-16): opening a link
@@ -788,7 +810,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261216-studiopro`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-veedui`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -813,10 +835,16 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio VEED-style editor layout (v2.4.0): 62px topbar
+  with centre Dashboard/Edit/Publish segmented pill, 64px icon
+  rail, 380px panel, canvas + floating toolbar pill, timeline
+  under canvas column only, contextual properties slide-over,
+  flat light system + matched dark, mobile stacked. IDs/logic
+  kept. QC 10/10. Cache `?v=20261216-veedui`.
 - 2026-12-16 Studio UI professional polish (v2.3.3): dashboard
   compact panel, cards 4/row, denser refined editor chrome to
   concept images, CSS-only, IDs/functionality kept. QC 10/10.
-  Cache `?v=20261216-studiopro`.
+  Cache `?v=20261216-veedui`.
 - 2026-12-16 First-load flash fixed (v2.3.2): inline critical
   CSS + branded boot skeleton in all 56 shells covers header/
   footer/empty-main until first render; static footer badge no

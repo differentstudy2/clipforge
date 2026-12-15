@@ -13048,7 +13048,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.3.3";
+var APP_VERSION="2.4.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13134,6 +13134,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.4.0","2026-12-16","design",{
+  bn:["Studio নতুন editor লেআউট","Studio এখন হালকা, পরিষ্কার editor লেআউটে: ওপরে Dashboard/Edit/Publish pill, বাঁয়ে ছোট icon rail, বড় panel, মাঝখানে canvas আর তার নিচেই timeline, clip বাছলেই properties পাশ থেকে আসে। Dark theme-ও মেলানো। সব সুবিধা আগের মতোই।"],
+  en:["Studio gets a new editor layout","The Studio now uses a light, clean editor layout: a Dashboard/Edit/Publish pill on top, a slim icon rail, a wide panel, the canvas in the centre with the timeline right under it, and properties sliding in when you select a clip. Dark theme matched. Every feature works as before."],
+  hi:["Studio का नया editor layout","Studio अब हल्के, साफ़ editor layout में है: ऊपर Dashboard/Edit/Publish pill, बाएँ छोटी icon rail, चौड़ा panel, बीच में canvas और ठीक उसके नीचे timeline, clip चुनते ही properties किनारे से आती हैं। Dark theme भी मिलाया गया। सभी सुविधाएँ पहले जैसी।"]}],
  ["2.3.3","2026-12-16","design",{
   bn:["Studio UI আরও professional","Dashboard এখন compact panel — ছোট card, সারিতে ৪টা; editor-এর topbar, rail, panel, preview আর timeline ঘন ও পরিমার্জিত, concept image-এর মতো। সব সুবিধা আগের মতোই।"],
   en:["Studio UI more professional","The dashboard is now a compact panel with smaller cards, four per row; the editor topbar, rail, panels, preview and timeline are denser and refined, matching the concept images. Every feature works as before."],
@@ -13960,7 +13964,7 @@ var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
  captions:[],selCap:-1,capStyle:"classic",template:"",
  brand:{color:"#ff7a1a",logoName:"",logoFile:null,logoUrl:"",logoPos:"tr",
   logoSize:14,textSize:"m",textColor:"#ffffff",intro:"",outro:""},
- playing:false,recent:[],dash:true,waveNote:"",screen:"",schedule:[],
+ playing:false,recent:[],dash:true,propsOpen:true,waveNote:"",screen:"",schedule:[],
  calOff:0,an:{status:"idle",channel:null,recent:[],msg:""},
  acct:{status:"idle",user:null,profile:null,projects:[],msg:"",msgKind:"",cloudId:""}};
 var ST_CANVAS={"16:9":[1280,720],"9:16":[720,1280],"1:1":[960,960]};
@@ -15040,7 +15044,7 @@ function renderStudio(){
       (!ST.screen&&ST.panel===p[0]);
     return '<button class="st-rail-btn'+(on?' on':'')+
       '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'">'+
-      '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span>'+esc(p[1])+'</button>';
+      '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span><span class="st-rail-tx">'+esc(p[1])+'</span></button>';
   }).join("")+
   '<span class="st-rail-foot"><b>'+num(ST.clips.length)+'</b> '+esc(stT("stClips"))+
   ' · '+tcDec(total)+'</span>';
@@ -15067,7 +15071,7 @@ function renderStudio(){
       '<p class="hint">'+esc(stT("stImportNote"))+'</p>'+
       '<button class="btn btn-ghost btn-sm" data-go="ytup">'+esc(stT("stOpenUploader"))+'</button>';
   }else if(ST.panel==="text"){
-    panelHtml='<button class="btn btn-primary btn-sm" id="st-add-text">'+esc(stT("stAddText"))+'</button>'+
+    panelHtml='<h3 class="st-sec">'+esc(stT("stText"))+'</h3><button class="btn btn-primary btn-sm st-panel-cta" id="st-add-text">'+esc(stT("stAddText"))+'</button>'+
       (ST.texts.length?ST.texts.map(function(t,i){
         return '<div class="st-text-row'+(i===ST.selText?' on':'')+'" data-st-textsel="'+i+'">'+
           '<b>'+esc(t.text||"—")+'</b><small>'+tcDec(t.start)+" – "+tcDec(t.end)+'</small></div>';
@@ -15082,7 +15086,7 @@ function renderStudio(){
       '<label class="st-check"><input type="checkbox" id="st-mute-orig"'+
       (ST.muteOriginal?' checked':'')+' /> '+esc(stT("stMuteOrig"))+'</label>';
   }else if(ST.panel==="effects"){
-    panelHtml='<p class="hint">'+esc(stT("stProps"))+'</p>'+(sel?
+    panelHtml='<h3 class="st-sec">'+esc(stT("stEffects"))+'</h3><p class="hint">'+esc(stT("stProps"))+'</p>'+(sel?
       '<div class="st-chips">'+ST_FILTERS.map(function(f){
         return '<button class="chip" data-st-filter="'+f+'" aria-pressed="'+
           (sel.filter===f)+'">'+esc(tt("flt"+f.charAt(0).toUpperCase()+f.slice(1)))+'</button>';
@@ -15196,16 +15200,18 @@ function renderStudio(){
       return '<span class="st-overlay st-ov-bottom st-cap-ov" data-st-ov-start="'+c.start+
         '" data-st-ov-end="'+c.end+'" style="color:'+cs.color+'">'+esc(c.text)+'</span>';
     }).join("")+'</div>'+
-    '<p class="hint st-seq-note">'+esc(stT("stSeqNote"))+'</p>'+
-    '<div class="st-transport">'+
-    '<button class="st-play-btn" id="st-play" aria-label="'+esc(stT("stPlay"))+'">'+
-    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>'+
-    '<span class="st-tc mono" id="st-tc">'+tcDec(ST.playhead)+' / '+tcDec(total)+'</span>'+
-    '<span class="st-top-sp"></span>'+
+    '<div class="st-canvas-tools" role="toolbar" aria-label="'+esc(stT("stPreview"))+'">'+
     ["16:9","9:16","1:1"].map(function(a){
       return '<button class="chip" data-st-aspect="'+a+'" aria-pressed="'+
         (ST.aspect===a)+'">'+a+'</button>';
-    }).join("")+'</div>';
+    }).join("")+
+    '<span class="st-fit">'+esc(stT("stFit"))+'</span>'+
+    '<span class="st-ov-chip">✓ '+esc(stT("stOverlays"))+'</span></div>'+
+    '<p class="hint st-seq-note">'+esc(stT("stSeqNote"))+'</p>';
+  var transport='<span class="st-transport">'+
+    '<button class="st-play-btn" id="st-play" aria-label="'+esc(stT("stPlay"))+'">'+
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>'+
+    '<span class="st-tc mono" id="st-tc">'+tcDec(ST.playhead)+' / '+tcDec(total)+'</span></span>';
   var props="";
   if(ST.panel==="captions" && ST.captions[ST.selCap]){
     var cp=ST.captions[ST.selCap];
@@ -15353,13 +15359,14 @@ function renderStudio(){
       wave+='<i style="height:'+(18+Math.round(seed/233280*70))+'%"></i>'; }
   }
   var timeline='<div class="st-timeline"><div class="st-tl-head">'+
-    '<span class="st-tl-tc mono">'+tcDec(ST.playhead)+'</span>'+
-    '<label class="st-zoom"><span>'+esc(stT("stZoom"))+'</span>'+
-    '<input type="range" id="st-zoom" min="0.4" max="3" step="0.1" value="'+(ST.zoom||1)+'" /></label>'+
     '<button class="btn btn-ghost btn-sm" id="st-split"'+(ST.clips.length?'':' disabled')+'>✂ '+
     esc(stT("stSplit"))+'</button>'+
+    '<span class="st-top-sp"></span>'+transport+
+    '<span class="st-top-sp"></span>'+
     '<span class="st-wave-note">'+esc(waveReal?stT("stWaveReal"):stT("stWaveFallback"))+'</span>'+
-    '<span class="st-top-sp"></span><span class="st-tl-total">'+esc(stT("stDuration"))+
+    '<label class="st-zoom"><span>'+esc(stT("stZoom"))+'</span>'+
+    '<input type="range" id="st-zoom" min="0.4" max="3" step="0.1" value="'+(ST.zoom||1)+'" /></label>'+
+    '<span class="st-tl-total">'+esc(stT("stDuration"))+
     ': '+tcDec(total)+'</span></div>'+
     '<div class="st-tl-body"><div class="st-track-heads" aria-hidden="true">'+
     '<span class="st-th st-th-v"><i></i>VIDEO</span>'+
@@ -15438,14 +15445,17 @@ function renderStudio(){
    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'+
    '<b class="st-brand">ClipForge Studio</b>'+
    '<button class="st-back" data-go="home">← ClipForge</button>'+
-   '<button class="btn btn-ghost btn-sm" id="st-dash-btn">'+esc(stT("stDash"))+'</button>'+
-   '<button class="btn btn-ghost btn-sm st-hist" id="st-undo"'+(ST.undo.length?'':' disabled')+'>↩ '+esc(stT("stUndo"))+'</button>'+
-   '<button class="btn btn-ghost btn-sm st-hist" id="st-redo"'+(ST.redo.length?'':' disabled')+'>↪ '+esc(stT("stRedo"))+'</button>'+
-   '<span class="st-top-sp"></span>'+
    '<input type="text" id="st-name" class="w-text st-name" '+
    'value="'+esc(ST.name)+'" aria-label="'+esc(stT("stProject"))+'" />'+
-   '<button class="btn btn-ghost btn-sm" id="st-export"'+(ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button>'+
-   '<button class="btn btn-primary btn-sm st-pub-btn" id="st-publish-btn">⬆ '+esc(stT("stPublish"))+'</button>'+
+   '<button class="btn btn-ghost btn-sm st-hist" id="st-undo" aria-label="'+esc(stT("stUndo"))+'" title="'+esc(stT("stUndo"))+'"'+(ST.undo.length?'':' disabled')+'>↩</button>'+
+   '<button class="btn btn-ghost btn-sm st-hist" id="st-redo" aria-label="'+esc(stT("stRedo"))+'" title="'+esc(stT("stRedo"))+'"'+(ST.redo.length?'':' disabled')+'>↪</button>'+
+   '<span class="st-top-sp"></span>'+
+   '<nav class="st-seg" aria-label="Studio">'+
+   '<button class="st-seg-btn'+((ST.dash||(!ST.media.length&&!ST.clips.length&&!ST.screen))?' on':'')+'" id="st-dash-btn" aria-pressed="'+!!ST.dash+'">'+esc(stT("stDash"))+'</button>'+
+   '<button class="st-seg-btn'+((!ST.dash&&!ST.publishOpen&&!ST.screen)?' on':'')+'" id="st-edit-btn">'+esc(stT("stEditor"))+'</button>'+
+   '<button class="st-seg-btn'+(ST.publishOpen?' on':'')+'" id="st-publish-btn" aria-pressed="'+!!ST.publishOpen+'">'+esc(stT("stPublish"))+'</button></nav>'+
+   '<span class="st-top-sp"></span>'+
+   '<button class="btn btn-primary btn-sm st-pub-btn" id="st-export"'+(ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button>'+
    '<select id="st-lang" class="st-lang" aria-label="Language">'+
    [["en","English"],["bn","বাংলা"],["hi","हिन्दी"],["es","Español"],["pt","Português"],
     ["fr","Français"],["de","Deutsch"],["ar","العربية"],["id","Bahasa Indonesia"],["ur","اردو"]]
@@ -15469,9 +15479,10 @@ function renderStudio(){
      '</section></div>'
    :'<div class="st-work"><nav class="st-rail" aria-label="Studio">'+rail+'</nav>'+
    '<aside class="st-panel">'+panelHtml+'</aside>'+
-   '<section class="st-stage"><h2 class="sr">'+esc(stT("stPreview"))+'</h2>'+preview+'</section>'+
-   '<aside class="st-props">'+props+'</aside></div>'+
-   timeline)+'</div></div>'+
+   '<div class="st-maincol"><section class="st-stage"><h2 class="sr">'+esc(stT("stPreview"))+'</h2>'+preview+'</section>'+
+   timeline+'</div>'+
+   '<aside class="st-props'+(((ST.panel==="captions"&&ST.captions[ST.selCap])||(ST.panel==="text"&&ST.texts[ST.selText])||sel)&&ST.propsOpen?' st-props-open':'')+'">'+
+   '<button class="st-props-close" id="st-props-close" aria-label="'+esc(stT("stClose"))+'" title="'+esc(stT("stClose"))+'">×</button>'+props+'</aside></div>')+'</div></div>'+
    '<input type="file" id="st-media-file" class="sr" multiple accept="video/*,.mp4,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.m4v,.3gp" aria-label="'+esc(stT("stAddMedia"))+'" />'+
    '<input type="file" id="st-music-file" class="sr" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" aria-label="'+esc(stT("stMusic"))+'" />'+
    '<input type="file" id="st-srt-file" class="sr" accept=".srt,text/plain" aria-label="'+esc(stT("stCapImport"))+'" />'+
@@ -15717,7 +15728,7 @@ function stBind(page){
   });
   $$("[data-st-textsel]",page).forEach(function(el){
     el.addEventListener("click",function(){
-      ST.selText=+el.dataset.stTextsel; ST.panel="text"; renderStudio();
+      ST.selText=+el.dataset.stTextsel; ST.panel="text"; ST.propsOpen=true; renderStudio();
     });
   });
   on("st-add-music","click",function(){ if($("st-music-file")) $("st-music-file").click(); });
@@ -15796,7 +15807,7 @@ function stBind(page){
   });
   $$("[data-st-clip]",page).forEach(function(el){
     el.addEventListener("click",function(){
-      ST.selClip=+el.dataset.stClip; renderStudio();
+      ST.selClip=+el.dataset.stClip; ST.propsOpen=true; renderStudio();
     });
     el.addEventListener("dragstart",function(ev){
       ev.dataTransfer.setData("text/plain",el.dataset.stClip);
@@ -15862,7 +15873,9 @@ function stBind(page){
     ST.selClip=Math.min(ST.selClip,ST.clips.length-1);
     renderStudio();
   });
-  on("st-dash-btn","click",function(){ ST.dash=!ST.dash; renderStudio(); });
+  on("st-dash-btn","click",function(){ ST.dash=!ST.dash; ST.screen=""; renderStudio(); });
+  on("st-edit-btn","click",function(){ ST.dash=false; ST.publishOpen=false; ST.screen=""; renderStudio(); });
+  on("st-props-close","click",function(){ ST.propsOpen=false; renderStudio(); });
   on("st-dash-close","click",function(){ ST.dash=false; renderStudio(); });
   $$("[data-st-template]",page).forEach(function(b){
     b.addEventListener("click",function(){ stApplyTemplate(b.dataset.stTemplate); });
@@ -15892,7 +15905,7 @@ function stBind(page){
     stPushHistory(); ST.capStyle=this.value; renderStudio(); });
   $$("[data-st-capsel]",page).forEach(function(el){
     el.addEventListener("click",function(){
-      ST.selCap=+el.dataset.stCapsel; ST.panel="captions"; renderStudio();
+      ST.selCap=+el.dataset.stCapsel; ST.panel="captions"; ST.propsOpen=true; renderStudio();
     });
   });
   var cap=ST.captions[ST.selCap];
