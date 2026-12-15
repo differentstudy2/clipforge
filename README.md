@@ -140,6 +140,23 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio full workspace screens, no popups** (v2.5.0, 2026-12-16):
+  owner feedback "pop up ta keno" — Dashboard, Analytics, Calendar,
+  Account, Publish and Export are no longer popup modals. Each is a
+  full workspace screen replacing the editor area below the 62px
+  topbar (64px rail stays), own scroll, VEED-style flat light/dark,
+  centred 1180px content column (calendar 1320px): dashboard
+  project/template grids + cloud/recent, analytics stat cards,
+  calendar month, account profile card, publish platform cards,
+  export settings grid. Segmented pill Dashboard/Editor/Publish and
+  rail items switch screens exclusively (one screen at a time, no
+  editor peeking, no backdrop); Close buttons became back-to-editor.
+  Editor reachable with an empty project. IDs/functionality kept,
+  10 languages, mobile stacked. APP_VERSION 2.4.1 → 2.5.0 with
+  timeline entry; cache `?v=20261216-fullscreens`; SW cache
+  `clipforge-shell-v2.5.0`. QC 10/10
+  (`tools-build/verify_fullscreens.js`).
+
 - **Studio overlay clipping fix** (v2.4.1, 2026-12-16): owner
   screenshot showed the dashboard panel top cut off — title and
   Close half-hidden under the topbar, editor peeking below.
@@ -850,6 +867,10 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio full workspace screens (v2.5.0): dashboard/
+  analytics/calendar/account/publish/export are full screens below
+  the topbar, not popup modals; pill + rail switch exclusively;
+  back-to-editor buttons. QC 10/10. Cache `?v=20261216-fullscreens`.
 - 2026-12-16 Studio overlay clipping fix (v2.4.1): dashboard/
   publish/export now fixed centred modals below the 62px topbar
   with dim backdrop, internal scroll, sticky title+Close header;

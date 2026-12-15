@@ -13048,7 +13048,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.4.1";
+var APP_VERSION="2.5.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13134,6 +13134,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.5.0","2026-12-16","design",{
+  bn:["Studio-তে popup নয়, পুরো screen","Dashboard, Analytics, Calendar, Account, Publish আর Export এখন popup নয় — প্রতিটা Studio-র ভেতরে পুরো workspace screen, ওপরের Dashboard/Edit/Publish pill আর বাঁয়ের rail দিয়ে বদলানো যায়। Editor আগের মতোই।"],
+  en:["Studio screens, not popups","Dashboard, Analytics, Calendar, Account, Publish and Export are no longer popups — each is a full workspace screen inside the Studio, switched from the Dashboard/Edit/Publish pill and the left rail. The editor works exactly as before."],
+  hi:["Studio में popup नहीं, पूरे screen","Dashboard, Analytics, Calendar, Account, Publish और Export अब popup नहीं हैं — हर एक Studio के अंदर पूरा workspace screen है, ऊपर के Dashboard/Edit/Publish pill और बाएँ rail से बदला जाता है। Editor पहले जैसा ही है।"]}],
  ["2.4.1","2026-12-16","fix",{
   bn:["Studio dashboard-এর কাটা অংশ ঠিক হলো","Dashboard খুললে ওপরের শিরোনাম আর Close বোতাম অর্ধেক ঢাকা পড়ত — এখন Dashboard, Publish, Export, Analytics, Calendar আর Account সবই topbar-এর নিচে ঠিকমতো বসে, পেছনে হালকা অন্ধকার, ভেতরে scroll, শিরোনাম সবসময় দেখা যায়।"],
   en:["Studio dashboard clipping fixed","Opening the dashboard used to half-hide its title and Close button under the topbar. Dashboard, Publish, Export, Analytics, Calendar and Account now sit properly below the topbar with a dim backdrop, internal scroll, and a header that always stays visible."],
@@ -15027,6 +15031,12 @@ function stAccountHtml(){
 function renderStudio(){
   var page=$("page-studio"); if(!page) return;
   var total=stTotal();
+  /* v2.5.0: one full workspace screen at a time — no popup modals.
+     Export/publish/dashboard/analytics/calendar/account replace the
+     editor area below the topbar; the segmented pill and the rail
+     switch screens. */
+  var stView=ST.exportOpen?"export":ST.publishOpen?"publish":
+    ST.screen?ST.screen:(ST.dash?"dashboard":"editor");
   var sel=ST.clips[ST.selClip]||null;
   var selMedia=sel?stMediaById(sel.mediaId):null;
   var panels=[["media",stT("stMedia")],["text",stT("stText")],["audio",stT("stAudio")],
@@ -15044,8 +15054,8 @@ function renderStudio(){
    calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
    account:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>'};
   var rail='<span class="st-rail-lab">'+esc(stT("stBuild"))+'</span>'+panels.map(function(p){
-    var on=(p[0]==="analytics"||p[0]==="calendar"||p[0]==="account")?ST.screen===p[0]:
-      (!ST.screen&&ST.panel===p[0]);
+    var on=(p[0]==="analytics"||p[0]==="calendar"||p[0]==="account")?stView===p[0]:
+      (stView==="editor"&&ST.panel===p[0]);
     return '<button class="st-rail-btn'+(on?' on':'')+
       '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'">'+
       '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span><span class="st-rail-tx">'+esc(p[1])+'</span></button>';
@@ -15400,10 +15410,10 @@ function renderStudio(){
     '<span><small>'+esc(stT("stClips"))+'</small><b>'+num(ST.clips.length)+'</b></span></div>'+
     '<div class="st-btn-row"><button class="btn btn-primary btn-sm" id="st-export-start">'+
     esc(stT("stExport"))+'</button>'+
-    '<button class="btn btn-ghost btn-sm" id="st-export-close">'+esc(stT("stClose"))+'</button></div></div>':"";
-  var startScreen=(ST.dash||(!ST.media.length&&!ST.clips.length))?
+    '<button class="btn btn-ghost btn-sm" id="st-export-close">← '+esc(stT("stEditor"))+'</button></div></div>':"";
+  var startScreen=ST.dash?
     '<div class="st-start st-dash"><div class="st-dash-head"><h3>'+esc(stT("stDash"))+
-    '</h3><button class="btn btn-ghost btn-sm" id="st-dash-close">'+esc(stT("stClose"))+'</button></div>'+
+    '</h3><button class="btn btn-ghost btn-sm" id="st-dash-close">← '+esc(stT("stEditor"))+'</button></div>'+
     '<h4 class="st-grp">'+esc(stT("stNewProject"))+'</h4><div class="st-start-grid">'+
     [["16:9","YouTube · 1280×720"],["9:16","Shorts / Reels · 720×1280"],["1:1","Square · 960×960"]]
     .map(function(o){ return '<button class="st-start-card" data-st-start="'+o[0]+'">'+
@@ -15441,7 +15451,7 @@ function renderStudio(){
     '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
     '<div class="st-pub-row"><div><b>TikTok</b><p class="hint">'+esc(stT("stTtReview"))+
     '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
-    '<button class="btn btn-ghost btn-sm" id="st-pub-close">'+esc(stT("stClose"))+'</button></div>':"";
+    '<button class="btn btn-ghost btn-sm" id="st-pub-close">← '+esc(stT("stEditor"))+'</button></div>':"";
   var seo=STUDIO_SEO[LANG]||STUDIO_SEO.en;
   page.innerHTML=
    '<div class="st-app"><div class="st-studio">'+
@@ -15455,9 +15465,9 @@ function renderStudio(){
    '<button class="btn btn-ghost btn-sm st-hist" id="st-redo" aria-label="'+esc(stT("stRedo"))+'" title="'+esc(stT("stRedo"))+'"'+(ST.redo.length?'':' disabled')+'>↪</button>'+
    '<span class="st-top-sp"></span>'+
    '<nav class="st-seg" aria-label="Studio">'+
-   '<button class="st-seg-btn'+((ST.dash||(!ST.media.length&&!ST.clips.length&&!ST.screen))?' on':'')+'" id="st-dash-btn" aria-pressed="'+!!ST.dash+'">'+esc(stT("stDash"))+'</button>'+
-   '<button class="st-seg-btn'+((!ST.dash&&!ST.publishOpen&&!ST.screen)?' on':'')+'" id="st-edit-btn">'+esc(stT("stEditor"))+'</button>'+
-   '<button class="st-seg-btn'+(ST.publishOpen?' on':'')+'" id="st-publish-btn" aria-pressed="'+!!ST.publishOpen+'">'+esc(stT("stPublish"))+'</button></nav>'+
+   '<button class="st-seg-btn'+(stView==="dashboard"?' on':'')+'" id="st-dash-btn" aria-pressed="'+(stView==="dashboard")+'">'+esc(stT("stDash"))+'</button>'+
+   '<button class="st-seg-btn'+(stView==="editor"?' on':'')+'" id="st-edit-btn" aria-pressed="'+(stView==="editor")+'">'+esc(stT("stEditor"))+'</button>'+
+   '<button class="st-seg-btn'+(stView==="publish"?' on':'')+'" id="st-publish-btn" aria-pressed="'+(stView==="publish")+'">'+esc(stT("stPublish"))+'</button></nav>'+
    '<span class="st-top-sp"></span>'+
    '<button class="btn btn-primary btn-sm st-pub-btn" id="st-export"'+(ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button>'+
    '<select id="st-lang" class="st-lang" aria-label="Language">'+
@@ -15475,11 +15485,13 @@ function renderStudio(){
      esc(ST.result.name)+' · '+sizeText(ST.result.blob.size)+'</span>'+
      '<button class="btn btn-primary btn-sm" id="st-download">'+esc(stT("stDownload"))+'</button>'+
      '<button class="btn btn-ghost btn-sm" id="st-result-yt">'+esc(stT("stPublishYt"))+'</button></div>':"")+
-   exportPanel+publish+startScreen+
-   (ST.screen?
+   (stView!=="editor"?
      '<div class="st-work st-work-screen"><nav class="st-rail" aria-label="Studio">'+
-     rail+'</nav><section class="st-screen-wrap">'+
-     (ST.screen==="analytics"?stAnalyticsHtml():ST.screen==="account"?stAccountHtml():stCalendarHtml())+
+     rail+'</nav><section class="st-screen-wrap st-screen-'+stView+'">'+
+     (stView==="dashboard"?startScreen:stView==="publish"?publish:
+      stView==="export"?exportPanel:
+      stView==="analytics"?stAnalyticsHtml():
+      stView==="account"?stAccountHtml():stCalendarHtml())+
      '</section></div>'
    :'<div class="st-work"><nav class="st-rail" aria-label="Studio">'+rail+'</nav>'+
    '<aside class="st-panel">'+panelHtml+'</aside>'+
@@ -15607,7 +15619,7 @@ function stBind(page){
     b.addEventListener("click",function(){
       var k=b.dataset.stPanel;
       if(k==="analytics"||k==="calendar"||k==="account"){
-        ST.screen=k; ST.dash=false;
+        ST.screen=k; ST.dash=false; ST.publishOpen=false; ST.exportOpen=false;
         if(k==="account"&&cfFbReady()&&ST.acct.status==="idle"){
           ST.acct.status="loading"; cfFbInit().then(function(ok){
             if(!ok){ ST.acct.status="out"; cfAcctMsg(stT("stAcctErr"),"err"); }
@@ -15616,7 +15628,8 @@ function stBind(page){
         renderStudio();
         if(k==="analytics"&&toolState.ytup.ytToken&&
            ST.an.status!=="ok"&&ST.an.status!=="loading") stAnLoad();
-      }else{ ST.screen=""; ST.panel=k; renderStudio(); }
+      }else{ ST.screen=""; ST.dash=false; ST.publishOpen=false;
+        ST.exportOpen=false; ST.panel=k; renderStudio(); }
     });
   });
 
@@ -15691,17 +15704,19 @@ function stBind(page){
   on("st-name","input",function(){ ST.name=this.value; });
   on("st-undo","click",stUndo);
   on("st-redo","click",stRedo);
-  on("st-export","click",function(){ ST.exportOpen=!ST.exportOpen; renderStudio(); });
+  on("st-export","click",function(){ ST.exportOpen=true; ST.publishOpen=false;
+    ST.dash=false; ST.screen=""; renderStudio(); });
   on("st-export-close","click",function(){ ST.exportOpen=false; renderStudio(); });
   on("st-export-start","click",function(){ ST.exportOpen=false; stExport(false); });
   $$("[data-st-start]",page).forEach(function(b){
     b.addEventListener("click",function(){
-      ST.aspect=b.dataset.stStart; ST.panel="media"; renderStudio();
+      ST.aspect=b.dataset.stStart; ST.panel="media"; ST.dash=false; renderStudio();
       if($("st-media-file")) $("st-media-file").click();
     });
   });
   on("st-export-cancel","click",function(){ ST.seq++; });
-  on("st-publish-btn","click",function(){ ST.publishOpen=!ST.publishOpen; renderStudio(); });
+  on("st-publish-btn","click",function(){ ST.publishOpen=true; ST.exportOpen=false;
+    ST.dash=false; ST.screen=""; renderStudio(); });
   on("st-pub-close","click",function(){ ST.publishOpen=false; renderStudio(); });
   on("st-pub-yt","click",function(){
     if(ST.result) ytSendToYt([ST.result]); else stExport(true);
@@ -15877,8 +15892,10 @@ function stBind(page){
     ST.selClip=Math.min(ST.selClip,ST.clips.length-1);
     renderStudio();
   });
-  on("st-dash-btn","click",function(){ ST.dash=!ST.dash; ST.screen=""; renderStudio(); });
-  on("st-edit-btn","click",function(){ ST.dash=false; ST.publishOpen=false; ST.screen=""; renderStudio(); });
+  on("st-dash-btn","click",function(){ ST.dash=true; ST.screen="";
+    ST.publishOpen=false; ST.exportOpen=false; renderStudio(); });
+  on("st-edit-btn","click",function(){ ST.dash=false; ST.publishOpen=false;
+    ST.exportOpen=false; ST.screen=""; renderStudio(); });
   on("st-props-close","click",function(){ ST.propsOpen=false; renderStudio(); });
   on("st-dash-close","click",function(){ ST.dash=false; renderStudio(); });
   $$("[data-st-template]",page).forEach(function(b){
