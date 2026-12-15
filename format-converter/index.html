@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-megamenu" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-ytuploader" />
 </head>
 <body>
 
@@ -48,6 +48,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
+      <button class="tab" data-page="updates" role="tab">আপডেট</button>
     </div>
     </div>
     </div>
@@ -601,9 +602,11 @@ document.documentElement.dataset.theme =
   <section class="page tool-page" id="page-filters" data-tool="filters"></section>
   <section class="page tool-page" id="page-meme" data-tool="meme"></section>
   <section class="page tool-page" id="page-intro" data-tool="intro"></section>
+  <section class="page tool-page" id="page-ytup" data-tool="ytup"></section>
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
+  <section class="page" id="page-updates"></section>
   <section class="page" id="page-results">
     <div class="empty" id="res-empty">
       <h2>এখনো কোনো অংশ তৈরি হয়নি</h2>
@@ -1272,7 +1275,7 @@ document.documentElement.dataset.theme =
               <b data-i18n="appName">ClipForge</b>
             </span>
             <p class="foot-tag" data-i18n="footTag">ক্রিয়েটরদের জন্য ফ্রি ব্রাউজার টুল</p>
-            <p data-i18n="footDesc">৪৪টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
+            <p data-i18n="footDesc">৪৫টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
             <div class="foot-badges" id="foot-badges"></div>
             <a class="foot-mail" href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a>
           </div>
@@ -1285,6 +1288,7 @@ document.documentElement.dataset.theme =
               <li><a href="../guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
               <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
+              <li><a href="../updates/" data-i18n="pageUpdates">আপডেট</a></li>
               <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
             </ul>
           </nav>
@@ -1299,6 +1303,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
+          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1311,6 +1316,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Format Converter — ClipForge</h2><p>MP4, WebM, MKV, MOV and AVI through to MP3 and WAV — convert from one format to another.</p><p>A WebM that will not play on a phone, an MKV your editor rejects, or just the MP3 from a video — convert between formats right here. MP4, WebM, MKV, MOV and AVI for video; MP3, WAV, M4A, OGG and FLAC for audio.</p><p>A WebM someone sent will not play on your phone, an MKV will not open in your editor, or you only want the song from a video — changing the format solves all of these. Picking an audio format for a video keeps only the sound, with no picture. MKV to MP4 usually finishes in seconds because a fast copy is possible there.</p><p>Format Converter works in your browser with FFmpeg WASM and never uploads your file. Free, no sign-up, no watermark — even personal videos and recordings can be converted without worry.</p><p>Format trouble usually appears when a file plays on one device but not another. MP4 and MP3 are near-universal, WebM is light for the web, MKV can hold a lot in one file, and WAV/FLAC keep audio quality intact. Choosing the format based on where the file will play makes one conversion enough.</p><h3>Features</h3><ul><li>Five video formats — Convert between MP4, WebM, MKV, MOV and AVI video formats.</li><li>Video to audio formats — Extract MP3, WAV, M4A, OGG or FLAC audio from a video.</li><li>MP4 that plays anywhere — When WebM or MKV will not play on a phone, MP4 usually works everywhere.</li><li>Fast copy when possible — Where possible, conversion is a fast copy with no quality change.</li><li>Big WAV to small MP3 — Turn a heavy WAV file into a small MP3 that is easy to send and store.</li></ul><h3>Who uses it</h3><ul><li>Videos that will not play on your phone — Convert an MOV or MKV file to MP4 and it will play on almost any device.</li><li>YouTubers and editors — Convert video to the format your editing software or platform prefers and skip upload trouble.</li><li>Music and audio collections — Turn WAV or FLAC songs into MP3 to save phone space, or pull MP3/WAV audio out of a video.</li><li>Students and office work — Convert video or audio to the exact format a submission asks for.</li></ul><h3>Supported formats</h3><p>Input: Video and audio files (MP4, MOV, MKV, WebM, AVI, MP3, WAV, M4A, OGG, FLAC and similar). Output: Video: MP4, WebM, MKV, MOV, AVI; Audio: MP3, WAV, M4A, OGG, FLAC. Conversion re-encodes, so large files — especially above roughly 1.5GB — can take time and memory; audio conversion is comparatively light.</p><h3>Tips</h3><ul><li>For maximum compatibility choose MP4 for video and MP3 for audio — they play nearly everywhere.</li><li>If you only need the sound, pick MP3/WAV/M4A straight from the video; no separate step needed.</li><li>WAV/FLAC preserve audio quality but make big files; MP3/OGG are better when space matters.</li><li>Converting repeatedly between formats slowly erodes quality — go from the original to your target format in one step.</li></ul><h3>Frequently asked questions</h3><dl><dt>Why does WebM to MP4 take a while?</dt><dd>WebM video codecs do not fit inside MP4, so the whole file is re-encoded. MKV to MP4 usually finishes in seconds.</dd><dt>If I convert a video to MP3, does the picture stay?</dt><dd>No — choosing an audio format keeps only the sound, which is exactly what you want for a song or voice.</dd><dt>Which conversions finish fastest?</dt><dd>Ones where the codec already fits, like MKV to MP4, usually done in seconds by fast copy; when the codec does not fit, the whole file is re-encoded.</dd><dt>Can I extract only the audio from a video?</dt><dd>Yes. Give a video file and choose MP3, WAV, M4A, OGG or FLAC as output to get just the sound.</dd><dt>Can an audio file be turned into a video?</dt><dd>No, audio files convert only to other audio formats. A video file can become either video or audio.</dd><dt>Which format keeps the best quality?</dt><dd>For audio, WAV and FLAC preserve the original quality. For video, MP4 balances quality and compatibility well.</dd><dt>Can conversion make the file bigger?</dt><dd>Yes — MP3 to WAV, for example, makes a much larger file without improving quality. If size matters, consider MP3/OGG or WebM.</dd><dt>Which formats are supported?</dt><dd>MP4 · WEBM · MKV · MOV · AVI · MP3 · WAV · M4A · OGG · FLAC work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Format Converter really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: MP4 is the safe choice that plays almost everywhere; pick MP3 when you only need sound. WebM is smaller for websites but may not play on older players. Converting never adds quality — the result matches the source.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="convert";</script>
-<script src="../assets/app.js?v=20261215-megamenu" defer></script>
+<script src="../assets/app.js?v=20261215-ytuploader" defer></script>
 </body>
 </html>

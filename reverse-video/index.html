@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-megamenu" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-ytuploader" />
 </head>
 <body>
 
@@ -48,6 +48,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
+      <button class="tab" data-page="updates" role="tab">আপডেট</button>
     </div>
     </div>
     </div>
@@ -601,9 +602,11 @@ document.documentElement.dataset.theme =
   <section class="page tool-page" id="page-filters" data-tool="filters"></section>
   <section class="page tool-page" id="page-meme" data-tool="meme"></section>
   <section class="page tool-page" id="page-intro" data-tool="intro"></section>
+  <section class="page tool-page" id="page-ytup" data-tool="ytup"></section>
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
+  <section class="page" id="page-updates"></section>
   <section class="page" id="page-results">
     <div class="empty" id="res-empty">
       <h2>এখনো কোনো অংশ তৈরি হয়নি</h2>
@@ -1272,7 +1275,7 @@ document.documentElement.dataset.theme =
               <b data-i18n="appName">ClipForge</b>
             </span>
             <p class="foot-tag" data-i18n="footTag">ক্রিয়েটরদের জন্য ফ্রি ব্রাউজার টুল</p>
-            <p data-i18n="footDesc">৪৪টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
+            <p data-i18n="footDesc">৪৫টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
             <div class="foot-badges" id="foot-badges"></div>
             <a class="foot-mail" href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a>
           </div>
@@ -1285,6 +1288,7 @@ document.documentElement.dataset.theme =
               <li><a href="../guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
               <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
+              <li><a href="../updates/" data-i18n="pageUpdates">আপডেট</a></li>
               <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
             </ul>
           </nav>
@@ -1299,6 +1303,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
+          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1311,6 +1316,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Reverse Video — ClipForge</h2><p>Play a video backwards — with reversed sound, or silent.</p><p>Jumps, falling water, smoke — backwards is instantly fun. Reverse with sound or without. Memory limits clips to 60 seconds; for longer videos, cut the part you need with the splitter first.</p><p>Jumps, pouring water and smoke turn into a fun effect when played backwards, perfect for short social clips. For a longer video, cut the part you need down to 60 seconds with the splitter first.</p><p>The charm of reverse video is making familiar motion strange: water climbs back into the glass, a person lands from a jump in reverse, broken things piece themselves together. You get that effect without learning editing software, and since the file stays in your browser, personal clips never get sent anywhere.</p><p>The 60-second limit is deliberate — reversing means holding the whole clip in memory to reorder it, and a long video could stall the browser. So the trick is to cut out the best section first, then reverse it. Also decide about sound: nature sounds are fun backwards, but reversed speech usually grates, so the silent version plus your own music often works better.</p><h3>Features</h3><ul><li>Last Scene First — It opens on the final scene and ends on the first.</li><li>Reversed Sound Included — The audio can play backwards along with the picture.</li><li>Silent Mode Option — Drop the sound and keep only the reversed picture.</li><li>Clips up to 60 Seconds — Short clips within the memory limit work best.</li><li>720p or Original Size — Fast 720p, or keep the video at its original size.</li></ul><h3>Who uses it</h3><ul><li>Reels and Shorts creators — Play a jump, a splash of water or drifting smoke backwards for a short clip that stops the scroll.</li><li>Family fun moments — A child&#x27;s game, a pet&#x27;s leap or a birthday cake being cut looks hilarious in reverse — made for sharing.</li><li>Sport and practice — Watch your own shot, jump or exercise form backwards and movement mistakes stand out differently.</li><li>Teachers and science demos — Show a falling object, melting ice or a reaction in reverse to spark &#x27;what if&#x27; questions in class.</li></ul><h3>Supported formats</h3><p>Input: Common video including MP4, WebM and MOV, up to 60 seconds. Output: MP4 with reversed picture, and reversed or no sound. Every frame has to be reordered, so this re-encodes — larger or high-resolution clips naturally take a while. Clips over 60 seconds are not accepted because of the memory limit.</p><h3>Tips</h3><ul><li>Pick the liveliest part within the 60-second limit; for a long video, cut it down with the splitter or trimmer first.</li><li>If reversed speech or music sounds odd, take the silent version and add your own track afterwards.</li><li>Clips shot on a steady camera show the effect most clearly; a shaky camera can make the result feel messy.</li><li>Choose 720p for a quicker result, or keep the original size for a big screen — that can take longer.</li></ul><h3>Frequently asked questions</h3><dl><dt>Why only 60 seconds?</dt><dd>Reversing holds the whole clip in memory. Beyond that the browser can run out.</dd><dt>I want to reverse part of a long video?</dt><dd>Cut that section out with the splitter first, keeping it within 60 seconds, then reverse it here.</dd><dt>The reversed sound sounds strange?</dt><dd>Pick the silent option — you keep the reversed picture with no sound at all.</dd><dt>What if my video is longer than 60 seconds?</dt><dd>Long clips cannot be reversed directly because of the memory limit. Cut the part you want to within 60 seconds with the trimmer or splitter, then bring it here.</dd><dt>Will text or signboards flip like a mirror?</dt><dd>No — this is not a mirror flip. Only the direction of time reverses; left and right stay put, so text remains readable while events run backwards.</dd><dt>Does the length change after reversing?</dt><dd>The length stays about the same; only the start and end swap places. Use the speed tool afterwards if you want it faster or slower.</dd><dt>Will my original file be changed?</dt><dd>No. The original stays on your device untouched, and the reversed version downloads as a separate file.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Reverse Video really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: splashes, jumps and falls look best reversed. Keep clips within 60 seconds — that limit protects browser memory. The sound reverses too; mute it afterwards and add music if you like.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="reverse";</script>
-<script src="../assets/app.js?v=20261215-megamenu" defer></script>
+<script src="../assets/app.js?v=20261215-ytuploader" defer></script>
 </body>
 </html>

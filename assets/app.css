@@ -2347,3 +2347,22 @@
   .upd-timeline::before{inset-inline-start:9px}
   .upd-cur b{font-size:17px}
 }
+
+/* ===== YouTube Uploader (v1.5.0) ===== */
+.yt-connect-card{margin-bottom:18px}
+.yt-connect-btn{display:inline-flex;align-items:center;gap:10px}
+.yt-connect-btn svg{width:21px;height:21px}
+.yt-chan{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.yt-chan .nm{display:flex;flex-direction:column;gap:2px;margin-inline-end:auto}
+.yt-chan .nm small{color:var(--muted);font-size:13px}
+.yt-chan .nm b{font-size:17px}
+.yt-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--line2)}
+.yt-chan .ic{display:inline-flex;align-items:center;justify-content:center;
+  width:48px;height:48px;border-radius:50%;background:var(--accent-soft);
+  color:var(--accent)}
+.yt-select{appearance:auto}
+.yt-done h2{margin:0 0 8px}
+.yt-link{word-break:break-all;font-size:15px;margin:0 0 14px}
+.yt-done-btns{display:flex;gap:10px;flex-wrap:wrap}
+#page-ytup .progress[hidden]{display:none}

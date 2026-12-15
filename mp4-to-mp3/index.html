@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-megamenu" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-ytuploader" />
 </head>
 <body>
 
@@ -48,6 +48,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
+      <button class="tab" data-page="updates" role="tab">আপডেট</button>
     </div>
     </div>
     </div>
@@ -601,9 +602,11 @@ document.documentElement.dataset.theme =
   <section class="page tool-page" id="page-filters" data-tool="filters"></section>
   <section class="page tool-page" id="page-meme" data-tool="meme"></section>
   <section class="page tool-page" id="page-intro" data-tool="intro"></section>
+  <section class="page tool-page" id="page-ytup" data-tool="ytup"></section>
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
+  <section class="page" id="page-updates"></section>
   <section class="page" id="page-results">
     <div class="empty" id="res-empty">
       <h2>এখনো কোনো অংশ তৈরি হয়নি</h2>
@@ -1272,7 +1275,7 @@ document.documentElement.dataset.theme =
               <b data-i18n="appName">ClipForge</b>
             </span>
             <p class="foot-tag" data-i18n="footTag">ক্রিয়েটরদের জন্য ফ্রি ব্রাউজার টুল</p>
-            <p data-i18n="footDesc">৪৪টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
+            <p data-i18n="footDesc">৪৫টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
             <div class="foot-badges" id="foot-badges"></div>
             <a class="foot-mail" href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a>
           </div>
@@ -1285,6 +1288,7 @@ document.documentElement.dataset.theme =
               <li><a href="../guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
               <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
+              <li><a href="../updates/" data-i18n="pageUpdates">আপডেট</a></li>
               <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
             </ul>
           </nav>
@@ -1299,6 +1303,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
+          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1311,6 +1316,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>MP4 to MP3 — ClipForge</h2><p>Take just the music or sound out of a video as MP3 — 128, 192 or 320 kbps.</p><p>Want just the song from a video, or the speech saved on its own? Pull the sound out of an MP4 or any video as an MP3, at 128, 192 or 320 kbps. The file never leaves your browser.</p><p>This helps when you want to hear just the song without the video, replay a class lecture later, or keep the audio of a speech. Besides MP4, the sound can be pulled from MOV, WebM or MKV videos and saved as MP3. Quality can be 128, 192 or 320 kbps, and the file stays in your browser.</p><p>Plenty of videos are really for listening — songs, lectures, speeches or podcast-style discussions. Keeping them as video takes more space and keeps the screen on. As an MP3, the sound plays in any ordinary music player, uses less battery, and is easy to listen to on the move.</p><p>The work happens in your browser with no upload, which is reassuring for your own classes or personal recordings. Keep the honest maths of bitrate in mind: higher kbps means a bigger file, but it cannot create detail that was not in the original sound. Lower for speech, higher for music — that simple rule balances size and quality.</p><h3>Features</h3><ul><li>Sound Only, Smaller File — The video is dropped and only the song or speech becomes MP3.</li><li>128, 192 Or 320 kbps — Pick the MP3 quality that matches your use.</li><li>Audio From Many Videos — Sound comes out of MP4, MOV, WebM, MKV and more.</li><li>Keep The Song Separately — Turn a video&#x27;s song into an MP3 just for listening.</li><li>Lectures And Class Audio — Saving lecture sound separately makes replaying it easy.</li></ul><h3>Who uses it</h3><ul><li>Listening to songs — Keep just the song from a video as MP3 on your phone, without the video taking up space.</li><li>Students and class lectures — Pull out the lecture audio and revise while walking or travelling, without watching the screen.</li><li>Teachers and speeches — Save the audio of your own speech or class to listen back or send to students.</li><li>Language and pronunciation practice — Extract dialogue audio and listen repeatedly, without staring at a screen.</li></ul><h3>Supported formats</h3><p>Input: Common video formats including MP4, MOV, WebM and MKV. Output: MP3 audio at 128, 192 or 320 kbps. An MP3 is far smaller than the video; size depends on length and kbps. For example, 10 minutes of audio is roughly 10 MB at 128 kbps and about 24 MB at 320 kbps.</p><h3>Tips</h3><ul><li>128 kbps is plenty for speech and lectures; choose 192 or 320 kbps for music to keep more detail.</li><li>If you only need part of the sound, trim the video first so the MP3 is smaller too.</li><li>If the original sound is muffled or noisy, a higher kbps will not clean it up — the source is what matters.</li><li>For a long video, keep both free space and time in hand, as conversion can take a while.</li></ul><h3>Frequently asked questions</h3><dl><dt>Which MP3 quality should I pick?</dt><dd>192 or 320 kbps for music, 128 kbps is plenty for speech and lectures.</dd><dt>Will 320 kbps sound better than the original?</dt><dd>No. A higher kbps makes a bigger file, but it cannot add detail that was not in the video&#x27;s sound to begin with.</dd><dt>How much bigger is 320 kbps than 128?</dt><dd>For the same length of audio, a 320 kbps file is two and a half times the size of a 128 kbps one, so lower kbps is plenty for speech and lectures.</dd><dt>What if the video has no sound?</dt><dd>With no audio track there is nothing to turn into MP3. Play the video first to confirm it actually has sound.</dd><dt>Will the MP3 carry the song name or cover art?</dt><dd>This tool extracts only the sound; adding title, artist info or cover art is not part of it. Rename the file yourself if you need to.</dd><dt>If a video has audio in several languages, which one comes out?</dt><dd>Usually the video&#x27;s main audio track becomes the MP3. There is no option here to pick a different specific track.</dd><dt>Does making an MP3 delete the original video?</dt><dd>No, the original video stays on your device as before. The MP3 downloads as a separate file, and you can keep or delete either.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the MP4 to MP3 really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: 320 kbps for keeping music, 192 kbps for everyday listening, 128 kbps is enough for speech. Higher bitrate means a bigger file, never better than the source. Only the sound is kept; the picture is dropped.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="mp4mp3";</script>
-<script src="../assets/app.js?v=20261215-megamenu" defer></script>
+<script src="../assets/app.js?v=20261215-ytuploader" defer></script>
 </body>
 </html>

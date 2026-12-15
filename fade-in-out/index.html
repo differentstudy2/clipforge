@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-megamenu" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-ytuploader" />
 </head>
 <body>
 
@@ -48,6 +48,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
+      <button class="tab" data-page="updates" role="tab">আপডেট</button>
     </div>
     </div>
     </div>
@@ -601,9 +602,11 @@ document.documentElement.dataset.theme =
   <section class="page tool-page" id="page-filters" data-tool="filters"></section>
   <section class="page tool-page" id="page-meme" data-tool="meme"></section>
   <section class="page tool-page" id="page-intro" data-tool="intro"></section>
+  <section class="page tool-page" id="page-ytup" data-tool="ytup"></section>
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
+  <section class="page" id="page-updates"></section>
   <section class="page" id="page-results">
     <div class="empty" id="res-empty">
       <h2>এখনো কোনো অংশ তৈরি হয়নি</h2>
@@ -1272,7 +1275,7 @@ document.documentElement.dataset.theme =
               <b data-i18n="appName">ClipForge</b>
             </span>
             <p class="foot-tag" data-i18n="footTag">ক্রিয়েটরদের জন্য ফ্রি ব্রাউজার টুল</p>
-            <p data-i18n="footDesc">৪৪টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
+            <p data-i18n="footDesc">৪৫টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
             <div class="foot-badges" id="foot-badges"></div>
             <a class="foot-mail" href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a>
           </div>
@@ -1285,6 +1288,7 @@ document.documentElement.dataset.theme =
               <li><a href="../guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
               <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
+              <li><a href="../updates/" data-i18n="pageUpdates">আপডেট</a></li>
               <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
             </ul>
           </nav>
@@ -1299,6 +1303,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
+          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1311,6 +1316,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Fade In / Out — ClipForge</h2><p>Ease in at the start and melt away at the end — picture and sound both.</p><p>Instead of an abrupt start and end, ease in and out — the video instantly feels more professional. Add 1 to 3 seconds of fade at the start, the end or both, with the sound fading too if you like.</p><p>Presentations, music videos and class recordings feel far more finished with a fade instead of an abrupt start and stop. Add 1 to 3 seconds at the start, the end or both, all in your browser.</p><p>A fade is a small touch that changes how a video feels. A clip that starts abruptly looks cut from the middle, while a scene rising out of black prepares the viewer. Likewise, a fade-out makes a video feel finished rather than chopped — and in classes, presentations and memory videos, that difference is exactly what professionalism looks like.</p><p>Which ends to fade depends on the video: both ends for music and memories, usually just the end for tutorials, and just the start for a next-episode teaser. The audio fade switches separately, so the picture can melt away while the last words stay clear. It all happens in your browser, with no upload.</p><h3>Features</h3><ul><li>Gentle Fade In — The scene rises slowly out of black at the start.</li><li>Soft Fade Out — The ending melts away instead of cutting off abruptly.</li><li>Fade at Both Ends — Put a fade on the start and the end together.</li><li>1 to 3 Seconds — Choose how gradual each fade should feel.</li><li>Sound Fades Too — Let the audio ease in and out with the picture.</li></ul><h3>Who uses it</h3><ul><li>YouTubers and vloggers — A soft fade instead of an abrupt cut at the start and end makes channel videos feel properly finished.</li><li>Teachers and online classes — Fade in at the start of a lecture recording and out at the end for a cleaner presentation for students.</li><li>Wedding and family videos — Memories that rise slowly and melt away gently carry the emotion far better.</li><li>Shopkeepers and product clips — A fade on a short product clip removes the cheap cut-and-paste feel and looks more professional.</li></ul><h3>Supported formats</h3><p>Input: Common video formats including MP4, WebM and MOV. Output: MP4 with a 1–3 second fade at the start and/or end. Adding a fade re-encodes the video, so long or large files can take a while. The fade uses time from within the video itself, so the total length stays about the same.</p><h3>Tips</h3><ul><li>On a short clip (under 10 seconds) a 1-second fade is plenty; 3 seconds eats into the actual scene.</li><li>If important text or a face appears right at the start, keep the fade-in short or the first words vanish into darkness.</li><li>Turning on the audio fade lets music or speech ease in and out, avoiding a startling burst of sound.</li><li>After joining clips, one fade at the very start and end of the whole video is enough — not on every piece.</li></ul><h3>Frequently asked questions</h3><dl><dt>How long a fade looks best?</dt><dd>One second suits most videos. Two to three seconds at the end of a music video feels softer.</dd><dt>I only want a fade at the end?</dt><dd>Yes — choose the end fade only and the beginning stays exactly as it was.</dd><dt>Fade the picture but not the sound?</dt><dd>The sound fade is optional, so you can fade only the picture and leave the audio as it is.</dd><dt>Does a fade make the video longer?</dt><dd>No — the fade sits over the video&#x27;s own opening and closing seconds, adding no extra time. Just remember the picture is partly dark during those 1–3 seconds.</dd><dt>What if I put a 3-second fade on a very short clip?</dt><dd>On a 5-second clip, 3-second fades at both ends would leave almost the whole video in darkness. Use 1 second, or fade only one end, for short clips.</dd><dt>Can the fade be a colour other than black?</dt><dd>Here the fade comes from black and returns to black, the standard cinema and TV style. A white fade is not offered in this tool.</dd><dt>Can I fade a video that already has a fade?</dt><dd>You can, but the ends will look darker and longer. One round of fading is usually enough, so think before adding a second.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Fade In / Out really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: a 1-second fade feels natural on most clips; use 2–3 seconds for a slower, cinematic feel. Fading only the sound avoids a harsh start even when the picture cuts in. Fading both ends makes a clip feel finished.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="fade";</script>
-<script src="../assets/app.js?v=20261215-megamenu" defer></script>
+<script src="../assets/app.js?v=20261215-ytuploader" defer></script>
 </body>
 </html>

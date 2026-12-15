@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-megamenu" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-ytuploader" />
 </head>
 <body>
 
@@ -48,6 +48,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
+      <button class="tab" data-page="updates" role="tab">আপডেট</button>
     </div>
     </div>
     </div>
@@ -601,9 +602,11 @@ document.documentElement.dataset.theme =
   <section class="page tool-page" id="page-filters" data-tool="filters"></section>
   <section class="page tool-page" id="page-meme" data-tool="meme"></section>
   <section class="page tool-page" id="page-intro" data-tool="intro"></section>
+  <section class="page tool-page" id="page-ytup" data-tool="ytup"></section>
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
+  <section class="page" id="page-updates"></section>
   <section class="page" id="page-results">
     <div class="empty" id="res-empty">
       <h2>এখনো কোনো অংশ তৈরি হয়নি</h2>
@@ -1272,7 +1275,7 @@ document.documentElement.dataset.theme =
               <b data-i18n="appName">ClipForge</b>
             </span>
             <p class="foot-tag" data-i18n="footTag">ক্রিয়েটরদের জন্য ফ্রি ব্রাউজার টুল</p>
-            <p data-i18n="footDesc">৪৪টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
+            <p data-i18n="footDesc">৪৫টি ফ্রি অনলাইন টুল — কাটা, জোড়া দেওয়া, কমপ্রেস, GIF, ফরম্যাট বদল, 9:16 ব্লার ব্যাকগ্রাউন্ড আর আরও অনেক কিছু। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল সার্ভারে আপলোড হয় না।</p>
             <div class="foot-badges" id="foot-badges"></div>
             <a class="foot-mail" href="mailto:miahjahanur@gmail.com">miahjahanur@gmail.com</a>
           </div>
@@ -1285,6 +1288,7 @@ document.documentElement.dataset.theme =
               <li><a href="../guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
               <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
+              <li><a href="../updates/" data-i18n="pageUpdates">আপডেট</a></li>
               <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
             </ul>
           </nav>
@@ -1299,6 +1303,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
+          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1311,6 +1316,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Thumbnail Maker — ClipForge</h2><p>Turn the best video frame into a JPG or PNG cover with a title.</p><p>Put a bold title on the best frame without a separate editor. Exact YouTube and vertical cover sizes, as JPG or PNG.</p><p>This suits anyone who wants a cover from the most eye-catching moment of a video without opening a separate editor, whether for a class video, a story episode or a product clip. Set the frame time and title, then choose the 1280×720 YouTube size or the vertical 1080×1920 size. The finished cover downloads as JPG or PNG.</p><p>However good a video is, the thumbnail is what the eye lands on first in a list. This tool grabs the best moment from inside the video and puts a title over it, so there is no separate photo shoot and no design software to learn. Both standard sizes are ready-made: 1280×720 for YouTube and 1080×1920 for upright video.</p><p>Everything runs in your browser with no upload, so frames from an unpublished episode or a private video are safe to work with. The trick to a good result is spending time on the frame choice: make covers from two or three moments of the same video and compare them side by side. The fewer and bigger the words, the clearer they read on a small screen.</p><h3>Features</h3><ul><li>Pick The Best Frame — Play the video and capture the exact moment for the cover.</li><li>1280×720 YouTube Size — Thumbnails are made at the exact YouTube cover size.</li><li>1080×1920 Vertical Size — A vertical size is included for upright video covers.</li><li>Title With A Shade — A shade behind the bold title keeps the words clear.</li><li>JPG Or PNG Format — Download the cover as JPG or PNG, as you need.</li></ul><h3>Who uses it</h3><ul><li>YouTubers and story channels — Grab the most dramatic frame of an episode and add a bold title for a 1280×720 cover, no separate editor needed.</li><li>Teachers and coaching classes — A chapter name in large clear letters on the class video cover helps students find it in a list.</li><li>Reels and Shorts creators — Make a 1080×1920 cover for upright videos so they stand out in the profile grid.</li><li>Shopkeepers and product videos — Put the price or offer over the best frame of the product to catch a buyer&#x27;s eye.</li></ul><h3>Supported formats</h3><p>Input: Common video including MP4, WebM and MOV, for grabbing a frame. Output: JPG or PNG image — 1280×720 or 1080×1920. The output is a single image, so the file is usually small. If the source video is blurry, the thumbnail will be too — frame quality depends on the video.</p><h3>Tips</h3><ul><li>Choose a frame with a clear expression or peak action; blurry frames or closed eyes earn fewer clicks.</li><li>Keep the title short — 3–5 big words stay readable on a small phone screen, a long sentence does not.</li><li>Use the shade behind text on bright backgrounds, or white letters will disappear into the picture.</li><li>On a vertical 1080×1920 cover, keep faces and text near the centre, since platform buttons and captions cover the edges.</li></ul><h3>Frequently asked questions</h3><dl><dt>Best choice for YouTube?</dt><dd>1280×720 JPG is usually best — the exact size with a small file.</dd><dt>How do I catch the exact frame?</dt><dd>Play the video, pause at the moment you like, and set that frame time.</dd><dt>Will the title read on a bright frame?</dt><dd>Adding the shade behind the title helps the words stand out even on a bright background.</dd><dt>Can I make a thumbnail from a photo instead of a video?</dt><dd>This tool is built for grabbing a video frame. If you already have a designed image, uploading it directly to the platform is simpler; the advantage here is picking the moment from the video itself.</dd><dt>What happens if I fit a vertical frame into 1280×720?</dt><dd>When the shape does not match, edges may be cropped or empty space may appear. Use 1080×1920 for upright video and 1280×720 for wide video.</dd><dt>Can the title be in Bengali or Hindi?</dt><dd>Yes, titles can be written in Bengali or Hindi. Very long text shrinks and gets hard to read, so keep the key words large.</dd><dt>Can I make several thumbnails from one video?</dt><dd>Yes — use different frame times to create a few versions and keep the one you like best. Each downloads as a new image without removing the earlier ones.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Thumbnail Maker really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>Everything happens in your browser — nothing is uploaded to a server, and no account is needed.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: use 1280×720 for YouTube and 1080×1920 for Shorts. A large face with a clear expression earns more clicks — avoid small text. JPG is light, PNG is cleaner; choose by the upload limit.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="thumbnail";</script>
-<script src="../assets/app.js?v=20261215-megamenu" defer></script>
+<script src="../assets/app.js?v=20261215-ytuploader" defer></script>
 </body>
 </html>
