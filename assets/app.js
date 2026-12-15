@@ -758,7 +758,7 @@ function collectI18n(){
     var key=n.nodeValue.trim();
     if(!key) continue;
     var p=n.parentElement;
-    if(!p || p.closest("script,style,select,[data-i18n],.tool-page,.tools-menu,#tools-land,#foot-tool-links,#foot-tools-grid,#foot-badges,#split-head,#split-seo,#page-all-tools")) continue;
+    if(!p || (!p.closest(".tabs") && p.closest("script,style,select,[data-i18n],.tool-page,.tools-menu,#tools-land,#foot-tool-links,#foot-tools-grid,#foot-badges,#split-head,#split-seo,#page-all-tools"))) continue;
     if(p.id && DYNAMIC_IDS[p.id]) continue;
     var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(n.nodeValue);
     staticNodes.push({node:n, key:key, lead:m[1], trail:m[3]});
@@ -5577,7 +5577,11 @@ function renderToolsMenu(){
   var u=seoUi();
   $("tools-btn-label").textContent=tt("tools");
   $("tools-btn").setAttribute("aria-label", tt("tools"));
-  $("tools-panel").innerHTML=
+  /* header nav pill lives at the top of the mega menu (2026-12-15);
+     keep the same node so listeners/active state/dots survive re-renders */
+  var panel=$("tools-panel");
+  var navTabs=panel.querySelector(".tabs");
+  panel.innerHTML=
     '<div class="mega-head"><b>'+esc(tt("toolsTitle"))+'</b><span>'+esc(u.megaSub)+'</span>' +
     '<span class="tools-count">'+esc(u.toolsN)+'</span></div>' +
     '<div class="mega-grid">'+TOOL_CATS.map(function(c){
@@ -5588,7 +5592,8 @@ function renderToolsMenu(){
     }).join("")+'</div>' +
     '<div class="mega-foot"><span>'+esc(tt("freeLocal"))+'</span><span>·</span><span>বাংলা · English · हिन्दी</span>' +
     '<a href="'+pageUrl("all-tools")+'">'+esc(dirUi().menuLink)+' →</a></div>';
-  $$("a",$("tools-panel")).forEach(function(a){ a.addEventListener("click", closeToolsMenu); });
+  if(navTabs) panel.insertBefore(navTabs, panel.firstChild);
+  $$("a",panel).forEach(function(a){ a.addEventListener("click", closeToolsMenu); });
 }
 
 /* ===== home widgets (2026-12-15): stats strip, category showcase,

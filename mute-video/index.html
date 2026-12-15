@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-toolreplace" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-megamenu" />
 </head>
 <body>
 
@@ -35,6 +35,13 @@ document.documentElement.dataset.theme =
       <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
       <b data-i18n="appName">ClipForge</b>
     </button>
+    <div class="tools-menu">
+      <button class="tools-btn" id="tools-btn" aria-expanded="false" aria-haspopup="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        <span id="tools-btn-label">টুলসমূহ</span>
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+      </button>
+      <div class="tools-panel" id="tools-panel" hidden>
     <div class="tabs" role="tablist">
       <button class="tab" data-page="home" role="tab"><span class="n">১</span>হোম</button>
       <button class="tab" data-page="split" role="tab" id="tab-split"><span class="n">২</span>স্প্লিট<span class="dot"></span></button>
@@ -42,13 +49,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
     </div>
-    <div class="tools-menu">
-      <button class="tools-btn" id="tools-btn" aria-expanded="false" aria-haspopup="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-        <span id="tools-btn-label">টুলসমূহ</span>
-        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
-      </button>
-      <div class="tools-panel" id="tools-panel" hidden></div>
+    </div>
     </div>
     <div class="filechip" id="filechip">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
@@ -1310,6 +1311,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Mute Video — ClipForge</h2><p>Remove the audio track from a video completely.</p><p>Drop the wrong song, background noise or unwanted speech in one step. The result has no audio track at all.</p><p>This helps with class recordings, product videos or social clips where the original sound is a distraction, especially when you plan to add your own music or narration later. Fast copy keeps the picture exactly as it was, while the compatible MP4 mode suits sharing to other devices. Note that the sound is removed from the whole video, not just a chosen section.</p><p>In many videos the picture is the point and the sound is only trouble — background chatter, wind noise, or conversation that not everyone should hear. Removing the audio entirely lets the video play anywhere: on a shop screen, in a classroom, or on social media where you will add your own music later. It is more certain than turning the volume down, because the audio track itself is gone.</p><p>Everything runs in your browser and the video is never uploaded — which matters most exactly when the audio contains private conversation, since the file never leaves your device. Remember that sound cannot be restored to a muted file, so keep the original copy. If you later want music or voice, the soundtrack tool can add new audio to this silent video.</p><h3>Features</h3><ul><li>Audio Track Removed Completely — No silent track is left behind — the result has no audio track at all.</li><li>Fast Exact Copy Mode — The picture is copied exactly, so quality does not drop.</li><li>Compatible MP4 Mode — Choose a fresh MP4 when the file needs to play elsewhere.</li><li>Drop The Wrong Song — Background noise or unwanted speech goes in a single step.</li><li>Everything Stays In Browser — No upload, no sign-up and no watermark on the result.</li></ul><h3>Who uses it</h3><ul><li>Reels and Shorts creators — Strip the original sound to get a clean silent video, ready for a trending song inside the app later.</li><li>Shops and showrooms — Silence a video that plays on a shop screen all day so the sound bothers nobody.</li><li>Teachers — Remove audio that gives away answers from an exercise video and let students think for themselves.</li><li>Family and personal videos — If private conversation sits in the background, remove the sound and share the video safely.</li></ul><h3>Supported formats</h3><p>Input: Common video formats including MP4, MOV, WebM, MKV and AVI. Output: MP4 (H.264 video) with no audio track. The audio track is removed and the picture stays unchanged. Large files may take a little time to process.</p><h3>Tips</h3><ul><li>Keep a copy of the original before muting; once removed, the sound cannot return to that file.</li><li>If you plan to add music later, keep the silent version so it can be reused with any song.</li><li>When removing background conversation, listen through the whole video to be sure nothing sensitive remains elsewhere.</li><li>Adding text or captions to a silent video helps viewers follow without sound.</li></ul><h3>Frequently asked questions</h3><dl><dt>Will picture quality drop?</dt><dd>Not with fast copy — the picture is exact and only the sound goes.</dd><dt>Will the muted file contain a silent track?</dt><dd>No. The finished file has no audio track at all, only the picture.</dd><dt>Which mode should I choose?</dt><dd>Pick fast copy to keep the picture exact; pick the compatible MP4 mode if you are unsure the file will play elsewhere.</dd><dt>Will muting reduce picture quality?</dt><dd>No, the picture stays as it was; only the audio track is removed.</dd><dt>Can I add sound again later?</dt><dd>Yes, the soundtrack tool can add new music or voice to the silent video. Restoring the original sound needs the original file.</dd><dt>How is this different from setting volume to zero?</dt><dd>Here the audio track itself is removed, so no player can accidentally play the sound.</dd><dt>Will the file get smaller?</dt><dd>Without the audio portion the file may be a little smaller, though size mostly depends on the picture.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Mute Video really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: muting is the fastest way to remove background noise or speech — the picture stays identical. To add your own music afterwards, use the Add Music tool. A muted file is also slightly smaller.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="mute";</script>
-<script src="../assets/app.js?v=20261215-toolreplace" defer></script>
+<script src="../assets/app.js?v=20261215-megamenu" defer></script>
 </body>
 </html>

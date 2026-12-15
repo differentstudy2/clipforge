@@ -393,7 +393,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-toolreplace`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-megamenu`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -415,4 +415,5 @@ languages, light/dark, category colour grading throughout.
   description becomes the tool's one-line description, so each tool feels
   like its own separate site. No side chip, no "ClipForge · <Tool>" lockup;
   copyright line keeps ClipForge. Home/non-tool pages keep generic brand;
-  current-tool menu/footer highlight unchanged. Cache `?v=20261215-toolreplace`.
+  current-tool menu/footer highlight unchanged. Cache `?v=20261215-megamenu`.
+- 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-megamenu`.

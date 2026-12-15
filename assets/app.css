@@ -2261,3 +2261,20 @@
     background:linear-gradient(135deg,var(--cat-a,var(--accent)),var(--cat-b,var(--accent)))}
   .foot-brand .brand.tool-brand .mark svg{width:24px;height:24px}
   .foot-brand .brand.tool-brand b{max-width:26ch;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== header nav inside mega menu (2026-12-15) =====
+   Owner: the Home/Split/Results/All tools/Guide pill leaves the header
+   bar and sits as the top row of the Tools mega menu. Header keeps
+   brand + Tools button + language + theme. */
+.nav .tools-menu{margin-inline-start:auto}
+.nav .lang{margin-left:0}
+.tools-panel .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:14px 16px 2px;
+  padding:4px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:999px;flex:none}
+.tools-panel .tab{flex:1 1 auto;padding:7px 14px;font-size:14px;gap:6px}
+.tools-panel .tab .n{display:grid}
+.tools-panel .tab.has .dot{display:block!important}
+@media(max-width:640px){
+  .tools-panel .tabs{margin:12px 12px 2px;border-radius:18px}
+  .tools-panel .tab{flex:1 1 30%;padding:7px 6px;font-size:13.5px}
+}
