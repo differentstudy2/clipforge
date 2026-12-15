@@ -1,7 +1,7 @@
 /* ClipForge service worker — app shell only.
    Network-first for pages and app assets so updates (cache-bust ?v=)
    always win; cache is only an offline fallback. /api/ never cached. */
-var CACHE = "clipforge-shell-v2.8.2";
+var CACHE = "clipforge-shell-v2.8.3";
 var SHELL = ["/", "/manifest.webmanifest", "/assets/favicon.svg",
   "/assets/icon-192.png", "/assets/icon-512.png"];
 self.addEventListener("install", function (e) {

@@ -60,7 +60,7 @@ visitor's device.
 | Intro Maker (animated title intro MP4) | `/intro-maker/` |
 | YouTube Uploader (connect channel, direct API upload) | `/youtube-uploader/` |
 
-Plus `/studio/` (ClipForge Studio editor, below) with its own screen pages
+Plus `/studio/` (MdjMiah Studio editor, below) with its own screen pages
 `/studio/dashboard/`, `/studio/publish/`, `/studio/analytics/`,
 `/studio/calendar/`, `/studio/account/` and `/studio/export/`, `/all-tools/` (the All Tools directory, below), `/guide/`, `/about/`,
 `/privacy-policy/`, `/terms-of-service/`, `/contact/`, `/disclaimer/` and
@@ -141,6 +141,25 @@ counts, duplicates, labels and icons. `tools-build/` is git-ignored (working fil
 not deployed).
 
 ## What's new in this update
+
+- **MdjMiah Studio: wider, fixed header, profile avatar** (v2.8.3,
+  2026-12-16): owner feedback — workspace felt narrow, scrolling
+  moved the whole page including the header, Studio needed its own
+  name, profile avatar wanted at the header's far right. Studio is
+  now **MdjMiah** (header brand "MdjMiah · Studio", titles/meta/
+  SEO/home banner renamed, URLs unchanged, ← ClipForge back link
+  kept). Studio is a true app shell: body/page locked to 100dvh,
+  header is a fixed-height flex item that never scrolls away, only
+  the work area below scrolls internally (editor canvas/timeline
+  intact, screens scroll inside). Wider workspace: rail 64→76px,
+  panel 380→400px (350/310px at narrower widths), screen content
+  column 1180→1440px (calendar 1560px). Profile avatar at the far
+  right of the header: Google photo when signed in, initials
+  circle otherwise (person icon signed out), click → Account page;
+  auth state re-renders the header. APP_VERSION 2.8.2 → 2.8.3,
+  timeline entry, cache `?v=20261216-mdjmiah`,
+  SW `clipforge-shell-v2.8.3`. QC 10/10
+  (`tools-build/verify_mdjmiah.js`).
 
 - **Studio rail scroll** (v2.8.2, 2026-12-16): owner screenshot —
   12 rail items overflowed short viewports, flex items shrank and
@@ -984,6 +1003,10 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 MdjMiah Studio (v2.8.3): Studio renamed MdjMiah,
+  app-shell fixed header (only work area scrolls), wider rail/
+  panel/content, profile avatar at header far right. QC 10/10.
+  Cache `?v=20261216-mdjmiah`.
 - 2026-12-16 Studio rail scroll (v2.8.2): rail overflow-y auto,
   thin hover scrollbar, items never shrink, labels whole, active
   item into view. QC 10/10. Cache `?v=20261216-railscroll`.
