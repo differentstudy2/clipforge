@@ -140,6 +140,21 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio overlay clipping fix** (v2.4.1, 2026-12-16): owner
+  screenshot showed the dashboard panel top cut off — title and
+  Close half-hidden under the topbar, editor peeking below.
+  Dashboard/publish/export were in normal flow inside the 100dvh
+  overflow-hidden studio; they are now fixed centred modals below
+  the 62px topbar (top: 62px+16px, max-height
+  calc(100dvh - 62px - 32px), width min(1060px, 100vw-32px)),
+  dim backdrop, internal scroll only, sticky header so title +
+  Close are always fully visible. Analytics/calendar/account
+  screens get the same max-height/internal-scroll/sticky-head
+  treatment. Mobile: 12px top margin, full-height modal.
+  APP_VERSION 2.4.0 → 2.4.1 with timeline entry; cache
+  `?v=20261216-overlayfix`; SW cache `clipforge-shell-v2.4.1`.
+  QC 10/10 (`tools-build/verify_overlayfix.js`).
+
 - **Studio VEED-style editor layout** (v2.4.0, 2026-12-16): owner
   pointed at the VEED editor as the reference. Studio rebuilt in
   that layout language with ClipForge branding (orange accent, no
@@ -810,7 +825,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261216-veedui`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-overlayfix`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -835,6 +850,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio overlay clipping fix (v2.4.1): dashboard/
+  publish/export now fixed centred modals below the 62px topbar
+  with dim backdrop, internal scroll, sticky title+Close header;
+  analytics/calendar/account screens same treatment; mobile
+  full-height modal. QC 10/10. Cache `?v=20261216-overlayfix`.
 - 2026-12-16 Studio VEED-style editor layout (v2.4.0): 62px topbar
   with centre Dashboard/Edit/Publish segmented pill, 64px icon
   rail, 380px panel, canvas + floating toolbar pill, timeline

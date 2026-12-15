@@ -13048,7 +13048,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.4.0";
+var APP_VERSION="2.4.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13134,6 +13134,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.4.1","2026-12-16","fix",{
+  bn:["Studio dashboard-এর কাটা অংশ ঠিক হলো","Dashboard খুললে ওপরের শিরোনাম আর Close বোতাম অর্ধেক ঢাকা পড়ত — এখন Dashboard, Publish, Export, Analytics, Calendar আর Account সবই topbar-এর নিচে ঠিকমতো বসে, পেছনে হালকা অন্ধকার, ভেতরে scroll, শিরোনাম সবসময় দেখা যায়।"],
+  en:["Studio dashboard clipping fixed","Opening the dashboard used to half-hide its title and Close button under the topbar. Dashboard, Publish, Export, Analytics, Calendar and Account now sit properly below the topbar with a dim backdrop, internal scroll, and a header that always stays visible."],
+  hi:["Studio dashboard का कटा हिस्सा ठीक हुआ","Dashboard खोलने पर शीर्षक और Close बटन topbar के नीचे आधे छिप जाते थे — अब Dashboard, Publish, Export, Analytics, Calendar और Account सभी topbar के नीचे ठीक बैठते हैं, पीछे हल्का अंधेरा, अंदर scroll, शीर्षक हमेशा दिखता है।"]}],
  ["2.4.0","2026-12-16","design",{
   bn:["Studio নতুন editor লেআউট","Studio এখন হালকা, পরিষ্কার editor লেআউটে: ওপরে Dashboard/Edit/Publish pill, বাঁয়ে ছোট icon rail, বড় panel, মাঝখানে canvas আর তার নিচেই timeline, clip বাছলেই properties পাশ থেকে আসে। Dark theme-ও মেলানো। সব সুবিধা আগের মতোই।"],
   en:["Studio gets a new editor layout","The Studio now uses a light, clean editor layout: a Dashboard/Edit/Publish pill on top, a slim icon rail, a wide panel, the canvas in the centre with the timeline right under it, and properties sliding in when you select a clip. Dark theme matched. Every feature works as before."],
