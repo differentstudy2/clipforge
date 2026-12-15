@@ -60,7 +60,7 @@ visitor's device.
 | Intro Maker (animated title intro MP4) | `/intro-maker/` |
 | YouTube Uploader (connect channel, direct API upload) | `/youtube-uploader/` |
 
-Plus `/all-tools/` (the All Tools directory, below), `/guide/`, `/about/`,
+Plus `/studio/` (ClipForge Studio, below), `/all-tools/` (the All Tools directory, below), `/guide/`, `/about/`,
 `/privacy-policy/`, `/terms-of-service/`, `/contact/`, `/disclaimer/` and
 `/cookie-policy/`. Every tool result downloads through a styled download-wait page with
 three ad slots (demo creatives until AdSense IDs are added, see below).
@@ -140,6 +140,25 @@ not deployed).
 
 ## What's new in this update
 
+- **ClipForge Studio Phase 1** (v1.9.0, 2026-12-15): new `/studio/`
+  workspace — media bin, multi-track timeline (video/text/audio rows,
+  drag reorder + move buttons, trim, split at playhead, duplicate,
+  delete), text overlays with timing/position/size/colour (canvas
+  PNG overlay, Bengali/Hindi safe), background music + mute-original,
+  per-clip speed/volume/fade/filter, 16:9/9:16/1:1 canvas, undo/redo,
+  project JSON save/load (media re-linked by filename), FFmpeg WASM
+  export (per-clip segment encode with silent-track fallback, concat,
+  text/music final pass) to the download-wait page, publish centre
+  (YouTube via the existing uploader queue; Facebook/Instagram/TikTok
+  honestly marked review-needed, no dead buttons). Home banner,
+  mega-menu Studio tab, footer link, per-page Studio branding.
+  Core strings 10 languages (`STUDIO_UI`), SEO prose bn/en/hi +
+  static JSON-LD/noscript, sitemap 55 → 56 URLs. APP_VERSION
+  1.8.0 → 1.9.0 with timeline entry; cache `?v=20261215-studio19`.
+  Built by `tools-build/build_studio.py` (+ `studio_block.js`,
+  `studio_i18n.js`, `studio.css`); quality-gated by
+  `tools-build/verify_studio.js` (10/10 required before publish).
+
 - **YouTube Uploader feature batch** (v1.8.0, 2026-12-15):
   Archive.org in-app search (advancedsearch + metadata APIs send
   CORS `*`, so browser-direct; the chosen file still imports
@@ -158,7 +177,7 @@ not deployed).
   not support them; FAQ says use Studio). Core strings 10
   languages (`YT7_UI`), SEO/FAQ bn/en/hi + static JSON-LD.
   APP_VERSION 1.7.2 → 1.8.0 with timeline entry; cache
-  `?v=20261215-ytbatch18`. Checked by
+  `?v=20261215-studio19`. Checked by
   `tools-build/verify_yt_batch18.js`.
 
 - **YouTube Uploader Archive.org import** (v1.7.2, 2026-12-15):
@@ -545,7 +564,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytbatch18`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-studio19`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -570,12 +589,17 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 ClipForge Studio Phase 1 (v1.9.0): /studio/ timeline
+  editor (media bin, trim/split/reorder, text, music, effects,
+  undo/redo, project JSON), MP4 export + YouTube publish centre;
+  Facebook/Instagram/TikTok marked review-needed. 45 live tools,
+  sitemap 56 URLs. Cache `?v=20261215-studio19`.
 - 2026-12-15 YouTube Uploader feature batch (v1.8.0):
   Archive.org search import, tool→YouTube handoff, first comment,
   duplicate warning, title score, auto chapters, thumbnail mock;
   Dropbox/OneDrive + end screens deferred honestly (registration /
   API limits). 45 live tools, sitemap 55 URLs.
-  Cache `?v=20261215-ytbatch18`.
+  Cache `?v=20261215-studio19`.
 - 2026-12-15 YouTube Uploader Archive.org import (v1.7.2):
   restricted `api/fetch.js` proxy (archive.org hosts only, 403
   otherwise) so Archive.org file links import despite no CORS;

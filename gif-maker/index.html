@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-ytbatch18" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-studio19" />
 </head>
 <body>
 
@@ -46,6 +46,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="home" role="tab"><span class="n">১</span>হোম</button>
       <button class="tab" data-page="split" role="tab" id="tab-split"><span class="n">২</span>স্প্লিট<span class="dot"></span></button>
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
+      <button class="tab" data-page="studio" role="tab">Studio</button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
       <button class="tab" data-page="updates" role="tab">আপডেট</button>
@@ -603,6 +604,7 @@ document.documentElement.dataset.theme =
   <section class="page tool-page" id="page-meme" data-tool="meme"></section>
   <section class="page tool-page" id="page-intro" data-tool="intro"></section>
   <section class="page tool-page" id="page-ytup" data-tool="ytup"></section>
+  <section class="page" id="page-studio"></section>
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
@@ -1284,6 +1286,7 @@ document.documentElement.dataset.theme =
             <h3 data-i18n="footSite">সাইট</h3>
             <ul>
               <li><a href="../">হোম</a></li>
+              <li><a href="../studio/">ClipForge Studio</a></li>
               <li><a href="../all-tools/">সব টুল</a></li>
               <li><a href="../guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
@@ -1316,6 +1319,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>GIF Maker — ClipForge</h2><p>Make an animated GIF from the part of a video you choose, with your own width and frame rate.</p><p>A funny moment, a reaction, a tiny demo — pick a few seconds of video and get an animated GIF ready for WhatsApp, Messenger or a website. Width and frame rate controls keep the file size in your hands.</p><p>A GIF is the handy way to share a funny moment, a reaction or a tiny demo in a chat, a post or on a website. The shorter the clip and the fewer the frames per second, the smaller the file. For most uses, 480px wide at 15 FPS gives the best balance of clarity and size.</p><p>GIF Maker creates GIFs from video right in your browser with FFmpeg WASM; nothing is uploaded. It is free, needs no sign-up, and leaves no watermark on your GIF.</p><p>The trick to a good GIF is restraint: a short segment, moderate width, and no more FPS than needed. At width 320 and 10 FPS the file stays light and sends quickly in chat; for presentations or big screens, width 640 at 24 FPS looks smooth but the file grows a lot. Balancing these three settings for your purpose matters most.</p><h3>Features</h3><ul><li>Clips up to 20 seconds — Turn a chosen stretch of up to 20 seconds of video into an animated GIF.</li><li>Set the start and end — Pick exactly which moment the GIF begins and ends at.</li><li>Four width choices — Choose 320px, 480px, 640px or keep the video&#x27;s original width.</li><li>10, 15 or 24 FPS — Fewer frames keep the file small; more frames make the motion smoother.</li><li>Loops by itself — The finished GIF repeats on its own, ready for chats, posts or a website.</li></ul><h3>Who uses it</h3><ul><li>Social media users — Turn a funny moment from a video into a GIF for comments, chats and reaction posts.</li><li>YouTubers and streamers — Make a GIF of your video&#x27;s best scene to catch eyes in community posts and promos.</li><li>Teachers and trainers — Show a short step of a process as a GIF so students can watch it loop without pressing play.</li><li>Shopkeepers and sellers — Create a small GIF showing how a product works and send it to customers in chat.</li></ul><h3>Supported formats</h3><p>Input: Common video formats including MP4, MOV, MKV, WebM and AVI. Output: GIF image (width 320 / 480 / 640, 10 / 15 / 24 FPS, up to 20 seconds). GIF is a heavy format by nature — combining a long segment, large width and high FPS can produce a very large file.</p><h3>Tips</h3><ul><li>Shorter GIFs stay light — a 3–5 second moment works best, and you can go up to 20 seconds.</li><li>Width 320 is plenty for chat; choose 480 or 640 for bigger display, knowing the file grows.</li><li>Pick 15 or 24 FPS for smooth motion, or 10 FPS when keeping the file small matters more.</li><li>Choose start and end points so the loop does not jump — ending in a similar pose to the start looks best.</li></ul><h3>Frequently asked questions</h3><dl><dt>Why is my GIF file so big?</dt><dd>The GIF format is heavy. Keep the clip short, 480px wide and 15 FPS — the best balance for most uses.</dd><dt>When should I pick 24 FPS over 10?</dt><dd>Use 24 FPS when fast movement needs to look smooth; for ordinary reactions or slow scenes, 10 or 15 FPS keeps the file far smaller.</dd><dt>What does keeping the original width do?</dt><dd>The GIF is made at the video&#x27;s own width, so it stays big and clear — but the file size grows with it.</dd><dt>How long can a GIF be?</dt><dd>You can take a segment of up to 20 seconds. Shorter GIFs usually work better and stay lighter, though.</dd><dt>Why is my GIF file so large?</dt><dd>Width, FPS and length all add size. Dropping to width 320 and 10 FPS with a shorter segment makes the file much lighter.</dd><dt>Will the GIF have sound?</dt><dd>No, the GIF format carries no audio — you get the moving picture only.</dd><dt>Which FPS should I choose?</dt><dd>15 FPS is a good balance of smoothness and size for everyday use. Use 24 for fast motion, 10 to keep the file small.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the GIF Maker really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: the longer and larger a GIF, the heavier the file — a 3–5 second moment works best. For chat, 480px wide at 15 FPS looks smooth enough. Raise the width when faces or text must stay readable, knowing the file grows too.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="gif";</script>
-<script src="../assets/app.js?v=20261215-ytbatch18" defer></script>
+<script src="../assets/app.js?v=20261215-studio19" defer></script>
 </body>
 </html>

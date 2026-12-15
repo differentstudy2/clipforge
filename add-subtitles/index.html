@@ -25,7 +25,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/app.css?v=20261215-ytbatch18" />
+<link rel="stylesheet" href="../assets/app.css?v=20261215-studio19" />
 </head>
 <body>
 
@@ -46,6 +46,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="home" role="tab"><span class="n">১</span>হোম</button>
       <button class="tab" data-page="split" role="tab" id="tab-split"><span class="n">২</span>স্প্লিট<span class="dot"></span></button>
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
+      <button class="tab" data-page="studio" role="tab">Studio</button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
       <button class="tab" data-page="updates" role="tab">আপডেট</button>
@@ -603,6 +604,7 @@ document.documentElement.dataset.theme =
   <section class="page tool-page" id="page-meme" data-tool="meme"></section>
   <section class="page tool-page" id="page-intro" data-tool="intro"></section>
   <section class="page tool-page" id="page-ytup" data-tool="ytup"></section>
+  <section class="page" id="page-studio"></section>
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
@@ -1284,6 +1286,7 @@ document.documentElement.dataset.theme =
             <h3 data-i18n="footSite">সাইট</h3>
             <ul>
               <li><a href="../">হোম</a></li>
+              <li><a href="../studio/">ClipForge Studio</a></li>
               <li><a href="../all-tools/">সব টুল</a></li>
               <li><a href="../guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
@@ -1316,6 +1319,6 @@ document.documentElement.dataset.theme =
 
 <noscript><section><h2>Add Subtitles — ClipForge</h2><p>Burn subtitles from an SRT file into a video — Bengali subtitles work too.</p><p>Burn the subtitles from an SRT file into the picture itself, so they show in every player, phone and social site. Bengali and Hindi text is drawn with the page fonts, so it never breaks.</p><p>Social media videos watched on mute, class recordings, or a video meant for viewers of another language — burned-in subtitles hold up everywhere because the text travels with the picture. If your SRT file has more than 250 cues, split it into parts first.</p><p>Separate subtitle files get lost in many players, but burned-in text is part of the picture itself — wherever the video plays, the words play too. This tool burns your SRT text into the video right in the browser, and Bengali subtitles sit correctly. Neither the video nor the subtitles are uploaded, there is no sign-up and no watermark, which matters for personal recordings like a class session.</p><p>Choose size and colour with the viewer in mind: medium or large text for a small phone screen, yellow on bright scenes, white on dark ones. Remember the limit of 250 cues, and that timing belongs to the SRT file — the tool places the text, it does not fix timing. So check that your SRT timings match the video before you start.</p><h3>Features</h3><ul><li>Straight from an SRT file — The lines in your SRT subtitle file are placed on the video at their times.</li><li>Burned into the picture — The text becomes part of the picture itself, so it shows in every player.</li><li>Bengali and Hindi render correctly — Bengali and Hindi text is drawn with the page fonts, so characters never break.</li><li>Text size and colour choices — Pick the text size and colour so the lines stay easy to read on screen.</li><li>Up to 250 cues at once — As many as 250 subtitle lines from one SRT file can be burned in together.</li></ul><h3>Who uses it</h3><ul><li>Reels and Shorts watched on mute — Many people watch with the sound off — burned-in subtitles carry the whole message even when nothing is heard.</li><li>A teacher&#x27;s class recording — With Bengali subtitles on the class video, students can read along on a bus or train without sound, and follow more easily.</li><li>Videos for viewers of another language — Burn in Hindi or English subtitles and a Bengali video can reach an audience that does not speak Bengali.</li><li>A shopkeeper&#x27;s offer video — Put the offer in large subtitles and even customers scrolling silently will read it as they pass.</li></ul><h3>Supported formats</h3><p>Input: Video file + SRT subtitle file (maximum 250 cues). Output: MP4 (.mp4) with subtitles burned in. The text becomes part of the picture and cannot be switched off later; the whole video is re-encoded, so long videos take time.</p><h3>Tips</h3><ul><li>Keep each line short — long lines cover the screen and leave no time to read them.</li><li>Yellow text usually reads better on bright backgrounds, white on darker scenes.</li><li>For phone viewing choose medium or large size; small text suits big screens only.</li><li>An SRT can carry at most 250 cues here — for a long video, split the subtitles and do it part by part.</li></ul><h3>Frequently asked questions</h3><dl><dt>What does burn-in mean?</dt><dd>The subtitles become part of the picture — they cannot be switched off, but they show everywhere. For social media that is the most reliable way.</dd><dt>What if my SRT file has more than 250 cues?</dt><dd>Up to 250 cues can be burned in at once. For more than that, split the SRT into smaller parts and apply each part to its section of the video.</dd><dt>The subtitle timing is off — will the tool fix it?</dt><dd>No, lines are placed at the times written in the SRT file. If the timing runs early or late, correct the times in the SRT first, then burn them in.</dd><dt>Will Bengali subtitles appear correctly?</dt><dd>Yes. If the SRT file contains Bengali text, it appears on the video in Bengali script.</dd><dt>Can burned-in subtitles be switched off later?</dt><dd>No, the text becomes part of the picture, so it cannot be hidden or changed. Keep the original video if you also want a version without subtitles.</dd><dt>What if I have more than 250 cues?</dt><dd>Split both the video and the SRT into parts and subtitle each part separately, keeping every part within 250 cues.</dd><dt>Why is text running off the screen?</dt><dd>That happens when lines are too long. Break each SRT line into shorter pieces and try again at medium size.</dd><dt>Which formats are supported?</dt><dd>MP4 · MOV · WEBM · MKV · AVI · M4V work directly. MP4 or MOV files straight from a phone are usually the fastest.</dd><dt>Is the Add Subtitles really free?</dt><dd>Yes, completely free. No account, no sign-up, no watermark, and no limit on how many files you process.</dd><dt>Is my file uploaded to a server?</dt><dd>No. The FFmpeg engine runs inside your browser as WebAssembly, so your video or audio never leaves your device. Private files stay private.</dd></dl><h3>Choosing the right settings</h3><p>Choosing settings: large subtitles in yellow are usually easiest to read on phones. Correct timings in the SRT make lines appear at the right moment. Bengali and Hindi subtitles render properly. Split files longer than 250 cues.</p></section></noscript>
 <script>window.CLIPFORGE_PAGE="subtitles";</script>
-<script src="../assets/app.js?v=20261215-ytbatch18" defer></script>
+<script src="../assets/app.js?v=20261215-studio19" defer></script>
 </body>
 </html>

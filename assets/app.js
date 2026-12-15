@@ -825,6 +825,7 @@ function applyLanguage(lang){
   if(typeof pendingDl!=="undefined" && pendingDl) renderDownload();
   if(typeof updateSeo==="function") updateSeo(typeof currentPage!=="undefined"?currentPage:"home");
   if(typeof renderUpdates==="function") renderUpdates();
+  if(typeof renderStudio==="function") renderStudio();
   if(typeof syncTheme==="function") syncTheme();
 }
 
@@ -884,8 +885,8 @@ var state={
 var ffmpeg=null, ffmpegReady=false, ffLogs=[];
 
 /* ---------- routing ---------- */
-var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro","ytup","all-tools","updates","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
-var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","ringtone":"ringtone-maker","audiomerge":"audio-merger","bass":"bass-booster","imgresize":"image-resizer","qr":"qr-code-generator","pdf2img":"pdf-to-image","img2pdf":"image-to-pdf","filters":"video-filters","meme":"meme-maker","intro":"intro-maker","ytup":"youtube-uploader","all-tools":"all-tools","updates":"updates","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
+var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro","ytup","studio","all-tools","updates","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
+var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","ringtone":"ringtone-maker","audiomerge":"audio-merger","bass":"bass-booster","imgresize":"image-resizer","qr":"qr-code-generator","pdf2img":"pdf-to-image","img2pdf":"image-to-pdf","filters":"video-filters","meme":"meme-maker","intro":"intro-maker","ytup":"youtube-uploader","studio":"studio","all-tools":"all-tools","updates":"updates","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
 function siteRoot(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(!slug)continue;var suf="/"+slug+"/";if(p.slice(-suf.length)===suf)return p.slice(0,p.length-suf.length+1);var suf2="/"+slug;if(p.slice(-suf2.length)===suf2)return p.slice(0,p.length-suf2.length+1);}return p.charAt(p.length-1)==="/"?p:p.replace(/[^/]*$/,"");}
 function pageUrl(page){if(!(page in PAGE_SLUGS))return location.pathname+"#"+page;var slug=PAGE_SLUGS[page];return siteRoot()+(slug?slug+"/":"");}
 function pageFromPath(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(slug&&(p.slice(-slug.length-2)==="/"+slug+"/"||p.slice(-slug.length-1)==="/"+slug))return k;}return "home";}
@@ -5692,7 +5693,7 @@ function renderToolsLanding(){
   $("tools-land").innerHTML=
     '<div class="land-head"><div><h2>'+esc(tt("toolsTitle"))+'</h2><p>'+esc(tt("toolsSub"))+'</p></div>' +
     '<span class="tools-count">'+esc(u.toolsN)+'</span></div>' +
-    homeWidgetsHtml() +
+    homeWidgetsHtml() + studioHomeBannerHtml() +
     '<div class="tool-grid">'+TOOL_DEFS.map(toolCardHtml).join("")+'</div>'+dirBannerHtml();
   /* footer widget area: seven category cards covering all 45 tools, each once */
   var fc=$("foot-tools-count");
@@ -6217,6 +6218,24 @@ function brandSwap(brandEl, tool, cat){
 }
 function updateToolBrand(page){
   if(typeof TOOL_DEFS==="undefined" || !TOOL_DEFS) return;
+  if(page==="studio" && typeof STUDIO_ICON!=="undefined"){
+    [document.querySelector("header .brand"),
+     document.querySelector(".foot-brand .brand")].forEach(function(b){
+      if(!b) return;
+      var mark=b.querySelector(".mark"), name=b.querySelector("b");
+      if(!mark || !name) return;
+      if(!b.dataset.origMark) b.dataset.origMark=mark.innerHTML;
+      b.classList.add("tool-brand"); b.setAttribute("data-cat","social");
+      b.setAttribute("data-tool","studio");
+      mark.innerHTML=STUDIO_ICON; name.textContent="ClipForge Studio";
+      b.title="ClipForge Studio";
+    });
+    var fm0=document.querySelector(".foot-main");
+    if(fm0){ fm0.setAttribute("data-cat","social"); fm0.classList.add("tool-branded"); }
+    var desc0=document.querySelector('.foot-brand p[data-i18n="footDesc"]');
+    if(desc0 && typeof stT==="function") desc0.textContent=stT("studioShort");
+    return;
+  }
   var tool=null;
   for(var i=0;i<TOOL_DEFS.length;i++) if(TOOL_DEFS[i].id===page) tool=TOOL_DEFS[i];
   var cat=tool ? toolCat(tool.id) : null;
@@ -6268,6 +6287,9 @@ function updateSeo(page){
   }else if(page==="all-tools" && typeof DIR_UI!=="undefined" && DIR_UI){
     title=dirUi().seoTitle+" | "+u.brand;
     desc=seoFill(dirUi().sub,{live:num(TOOL_DEFS.length)});
+  }else if(page==="studio" && typeof STUDIO_UI!=="undefined" && STUDIO_UI){
+    title=stT("stSeoTitle")+" | "+u.brand;
+    desc=stT("stSeoDesc");
   }else if(page==="updates" && typeof UPD_UI!=="undefined" && UPD_UI){
     title=updUi().seoTitle+" | "+u.brand;
     desc=updUi().seoDesc;
@@ -6285,7 +6307,7 @@ function updateSeo(page){
   });
   var ld=$("seo-jsonld");
   if(ld){
-    var app={"@type":"SoftwareApplication","name":(s?tt(page+"Name"):u.brand)+" — "+u.brand,
+    var app={"@type":"SoftwareApplication","name":(s?tt(page+"Name"):page==="studio"?"ClipForge Studio":u.brand)+(page==="studio"?"":" — "+u.brand),
       "description":desc,"applicationCategory":"MultimediaApplication","operatingSystem":"Web",
       "inLanguage":LANG,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
       "featureList":s?s[2].split("|"):TOOL_DEFS.map(function(d){return tt(d.id+"Name");})};
@@ -13022,7 +13044,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.8.0";
+var APP_VERSION="1.9.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13108,6 +13130,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.9.0","2026-12-15","tool",{
+  bn:["ClipForge Studio — timeline editor এলো","একটাই workspace-এ media, multi-track timeline, লেখা, গান, effect, MP4 export আর YouTube publish। Facebook/Instagram/TikTok publish platform review-এর অপেক্ষায় সৎভাবে চিহ্নিত।"],
+  en:["ClipForge Studio — the timeline editor arrives","One workspace for media, a multi-track timeline, text, music, effects, MP4 export and YouTube publishing. Facebook, Instagram and TikTok publishing are honestly marked as waiting on platform review."],
+  hi:["ClipForge Studio — timeline editor आया","एक workspace में media, multi-track timeline, text, music, effect, MP4 export और YouTube publish। Facebook, Instagram व TikTok publish platform review की प्रतीक्षा में चिह्नित हैं।"]}],
  ["1.8.0","2026-12-15","tool",{
   bn:["YouTube আপলোডারে Archive.org search আর tool থেকে সরাসরি upload","app-এর ভেতরে Archive.org-এ পুরনো film খুঁজে queue-তে আনা, ClipForge tool-এর ফল download না করেই YouTube-এ পাঠানো, প্রথম comment, duplicate সতর্কতা, শিরোনাম score, নীরব ফাঁক থেকে অধ্যায় সাজেশন আর thumbnail preview। Dropbox/OneDrive ও end screen সৎভাবে এখনো বাকি।"],
   en:["Archive.org search and tool-to-YouTube handoff","Search Archive.org for old films inside the app and queue one, send a ClipForge tool result to YouTube without downloading it first, plus first comment, duplicate warnings, title score, chapter suggestions from quiet gaps and a thumbnail preview. Dropbox/OneDrive and end screens honestly still pending."],
@@ -13368,6 +13394,1094 @@ Object.keys(YT6_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
 var YT7_UI={"en": {"ytArchSearch": "Search Archive.org", "ytArchPh": "Search old films and videos…", "ytArchBtn": "Search", "ytArchNote": "Free public-domain and community videos from Archive.org. Pick a result, then a video file — it downloads here first, then joins the queue.", "ytArchSearching": "Searching Archive.org…", "ytArchNone": "No videos found. Try other words.", "ytArchErr": "Archive.org search failed. Check your connection and try again.", "ytArchFiles": "Video files", "ytArchImport": "Import", "ytDownloads": "downloads", "ytCloudSoon": "Dropbox / OneDrive import is not set up yet — it needs separate app registration with Dropbox/Microsoft. For now download the file and add it here, or use Google Drive.", "ytFirstComment": "First comment (optional)", "ytFirstCommentPh": "Write the first comment for this video…", "ytFirstCommentNote": "Posted after the upload. Pinning must be done in YouTube Studio — the API cannot pin comments.", "ytStepComment": "First comment", "ytDupWarn": "Possible duplicate", "ytDupNote": "This looks like a video already in the queue, uploaded in this session, or in your recent uploads. Uploading is not blocked — check before you continue.", "ytSeoScore": "Title score", "ytSeoNote": "Local helper, not AI or a ranking promise.", "ytSeoGood": "Strong title", "ytSeoOk": "Decent title", "ytSeoWeak": "Weak title", "ytSeoTipLen": "Aim for about 40–60 characters so the title is not cut off.", "ytSeoTipShort": "Add a few descriptive words — very short titles are hard to find.", "ytSeoTipCaps": "Avoid ALL-CAPS words; they look like spam.", "ytSeoTipNum": "A number, year or bracket detail often earns clicks.", "ytSeoTipFront": "Put the main keyword near the start.", "ytAutoChapBtn": "Suggest chapters", "ytAutoChapNote": "Listens for quiet gaps in the selected video (files up to 200 MB) and suggests chapter rows you can edit. Works best on speech with pauses.", "ytAutoChapBusy": "Listening for quiet gaps…", "ytAutoChapNone": "No clear quiet gaps found. Add chapters by hand above.", "ytAutoChapDone": "Chapter suggestions added — edit the titles before uploading.", "ytAutoChapErr": "This browser could not analyse the audio of this file. Add chapters by hand.", "ytAutoChapBig": "File is over 200 MB — too large to analyse here. Add chapters by hand.", "ytChapWord": "Chapter", "ytThumbMock": "How it may look on YouTube", "ytThumbMockNote": "Preview mock only — YouTube may crop or place text differently.", "ytSendYt": "Upload to YouTube", "ytSendAllYt": "Upload all parts to YouTube"}, "bn": {"ytArchSearch": "Archive.org-এ খুঁজুন", "ytArchPh": "পুরনো film ও video খুঁজুন…", "ytArchBtn": "খুঁজুন", "ytArchNote": "Archive.org-এর ফ্রি public-domain ও community video। ফল বেছে video ফাইল বাছুন — আগে এখানে নামবে, তারপর queue-তে যোগ হবে।", "ytArchSearching": "Archive.org-এ খোঁজা হচ্ছে…", "ytArchNone": "কোনো video মিলল না। অন্য শব্দ দিয়ে চেষ্টা করুন।", "ytArchErr": "Archive.org খোঁজা ব্যর্থ। সংযোগ দেখে আবার চেষ্টা করুন।", "ytArchFiles": "Video ফাইল", "ytArchImport": "আমদানি", "ytDownloads": "download", "ytCloudSoon": "Dropbox / OneDrive থেকে আমদানি এখনো চালু নয় — Dropbox/Microsoft-এর কাছে আলাদা app registration লাগবে। আপাতত ফাইল নামিয়ে এখানে যোগ করুন, নয়তো Google Drive ব্যবহার করুন।", "ytFirstComment": "প্রথম comment (ঐচ্ছিক)", "ytFirstCommentPh": "এই video-র প্রথম comment লিখুন…", "ytFirstCommentNote": "Upload-এর পর বসবে। Pin করতে YouTube Studio লাগবে — API দিয়ে pin করা যায় না।", "ytStepComment": "প্রথম comment", "ytDupWarn": "সম্ভাব্য duplicate", "ytDupNote": "মনে হচ্ছে এই video queue-তে, এই session-এ upload করা, বা সাম্প্রতিক upload-এ আগেই আছে। Upload বন্ধ হবে না — এগোনোর আগে দেখে নিন।", "ytSeoScore": "শিরোনামের score", "ytSeoNote": "স্থানীয় সহায়ক, AI নয়, ranking-এর প্রতিশ্রুতিও নয়।", "ytSeoGood": "শক্ত শিরোনাম", "ytSeoOk": "মোটামুটি শিরোনাম", "ytSeoWeak": "দুর্বল শিরোনাম", "ytSeoTipLen": "প্রায় ৪০–৬০ অক্ষরে রাখুন, যাতে শিরোনাম কেটে না যায়।", "ytSeoTipShort": "আরও কিছু বর্ণনামূলক শব্দ দিন — খুব ছোট শিরোনাম খুঁজে পাওয়া কঠিন।", "ytSeoTipCaps": "সব বড় হাতের শব্দ এড়ান; spam মনে হয়।", "ytSeoTipNum": "সংখ্যা, সাল বা bracket-এর তথ্য প্রায়ই click আনে।", "ytSeoTipFront": "মূল keyword শুরুর দিকে রাখুন।", "ytAutoChapBtn": "অধ্যায় সাজেশন", "ytAutoChapNote": "বাছা video-র নীরব ফাঁক শুনে (২০০ MB পর্যন্ত ফাইল) সম্পাদনযোগ্য অধ্যায় সারি সাজায়। বিরতিসহ কথায় সবচেয়ে ভালো কাজ করে।", "ytAutoChapBusy": "নীরব ফাঁক শোনা হচ্ছে…", "ytAutoChapNone": "স্পষ্ট নীরব ফাঁক মিলল না। ওপরে হাতে অধ্যায় যোগ করুন।", "ytAutoChapDone": "অধ্যায় সাজেশন যোগ হয়েছে — upload-এর আগে শিরোনাম বদলে নিন।", "ytAutoChapErr": "এই browser ফাইলটির শব্দ বিশ্লেষণ করতে পারল না। হাতে অধ্যায় যোগ করুন।", "ytAutoChapBig": "ফাইল ২০০ MB-এর বেশি — এখানে বিশ্লেষণের জন্য বড়। হাতে অধ্যায় যোগ করুন।", "ytChapWord": "অধ্যায়", "ytThumbMock": "YouTube-এ কেমন দেখাতে পারে", "ytThumbMockNote": "শুধু preview mock — YouTube crop বা লেখার জায়গা বদলাতে পারে।", "ytSendYt": "YouTube-এ upload করুন", "ytSendAllYt": "সব অংশ YouTube-এ upload করুন"}, "hi": {"ytArchSearch": "Archive.org पर खोजें", "ytArchPh": "पुरानी film और video खोजें…", "ytArchBtn": "खोजें", "ytArchNote": "Archive.org के मुफ़्त public-domain और community video। परिणाम चुनकर video फ़ाइल चुनें — पहले यहाँ उतरेगी, फिर queue में जुड़ेगी।", "ytArchSearching": "Archive.org पर खोजा जा रहा है…", "ytArchNone": "कोई video नहीं मिला। दूसरे शब्द आज़माएँ।", "ytArchErr": "Archive.org खोज विफल। कनेक्शन देखकर फिर कोशिश करें।", "ytArchFiles": "Video फ़ाइलें", "ytArchImport": "आयात", "ytDownloads": "download", "ytCloudSoon": "Dropbox / OneDrive आयात अभी चालू नहीं — Dropbox/Microsoft के पास अलग app registration चाहिए। फ़िलहाल फ़ाइल उतारकर यहाँ जोड़ें, या Google Drive उपयोग करें।", "ytFirstComment": "पहला comment (वैकल्पिक)", "ytFirstCommentPh": "इस video का पहला comment लिखें…", "ytFirstCommentNote": "Upload के बाद लगेगा। Pin YouTube Studio से करना होगा — API से pin नहीं होता।", "ytStepComment": "पहला comment", "ytDupWarn": "संभावित duplicate", "ytDupNote": "लगता है यह video queue में, इस session में upload, या हाल के upload में पहले से है। Upload रुकेगा नहीं — आगे बढ़ने से पहले देख लें।", "ytSeoScore": "शीर्षक score", "ytSeoNote": "स्थानीय सहायक, AI नहीं, ranking का वादा भी नहीं।", "ytSeoGood": "मज़बूत शीर्षक", "ytSeoOk": "ठीक-ठाक शीर्षक", "ytSeoWeak": "कमज़ोर शीर्षक", "ytSeoTipLen": "लगभग 40–60 अक्षर रखें ताकि शीर्षक कटे नहीं।", "ytSeoTipShort": "कुछ वर्णनात्मक शब्द जोड़ें — बहुत छोटे शीर्षक खोजना कठिन।", "ytSeoTipCaps": "सभी बड़े अक्षरों वाले शब्द टालें; spam लगते हैं।", "ytSeoTipNum": "संख्या, साल या bracket जानकारी अक्सर click लाती है।", "ytSeoTipFront": "मुख्य keyword शुरुआत के पास रखें।", "ytAutoChapBtn": "अध्याय सुझाव", "ytAutoChapNote": "चुने video के शांत अंतराल सुनकर (200 MB तक फ़ाइल) संपादन योग्य अध्याय पंक्तियाँ सुझाता है। विराम वाली बातचीत पर सबसे अच्छा।", "ytAutoChapBusy": "शांत अंतराल सुने जा रहे हैं…", "ytAutoChapNone": "स्पष्ट शांत अंतराल नहीं मिला। ऊपर हाथ से अध्याय जोड़ें।", "ytAutoChapDone": "अध्याय सुझाव जुड़ गए — upload से पहले शीर्षक बदल लें।", "ytAutoChapErr": "यह browser फ़ाइल की आवाज़ का विश्लेषण नहीं कर सका। हाथ से अध्याय जोड़ें।", "ytAutoChapBig": "फ़ाइल 200 MB से बड़ी — यहाँ विश्लेषण के लिए बहुत बड़ी। हाथ से अध्याय जोड़ें।", "ytChapWord": "अध्याय", "ytThumbMock": "YouTube पर कैसा दिख सकता है", "ytThumbMockNote": "सिर्फ़ preview mock — YouTube crop या पाठ स्थान बदल सकता है।", "ytSendYt": "YouTube पर upload करें", "ytSendAllYt": "सभी भाग YouTube पर upload करें"}, "es": {"ytArchSearch": "Buscar en Archive.org", "ytArchPh": "Busca películas y vídeos antiguos…", "ytArchBtn": "Buscar", "ytArchNote": "Vídeos gratuitos de dominio público y comunidad de Archive.org. Elige un resultado y un archivo: se descarga aquí y entra en la cola.", "ytArchSearching": "Buscando en Archive.org…", "ytArchNone": "Sin vídeos. Prueba otras palabras.", "ytArchErr": "La búsqueda en Archive.org falló. Revisa tu conexión.", "ytArchFiles": "Archivos de vídeo", "ytArchImport": "Importar", "ytDownloads": "descargas", "ytCloudSoon": "Dropbox / OneDrive aún no está configurado: necesita registro de app en Dropbox/Microsoft. Descarga el archivo y añádelo aquí, o usa Google Drive.", "ytFirstComment": "Primer comentario (opcional)", "ytFirstCommentPh": "Escribe el primer comentario…", "ytFirstCommentNote": "Se publica tras la subida. Fijarlo debe hacerse en YouTube Studio: la API no puede fijar.", "ytStepComment": "Primer comentario", "ytDupWarn": "Posible duplicado", "ytDupNote": "Parece que ya está en la cola, subido en esta sesión o en tus subidas recientes. No se bloquea: revísalo antes.", "ytSeoScore": "Puntuación del título", "ytSeoNote": "Ayudante local, no IA ni promesa de ranking.", "ytSeoGood": "Título fuerte", "ytSeoOk": "Título aceptable", "ytSeoWeak": "Título débil", "ytSeoTipLen": "Apunta a 40–60 caracteres para que no se corte.", "ytSeoTipShort": "Añade palabras descriptivas: los títulos muy cortos no se encuentran.", "ytSeoTipCaps": "Evita palabras en MAYÚSCULAS; parecen spam.", "ytSeoTipNum": "Un número, año o detalle entre corchetes suele ganar clics.", "ytSeoTipFront": "Pon la palabra clave principal al principio.", "ytAutoChapBtn": "Sugerir capítulos", "ytAutoChapNote": "Escucha silencios en el vídeo elegido (hasta 200 MB) y sugiere capítulos editables. Mejor con voz y pausas.", "ytAutoChapBusy": "Escuchando silencios…", "ytAutoChapNone": "Sin silencios claros. Añade capítulos a mano.", "ytAutoChapDone": "Capítulos sugeridos añadidos: edita los títulos antes de subir.", "ytAutoChapErr": "Este navegador no pudo analizar el audio. Añade capítulos a mano.", "ytAutoChapBig": "Archivo de más de 200 MB: demasiado grande para analizar. Añade capítulos a mano.", "ytChapWord": "Capítulo", "ytThumbMock": "Cómo puede verse en YouTube", "ytThumbMockNote": "Solo una maqueta: YouTube puede recortar distinto.", "ytSendYt": "Subir a YouTube", "ytSendAllYt": "Subir todas las partes a YouTube"}, "pt": {"ytArchSearch": "Pesquisar no Archive.org", "ytArchPh": "Pesquise filmes e vídeos antigos…", "ytArchBtn": "Pesquisar", "ytArchNote": "Vídeos gratuitos de domínio público e comunidade do Archive.org. Escolha um resultado e um arquivo: baixa aqui e entra na fila.", "ytArchSearching": "Pesquisando no Archive.org…", "ytArchNone": "Nenhum vídeo. Tente outras palavras.", "ytArchErr": "A pesquisa no Archive.org falhou. Verifique a conexão.", "ytArchFiles": "Arquivos de vídeo", "ytArchImport": "Importar", "ytDownloads": "downloads", "ytCloudSoon": "Dropbox / OneDrive ainda não configurado: precisa de registro de app no Dropbox/Microsoft. Baixe o arquivo e adicione aqui, ou use o Google Drive.", "ytFirstComment": "Primeiro comentário (opcional)", "ytFirstCommentPh": "Escreva o primeiro comentário…", "ytFirstCommentNote": "Publicado após o envio. Fixar deve ser no YouTube Studio: a API não fixa.", "ytStepComment": "Primeiro comentário", "ytDupWarn": "Possível duplicado", "ytDupNote": "Parece já estar na fila, enviado nesta sessão ou nos envios recentes. Não bloqueia: confira antes.", "ytSeoScore": "Nota do título", "ytSeoNote": "Assistente local, não IA nem promessa de ranking.", "ytSeoGood": "Título forte", "ytSeoOk": "Título razoável", "ytSeoWeak": "Título fraco", "ytSeoTipLen": "Mire 40–60 caracteres para não cortar.", "ytSeoTipShort": "Adicione palavras descritivas: títulos muito curtos não são encontrados.", "ytSeoTipCaps": "Evite palavras em MAIÚSCULAS; parecem spam.", "ytSeoTipNum": "Número, ano ou detalhe em colchetes costuma ganhar cliques.", "ytSeoTipFront": "Coloque a palavra-chave principal no início.", "ytAutoChapBtn": "Sugerir capítulos", "ytAutoChapNote": "Escuta silêncios no vídeo escolhido (até 200 MB) e sugere capítulos editáveis. Melhor com fala e pausas.", "ytAutoChapBusy": "Escutando silêncios…", "ytAutoChapNone": "Sem silêncios claros. Adicione capítulos à mão.", "ytAutoChapDone": "Capítulos sugeridos adicionados: edite os títulos antes de enviar.", "ytAutoChapErr": "Este navegador não analisou o áudio. Adicione capítulos à mão.", "ytAutoChapBig": "Arquivo acima de 200 MB: grande demais para analisar. Adicione capítulos à mão.", "ytChapWord": "Capítulo", "ytThumbMock": "Como pode parecer no YouTube", "ytThumbMockNote": "Apenas maquete: o YouTube pode cortar diferente.", "ytSendYt": "Enviar ao YouTube", "ytSendAllYt": "Enviar todas as partes ao YouTube"}, "fr": {"ytArchSearch": "Chercher sur Archive.org", "ytArchPh": "Chercher de vieux films et vidéos…", "ytArchBtn": "Chercher", "ytArchNote": "Vidéos gratuites du domaine public et de la communauté Archive.org. Choisissez un résultat puis un fichier : il se télécharge ici puis entre dans la file.", "ytArchSearching": "Recherche sur Archive.org…", "ytArchNone": "Aucune vidéo. Essayez d'autres mots.", "ytArchErr": "La recherche Archive.org a échoué. Vérifiez la connexion.", "ytArchFiles": "Fichiers vidéo", "ytArchImport": "Importer", "ytDownloads": "téléchargements", "ytCloudSoon": "Dropbox / OneDrive pas encore configuré : il faut un enregistrement d'app chez Dropbox/Microsoft. Téléchargez le fichier et ajoutez-le ici, ou utilisez Google Drive.", "ytFirstComment": "Premier commentaire (optionnel)", "ytFirstCommentPh": "Écrivez le premier commentaire…", "ytFirstCommentNote": "Publié après l'envoi. L'épinglage se fait dans YouTube Studio : l'API ne peut pas épingler.", "ytStepComment": "Premier commentaire", "ytDupWarn": "Doublon possible", "ytDupNote": "Semble déjà dans la file, envoyé dans cette session ou dans vos envois récents. Non bloquant : vérifiez avant.", "ytSeoScore": "Score du titre", "ytSeoNote": "Aide locale, pas d'IA ni promesse de classement.", "ytSeoGood": "Titre fort", "ytSeoOk": "Titre correct", "ytSeoWeak": "Titre faible", "ytSeoTipLen": "Visez 40–60 caractères pour éviter la coupure.", "ytSeoTipShort": "Ajoutez des mots descriptifs : les titres très courts sont introuvables.", "ytSeoTipCaps": "Évitez les mots en MAJUSCULES ; effet spam.", "ytSeoTipNum": "Un nombre, une année ou un détail entre crochets gagne souvent des clics.", "ytSeoTipFront": "Mettez le mot-clé principal au début.", "ytAutoChapBtn": "Suggérer des chapitres", "ytAutoChapNote": "Écoute les silences de la vidéo choisie (200 Mo max) et suggère des chapitres modifiables. Mieux avec voix et pauses.", "ytAutoChapBusy": "Écoute des silences…", "ytAutoChapNone": "Aucun silence clair. Ajoutez les chapitres à la main.", "ytAutoChapDone": "Chapitres suggérés ajoutés : modifiez les titres avant l'envoi.", "ytAutoChapErr": "Ce navigateur n'a pas pu analyser l'audio. Ajoutez les chapitres à la main.", "ytAutoChapBig": "Fichier de plus de 200 Mo : trop gros à analyser. Ajoutez les chapitres à la main.", "ytChapWord": "Chapitre", "ytThumbMock": "Aperçu possible sur YouTube", "ytThumbMockNote": "Maquette seulement : YouTube peut recadrer autrement.", "ytSendYt": "Envoyer sur YouTube", "ytSendAllYt": "Envoyer toutes les parties sur YouTube"}, "de": {"ytArchSearch": "Auf Archive.org suchen", "ytArchPh": "Alte Filme und Videos suchen…", "ytArchBtn": "Suchen", "ytArchNote": "Kostenlose Public-Domain- und Community-Videos von Archive.org. Ergebnis und Datei wählen: lädt hier herunter und kommt in die Warteschlange.", "ytArchSearching": "Suche auf Archive.org…", "ytArchNone": "Keine Videos. Andere Wörter versuchen.", "ytArchErr": "Archive.org-Suche fehlgeschlagen. Verbindung prüfen.", "ytArchFiles": "Videodateien", "ytArchImport": "Importieren", "ytDownloads": "Downloads", "ytCloudSoon": "Dropbox / OneDrive noch nicht eingerichtet: braucht App-Registrierung bei Dropbox/Microsoft. Datei herunterladen und hier hinzufügen oder Google Drive nutzen.", "ytFirstComment": "Erster Kommentar (optional)", "ytFirstCommentPh": "Ersten Kommentar schreiben…", "ytFirstCommentNote": "Wird nach dem Upload gepostet. Anpinnen geht nur in YouTube Studio — die API kann nicht anpinnen.", "ytStepComment": "Erster Kommentar", "ytDupWarn": "Mögliches Duplikat", "ytDupNote": "Scheint schon in der Warteschlange, in dieser Sitzung oder bei letzten Uploads zu sein. Nicht blockiert — vorher prüfen.", "ytSeoScore": "Titel-Score", "ytSeoNote": "Lokale Hilfe, keine KI, kein Ranking-Versprechen.", "ytSeoGood": "Starker Titel", "ytSeoOk": "Ordentlicher Titel", "ytSeoWeak": "Schwacher Titel", "ytSeoTipLen": "Etwa 40–60 Zeichen, damit nichts abgeschnitten wird.", "ytSeoTipShort": "Beschreibende Wörter ergänzen — sehr kurze Titel findet man kaum.", "ytSeoTipCaps": "Wörter in GROSSBUCHSTABEN vermeiden; wirkt wie Spam.", "ytSeoTipNum": "Zahl, Jahr oder Klammer-Detail bringt oft Klicks.", "ytSeoTipFront": "Haupt-Keyword an den Anfang stellen.", "ytAutoChapBtn": "Kapitel vorschlagen", "ytAutoChapNote": "Hört auf stille Stellen im gewählten Video (bis 200 MB) und schlägt editierbare Kapitel vor. Am besten bei Sprache mit Pausen.", "ytAutoChapBusy": "Stille Stellen werden gesucht…", "ytAutoChapNone": "Keine klaren stillen Stellen. Kapitel von Hand ergänzen.", "ytAutoChapDone": "Kapitelvorschläge ergänzt — Titel vor Upload bearbeiten.", "ytAutoChapErr": "Browser konnte Audio nicht analysieren. Kapitel von Hand ergänzen.", "ytAutoChapBig": "Datei über 200 MB — zu groß zum Analysieren. Kapitel von Hand ergänzen.", "ytChapWord": "Kapitel", "ytThumbMock": "So könnte es auf YouTube aussehen", "ytThumbMockNote": "Nur Vorschau-Mock — YouTube kann anders zuschneiden.", "ytSendYt": "Zu YouTube hochladen", "ytSendAllYt": "Alle Teile zu YouTube hochladen"}, "ar": {"ytArchSearch": "البحث في Archive.org", "ytArchPh": "ابحث عن أفلام وفيديوهات قديمة…", "ytArchBtn": "بحث", "ytArchNote": "فيديوهات مجانية من الملكية العامة ومجتمع Archive.org. اختر نتيجة ثم ملف فيديو: يُنزَّل هنا ثم يدخل القائمة.", "ytArchSearching": "جارٍ البحث في Archive.org…", "ytArchNone": "لا فيديوهات. جرّب كلمات أخرى.", "ytArchErr": "فشل بحث Archive.org. تحقق من الاتصال.", "ytArchFiles": "ملفات الفيديو", "ytArchImport": "استيراد", "ytDownloads": "تنزيلات", "ytCloudSoon": "استيراد Dropbox / OneDrive غير مُعد بعد: يحتاج تسجيل تطبيق لدى Dropbox/Microsoft. نزّل الملف وأضفه هنا أو استخدم Google Drive.", "ytFirstComment": "أول تعليق (اختياري)", "ytFirstCommentPh": "اكتب أول تعليق…", "ytFirstCommentNote": "يُنشر بعد الرفع. التثبيت يتم في YouTube Studio — لا تستطيع API التثبيت.", "ytStepComment": "أول تعليق", "ytDupWarn": "تكرار محتمل", "ytDupNote": "يبدو أنه في القائمة أو رُفع في هذه الجلسة أو في أحدث رفعك. لا يُحظر الرفع — تحقق قبل المتابعة.", "ytSeoScore": "نقاط العنوان", "ytSeoNote": "مساعد محلي، ليس ذكاءً اصطناعيًا ولا وعد ترتيب.", "ytSeoGood": "عنوان قوي", "ytSeoOk": "عنوان مقبول", "ytSeoWeak": "عنوان ضعيف", "ytSeoTipLen": "استهدف 40–60 حرفًا حتى لا يُقطع العنوان.", "ytSeoTipShort": "أضف كلمات وصفية — العناوين القصيرة جدًا يصعب العثور عليها.", "ytSeoTipCaps": "تجنب كلمات ALL-CAPS؛ تبدو كرسائل مزعجة.", "ytSeoTipNum": "رقم أو سنة أو تفصيل بين قوسين يجلب نقرات غالبًا.", "ytSeoTipFront": "ضع الكلمة المفتاحية الرئيسية في البداية.", "ytAutoChapBtn": "اقتراح الفصول", "ytAutoChapNote": "يستمع للصمت في الفيديو المختار (حتى 200 MB) ويقترح فصولًا قابلة للتحرير. الأفضل مع كلام وفواصل.", "ytAutoChapBusy": "جارٍ الاستماع للصمت…", "ytAutoChapNone": "لا صمت واضح. أضف الفصول يدويًا.", "ytAutoChapDone": "أُضيفت الفصول المقترحة — حرّر العناوين قبل الرفع.", "ytAutoChapErr": "لم يستطع المتصفح تحليل الصوت. أضف الفصول يدويًا.", "ytAutoChapBig": "الملف أكبر من 200 MB — كبير جدًا للتحليل. أضف الفصول يدويًا.", "ytChapWord": "الفصل", "ytThumbMock": "كيف قد يبدو على YouTube", "ytThumbMockNote": "نموذج معاينة فقط — قد يقص YouTube بشكل مختلف.", "ytSendYt": "الرفع إلى YouTube", "ytSendAllYt": "رفع كل الأجزاء إلى YouTube"}, "id": {"ytArchSearch": "Cari di Archive.org", "ytArchPh": "Cari film dan video lama…", "ytArchBtn": "Cari", "ytArchNote": "Video gratis domain publik dan komunitas Archive.org. Pilih hasil lalu file video: diunduh di sini lalu masuk antrean.", "ytArchSearching": "Mencari di Archive.org…", "ytArchNone": "Tidak ada video. Coba kata lain.", "ytArchErr": "Pencarian Archive.org gagal. Periksa koneksi.", "ytArchFiles": "File video", "ytArchImport": "Impor", "ytDownloads": "unduhan", "ytCloudSoon": "Impor Dropbox / OneDrive belum disiapkan: perlu registrasi app di Dropbox/Microsoft. Unduh file dan tambahkan di sini, atau pakai Google Drive.", "ytFirstComment": "Komentar pertama (opsional)", "ytFirstCommentPh": "Tulis komentar pertama…", "ytFirstCommentNote": "Diposting setelah unggah. Menyematkan harus di YouTube Studio — API tidak bisa menyematkan.", "ytStepComment": "Komentar pertama", "ytDupWarn": "Kemungkinan duplikat", "ytDupNote": "Sepertinya sudah di antrean, diunggah di sesi ini, atau di unggahan terbaru. Tidak diblokir — periksa dulu.", "ytSeoScore": "Skor judul", "ytSeoNote": "Pembantu lokal, bukan AI atau janji peringkat.", "ytSeoGood": "Judul kuat", "ytSeoOk": "Judul lumayan", "ytSeoWeak": "Judul lemah", "ytSeoTipLen": "Targetkan 40–60 karakter agar tidak terpotong.", "ytSeoTipShort": "Tambah kata deskriptif — judul sangat pendek sulit ditemukan.", "ytSeoTipCaps": "Hindari kata HURUF BESAR semua; terkesan spam.", "ytSeoTipNum": "Angka, tahun, atau detail kurung sering meraih klik.", "ytSeoTipFront": "Letakkan kata kunci utama di awal.", "ytAutoChapBtn": "Sarankan bab", "ytAutoChapNote": "Mendengar jeda senyap di video terpilih (maks 200 MB) dan menyarankan bab yang bisa diedit. Terbaik untuk ucapan berjeda.", "ytAutoChapBusy": "Mendengar jeda senyap…", "ytAutoChapNone": "Tidak ada jeda senyap jelas. Tambah bab manual.", "ytAutoChapDone": "Saran bab ditambahkan — edit judul sebelum unggah.", "ytAutoChapErr": "Browser tidak bisa menganalisis audio. Tambah bab manual.", "ytAutoChapBig": "File di atas 200 MB — terlalu besar dianalisis. Tambah bab manual.", "ytChapWord": "Bab", "ytThumbMock": "Tampilan di YouTube nanti", "ytThumbMockNote": "Hanya mock pratinjau — YouTube bisa memotong berbeda.", "ytSendYt": "Unggah ke YouTube", "ytSendAllYt": "Unggah semua bagian ke YouTube"}, "ur": {"ytArchSearch": "Archive.org پر تلاش کریں", "ytArchPh": "پرانی فلمیں اور ویڈیوز تلاش کریں…", "ytArchBtn": "تلاش", "ytArchNote": "Archive.org کی مفت public-domain اور community ویڈیوز۔ نتیجہ چن کر ویڈیو فائل چنیں: پہلے یہاں اترے گی، پھر قطار میں شامل ہوگی۔", "ytArchSearching": "Archive.org پر تلاش ہو رہی ہے…", "ytArchNone": "کوئی ویڈیو نہیں ملی۔ دوسرے الفاظ آزمائیں۔", "ytArchErr": "Archive.org تلاش ناکام۔ کنکشن دیکھیں۔", "ytArchFiles": "ویڈیو فائلیں", "ytArchImport": "درآمد", "ytDownloads": "ڈاؤن لوڈز", "ytCloudSoon": "Dropbox / OneDrive درآمد ابھی تیار نہیں: Dropbox/Microsoft کے پاس الگ app registration چاہیے۔ فائل اتار کر یہاں شامل کریں یا Google Drive استعمال کریں۔", "ytFirstComment": "پہلا comment (اختیاری)", "ytFirstCommentPh": "پہلا comment لکھیں…", "ytFirstCommentNote": "اپ لوڈ کے بعد لگے گا۔ Pin YouTube Studio سے کرنا ہوگا — API pin نہیں کر سکتی۔", "ytStepComment": "پہلا comment", "ytDupWarn": "ممکنہ duplicate", "ytDupNote": "لگتا ہے یہ قطار میں، اس سیشن میں اپ لوڈ، یا حالیہ اپ لوڈ میں پہلے سے ہے۔ اپ لوڈ نہیں رکے گا — پہلے دیکھ لیں۔", "ytSeoScore": "عنوان score", "ytSeoNote": "مقامی مددگار، AI نہیں، ranking کا وعدہ بھی نہیں۔", "ytSeoGood": "مضبوط عنوان", "ytSeoOk": "ٹھیک عنوان", "ytSeoWeak": "کمزور عنوان", "ytSeoTipLen": "تقریباً 40–60 حروف رکھیں تاکہ عنوان کٹے نہیں۔", "ytSeoTipShort": "کچھ وضاحتی الفاظ شامل کریں — بہت چھوٹے عنوان ملنا مشکل۔", "ytSeoTipCaps": "تمام بڑے حروف والے الفاظ ٹالیں؛ spam لگتے ہیں۔", "ytSeoTipNum": "عدد، سال یا bracket تفصیل اکثر click لاتی ہے۔", "ytSeoTipFront": "اہم keyword شروع میں رکھیں۔", "ytAutoChapBtn": "ابواب تجویز", "ytAutoChapNote": "چنی ویڈیو کے خاموش وقفے سن کر (200 MB تک) قابل ترمیم ابواب تجویز کرتا ہے۔ وقفوں والی گفتگو پر بہترین۔", "ytAutoChapBusy": "خاموش وقفے سنے جا رہے ہیں…", "ytAutoChapNone": "واضح خاموش وقفہ نہیں ملا۔ اوپر ہاتھ سے ابواب شامل کریں۔", "ytAutoChapDone": "ابواب تجاویز شامل ہو گئیں — اپ لوڈ سے پہلے عنوان بدل لیں۔", "ytAutoChapErr": "یہ browser آواز کا تجزیہ نہ کر سکا۔ ہاتھ سے ابواب شامل کریں۔", "ytAutoChapBig": "فائل 200 MB سے بڑی — تجزیے کے لیے بہت بڑی۔ ہاتھ سے ابواب شامل کریں۔", "ytChapWord": "باب", "ytThumbMock": "YouTube پر کیسا لگ سکتا ہے", "ytThumbMockNote": "صرف preview mock — YouTube crop مختلف کر سکتا ہے۔", "ytSendYt": "YouTube پر اپ لوڈ کریں", "ytSendAllYt": "تمام حصے YouTube پر اپ لوڈ کریں"}};
 Object.keys(YT7_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT7_UI[l]) TT[l][k]=YT7_UI[l][k]; });
+
+
+/* ===== ClipForge Studio Phase 1 (v1.9.0) =====
+   One workspace: media bin -> multi-track timeline -> text/audio/effects
+   -> FFmpeg WASM export -> download page / YouTube queue handoff.
+   Facebook/Instagram/TikTok publish needs platform app review, so the
+   publish panel says so honestly instead of showing dead buttons. */
+var STUDIO_ICON='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M2.5 9h19M7 4v5M17 4v5M7 20v-5M17 20v-5"/><path d="m10.5 11.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/></svg>';
+var STUDIO_UI={
+en:{studioName:"ClipForge Studio",studioShort:"Edit clips on a timeline, add text and music, export and publish — free in your browser.",
+ stSeoTitle:"Online Video Editor Studio — Edit, Export, Publish Free",
+ stSeoDesc:"ClipForge Studio is a free online video editor: timeline editing, text overlays, music, effects, MP4 export and direct YouTube publish, all in your browser with no upload.",
+ stProject:"Project name",stUndo:"Undo",stRedo:"Redo",stExport:"Export MP4",stPublish:"Publish",
+ stMedia:"Media",stText:"Text",stAudio:"Audio",stEffects:"Effects",stCaptions:"Captions",stTemplates:"Templates",
+ stAddMedia:"Add videos",stMediaEmpty:"No media yet. Add video files from your device — they stay on your device.",
+ stImportNote:"Drive, Archive.org and URL import live in the YouTube Uploader import card; download there first, then add the file here. Direct Studio import comes in a later phase.",
+ stOpenUploader:"Open YouTube Uploader",stAddToTimeline:"Add to timeline",stRemove:"Remove",
+ stTimeline:"Timeline",stTotal:"Total",stSplit:"Split at playhead",stDuplicate:"Duplicate",stDelete:"Delete",
+ stMoveL:"Move left",stMoveR:"Move right",stPlayhead:"Playhead",stPreview:"Preview",
+ stNoClip:"Add a clip to the timeline to start editing.",stAspect:"Canvas",
+ stTrimStart:"Trim start (s)",stTrimEnd:"Trim end (s)",stSpeed:"Speed",stVolume:"Clip volume",
+ stFadeIn:"Fade in (s)",stFadeOut:"Fade out (s)",stFilter:"Filter",stProps:"Clip properties",
+ stAddText:"Add text",stTextPh:"Type your text…",stTextStart:"Start (s)",stTextEnd:"End (s)",
+ stTextPos:"Position",stPosTop:"Top",stPosCenter:"Centre",stPosBottom:"Bottom",
+ stTextSize:"Size",stTextColor:"Colour",stTextEmpty:"No text yet. Add a title, name or caption with its own timing.",
+ stMusic:"Background music",stAddMusic:"Choose music file",stMusicVol:"Music volume",
+ stMuteOrig:"Mute original sound",stMusicNone:"No music chosen.",
+ stCaptionsNote:"Caption text uses the Text track in Phase 1 — add each caption line with start and end times. SRT import into the timeline comes in Phase 2.",
+ stTemplatesNote:"Templates and brand kit arrive in Phase 2. Phase 1 gives you the full timeline, text, audio and export.",
+ stProjectFile:"Project file",stSaveProject:"Save project JSON",stLoadProject:"Load project JSON",
+ stProjectNote:"The JSON keeps clips, text and settings. Media files are not inside it — re-add files with the same names after loading.",
+ stExporting:"Rendering your video…",stExportDone:"Export ready",stDownload:"Download",
+ stNeedClip:"Add at least one clip to the timeline first.",stExportErr:"Export failed. Try shorter clips or fewer effects, then export again.",
+ stPublishTitle:"Publish centre",stPublishYt:"Publish to YouTube",
+ stPublishYtNote:"Exports first if needed, then queues the video in the YouTube Uploader with title, thumbnail, schedule and playlist controls.",
+ stReviewNeeded:"Needs platform review — coming later",
+ stFbNote:"Facebook and Instagram publishing needs Meta app review for publish permissions.",
+ stTtNote:"TikTok publishing needs a TikTok app audit; unaudited apps can only post privately.",
+ stClose:"Close",stCancel:"Cancel",stRelink:"Re-add media file",stMissing:"Missing file",
+ stLoaded:"Project loaded. Re-add any missing media files by name.",
+ stBadProject:"That file is not a ClipForge Studio project."},
+bn:{studioName:"ClipForge Studio",studioShort:"Timeline-এ clip কাটুন-জুড়ুন, লেখা ও গান বসান, export করে publish করুন — ব্রাউজারেই ফ্রি।",
+ stSeoTitle:"অনলাইন ভিডিও এডিটর Studio — Edit, Export, Publish ফ্রি",
+ stSeoDesc:"ClipForge Studio ফ্রি অনলাইন ভিডিও এডিটর: timeline editing, লেখা বসানো, গান, effect, MP4 export আর সরাসরি YouTube publish — সব ব্রাউজারে, আপলোড ছাড়া।",
+ stProject:"Project-এর নাম",stUndo:"Undo",stRedo:"Redo",stExport:"Export MP4",stPublish:"Publish",
+ stMedia:"Media",stText:"লেখা",stAudio:"শব্দ",stEffects:"Effect",stCaptions:"Caption",stTemplates:"Template",
+ stAddMedia:"ভিডিও যোগ করুন",stMediaEmpty:"এখনো media নেই। ডিভাইস থেকে ভিডিও ফাইল যোগ করুন — ফাইল ডিভাইসেই থাকবে।",
+ stImportNote:"Drive, Archive.org আর URL import YouTube Uploader-এর import card-এ আছে; আগে সেখানে নামিয়ে তারপর ফাইলটা এখানে যোগ করুন। Studio-তে সরাসরি import পরের ধাপে আসবে।",
+ stOpenUploader:"YouTube Uploader খুলুন",stAddToTimeline:"Timeline-এ যোগ করুন",stRemove:"সরান",
+ stTimeline:"Timeline",stTotal:"মোট",stSplit:"Playhead-এ কাটুন",stDuplicate:"Duplicate",stDelete:"মুছুন",
+ stMoveL:"বাঁয়ে সরান",stMoveR:"ডাইনে সরান",stPlayhead:"Playhead",stPreview:"Preview",
+ stNoClip:"Editing শুরু করতে timeline-এ একটা clip যোগ করুন।",stAspect:"Canvas",
+ stTrimStart:"শুরু কাটুন (s)",stTrimEnd:"শেষ কাটুন (s)",stSpeed:"গতি",stVolume:"Clip-এর volume",
+ stFadeIn:"Fade in (s)",stFadeOut:"Fade out (s)",stFilter:"Filter",stProps:"Clip-এর properties",
+ stAddText:"লেখা যোগ করুন",stTextPh:"লেখা লিখুন…",stTextStart:"শুরু (s)",stTextEnd:"শেষ (s)",
+ stTextPos:"জায়গা",stPosTop:"ওপরে",stPosCenter:"মাঝে",stPosBottom:"নিচে",
+ stTextSize:"মাপ",stTextColor:"রং",stTextEmpty:"এখনো লেখা নেই। শিরোনাম, নাম বা caption নিজের সময়সহ যোগ করুন।",
+ stMusic:"Background music",stAddMusic:"গানের ফাইল বাছুন",stMusicVol:"গানের volume",
+ stMuteOrig:"আসল শব্দ বন্ধ করুন",stMusicNone:"গান বাছা হয়নি।",
+ stCaptionsNote:"Phase 1-এ caption লেখা Text track-এই বসবে — প্রতিটা লাইন শুরু-শেষ সময়সহ যোগ করুন। Timeline-এ SRT import Phase 2-তে আসবে।",
+ stTemplatesNote:"Template আর brand kit Phase 2-তে আসবে। Phase 1-এ পুরো timeline, লেখা, শব্দ আর export পাচ্ছেন।",
+ stProjectFile:"Project ফাইল",stSaveProject:"Project JSON save করুন",stLoadProject:"Project JSON load করুন",
+ stProjectNote:"JSON-এ clip, লেখা আর setting থাকবে। Media ফাইল এর ভেতরে থাকে না — load-এর পর একই নামের ফাইল আবার যোগ করুন।",
+ stExporting:"ভিডিও তৈরি হচ্ছে…",stExportDone:"Export তৈরি",stDownload:"Download",
+ stNeedClip:"আগে timeline-এ অন্তত একটা clip যোগ করুন।",stExportErr:"Export ব্যর্থ। ছোট clip বা কম effect দিয়ে আবার চেষ্টা করুন।",
+ stPublishTitle:"Publish centre",stPublishYt:"YouTube-এ publish করুন",
+ stPublishYtNote:"দরকার হলে আগে export হবে, তারপর ভিডিও YouTube Uploader-এর queue-তে যাবে — শিরোনাম, thumbnail, schedule, playlist সব নিয়ন্ত্রণসহ।",
+ stReviewNeeded:"Platform review লাগবে — পরে আসবে",
+ stFbNote:"Facebook ও Instagram publish-এর জন্য Meta app review লাগবে।",
+ stTtNote:"TikTok publish-এর জন্য TikTok app audit লাগবে; audit ছাড়া শুধু private post হয়।",
+ stClose:"বন্ধ করুন",stCancel:"বাতিল",stRelink:"Media ফাইল আবার যোগ করুন",stMissing:"ফাইল নেই",
+ stLoaded:"Project load হয়েছে। নাম মিলিয়ে বাকি media ফাইল যোগ করুন।",
+ stBadProject:"এটা ClipForge Studio project ফাইল নয়।"},
+hi:{studioName:"ClipForge Studio",studioShort:"Timeline पर clip काटें-जोड़ें, text और music लगाएँ, export करके publish करें — browser में मुफ़्त।",
+ stSeoTitle:"ऑनलाइन वीडियो एडिटर Studio — Edit, Export, Publish मुफ़्त",
+ stSeoDesc:"ClipForge Studio मुफ़्त ऑनलाइन वीडियो एडिटर है: timeline editing, text, music, effect, MP4 export और सीधा YouTube publish — सब browser में, upload बिना।",
+ stProject:"Project नाम",stUndo:"Undo",stRedo:"Redo",stExport:"Export MP4",stPublish:"Publish",
+ stMedia:"Media",stText:"Text",stAudio:"Audio",stEffects:"Effect",stCaptions:"Caption",stTemplates:"Template",
+ stAddMedia:"वीडियो जोड़ें",stMediaEmpty:"अभी media नहीं। डिवाइस से वीडियो फ़ाइल जोड़ें — फ़ाइल डिवाइस पर ही रहेगी।",
+ stImportNote:"Drive, Archive.org और URL import YouTube Uploader के import card में है; पहले वहाँ उतारकर फ़ाइल यहाँ जोड़ें। Studio में सीधा import अगले चरण में आएगा।",
+ stOpenUploader:"YouTube Uploader खोलें",stAddToTimeline:"Timeline में जोड़ें",stRemove:"हटाएँ",
+ stTimeline:"Timeline",stTotal:"कुल",stSplit:"Playhead पर काटें",stDuplicate:"Duplicate",stDelete:"मिटाएँ",
+ stMoveL:"बाएँ ले जाएँ",stMoveR:"दाएँ ले जाएँ",stPlayhead:"Playhead",stPreview:"Preview",
+ stNoClip:"Editing शुरू करने के लिए timeline में एक clip जोड़ें।",stAspect:"Canvas",
+ stTrimStart:"शुरू काटें (s)",stTrimEnd:"अंत काटें (s)",stSpeed:"गति",stVolume:"Clip volume",
+ stFadeIn:"Fade in (s)",stFadeOut:"Fade out (s)",stFilter:"Filter",stProps:"Clip properties",
+ stAddText:"Text जोड़ें",stTextPh:"Text लिखें…",stTextStart:"शुरू (s)",stTextEnd:"अंत (s)",
+ stTextPos:"जगह",stPosTop:"ऊपर",stPosCenter:"बीच में",stPosBottom:"नीचे",
+ stTextSize:"आकार",stTextColor:"रंग",stTextEmpty:"अभी text नहीं। शीर्षक, नाम या caption अपने समय के साथ जोड़ें।",
+ stMusic:"Background music",stAddMusic:"Music फ़ाइल चुनें",stMusicVol:"Music volume",
+ stMuteOrig:"असली आवाज़ बंद करें",stMusicNone:"Music नहीं चुना।",
+ stCaptionsNote:"Phase 1 में caption Text track पर लगेगा — हर line शुरू-अंत समय के साथ जोड़ें। Timeline में SRT import Phase 2 में आएगा।",
+ stTemplatesNote:"Template और brand kit Phase 2 में आएँगे। Phase 1 में पूरा timeline, text, audio और export है।",
+ stProjectFile:"Project फ़ाइल",stSaveProject:"Project JSON save करें",stLoadProject:"Project JSON load करें",
+ stProjectNote:"JSON में clip, text और setting रहेंगे। Media फ़ाइल अंदर नहीं होती — load के बाद उसी नाम की फ़ाइल फिर जोड़ें।",
+ stExporting:"वीडियो बन रहा है…",stExportDone:"Export तैयार",stDownload:"Download",
+ stNeedClip:"पहले timeline में कम से कम एक clip जोड़ें।",stExportErr:"Export विफल। छोटे clip या कम effect से फिर कोशिश करें।",
+ stPublishTitle:"Publish centre",stPublishYt:"YouTube पर publish करें",
+ stPublishYtNote:"ज़रूरत हो तो पहले export होगा, फिर वीडियो YouTube Uploader queue में जाएगा — शीर्षक, thumbnail, schedule, playlist समेत।",
+ stReviewNeeded:"Platform review चाहिए — बाद में आएगा",
+ stFbNote:"Facebook और Instagram publish के लिए Meta app review चाहिए।",
+ stTtNote:"TikTok publish के लिए TikTok app audit चाहिए; audit बिना सिर्फ़ private post होता है।",
+ stClose:"बंद करें",stCancel:"रद्द",stRelink:"Media फ़ाइल फिर जोड़ें",stMissing:"फ़ाइल नहीं",
+ stLoaded:"Project load हो गया। नाम मिलाकर बाकी media फ़ाइल जोड़ें।",
+ stBadProject:"यह ClipForge Studio project फ़ाइल नहीं है।"}
+};
+STUDIO_UI.es={studioShort:"Edita clips en una línea de tiempo, añade texto y música, exporta y publica — gratis en tu navegador.",
+ stSeoTitle:"Estudio editor de vídeo online — Editar, exportar, publicar gratis",
+ stSeoDesc:"ClipForge Studio es un editor de vídeo online gratuito: línea de tiempo, texto, música, efectos, exportar MP4 y publicar en YouTube, todo en tu navegador sin subir archivos.",
+ stProject:"Nombre del proyecto",stExport:"Exportar MP4",stPublish:"Publicar",stText:"Texto",stAudio:"Audio",stEffects:"Efectos",stCaptions:"Subtítulos",stTemplates:"Plantillas",
+ stAddMedia:"Añadir vídeos",stMediaEmpty:"Sin media aún. Añade vídeos de tu dispositivo: se quedan en tu dispositivo.",
+ stImportNote:"Drive, Archive.org y URL están en la tarjeta de importación del YouTube Uploader; descarga allí y añade el archivo aquí. La importación directa llegará después.",
+ stOpenUploader:"Abrir YouTube Uploader",stAddToTimeline:"Añadir a la línea de tiempo",stRemove:"Quitar",
+ stTotal:"Total",stSplit:"Cortar en el cursor",stDuplicate:"Duplicar",stDelete:"Borrar",stMoveL:"Mover a la izquierda",stMoveR:"Mover a la derecha",stPreview:"Vista previa",
+ stNoClip:"Añade un clip a la línea de tiempo para editar.",stTrimStart:"Recorte inicial (s)",stTrimEnd:"Recorte final (s)",stSpeed:"Velocidad",stVolume:"Volumen del clip",
+ stFadeIn:"Fundido de entrada (s)",stFadeOut:"Fundido de salida (s)",stFilter:"Filtro",stProps:"Propiedades del clip",
+ stAddText:"Añadir texto",stTextPh:"Escribe tu texto…",stTextStart:"Inicio (s)",stTextEnd:"Fin (s)",stTextPos:"Posición",stPosTop:"Arriba",stPosCenter:"Centro",stPosBottom:"Abajo",
+ stTextSize:"Tamaño",stTextColor:"Color",stTextEmpty:"Sin texto aún. Añade un título, nombre o subtítulo con su tiempo.",
+ stMusic:"Música de fondo",stAddMusic:"Elegir música",stMusicVol:"Volumen de la música",stMuteOrig:"Silenciar sonido original",stMusicNone:"Sin música elegida.",
+ stCaptionsNote:"En la Fase 1 los subtítulos usan la pista de texto: añade cada línea con inicio y fin. Importar SRT llegará en la Fase 2.",
+ stTemplatesNote:"Plantillas y marca llegarán en la Fase 2. La Fase 1 trae línea de tiempo, texto, audio y exportación.",
+ stProjectFile:"Archivo del proyecto",stSaveProject:"Guardar proyecto JSON",stLoadProject:"Cargar proyecto JSON",
+ stProjectNote:"El JSON guarda clips, texto y ajustes. Los archivos media no van dentro: vuelve a añadirlos con el mismo nombre.",
+ stExporting:"Creando tu vídeo…",stExportDone:"Exportación lista",stDownload:"Descargar",
+ stNeedClip:"Añade primero al menos un clip.",stExportErr:"La exportación falló. Prueba clips más cortos o menos efectos.",
+ stPublishTitle:"Centro de publicación",stPublishYt:"Publicar en YouTube",
+ stPublishYtNote:"Exporta si hace falta y pone el vídeo en la cola del YouTube Uploader con título, miniatura, programación y lista.",
+ stReviewNeeded:"Necesita revisión de la plataforma — más adelante",
+ stFbNote:"Publicar en Facebook e Instagram necesita revisión de la app de Meta.",
+ stTtNote:"Publicar en TikTok necesita auditoría de la app; sin ella solo se publica en privado.",
+ stClose:"Cerrar",stCancel:"Cancelar",stRelink:"Volver a añadir el archivo",stMissing:"Archivo ausente",
+ stLoaded:"Proyecto cargado. Vuelve a añadir los archivos que falten por nombre.",stBadProject:"Ese archivo no es un proyecto de ClipForge Studio."};
+STUDIO_UI.pt={studioShort:"Edite clips numa linha do tempo, adicione texto e música, exporte e publique — grátis no navegador.",
+ stSeoTitle:"Estúdio editor de vídeo online — Editar, exportar, publicar grátis",
+ stSeoDesc:"O ClipForge Studio é um editor de vídeo online gratuito: linha do tempo, texto, música, efeitos, exportar MP4 e publicar no YouTube, tudo no navegador sem upload.",
+ stProject:"Nome do projeto",stExport:"Exportar MP4",stPublish:"Publicar",stText:"Texto",stAudio:"Áudio",stEffects:"Efeitos",stCaptions:"Legendas",stTemplates:"Modelos",
+ stAddMedia:"Adicionar vídeos",stMediaEmpty:"Sem media ainda. Adicione vídeos do dispositivo: ficam no dispositivo.",
+ stImportNote:"Drive, Archive.org e URL estão no cartão de importação do YouTube Uploader; baixe lá e adicione o arquivo aqui. Importação direta vem depois.",
+ stOpenUploader:"Abrir YouTube Uploader",stAddToTimeline:"Adicionar à linha do tempo",stRemove:"Remover",
+ stTotal:"Total",stSplit:"Cortar no cursor",stDuplicate:"Duplicar",stDelete:"Excluir",stMoveL:"Mover à esquerda",stMoveR:"Mover à direita",stPreview:"Prévia",
+ stNoClip:"Adicione um clip à linha do tempo para editar.",stTrimStart:"Corte inicial (s)",stTrimEnd:"Corte final (s)",stSpeed:"Velocidade",stVolume:"Volume do clip",
+ stFadeIn:"Fade in (s)",stFadeOut:"Fade out (s)",stFilter:"Filtro",stProps:"Propriedades do clip",
+ stAddText:"Adicionar texto",stTextPh:"Digite seu texto…",stTextStart:"Início (s)",stTextEnd:"Fim (s)",stTextPos:"Posição",stPosTop:"Topo",stPosCenter:"Centro",stPosBottom:"Base",
+ stTextSize:"Tamanho",stTextColor:"Cor",stTextEmpty:"Sem texto ainda. Adicione título, nome ou legenda com seu tempo.",
+ stMusic:"Música de fundo",stAddMusic:"Escolher música",stMusicVol:"Volume da música",stMuteOrig:"Silenciar som original",stMusicNone:"Sem música escolhida.",
+ stCaptionsNote:"Na Fase 1 as legendas usam a pista de texto: adicione cada linha com início e fim. Importar SRT vem na Fase 2.",
+ stTemplatesNote:"Modelos e marca vêm na Fase 2. A Fase 1 traz linha do tempo, texto, áudio e exportação.",
+ stProjectFile:"Arquivo do projeto",stSaveProject:"Salvar projeto JSON",stLoadProject:"Carregar projeto JSON",
+ stProjectNote:"O JSON guarda clips, texto e ajustes. Os arquivos media não vão dentro: adicione de novo com o mesmo nome.",
+ stExporting:"Criando seu vídeo…",stExportDone:"Exportação pronta",stDownload:"Baixar",
+ stNeedClip:"Adicione primeiro pelo menos um clip.",stExportErr:"A exportação falhou. Tente clips mais curtos ou menos efeitos.",
+ stPublishTitle:"Centro de publicação",stPublishYt:"Publicar no YouTube",
+ stPublishYtNote:"Exporta se preciso e coloca o vídeo na fila do YouTube Uploader com título, miniatura, agendamento e playlist.",
+ stReviewNeeded:"Precisa de revisão da plataforma — depois",
+ stFbNote:"Publicar no Facebook e Instagram precisa de revisão do app da Meta.",
+ stTtNote:"Publicar no TikTok precisa de auditoria do app; sem ela só publica privado.",
+ stClose:"Fechar",stCancel:"Cancelar",stRelink:"Adicionar arquivo de novo",stMissing:"Arquivo ausente",
+ stLoaded:"Projeto carregado. Adicione os arquivos que faltam pelo nome.",stBadProject:"Esse arquivo não é um projeto do ClipForge Studio."};
+STUDIO_UI.fr={studioShort:"Montez des clips sur une timeline, ajoutez texte et musique, exportez et publiez — gratuit dans le navigateur.",
+ stSeoTitle:"Studio de montage vidéo en ligne — Monter, exporter, publier gratuit",
+ stSeoDesc:"ClipForge Studio est un éditeur vidéo en ligne gratuit : timeline, texte, musique, effets, export MP4 et publication YouTube, tout dans le navigateur sans envoi.",
+ stProject:"Nom du projet",stExport:"Exporter MP4",stPublish:"Publier",stText:"Texte",stAudio:"Audio",stEffects:"Effets",stCaptions:"Sous-titres",stTemplates:"Modèles",
+ stAddMedia:"Ajouter des vidéos",stMediaEmpty:"Aucun média. Ajoutez des vidéos de votre appareil : elles y restent.",
+ stImportNote:"Drive, Archive.org et URL sont dans la carte d'import du YouTube Uploader ; téléchargez là-bas puis ajoutez le fichier ici. L'import direct viendra plus tard.",
+ stOpenUploader:"Ouvrir YouTube Uploader",stAddToTimeline:"Ajouter à la timeline",stRemove:"Retirer",
+ stTotal:"Total",stSplit:"Couper au curseur",stDuplicate:"Dupliquer",stDelete:"Supprimer",stMoveL:"Déplacer à gauche",stMoveR:"Déplacer à droite",stPreview:"Aperçu",
+ stNoClip:"Ajoutez un clip à la timeline pour monter.",stTrimStart:"Début (s)",stTrimEnd:"Fin (s)",stSpeed:"Vitesse",stVolume:"Volume du clip",
+ stFadeIn:"Fondu d'entrée (s)",stFadeOut:"Fondu de sortie (s)",stFilter:"Filtre",stProps:"Propriétés du clip",
+ stAddText:"Ajouter du texte",stTextPh:"Écrivez votre texte…",stTextStart:"Début (s)",stTextEnd:"Fin (s)",stTextPos:"Position",stPosTop:"Haut",stPosCenter:"Centre",stPosBottom:"Bas",
+ stTextSize:"Taille",stTextColor:"Couleur",stTextEmpty:"Aucun texte. Ajoutez un titre, un nom ou un sous-titre avec son temps.",
+ stMusic:"Musique de fond",stAddMusic:"Choisir la musique",stMusicVol:"Volume de la musique",stMuteOrig:"Couper le son original",stMusicNone:"Aucune musique choisie.",
+ stCaptionsNote:"En Phase 1 les sous-titres utilisent la piste texte : ajoutez chaque ligne avec début et fin. L'import SRT viendra en Phase 2.",
+ stTemplatesNote:"Modèles et marque viendront en Phase 2. La Phase 1 apporte timeline, texte, audio et export.",
+ stProjectFile:"Fichier projet",stSaveProject:"Enregistrer le projet JSON",stLoadProject:"Charger le projet JSON",
+ stProjectNote:"Le JSON garde clips, texte et réglages. Les fichiers média n'y sont pas : rajoutez-les avec le même nom.",
+ stExporting:"Création de votre vidéo…",stExportDone:"Export prêt",stDownload:"Télécharger",
+ stNeedClip:"Ajoutez d'abord au moins un clip.",stExportErr:"Export échoué. Essayez des clips plus courts ou moins d'effets.",
+ stPublishTitle:"Centre de publication",stPublishYt:"Publier sur YouTube",
+ stPublishYtNote:"Exporte si besoin puis met la vidéo dans la file du YouTube Uploader avec titre, miniature, programmation et playlist.",
+ stReviewNeeded:"Révision de la plateforme requise — plus tard",
+ stFbNote:"Publier sur Facebook et Instagram exige la révision de l'app Meta.",
+ stTtNote:"Publier sur TikTok exige un audit de l'app ; sans lui, publication privée seulement.",
+ stClose:"Fermer",stCancel:"Annuler",stRelink:"Rajouter le fichier",stMissing:"Fichier manquant",
+ stLoaded:"Projet chargé. Rajoutez les fichiers manquants par nom.",stBadProject:"Ce fichier n'est pas un projet ClipForge Studio."};
+STUDIO_UI.de={studioShort:"Clips auf einer Timeline schneiden, Text und Musik hinzufügen, exportieren und veröffentlichen — kostenlos im Browser.",
+ stSeoTitle:"Online-Videoeditor Studio — Schneiden, exportieren, veröffentlichen kostenlos",
+ stSeoDesc:"ClipForge Studio ist ein kostenloser Online-Videoeditor: Timeline, Text, Musik, Effekte, MP4-Export und YouTube-Veröffentlichung, alles im Browser ohne Upload.",
+ stProject:"Projektname",stExport:"MP4 exportieren",stPublish:"Veröffentlichen",stText:"Text",stAudio:"Audio",stEffects:"Effekte",stCaptions:"Untertitel",stTemplates:"Vorlagen",
+ stAddMedia:"Videos hinzufügen",stMediaEmpty:"Noch keine Medien. Videos vom Gerät hinzufügen — sie bleiben auf dem Gerät.",
+ stImportNote:"Drive, Archive.org und URL stehen in der Import-Karte des YouTube Uploaders; dort herunterladen und Datei hier hinzufügen. Direkter Import kommt später.",
+ stOpenUploader:"YouTube Uploader öffnen",stAddToTimeline:"Zur Timeline hinzufügen",stRemove:"Entfernen",
+ stTotal:"Gesamt",stSplit:"Am Playhead schneiden",stDuplicate:"Duplizieren",stDelete:"Löschen",stMoveL:"Nach links",stMoveR:"Nach rechts",stPreview:"Vorschau",
+ stNoClip:"Clip zur Timeline hinzufügen, um zu schneiden.",stTrimStart:"Start trimmen (s)",stTrimEnd:"Ende trimmen (s)",stSpeed:"Tempo",stVolume:"Clip-Lautstärke",
+ stFadeIn:"Einblenden (s)",stFadeOut:"Ausblenden (s)",stFilter:"Filter",stProps:"Clip-Eigenschaften",
+ stAddText:"Text hinzufügen",stTextPh:"Text eingeben…",stTextStart:"Start (s)",stTextEnd:"Ende (s)",stTextPos:"Position",stPosTop:"Oben",stPosCenter:"Mitte",stPosBottom:"Unten",
+ stTextSize:"Größe",stTextColor:"Farbe",stTextEmpty:"Noch kein Text. Titel, Name oder Untertitel mit Zeit hinzufügen.",
+ stMusic:"Hintergrundmusik",stAddMusic:"Musikdatei wählen",stMusicVol:"Musik-Lautstärke",stMuteOrig:"Originalton stumm",stMusicNone:"Keine Musik gewählt.",
+ stCaptionsNote:"In Phase 1 nutzen Untertitel die Textspur: jede Zeile mit Start und Ende hinzufügen. SRT-Import kommt in Phase 2.",
+ stTemplatesNote:"Vorlagen und Marke kommen in Phase 2. Phase 1 bringt Timeline, Text, Audio und Export.",
+ stProjectFile:"Projektdatei",stSaveProject:"Projekt-JSON speichern",stLoadProject:"Projekt-JSON laden",
+ stProjectNote:"JSON speichert Clips, Text und Einstellungen. Mediendateien sind nicht enthalten — mit gleichem Namen erneut hinzufügen.",
+ stExporting:"Video wird erstellt…",stExportDone:"Export bereit",stDownload:"Herunterladen",
+ stNeedClip:"Zuerst mindestens einen Clip hinzufügen.",stExportErr:"Export fehlgeschlagen. Kürzere Clips oder weniger Effekte versuchen.",
+ stPublishTitle:"Veröffentlichungszentrum",stPublishYt:"Auf YouTube veröffentlichen",
+ stPublishYtNote:"Exportiert bei Bedarf und stellt das Video in die YouTube-Uploader-Warteschlange mit Titel, Thumbnail, Zeitplan und Playlist.",
+ stReviewNeeded:"Plattform-Prüfung nötig — später",
+ stFbNote:"Facebook- und Instagram-Veröffentlichung braucht Meta-App-Prüfung.",
+ stTtNote:"TikTok-Veröffentlichung braucht App-Audit; ohne nur privat.",
+ stClose:"Schließen",stCancel:"Abbrechen",stRelink:"Datei erneut hinzufügen",stMissing:"Datei fehlt",
+ stLoaded:"Projekt geladen. Fehlende Dateien nach Name erneut hinzufügen.",stBadProject:"Das ist keine ClipForge-Studio-Projektdatei."};
+STUDIO_UI.ar={studioShort:"حرّر المقاطع على خط زمني، أضف نصًا وموسيقى، صدّر وانشر — مجانًا في متصفحك.",
+ stSeoTitle:"استوديو تحرير فيديو عبر الإنترنت — تحرير وتصدير ونشر مجانًا",
+ stSeoDesc:"ClipForge Studio محرر فيديو مجاني عبر الإنترنت: خط زمني ونص وموسيقى وتأثيرات وتصدير MP4 ونشر YouTube، كل ذلك في المتصفح دون رفع.",
+ stProject:"اسم المشروع",stExport:"تصدير MP4",stPublish:"نشر",stText:"نص",stAudio:"صوت",stEffects:"تأثيرات",stCaptions:"ترجمة",stTemplates:"قوالب",
+ stAddMedia:"إضافة فيديوهات",stMediaEmpty:"لا وسائط بعد. أضف فيديوهات من جهازك — تبقى على جهازك.",
+ stImportNote:"استيراد Drive وArchive.org وURL في بطاقة استيراد YouTube Uploader؛ نزّل هناك ثم أضف الملف هنا. الاستيراد المباشر لاحقًا.",
+ stOpenUploader:"فتح YouTube Uploader",stAddToTimeline:"إضافة إلى الخط الزمني",stRemove:"إزالة",
+ stTotal:"المجموع",stSplit:"قص عند المؤشر",stDuplicate:"تكرار",stDelete:"حذف",stMoveL:"نقل لليسار",stMoveR:"نقل لليمين",stPreview:"معاينة",
+ stNoClip:"أضف مقطعًا إلى الخط الزمني لبدء التحرير.",stTrimStart:"قص البداية (ث)",stTrimEnd:"قص النهاية (ث)",stSpeed:"السرعة",stVolume:"صوت المقطع",
+ stFadeIn:"ظهور تدريجي (ث)",stFadeOut:"اختفاء تدريجي (ث)",stFilter:"فلتر",stProps:"خصائص المقطع",
+ stAddText:"إضافة نص",stTextPh:"اكتب نصك…",stTextStart:"البداية (ث)",stTextEnd:"النهاية (ث)",stTextPos:"الموضع",stPosTop:"أعلى",stPosCenter:"وسط",stPosBottom:"أسفل",
+ stTextSize:"الحجم",stTextColor:"اللون",stTextEmpty:"لا نص بعد. أضف عنوانًا أو اسمًا أو ترجمة مع وقتها.",
+ stMusic:"موسيقى خلفية",stAddMusic:"اختيار ملف موسيقى",stMusicVol:"صوت الموسيقى",stMuteOrig:"كتم الصوت الأصلي",stMusicNone:"لم تُختر موسيقى.",
+ stCaptionsNote:"في المرحلة 1 تستخدم الترجمة مسار النص: أضف كل سطر مع البداية والنهاية. استيراد SRT في المرحلة 2.",
+ stTemplatesNote:"القوالب والعلامة في المرحلة 2. المرحلة 1 فيها الخط الزمني والنص والصوت والتصدير.",
+ stProjectFile:"ملف المشروع",stSaveProject:"حفظ مشروع JSON",stLoadProject:"تحميل مشروع JSON",
+ stProjectNote:"يحفظ JSON المقاطع والنص والإعدادات. ملفات الوسائط ليست داخله — أعد إضافتها بنفس الاسم.",
+ stExporting:"جارٍ إنشاء الفيديو…",stExportDone:"التصدير جاهز",stDownload:"تنزيل",
+ stNeedClip:"أضف مقطعًا واحدًا على الأقل أولًا.",stExportErr:"فشل التصدير. جرّب مقاطع أقصر أو تأثيرات أقل.",
+ stPublishTitle:"مركز النشر",stPublishYt:"النشر على YouTube",
+ stPublishYtNote:"يصدّر عند الحاجة ثم يضع الفيديو في قائمة YouTube Uploader مع العنوان والصورة والجدولة والقائمة.",
+ stReviewNeeded:"يحتاج مراجعة المنصة — لاحقًا",
+ stFbNote:"النشر على Facebook وInstagram يحتاج مراجعة تطبيق Meta.",
+ stTtNote:"النشر على TikTok يحتاج تدقيق التطبيق؛ بدونه نشر خاص فقط.",
+ stClose:"إغلاق",stCancel:"إلغاء",stRelink:"إعادة إضافة الملف",stMissing:"الملف مفقود",
+ stLoaded:"تم تحميل المشروع. أعد إضافة الملفات المفقودة بالاسم.",stBadProject:"هذا ليس ملف مشروع ClipForge Studio."};
+STUDIO_UI.id={studioShort:"Edit klip di linimasa, tambah teks dan musik, ekspor dan terbitkan — gratis di browser.",
+ stSeoTitle:"Studio editor video online — Edit, ekspor, terbitkan gratis",
+ stSeoDesc:"ClipForge Studio adalah editor video online gratis: linimasa, teks, musik, efek, ekspor MP4, dan terbit YouTube, semua di browser tanpa unggah.",
+ stProject:"Nama proyek",stExport:"Ekspor MP4",stPublish:"Terbitkan",stText:"Teks",stAudio:"Audio",stEffects:"Efek",stCaptions:"Caption",stTemplates:"Template",
+ stAddMedia:"Tambah video",stMediaEmpty:"Belum ada media. Tambah video dari perangkat — tetap di perangkat.",
+ stImportNote:"Impor Drive, Archive.org, dan URL ada di kartu impor YouTube Uploader; unduh di sana lalu tambah file di sini. Impor langsung menyusul.",
+ stOpenUploader:"Buka YouTube Uploader",stAddToTimeline:"Tambah ke linimasa",stRemove:"Hapus",
+ stTotal:"Total",stSplit:"Potong di playhead",stDuplicate:"Duplikat",stDelete:"Hapus",stMoveL:"Geser kiri",stMoveR:"Geser kanan",stPreview:"Pratinjau",
+ stNoClip:"Tambah klip ke linimasa untuk mulai edit.",stTrimStart:"Potong awal (d)",stTrimEnd:"Potong akhir (d)",stSpeed:"Kecepatan",stVolume:"Volume klip",
+ stFadeIn:"Fade in (d)",stFadeOut:"Fade out (d)",stFilter:"Filter",stProps:"Properti klip",
+ stAddText:"Tambah teks",stTextPh:"Tulis teks…",stTextStart:"Mulai (d)",stTextEnd:"Selesai (d)",stTextPos:"Posisi",stPosTop:"Atas",stPosCenter:"Tengah",stPosBottom:"Bawah",
+ stTextSize:"Ukuran",stTextColor:"Warna",stTextEmpty:"Belum ada teks. Tambah judul, nama, atau caption dengan waktunya.",
+ stMusic:"Musik latar",stAddMusic:"Pilih file musik",stMusicVol:"Volume musik",stMuteOrig:"Bisukan suara asli",stMusicNone:"Belum ada musik.",
+ stCaptionsNote:"Di Fase 1 caption memakai trek teks: tambah tiap baris dengan mulai dan selesai. Impor SRT di Fase 2.",
+ stTemplatesNote:"Template dan brand kit di Fase 2. Fase 1 berisi linimasa, teks, audio, dan ekspor.",
+ stProjectFile:"File proyek",stSaveProject:"Simpan proyek JSON",stLoadProject:"Muat proyek JSON",
+ stProjectNote:"JSON menyimpan klip, teks, dan pengaturan. File media tidak di dalamnya — tambah lagi dengan nama sama.",
+ stExporting:"Membuat video…",stExportDone:"Ekspor siap",stDownload:"Unduh",
+ stNeedClip:"Tambah minimal satu klip dulu.",stExportErr:"Ekspor gagal. Coba klip lebih pendek atau efek lebih sedikit.",
+ stPublishTitle:"Pusat terbit",stPublishYt:"Terbitkan ke YouTube",
+ stPublishYtNote:"Mengekspor bila perlu lalu memasukkan video ke antrean YouTube Uploader dengan judul, thumbnail, jadwal, playlist.",
+ stReviewNeeded:"Perlu tinjauan platform — menyusul",
+ stFbNote:"Terbit Facebook dan Instagram perlu tinjauan app Meta.",
+ stTtNote:"Terbit TikTok perlu audit app; tanpa itu hanya privat.",
+ stClose:"Tutup",stCancel:"Batal",stRelink:"Tambah file lagi",stMissing:"File hilang",
+ stLoaded:"Proyek dimuat. Tambah lagi file yang hilang berdasarkan nama.",stBadProject:"Itu bukan file proyek ClipForge Studio."};
+STUDIO_UI.ur={studioShort:"Timeline پر clips کاٹیں جوڑیں، text اور music لگائیں، export کر کے publish کریں — browser میں مفت۔",
+ stSeoTitle:"آن لائن ویڈیو ایڈیٹر Studio — Edit، Export، Publish مفت",
+ stSeoDesc:"ClipForge Studio مفت آن لائن ویڈیو ایڈیٹر ہے: timeline، text، music، effects، MP4 export اور YouTube publish، سب browser میں upload کے بغیر۔",
+ stProject:"Project نام",stExport:"Export MP4",stPublish:"Publish",stText:"Text",stAudio:"Audio",stEffects:"Effects",stCaptions:"Captions",stTemplates:"Templates",
+ stAddMedia:"ویڈیوز شامل کریں",stMediaEmpty:"ابھی media نہیں۔ ڈیوائس سے ویڈیو شامل کریں — فائل ڈیوائس پر رہے گی۔",
+ stImportNote:"Drive، Archive.org اور URL import YouTube Uploader کے import card میں ہے؛ وہاں اتار کر فائل یہاں شامل کریں۔ براہ راست import بعد میں آئے گا۔",
+ stOpenUploader:"YouTube Uploader کھولیں",stAddToTimeline:"Timeline میں شامل کریں",stRemove:"ہٹائیں",
+ stTotal:"کل",stSplit:"Playhead پر کاٹیں",stDuplicate:"Duplicate",stDelete:"حذف",stMoveL:"بائیں لے جائیں",stMoveR:"دائیں لے جائیں",stPreview:"Preview",
+ stNoClip:"Editing کے لیے timeline میں clip شامل کریں۔",stTrimStart:"شروع کاٹیں (s)",stTrimEnd:"آخر کاٹیں (s)",stSpeed:"رفتار",stVolume:"Clip volume",
+ stFadeIn:"Fade in (s)",stFadeOut:"Fade out (s)",stFilter:"Filter",stProps:"Clip properties",
+ stAddText:"Text شامل کریں",stTextPh:"Text لکھیں…",stTextStart:"شروع (s)",stTextEnd:"آخر (s)",stTextPos:"جگہ",stPosTop:"اوپر",stPosCenter:"درمیان",stPosBottom:"نیچے",
+ stTextSize:"سائز",stTextColor:"رنگ",stTextEmpty:"ابھی text نہیں۔ عنوان، نام یا caption اپنے وقت کے ساتھ شامل کریں۔",
+ stMusic:"Background music",stAddMusic:"Music فائل چنیں",stMusicVol:"Music volume",stMuteOrig:"اصل آواز بند کریں",stMusicNone:"Music نہیں چنا۔",
+ stCaptionsNote:"Phase 1 میں captions Text track پر لگیں گے: ہر line شروع آخر وقت کے ساتھ شامل کریں۔ SRT import Phase 2 میں آئے گا۔",
+ stTemplatesNote:"Templates اور brand kit Phase 2 میں آئیں گے۔ Phase 1 میں timeline، text، audio اور export ہے۔",
+ stProjectFile:"Project فائل",stSaveProject:"Project JSON save کریں",stLoadProject:"Project JSON load کریں",
+ stProjectNote:"JSON میں clips، text اور settings رہیں گے۔ Media فائل اندر نہیں ہوتی — اسی نام سے دوبارہ شامل کریں۔",
+ stExporting:"ویڈیو بن رہی ہے…",stExportDone:"Export تیار",stDownload:"Download",
+ stNeedClip:"پہلے کم از کم ایک clip شامل کریں۔",stExportErr:"Export ناکام۔ چھوٹے clips یا کم effects آزمائیں۔",
+ stPublishTitle:"Publish centre",stPublishYt:"YouTube پر publish کریں",
+ stPublishYtNote:"ضرورت ہو تو پہلے export ہوگا، پھر ویڈیو YouTube Uploader queue میں جائے گی — عنوان، thumbnail، schedule، playlist سمیت۔",
+ stReviewNeeded:"Platform review چاہیے — بعد میں",
+ stFbNote:"Facebook اور Instagram publish کے لیے Meta app review چاہیے۔",
+ stTtNote:"TikTok publish کے لیے app audit چاہیے؛ اس کے بغیر صرف private۔",
+ stClose:"بند کریں",stCancel:"منسوخ",stRelink:"فائل دوبارہ شامل کریں",stMissing:"فائل نہیں",
+ stLoaded:"Project load ہو گیا۔ نام سے باقی فائلیں شامل کریں۔",stBadProject:"یہ ClipForge Studio project فائل نہیں۔"};
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  STUDIO_UI[l].studioName="ClipForge Studio";
+  ["stUndo","stRedo","stMedia","stTimeline","stPlayhead","stAspect"].forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
+function stUi(){ return STUDIO_UI[LANG]||STUDIO_UI.en; }
+function stT(k){ var u=stUi(); return u[k]||STUDIO_UI.en[k]||k; }
+Object.keys(STUDIO_UI).forEach(function(l){
+  if(!TT[l]) TT[l]={};
+  TT[l].studioName=STUDIO_UI[l].studioName;
+  TT[l].studioShort=STUDIO_UI[l].studioShort;
+});
+var STUDIO_SEO={
+bn:{h:"ClipForge Studio সম্পর্কে",about:[
+ "ClipForge Studio একটাই workspace-এ পুরো কাজটা সাজায়: media যোগ করুন, timeline-এ clip কাটুন-জুড়ুন, লেখা আর গান বসান, effect দিন, তারপর MP4 export করে সরাসরি YouTube-এ publish করুন। আলাদা আলাদা tool-এ ঘুরতে হবে না, আর ফাইল কখনো সার্ভারে আপলোড হয় না — FFmpeg engine browser-এই চলে।",
+ "Phase 1-এ আছে multi-track timeline (video, text, audio), trim, split, duplicate, drag করে ক্রম বদল, speed, volume, fade, filter, বাংলা-হিন্দি লেখা ঠিকমতো বসানো, background music, project JSON save/load, আর YouTube publish। Facebook, Instagram ও TikTok publish-এর জন্য platform review লাগে বলে সেগুলো সৎভাবে পরে আসবে বলে চিহ্নিত।"],
+ faq:[["Studio কি ফ্রি?","হ্যাঁ, সম্পূর্ণ ফ্রি। অ্যাকাউন্ট, সাইন-আপ বা ওয়াটারমার্ক নেই।"],
+ ["আমার ভিডিও কি আপলোড হয়?","না। সব editing আর export আপনার browser-এই হয়; ফাইল ডিভাইস ছেড়ে যায় না। YouTube publish বাছলেই কেবল ফাইল সরাসরি YouTube-এ যায়।"],
+ ["কোন মাপে export হয়?","16:9 (1280×720), 9:16 (720×1280) আর 1:1 (960×960) canvas-এ MP4 export হয়।"],
+ ["Project save করা যাবে?","হ্যাঁ, project JSON save করে পরে load করা যায়। Media ফাইল JSON-এর ভেতরে থাকে না, নাম মিলিয়ে আবার যোগ করতে হয়।"]]},
+en:{h:"About ClipForge Studio",about:[
+ "ClipForge Studio puts the whole job in one workspace: add media, cut and join clips on a timeline, add text and music, apply effects, then export MP4 and publish straight to YouTube. No hopping between separate tools, and files are never uploaded to a server — the FFmpeg engine runs in your browser.",
+ "Phase 1 includes a multi-track timeline (video, text, audio), trim, split, duplicate, drag reorder, speed, volume, fades, filters, Bengali and Hindi text that renders correctly, background music, project JSON save/load, and YouTube publishing. Facebook, Instagram and TikTok publishing need platform review, so they are honestly marked as coming later."],
+ faq:[["Is the Studio free?","Yes, completely free. No account, no sign-up, no watermark."],
+ ["Is my video uploaded?","No. All editing and exporting happens in your browser; files never leave your device. Only when you choose YouTube publishing does the file go directly to YouTube."],
+ ["Which sizes can I export?","MP4 at 16:9 (1280×720), 9:16 (720×1280) and 1:1 (960×960)."],
+ ["Can I save a project?","Yes — save the project JSON and load it later. Media files are not inside the JSON, so re-add them by filename after loading."]]},
+hi:{h:"ClipForge Studio के बारे में",about:[
+ "ClipForge Studio पूरा काम एक workspace में रखता है: media जोड़ें, timeline पर clip काटें-जोड़ें, text और music लगाएँ, effect दें, फिर MP4 export करके सीधे YouTube पर publish करें। अलग-अलग tool में घूमना नहीं, और फ़ाइल server पर upload नहीं होती — FFmpeg engine browser में चलता है।",
+ "Phase 1 में multi-track timeline (video, text, audio), trim, split, duplicate, drag से क्रम, speed, volume, fade, filter, बांग्ला-हिन्दी text सही बैठना, background music, project JSON save/load और YouTube publish है। Facebook, Instagram व TikTok publish के लिए platform review चाहिए, इसलिए वे बाद में आएँगे कहकर चिह्नित हैं।"],
+ faq:[["क्या Studio मुफ़्त है?","हाँ, पूरी तरह मुफ़्त। अकाउंट, साइन-अप या वॉटरमार्क नहीं।"],
+ ["क्या मेरा वीडियो upload होता है?","नहीं। सारी editing और export browser में होती है; फ़ाइल डिवाइस से बाहर नहीं जाती। YouTube publish चुनने पर ही फ़ाइल सीधे YouTube जाती है।"],
+ ["किस आकार में export होता है?","16:9 (1280×720), 9:16 (720×1280) और 1:1 (960×960) canvas पर MP4।"],
+ ["क्या project save होगा?","हाँ, project JSON save करके बाद में load करें। Media फ़ाइल JSON के अंदर नहीं होती, नाम मिलाकर फिर जोड़नी होती है।"]]}
+};
+var ST_SEQ=0;
+var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
+ muteOriginal:false,aspect:"16:9",panel:"media",selClip:-1,selText:-1,
+ playhead:0,undo:[],redo:[],running:false,seq:0,msg:"",msgKind:"",
+ progress:null,result:null,publishOpen:false};
+var ST_CANVAS={"16:9":[1280,720],"9:16":[720,1280],"1:1":[960,960]};
+var ST_FILTERS=["original","gray","sepia","vintage","vivid","warm","cool","blur","sharp","invert"];
+function stFilterChain(name){
+  return {original:"",gray:"hue=s=0",
+   sepia:"colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131",
+   vintage:"curves=vintage,eq=saturation=0.85",vivid:"eq=saturation=1.45:contrast=1.08",
+   warm:"colorbalance=rs=0.18:gs=0.05:bs=-0.18",cool:"colorbalance=rs=-0.18:gs=0.02:bs=0.2",
+   blur:"boxblur=6:2",sharp:"unsharp=5:5:1.2:5:5:0.6",invert:"negate"}[name]||"";
+}
+function stClipDur(c){ return Math.max(0,(c.end-c.start))/(c.speed||1); }
+function stTotal(){ return ST.clips.reduce(function(a,c){return a+stClipDur(c);},0); }
+function stClipAt(t){
+  var acc=0;
+  for(var i=0;i<ST.clips.length;i++){
+    var d=stClipDur(ST.clips[i]);
+    if(t<acc+d || i===ST.clips.length-1)
+      return {index:i,offset:Math.max(0,t-acc),start:acc,dur:d};
+    acc+=d;
+  }
+  return null;
+}
+function stSnapshot(){
+  return JSON.stringify({name:ST.name,aspect:ST.aspect,
+    muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
+    clips:ST.clips,texts:ST.texts,
+    music:ST.music?{name:ST.music.name}:null,
+    media:ST.media.map(function(m){return {name:m.name,dur:m.dur,w:m.w,h:m.h};})});
+}
+function stPushHistory(){
+  ST.undo.push(stSnapshot());
+  if(ST.undo.length>50) ST.undo.shift();
+  ST.redo=[];
+}
+function stRestore(json){
+  var s=JSON.parse(json);
+  ST.name=s.name||ST.name; ST.aspect=s.aspect||"16:9";
+  ST.muteOriginal=!!s.muteOriginal; ST.musicVol=s.musicVol==null?0.6:s.musicVol;
+  ST.clips=s.clips||[]; ST.texts=s.texts||[];
+  ST.selClip=ST.clips.length?0:-1; ST.selText=ST.texts.length?0:-1;
+  ST.playhead=0;
+}
+function stUndo(){ if(!ST.undo.length) return;
+  ST.redo.push(stSnapshot()); stRestore(ST.undo.pop()); renderStudio(); }
+function stRedo(){ if(!ST.redo.length) return;
+  ST.undo.push(stSnapshot()); stRestore(ST.redo.pop()); renderStudio(); }
+function stMediaById(id){
+  for(var i=0;i<ST.media.length;i++) if(ST.media[i].id===id) return ST.media[i];
+  return null;
+}
+function stAtempo(speed){
+  var parts=[],s=speed;
+  while(s>2){ parts.push("atempo=2"); s/=2; }
+  while(s<0.5){ parts.push("atempo=0.5"); s*=2; }
+  parts.push("atempo="+s.toFixed(3));
+  return parts.join(",");
+}
+/* Pure export-plan builders (unit + native-FFmpeg tested). */
+function stSegArgs(clip,canvas,inName,outName,withAudio,origMuted){
+  var dur=stClipDur(clip), W=canvas[0], H=canvas[1];
+  var vf=["trim=start="+clip.start.toFixed(3)+":end="+clip.end.toFixed(3),
+    "setpts=(PTS-STARTPTS)/"+(clip.speed||1),
+    "scale="+W+":"+H+":force_original_aspect_ratio=decrease",
+    "pad="+W+":"+H+":(ow-iw)/2:(oh-ih)/2","fps=30","format=yuv420p"];
+  var f=stFilterChain(clip.filter);
+  if(f) vf.splice(2,0,f);
+  if(clip.fadeIn>0) vf.push("fade=t=in:st=0:d="+Math.min(clip.fadeIn,dur).toFixed(2));
+  if(clip.fadeOut>0) vf.push("fade=t=out:st="+Math.max(0,dur-clip.fadeOut).toFixed(2)+
+    ":d="+Math.min(clip.fadeOut,dur).toFixed(2));
+  var args=["-i",inName,"-filter_complex"];
+  var graph="[0:v]"+vf.join(",")+"[v]";
+  if(withAudio && !origMuted && clip.volume>0){
+    var af=["atrim=start="+clip.start.toFixed(3)+":end="+clip.end.toFixed(3),
+      "asetpts=PTS-STARTPTS"];
+    if(clip.speed!==1) af.push(stAtempo(clip.speed));
+    af.push("volume="+clip.volume.toFixed(2),"aresample=48000");
+    if(clip.fadeIn>0) af.push("afade=t=in:st=0:d="+Math.min(clip.fadeIn,dur).toFixed(2));
+    if(clip.fadeOut>0) af.push("afade=t=out:st="+Math.max(0,dur-clip.fadeOut).toFixed(2)+
+      ":d="+Math.min(clip.fadeOut,dur).toFixed(2));
+    graph+=";[0:a]"+af.join(",")+"[a]";
+  }else{
+    graph+=";anullsrc=channel_layout=stereo:sample_rate=48000,atrim=0:"+dur.toFixed(3)+"[a]";
+  }
+  args.push(graph,"-map","[v]","-map","[a]","-t",dur.toFixed(3),
+    "-c:v","libx264","-preset","veryfast","-crf","23",
+    "-c:a","aac","-b:a","128k","-ar","48000","-ac","2",outName);
+  return args;
+}
+function stFinalArgs(opts){
+  /* opts: {joined,total,textPngs:[{name,start,end}],musicName,musicVol,origMuted,out} */
+  var args=["-i",opts.joined], graph="", last="0:v";
+  (opts.textPngs||[]).forEach(function(p,i){
+    args.push("-loop","1","-i",p.name);
+    var out="vt"+i;
+    graph+="["+last+"]["+(i+1)+":v]overlay=0:0:enable='between(t,"+
+      p.start.toFixed(2)+","+p.end.toFixed(2)+")'["+out+"];";
+    last=out;
+  });
+  var musicIdx=1+(opts.textPngs||[]).length;
+  if(opts.musicName){
+    args.push("-stream_loop","-1","-i",opts.musicName);
+    graph+="["+musicIdx+":a]atrim=0:"+opts.total.toFixed(3)+
+      ",asetpts=PTS-STARTPTS,volume="+opts.musicVol.toFixed(2)+
+      ",aresample=48000[mus];";
+    if(opts.origMuted) graph+="[mus]anull[a]";
+    else graph+="[0:a][mus]amix=inputs=2:duration=first:normalize=0[a]";
+  }else graph+="[0:a]anull[a]";
+  args.push("-filter_complex",graph,"-map","["+last+"]","-map","[a]",
+    "-t",opts.total.toFixed(3),"-c:v","libx264","-preset","veryfast","-crf","23",
+    "-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
+    "-movflags","+faststart",opts.out);
+  return args;
+}
+function stTextCanvas(text,canvas){
+  var W=canvas[0],H=canvas[1];
+  var c=document.createElement("canvas"); c.width=W; c.height=H;
+  var g=c.getContext("2d");
+  var fs=Math.round(H*{s:.045,m:.065,l:.09}[text.size||"m"]);
+  function setFont(){ g.font='700 '+fs+'px "Hind Siliguri","Hind","Noto Sans Bengali","Noto Sans Devanagari",sans-serif'; }
+  setFont();
+  var tw=g.measureText(text.text).width, max=W*0.88;
+  if(tw>max){ fs=Math.max(14,Math.floor(fs*max/tw)); setFont(); tw=g.measureText(text.text).width; }
+  var px=fs*0.55, py=fs*0.34, bw=tw+px*2, bh=fs*1.32+py*2;
+  var x=(W-bw)/2;
+  var y=text.pos==="top"?H*0.06:text.pos==="center"?(H-bh)/2:H-bh-H*0.07;
+  var r=bh/2;
+  g.beginPath();
+  g.moveTo(x+r,y); g.lineTo(x+bw-r,y); g.arc(x+bw-r,y+r,r,-Math.PI/2,Math.PI/2);
+  g.lineTo(x+r,y+bh); g.arc(x+r,y+r,r,Math.PI/2,Math.PI*1.5);
+  g.closePath();
+  g.fillStyle="rgba(8,11,16,.55)"; g.fill();
+  g.strokeStyle="rgba(255,255,255,.22)"; g.lineWidth=Math.max(1,fs*0.03); g.stroke();
+  g.textAlign="center"; g.textBaseline="middle";
+  g.shadowColor="rgba(0,0,0,.6)"; g.shadowBlur=fs*0.15;
+  g.fillStyle=text.color||"#ffffff";
+  g.fillText(text.text,W/2,y+bh/2+fs*0.04);
+  return c;
+}
+function stProbe(file){
+  return new Promise(function(resolve){
+    var url=URL.createObjectURL(file);
+    var v=document.createElement("video");
+    v.preload="metadata"; v.muted=true; v.playsInline=true;
+    var done=false;
+    function finish(dur,w,h){
+      if(done) return; done=true;
+      resolve({url:url,dur:dur||0,w:w||0,h:h||0});
+    }
+    v.addEventListener("loadedmetadata",function(){
+      if(v.duration===Infinity){
+        v.currentTime=1e101;
+        v.addEventListener("timeupdate",function h(){
+          v.removeEventListener("timeupdate",h);
+          finish(v.duration,v.videoWidth,v.videoHeight);
+        });
+        setTimeout(function(){ finish(0,v.videoWidth,v.videoHeight); },4000);
+      }else finish(v.duration,v.videoWidth,v.videoHeight);
+    });
+    v.addEventListener("error",function(){ finish(0,0,0); });
+    setTimeout(function(){ finish(0,0,0); },10000);
+    v.src=url;
+  });
+}
+function stAddMedia(files){
+  var list=Array.prototype.slice.call(files||[]);
+  var chain=Promise.resolve();
+  list.forEach(function(file){
+    chain=chain.then(function(){
+      return stProbe(file).then(function(p){
+        var existing=null;
+        ST.media.forEach(function(m){ if(m.name===file.name && !m.file) existing=m; });
+        if(existing){
+          existing.file=file; existing.url=p.url;
+          existing.dur=p.dur||existing.dur; existing.w=p.w; existing.h=p.h;
+        }else{
+          ST.media.push({id:++ST_SEQ,file:file,url:p.url,name:file.name,
+            dur:p.dur,w:p.w,h:p.h});
+        }
+      });
+    });
+  });
+  return chain.then(function(){ renderStudio(); });
+}
+function stAddClip(mediaId){
+  var m=stMediaById(mediaId); if(!m) return;
+  stPushHistory();
+  ST.clips.push({id:++ST_SEQ,mediaId:mediaId,name:m.name,start:0,
+    end:m.dur||10,speed:1,volume:1,fadeIn:0,fadeOut:0,filter:"original"});
+  ST.selClip=ST.clips.length-1;
+  renderStudio();
+}
+function stSplitAt(t){
+  var at=stClipAt(t); if(!at) return false;
+  var c=ST.clips[at.index];
+  if(at.offset<0.1 || at.offset>at.dur-0.1) return false;
+  stPushHistory();
+  var cut=c.start+at.offset*(c.speed||1);
+  var right=JSON.parse(JSON.stringify(c));
+  right.id=++ST_SEQ; right.start=cut; right.fadeIn=0;
+  c.end=cut; c.fadeOut=0;
+  ST.clips.splice(at.index+1,0,right);
+  ST.selClip=at.index+1;
+  renderStudio();
+  return true;
+}
+function stExport(thenPublish){
+  if(ST.running) return;
+  if(!ST.clips.length){ ST.msg=stT("stNeedClip"); ST.msgKind="err"; renderStudio(); return; }
+  var missing=ST.clips.some(function(c){ var m=stMediaById(c.mediaId); return !m||!m.file; });
+  if(missing){ ST.msg=stT("stMissing")+" — "+stT("stRelink"); ST.msgKind="err"; renderStudio(); return; }
+  ST.running=true; ST.msg=""; ST.result=null;
+  var mySeq=++ST.seq;
+  function alive(){ return mySeq===ST.seq; }
+  var canvas=ST_CANVAS[ST.aspect], total=stTotal();
+  var steps=ST.clips.length+2;
+  function prog(i,frac){
+    ST.progress={label:stT("stExporting"),
+      frac:Math.min(1,(i+Math.min(1,Math.max(0,frac||0)))/steps)};
+    var bar=$("st-prog-fill"), pct=$("st-prog-pct");
+    if(bar) bar.style.width=Math.round(ST.progress.frac*100)+"%";
+    if(pct) pct.textContent=num(Math.round(ST.progress.frac*100))+"%";
+  }
+  renderStudio();
+  loadEngine().then(function(ff){
+    var written={};
+    function writeMedia(m){
+      var ext=(m.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp4";
+      var name="st_in_"+m.id+"."+ext;
+      if(written[m.id]) return Promise.resolve(name);
+      written[m.id]=name;
+      return fileBytes(m.file).then(function(b){ return ff.writeFile(name,b); })
+        .then(function(){ return name; });
+    }
+    var segNames=[];
+    var chain=Promise.resolve();
+    ST.clips.forEach(function(clip,i){
+      chain=chain.then(function(){
+        if(!alive()) throw new Error("cancelled");
+        var m=stMediaById(clip.mediaId);
+        return writeMedia(m).then(function(inName){
+          var out="st_seg_"+i+".mp4";
+          segNames.push(out);
+          state._onProgress=function(p){ prog(i,p); };
+          return ff.exec(stSegArgs(clip,canvas,inName,out,true,ST.muteOriginal))
+            .then(function(code){
+              if(code!==0){
+                /* clip may have no audio stream: retry with silent track */
+                return ff.exec(stSegArgs(clip,canvas,inName,out,false,ST.muteOriginal));
+              }
+              return code;
+            }).then(function(code){
+              state._onProgress=null;
+              if(code!==0) throw new Error("seg"+i);
+              prog(i,1);
+            });
+        });
+      });
+    });
+    return chain.then(function(){
+      if(!alive()) throw new Error("cancelled");
+      prog(ST.clips.length,0);
+      var list=segNames.map(function(n){ return "file '"+n+"'"; }).join("\n");
+      return ff.writeFile("st_list.txt",new TextEncoder().encode(list)).then(function(){
+        return ff.exec(["-f","concat","-safe","0","-i","st_list.txt",
+          "-c","copy","st_joined.mp4"]);
+      }).then(function(code){
+        if(code!==0) throw new Error("concat");
+        prog(ST.clips.length,1);
+      });
+    }).then(function(){
+      if(!alive()) throw new Error("cancelled");
+      var texts=ST.texts.filter(function(t){ return t.text.trim() && t.end>t.start; });
+      if(!texts.length && !ST.music){
+        return ff.readFile("st_joined.mp4");
+      }
+      var pngs=[];
+      var pchain=Promise.resolve();
+      texts.forEach(function(t,i){
+        pchain=pchain.then(function(){
+          var name="st_text_"+i+".png";
+          pngs.push({name:name,start:t.start,end:t.end});
+          return new Promise(function(resolve){
+            stTextCanvas(t,canvas).toBlob(function(b){
+              fileBytes(b).then(function(bytes){
+                return ff.writeFile(name,bytes);
+              }).then(resolve,resolve);
+            },"image/png");
+          });
+        });
+      });
+      return pchain.then(function(){
+        var musicName=null;
+        var mp=Promise.resolve();
+        if(ST.music && ST.music.file){
+          var ext=(ST.music.name.split(".").pop()||"mp3").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp3";
+          musicName="st_music."+ext;
+          mp=fileBytes(ST.music.file).then(function(b){
+            return ff.writeFile(musicName,b); });
+        }
+        return mp.then(function(){
+          state._onProgress=function(p){ prog(ST.clips.length+1,p); };
+          return ff.exec(stFinalArgs({joined:"st_joined.mp4",total:total,
+            textPngs:pngs,musicName:musicName,musicVol:ST.musicVol,
+            origMuted:ST.muteOriginal,out:"st_final.mp4"}))
+            .then(function(code){
+              state._onProgress=null;
+              if(code!==0) throw new Error("final");
+              return ff.readFile("st_final.mp4");
+            });
+        });
+      });
+    });
+  }).then(function(data){
+    if(!alive()) return;
+    var blob=new Blob([data],{type:"video/mp4"});
+    var safe=(ST.name||"clipforge-studio").replace(/[\\/:*?"<>|]+/g,"-").trim()||"clipforge-studio";
+    ST.result={tool:"studio",kind:"video",ext:"mp4",srcExt:"mp4",blob:blob,
+      url:URL.createObjectURL(blob),name:safe+".mp4",dur:total};
+    ST.running=false; ST.progress=null;
+    ST.msg=stT("stExportDone")+" — "+ST.result.name+" · "+sizeText(blob.size);
+    ST.msgKind="ok";
+    renderStudio();
+    if(thenPublish) ytSendToYt([ST.result]);
+  }).catch(function(e){
+    state._onProgress=null;
+    ST.running=false; ST.progress=null;
+    if(e && e.message==="cancelled"){ ST.msg=stT("stCancel"); ST.msgKind=""; }
+    else { ST.msg=stT("stExportErr"); ST.msgKind="err"; }
+    renderStudio();
+  });
+}
+function stProjectJson(){
+  return JSON.stringify({app:"clipforge-studio",version:1,name:ST.name,
+    aspect:ST.aspect,muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
+    music:ST.music?{name:ST.music.name}:null,
+    media:ST.media.map(function(m){return {id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h};}),
+    clips:ST.clips,texts:ST.texts},null,2);
+}
+function stLoadProject(text){
+  var s;
+  try{ s=JSON.parse(text); }catch(e){ return false; }
+  if(!s || s.app!=="clipforge-studio") return false;
+  stPushHistory();
+  ST.name=s.name||"My project"; ST.aspect=ST_CANVAS[s.aspect]?s.aspect:"16:9";
+  ST.muteOriginal=!!s.muteOriginal;
+  ST.musicVol=s.musicVol==null?0.6:s.musicVol;
+  ST.media=(s.media||[]).map(function(m){
+    var cur=null;
+    ST.media.forEach(function(x){ if(x.name===m.name && x.file) cur=x; });
+    return cur||{id:m.id||++ST_SEQ,file:null,url:"",name:m.name,dur:m.dur||0,w:m.w||0,h:m.h||0};
+  });
+  ST.clips=s.clips||[]; ST.texts=s.texts||[];
+  ST.music=s.music?{name:s.music.name,file:null,url:""}:null;
+  ST.selClip=ST.clips.length?0:-1; ST.selText=ST.texts.length?0:-1;
+  ST.playhead=0; ST.result=null;
+  ST.msg=stT("stLoaded"); ST.msgKind="ok";
+  renderStudio();
+  return true;
+}
+function renderStudio(){
+  var page=$("page-studio"); if(!page) return;
+  var total=stTotal();
+  var sel=ST.clips[ST.selClip]||null;
+  var selMedia=sel?stMediaById(sel.mediaId):null;
+  var panels=[["media",stT("stMedia")],["text",stT("stText")],["audio",stT("stAudio")],
+    ["effects",stT("stEffects")],["captions",stT("stCaptions")],["templates",stT("stTemplates")]];
+  var rail=panels.map(function(p){
+    return '<button class="st-rail-btn'+(ST.panel===p[0]?' on':'')+
+      '" data-st-panel="'+p[0]+'" aria-pressed="'+(ST.panel===p[0])+'">'+esc(p[1])+'</button>';
+  }).join("");
+  var panelHtml="";
+  if(ST.panel==="media"){
+    panelHtml='<button class="btn btn-primary btn-sm" id="st-add-media">'+esc(stT("stAddMedia"))+'</button>'+
+      (ST.media.length?'<ul class="st-media-list">'+ST.media.map(function(m){
+        return '<li><span class="st-thumb">'+(m.url?
+          '<video muted playsinline preload="metadata" src="'+m.url+'#t=0.5"></video>':
+          '<b>'+esc(stT("stMissing"))+'</b>')+'</span>'+
+          '<span class="st-media-meta"><b>'+esc(m.name)+'</b><small>'+
+          (m.dur?tcDec(m.dur):"—")+(m.w?" · "+m.w+"×"+m.h:"")+'</small></span>'+
+          (m.file?'<button class="btn btn-ghost btn-sm" data-st-addclip="'+m.id+'">'+
+            esc(stT("stAddToTimeline"))+'</button>'
+          :'<button class="btn btn-ghost btn-sm" id="st-relink">'+esc(stT("stRelink"))+'</button>')+
+          '</li>';
+      }).join("")+'</ul>'
+      :'<p class="hint">'+esc(stT("stMediaEmpty"))+'</p>')+
+      '<p class="hint">'+esc(stT("stImportNote"))+'</p>'+
+      '<button class="btn btn-ghost btn-sm" data-go="ytup">'+esc(stT("stOpenUploader"))+'</button>';
+  }else if(ST.panel==="text"){
+    panelHtml='<button class="btn btn-primary btn-sm" id="st-add-text">'+esc(stT("stAddText"))+'</button>'+
+      (ST.texts.length?ST.texts.map(function(t,i){
+        return '<div class="st-text-row'+(i===ST.selText?' on':'')+'" data-st-textsel="'+i+'">'+
+          '<b>'+esc(t.text||"—")+'</b><small>'+tcDec(t.start)+" – "+tcDec(t.end)+'</small></div>';
+      }).join(""):'<p class="hint">'+esc(stT("stTextEmpty"))+'</p>');
+  }else if(ST.panel==="audio"){
+    panelHtml='<h3 class="st-sec">'+esc(stT("stMusic"))+'</h3>'+
+      '<p class="hint">'+esc(ST.music?ST.music.name:stT("stMusicNone"))+'</p>'+
+      '<button class="btn btn-ghost btn-sm" id="st-add-music">'+esc(stT("stAddMusic"))+'</button>'+
+      (ST.music&&ST.music.file?'<button class="btn btn-ghost btn-sm" id="st-rm-music">'+esc(stT("stRemove"))+'</button>':"")+
+      '<label class="st-fld"><span>'+esc(stT("stMusicVol"))+' <b>'+num(Math.round(ST.musicVol*100))+'%</b></span>'+
+      '<input type="range" id="st-music-vol" min="0" max="1" step="0.05" value="'+ST.musicVol+'" /></label>'+
+      '<label class="st-check"><input type="checkbox" id="st-mute-orig"'+
+      (ST.muteOriginal?' checked':'')+' /> '+esc(stT("stMuteOrig"))+'</label>';
+  }else if(ST.panel==="effects"){
+    panelHtml='<p class="hint">'+esc(stT("stProps"))+'</p>'+(sel?
+      '<div class="st-chips">'+ST_FILTERS.map(function(f){
+        return '<button class="chip" data-st-filter="'+f+'" aria-pressed="'+
+          (sel.filter===f)+'">'+esc(tt("flt"+f.charAt(0).toUpperCase()+f.slice(1)))+'</button>';
+      }).join("")+'</div>'
+      :'<p class="hint">'+esc(stT("stNoClip"))+'</p>');
+  }else if(ST.panel==="captions"){
+    panelHtml='<p class="hint">'+esc(stT("stCaptionsNote"))+'</p>'+
+      '<button class="btn btn-primary btn-sm" id="st-add-text">'+esc(stT("stAddText"))+'</button>';
+  }else{
+    panelHtml='<p class="hint">'+esc(stT("stTemplatesNote"))+'</p>';
+  }
+  panelHtml+='<div class="st-project"><h3 class="st-sec">'+esc(stT("stProjectFile"))+'</h3>'+
+    '<button class="btn btn-ghost btn-sm" id="st-save-project">'+esc(stT("stSaveProject"))+'</button>'+
+    '<button class="btn btn-ghost btn-sm" id="st-load-project">'+esc(stT("stLoadProject"))+'</button>'+
+    '<p class="hint">'+esc(stT("stProjectNote"))+'</p></div>';
+  var aspectCls=ST.aspect==="9:16"?"st-frame-916":ST.aspect==="1:1"?"st-frame-11":"st-frame-169";
+  var activeTexts=ST.texts.filter(function(t){ return t.text.trim(); });
+  var preview='<div class="st-frame '+aspectCls+'">'+
+    (selMedia&&selMedia.url
+      ?'<video id="st-preview-video" controls playsinline preload="metadata" src="'+
+        selMedia.url+'#t='+Math.max(0,sel.start).toFixed(2)+'"></video>'
+      :'<div class="st-frame-empty">'+esc(stT("stNoClip"))+'</div>')+
+    activeTexts.map(function(t){
+      return '<span class="st-overlay st-ov-'+t.pos+'" style="color:'+esc(t.color||"#fff")+'">'+
+        esc(t.text)+'</span>';
+    }).join("")+'</div>'+
+    '<div class="st-aspect-row"><span>'+esc(stT("stAspect"))+'</span>'+
+    ["16:9","9:16","1:1"].map(function(a){
+      return '<button class="chip" data-st-aspect="'+a+'" aria-pressed="'+
+        (ST.aspect===a)+'">'+a+'</button>';
+    }).join("")+'</div>';
+  var props="";
+  if(ST.panel==="text" && ST.texts[ST.selText]){
+    var t=ST.texts[ST.selText];
+    props='<h3 class="st-sec">'+esc(stT("stText"))+'</h3>'+
+      '<label class="st-fld"><span>'+esc(stT("stText"))+'</span>'+
+      '<input type="text" id="st-text-val" class="w-text" value="'+esc(t.text)+
+      '" placeholder="'+esc(stT("stTextPh"))+'" /></label>'+
+      '<div class="st-grid2">'+
+      '<label class="st-fld"><span>'+esc(stT("stTextStart"))+'</span>'+
+      '<input type="number" id="st-text-start" min="0" step="0.5" value="'+t.start+'" /></label>'+
+      '<label class="st-fld"><span>'+esc(stT("stTextEnd"))+'</span>'+
+      '<input type="number" id="st-text-end" min="0" step="0.5" value="'+t.end+'" /></label></div>'+
+      '<label class="st-fld"><span>'+esc(stT("stTextPos"))+'</span><select id="st-text-pos" class="w-text">'+
+      [["top",stT("stPosTop")],["center",stT("stPosCenter")],["bottom",stT("stPosBottom")]]
+        .map(function(o){ return '<option value="'+o[0]+'"'+(t.pos===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'; }).join("")+
+      '</select></label>'+
+      '<div class="st-grid2"><label class="st-fld"><span>'+esc(stT("stTextSize"))+'</span>'+
+      '<select id="st-text-size" class="w-text">'+
+      [["s","S"],["m","M"],["l","L"]].map(function(o){
+        return '<option value="'+o[0]+'"'+(t.size===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join("")+
+      '</select></label>'+
+      '<label class="st-fld"><span>'+esc(stT("stTextColor"))+'</span>'+
+      '<input type="color" id="st-text-color" value="'+esc(t.color||"#ffffff")+'" /></label></div>'+
+      '<button class="btn btn-ghost btn-sm" id="st-del-text">'+esc(stT("stDelete"))+'</button>';
+  }else if(sel){
+    props='<h3 class="st-sec">'+esc(stT("stProps"))+'</h3>'+
+      '<p class="st-clip-name">'+esc(sel.name)+'</p>'+
+      '<div class="st-grid2">'+
+      '<label class="st-fld"><span>'+esc(stT("stTrimStart"))+'</span>'+
+      '<input type="number" id="st-trim-start" min="0" step="0.5" value="'+sel.start+'" /></label>'+
+      '<label class="st-fld"><span>'+esc(stT("stTrimEnd"))+'</span>'+
+      '<input type="number" id="st-trim-end" min="0" step="0.5" value="'+sel.end+'" /></label></div>'+
+      '<label class="st-fld"><span>'+esc(stT("stSpeed"))+' <b>'+num(sel.speed)+'×</b></span>'+
+      '<input type="range" id="st-speed" min="0.25" max="4" step="0.25" value="'+sel.speed+'" /></label>'+
+      '<label class="st-fld"><span>'+esc(stT("stVolume"))+' <b>'+num(Math.round(sel.volume*100))+'%</b></span>'+
+      '<input type="range" id="st-vol" min="0" max="2" step="0.1" value="'+sel.volume+'" /></label>'+
+      '<div class="st-grid2">'+
+      '<label class="st-fld"><span>'+esc(stT("stFadeIn"))+'</span>'+
+      '<input type="number" id="st-fade-in" min="0" max="5" step="0.5" value="'+sel.fadeIn+'" /></label>'+
+      '<label class="st-fld"><span>'+esc(stT("stFadeOut"))+'</span>'+
+      '<input type="number" id="st-fade-out" min="0" max="5" step="0.5" value="'+sel.fadeOut+'" /></label></div>'+
+      '<label class="st-fld"><span>'+esc(stT("stFilter"))+'</span><select id="st-filter" class="w-text">'+
+      ST_FILTERS.map(function(f){
+        return '<option value="'+f+'"'+(sel.filter===f?' selected':'')+'>'+
+          esc(tt("flt"+f.charAt(0).toUpperCase()+f.slice(1)))+'</option>'; }).join("")+
+      '</select></label>'+
+      '<div class="st-btn-row">'+
+      '<button class="btn btn-ghost btn-sm" id="st-move-l">'+esc(stT("stMoveL"))+'</button>'+
+      '<button class="btn btn-ghost btn-sm" id="st-move-r">'+esc(stT("stMoveR"))+'</button>'+
+      '<button class="btn btn-ghost btn-sm" id="st-dup">'+esc(stT("stDuplicate"))+'</button>'+
+      '<button class="btn btn-ghost btn-sm" id="st-del">'+esc(stT("stDelete"))+'</button></div>';
+  }else{
+    props='<h3 class="st-sec">'+esc(stT("stProps"))+'</h3><p class="hint">'+esc(stT("stNoClip"))+'</p>';
+  }
+  var pxPerSec=total>0?Math.max(14,Math.min(90,720/Math.max(total,1))):40;
+  var acc=0;
+  var clipBlocks=ST.clips.map(function(c,i){
+    var d=stClipDur(c), left=acc*pxPerSec, w=Math.max(56,d*pxPerSec);
+    acc+=d;
+    return '<div class="st-clip'+(i===ST.selClip?' on':'')+'" draggable="true" '+
+      'data-st-clip="'+i+'" style="left:'+left+'px;width:'+w+'px" '+
+      'title="'+esc(c.name)+'"><b>'+esc(c.name)+'</b><small>'+tcDec(d)+'</small></div>';
+  }).join("");
+  var textBlocks=ST.texts.map(function(t,i){
+    return '<div class="st-tclip'+(i===ST.selText?' on':'')+'" data-st-textsel="'+i+'" '+
+      'style="left:'+(t.start*pxPerSec)+'px;width:'+Math.max(48,(t.end-t.start)*pxPerSec)+'px">'+
+      esc(t.text||"—")+'</div>';
+  }).join("");
+  var trackW=Math.max(720,total*pxPerSec+80);
+  var timeline='<div class="st-timeline"><div class="st-tl-head">'+
+    '<b>'+esc(stT("stTimeline"))+'</b><span>'+esc(stT("stTotal"))+': '+tcDec(total)+'</span>'+
+    '<button class="btn btn-ghost btn-sm" id="st-split"'+(ST.clips.length?'':' disabled')+'>'+
+    esc(stT("stSplit"))+'</button></div>'+
+    '<label class="st-playhead-row"><span>'+esc(stT("stPlayhead"))+' '+tcDec(ST.playhead)+'</span>'+
+    '<input type="range" id="st-playhead" min="0" max="'+Math.max(total,0.1)+
+    '" step="0.1" value="'+Math.min(ST.playhead,total)+'" /></label>'+
+    '<div class="st-tracks"><div class="st-track" style="width:'+trackW+'px">'+
+    '<span class="st-track-lab">V</span>'+clipBlocks+
+    '<i class="st-playline" style="left:'+(ST.playhead*pxPerSec)+'px"></i></div>'+
+    '<div class="st-track st-track-text" style="width:'+trackW+'px">'+
+    '<span class="st-track-lab">T</span>'+textBlocks+'</div>'+
+    '<div class="st-track st-track-audio" style="width:'+trackW+'px">'+
+    '<span class="st-track-lab">A</span>'+(ST.music?
+      '<div class="st-aclip" style="width:'+Math.max(80,total*pxPerSec)+'px">'+
+      esc(ST.music.name)+'</div>':"")+'</div></div></div>';
+  var publish=ST.publishOpen?
+    '<div class="st-publish card"><h3 class="st-sec">'+esc(stT("stPublishTitle"))+'</h3>'+
+    '<div class="st-pub-row"><div><b>YouTube</b><p class="hint">'+esc(stT("stPublishYtNote"))+'</p></div>'+
+    '<button class="btn btn-primary btn-sm" id="st-pub-yt">'+esc(stT("stPublishYt"))+'</button></div>'+
+    '<div class="st-pub-row"><div><b>Facebook · Instagram</b><p class="hint">'+esc(stT("stFbNote"))+
+    '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
+    '<div class="st-pub-row"><div><b>TikTok</b><p class="hint">'+esc(stT("stTtNote"))+
+    '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
+    '<button class="btn btn-ghost btn-sm" id="st-pub-close">'+esc(stT("stClose"))+'</button></div>':"";
+  var seo=STUDIO_SEO[LANG]||STUDIO_SEO.en;
+  page.innerHTML=
+   '<div class="st-hero"><span class="hero-pill"><i></i>ClipForge Studio</span>'+
+   '<h1>'+esc(stT("stSeoTitle"))+'</h1><p>'+esc(stT("studioShort"))+'</p></div>'+
+   '<div class="st-studio">'+
+   '<div class="st-topbar"><input type="text" id="st-name" class="w-text st-name" '+
+   'value="'+esc(ST.name)+'" aria-label="'+esc(stT("stProject"))+'" />'+
+   '<button class="btn btn-ghost btn-sm" id="st-undo"'+(ST.undo.length?'':' disabled')+'>'+esc(stT("stUndo"))+'</button>'+
+   '<button class="btn btn-ghost btn-sm" id="st-redo"'+(ST.redo.length?'':' disabled')+'>'+esc(stT("stRedo"))+'</button>'+
+   '<span class="st-top-sp"></span>'+
+   '<button class="btn btn-ghost btn-sm" id="st-export"'+(ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button>'+
+   '<button class="btn btn-primary btn-sm" id="st-publish-btn">'+esc(stT("stPublish"))+'</button></div>'+
+   (ST.msg?'<p class="st-msg st-msg-'+ST.msgKind+'" role="status">'+esc(ST.msg)+'</p>':"")+
+   (ST.running?'<div class="st-prog"><div class="bar"><i id="st-prog-fill" style="width:'+
+     Math.round((ST.progress?ST.progress.frac:0)*100)+'%"></i></div>'+
+     '<span id="st-prog-pct">'+num(Math.round((ST.progress?ST.progress.frac:0)*100))+'%</span>'+
+     '<button class="btn btn-ghost btn-sm" id="st-export-cancel">'+esc(stT("stCancel"))+'</button></div>':"")+
+   (ST.result?'<div class="st-result"><b>'+esc(stT("stExportDone"))+'</b><span>'+
+     esc(ST.result.name)+' · '+sizeText(ST.result.blob.size)+'</span>'+
+     '<button class="btn btn-primary btn-sm" id="st-download">'+esc(stT("stDownload"))+'</button>'+
+     '<button class="btn btn-ghost btn-sm" id="st-result-yt">'+esc(stT("stPublishYt"))+'</button></div>':"")+
+   publish+
+   '<div class="st-work"><nav class="st-rail" aria-label="Studio">'+rail+'</nav>'+
+   '<aside class="st-panel">'+panelHtml+'</aside>'+
+   '<section class="st-stage"><h2 class="sr">'+esc(stT("stPreview"))+'</h2>'+preview+'</section>'+
+   '<aside class="st-props">'+props+'</aside></div>'+
+   timeline+'</div>'+
+   '<input type="file" id="st-media-file" class="sr" multiple accept="video/*,.mp4,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.m4v,.3gp" aria-label="'+esc(stT("stAddMedia"))+'" />'+
+   '<input type="file" id="st-music-file" class="sr" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" aria-label="'+esc(stT("stMusic"))+'" />'+
+   '<input type="file" id="st-project-file" class="sr" accept=".json,application/json" aria-label="'+esc(stT("stLoadProject"))+'" />'+
+   '<section class="st-seo"><h2>'+esc(seo.h)+'</h2>'+
+   seo.about.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join("")+
+   seo.faq.map(function(q){
+     return '<details class="faq"><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>';
+   }).join("")+'</section>';
+  stBind(page);
+}
+function stBind(page){
+  function on(id,ev,fn){ var el=$(id); if(el) el.addEventListener(ev,fn); }
+  $$("[data-st-panel]",page).forEach(function(b){
+    b.addEventListener("click",function(){ ST.panel=b.dataset.stPanel; renderStudio(); });
+  });
+  $$("[data-go]",page).forEach(function(a){
+    a.addEventListener("click",function(ev){ ev.preventDefault(); go(a.dataset.go); });
+  });
+  on("st-name","input",function(){ ST.name=this.value; });
+  on("st-undo","click",stUndo);
+  on("st-redo","click",stRedo);
+  on("st-export","click",function(){ stExport(false); });
+  on("st-export-cancel","click",function(){ ST.seq++; });
+  on("st-publish-btn","click",function(){ ST.publishOpen=!ST.publishOpen; renderStudio(); });
+  on("st-pub-close","click",function(){ ST.publishOpen=false; renderStudio(); });
+  on("st-pub-yt","click",function(){
+    if(ST.result) ytSendToYt([ST.result]); else stExport(true);
+  });
+  on("st-download","click",function(){
+    if(ST.result) openDownload({kind:"clip",item:ST.result,back:"studio"});
+  });
+  on("st-result-yt","click",function(){ if(ST.result) ytSendToYt([ST.result]); });
+  on("st-add-media","click",function(){ if($("st-media-file")) $("st-media-file").click(); });
+  on("st-relink","click",function(){ if($("st-media-file")) $("st-media-file").click(); });
+  on("st-media-file","change",function(){
+    var files=Array.prototype.slice.call(this.files||[]);
+    this.value="";
+    if(files.length) stAddMedia(files);
+  });
+  $$("[data-st-addclip]",page).forEach(function(b){
+    b.addEventListener("click",function(){ stAddClip(+b.dataset.stAddclip); });
+  });
+  on("st-add-text","click",function(){
+    stPushHistory();
+    var start=Math.min(ST.playhead,Math.max(0,stTotal()-3));
+    ST.texts.push({id:++ST_SEQ,text:"",start:Math.round(start*10)/10,
+      end:Math.round((start+3)*10)/10,pos:"bottom",size:"m",color:"#ffffff"});
+    ST.selText=ST.texts.length-1; ST.panel="text";
+    renderStudio();
+    var inp=$("st-text-val"); if(inp) inp.focus();
+  });
+  $$("[data-st-textsel]",page).forEach(function(el){
+    el.addEventListener("click",function(){
+      ST.selText=+el.dataset.stTextsel; ST.panel="text"; renderStudio();
+    });
+  });
+  on("st-add-music","click",function(){ if($("st-music-file")) $("st-music-file").click(); });
+  on("st-music-file","change",function(){
+    var f=this.files&&this.files[0]; this.value="";
+    if(f){ stPushHistory();
+      ST.music={file:f,url:URL.createObjectURL(f),name:f.name}; renderStudio(); }
+  });
+  on("st-rm-music","click",function(){ stPushHistory(); ST.music=null; renderStudio(); });
+  on("st-music-vol","input",function(){ ST.musicVol=+this.value; renderStudio(); });
+  on("st-mute-orig","change",function(){
+    stPushHistory(); ST.muteOriginal=this.checked; renderStudio();
+  });
+  $$("[data-st-filter]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var c=ST.clips[ST.selClip]; if(!c) return;
+      stPushHistory(); c.filter=b.dataset.stFilter; renderStudio();
+    });
+  });
+  $$("[data-st-aspect]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      stPushHistory(); ST.aspect=b.dataset.stAspect; renderStudio();
+    });
+  });
+  on("st-save-project","click",function(){
+    var blob=new Blob([stProjectJson()],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=(ST.name||"clipforge-studio").replace(/[\\/:*?"<>|]+/g,"-")+".studio.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  });
+  on("st-load-project","click",function(){
+    if($("st-project-file")) $("st-project-file").click(); });
+  on("st-project-file","change",function(){
+    var f=this.files&&this.files[0]; this.value="";
+    if(!f) return;
+    f.text().then(function(t){
+      if(!stLoadProject(t)){
+        ST.msg=stT("stBadProject"); ST.msgKind="err"; renderStudio();
+      }
+    });
+  });
+  on("st-playhead","input",function(){
+    ST.playhead=+this.value;
+    var at=stClipAt(ST.playhead);
+    if(at) ST.selClip=at.index;
+    renderStudio();
+  });
+  on("st-split","click",function(){ stSplitAt(ST.playhead); });
+  $$("[data-st-clip]",page).forEach(function(el){
+    el.addEventListener("click",function(){
+      ST.selClip=+el.dataset.stClip; renderStudio();
+    });
+    el.addEventListener("dragstart",function(ev){
+      ev.dataTransfer.setData("text/plain",el.dataset.stClip);
+    });
+    el.addEventListener("dragover",function(ev){ ev.preventDefault(); });
+    el.addEventListener("drop",function(ev){
+      ev.preventDefault();
+      var from=+ev.dataTransfer.getData("text/plain"), to=+el.dataset.stClip;
+      if(isNaN(from)||from===to) return;
+      stPushHistory();
+      var item=ST.clips.splice(from,1)[0];
+      ST.clips.splice(to,0,item);
+      ST.selClip=to;
+      renderStudio();
+    });
+  });
+  var sel=ST.clips[ST.selClip];
+  function clipNum(id,fn){
+    on(id,"change",function(){ if(!sel) return; stPushHistory(); fn(+this.value); renderStudio(); });
+  }
+  clipNum("st-trim-start",function(v){
+    var m=stMediaById(sel.mediaId);
+    sel.start=Math.max(0,Math.min(v,sel.end-0.1));
+    if(m&&m.dur) sel.start=Math.min(sel.start,m.dur-0.1);
+  });
+  clipNum("st-trim-end",function(v){
+    var m=stMediaById(sel.mediaId);
+    sel.end=Math.max(sel.start+0.1,v);
+    if(m&&m.dur) sel.end=Math.min(sel.end,m.dur);
+  });
+  clipNum("st-fade-in",function(v){ sel.fadeIn=Math.max(0,Math.min(5,v||0)); });
+  clipNum("st-fade-out",function(v){ sel.fadeOut=Math.max(0,Math.min(5,v||0)); });
+  on("st-speed","change",function(){
+    if(!sel) return; stPushHistory(); sel.speed=+this.value; renderStudio(); });
+  on("st-vol","change",function(){
+    if(!sel) return; stPushHistory(); sel.volume=+this.value; renderStudio(); });
+  on("st-filter","change",function(){
+    if(!sel) return; stPushHistory(); sel.filter=this.value; renderStudio(); });
+  on("st-move-l","click",function(){
+    var i=ST.selClip; if(i<1) return;
+    stPushHistory();
+    var x=ST.clips[i-1]; ST.clips[i-1]=ST.clips[i]; ST.clips[i]=x;
+    ST.selClip=i-1; renderStudio();
+  });
+  on("st-move-r","click",function(){
+    var i=ST.selClip; if(i<0||i>=ST.clips.length-1) return;
+    stPushHistory();
+    var x=ST.clips[i+1]; ST.clips[i+1]=ST.clips[i]; ST.clips[i]=x;
+    ST.selClip=i+1; renderStudio();
+  });
+  on("st-dup","click",function(){
+    if(!sel) return;
+    stPushHistory();
+    var copy=JSON.parse(JSON.stringify(sel)); copy.id=++ST_SEQ;
+    ST.clips.splice(ST.selClip+1,0,copy);
+    ST.selClip++;
+    renderStudio();
+  });
+  on("st-del","click",function(){
+    if(!sel) return;
+    stPushHistory();
+    ST.clips.splice(ST.selClip,1);
+    ST.selClip=Math.min(ST.selClip,ST.clips.length-1);
+    renderStudio();
+  });
+  var txt=ST.texts[ST.selText];
+  on("st-text-val","input",function(){ if(txt) txt.text=this.value; });
+  on("st-text-val","change",function(){ renderStudio(); });
+  function textNum(id,fn){
+    on(id,"change",function(){ if(!txt) return; stPushHistory(); fn(+this.value); renderStudio(); });
+  }
+  textNum("st-text-start",function(v){ txt.start=Math.max(0,v||0);
+    if(txt.end<=txt.start) txt.end=txt.start+1; });
+  textNum("st-text-end",function(v){ txt.end=Math.max(txt.start+0.5,v||0); });
+  on("st-text-pos","change",function(){
+    if(!txt) return; stPushHistory(); txt.pos=this.value; renderStudio(); });
+  on("st-text-size","change",function(){
+    if(!txt) return; stPushHistory(); txt.size=this.value; renderStudio(); });
+  on("st-text-color","change",function(){
+    if(!txt) return; stPushHistory(); txt.color=this.value; renderStudio(); });
+  on("st-del-text","click",function(){
+    if(!txt) return;
+    stPushHistory();
+    ST.texts.splice(ST.selText,1);
+    ST.selText=Math.min(ST.selText,ST.texts.length-1);
+    renderStudio();
+  });
+}
+
+
+function studioHomeBannerHtml(){
+  if(typeof stT!=="function") return "";
+  return '<a class="st-home-banner" href="'+pageUrl("studio")+'">'+
+    '<span class="ic" aria-hidden="true">'+STUDIO_ICON+'</span>'+
+    '<span><b>ClipForge Studio</b><small>'+esc(stT("studioShort"))+'</small></span>'+
+    '<span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
+}
 
 collectI18n();
 syncTheme();
