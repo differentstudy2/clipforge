@@ -140,6 +140,23 @@ not deployed).
 
 ## What's new in this update
 
+- **YouTube Uploader file-select fix** (v1.6.2, 2026-12-15): owner
+  screenshot showed connected channel but choosing a video added
+  nothing — queue stayed "No videos yet", validation said "Choose a
+  video file first." Root cause in `ytBind`: `var files=input.files;
+  input.value="";` — `input.files` is a LIVE FileList in Chrome, so
+  clearing the value emptied it before the length check. Fix: copy
+  first (`Array.prototype.slice.call(input.files||[])`), then clear;
+  drag-drop handler copies the same way. Audited every other
+  `input.value=""` in app.js: merge/slideshow/generic pickers already
+  slice-copy, single-file pickers capture the File object before
+  clearing — only the YouTube picker had the bug. APP_VERSION
+  1.6.1 → 1.6.2 with timeline entry; cache
+  `?v=20261215-ytfileselect`. Checked by
+  `tools-build/verify_yt_fileselect.js` (incl. live-FileList
+  regression simulation). Owner retest: refresh, Add videos — file
+  appears in queue with title auto-filled, then Upload.
+
 - **YouTube Uploader upload-feedback fix** (v1.6.1, 2026-12-15): owner
   test showed pressing Upload gave no visible feedback. Root cause:
   validation silently disabled the button (small hint only), progress
@@ -452,7 +469,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytfeedback`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-ytfileselect`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -477,6 +494,10 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 YouTube Uploader file-select fix (v1.6.2): live
+  FileList was cleared before reading, so chosen videos never joined
+  the queue; copy-then-clear fix + drop handler. 45 live tools,
+  sitemap 55 URLs. Cache `?v=20261215-ytfileselect`.
 - 2026-12-15 YouTube Uploader feedback fix (v1.6.1): upload banner
   above the button (starting/%/success/Google error reason + retry),
   validation no longer silently disables, queue error text + retry.

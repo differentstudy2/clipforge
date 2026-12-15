@@ -9553,8 +9553,11 @@ function ytBind(page){
     });
   });
   if(input) input.addEventListener("change",function(){
-    var files=input.files; input.value="";
-    if(files&&files.length) ytAddFiles(files);
+    /* Copy first: input.files is a LIVE FileList — clearing value
+       empties it, so the old code saw length 0 and added nothing. */
+    var files=Array.prototype.slice.call(input.files||[]);
+    input.value="";
+    if(files.length) ytAddFiles(files);
   });
   var drop=$("ytup-drop");
   if(drop){
@@ -9565,8 +9568,9 @@ function ytBind(page){
       drop.addEventListener(e,function(ev){ ev.preventDefault(); drop.classList.remove("over"); });
     });
     drop.addEventListener("drop",function(ev){
-      var files=ev.dataTransfer&&ev.dataTransfer.files;
-      if(files&&files.length&&!st.running) ytAddFiles(files);
+      var files=Array.prototype.slice.call(
+        (ev.dataTransfer&&ev.dataTransfer.files)||[]);
+      if(files.length&&!st.running) ytAddFiles(files);
     });
   }
   $$("[data-go]",page).forEach(function(a){
@@ -12164,7 +12168,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.6.1";
+var APP_VERSION="1.6.2";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -12250,6 +12254,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.6.2","2026-12-15","fix",{
+  bn:["YouTube আপলোডারে ভিডিও বাছাই ঠিক হলো","ভিডিও ফাইল বাছলেও queue-তে যোগ হচ্ছিল না — browser-এর live file list পরিষ্কার হয়ে যাওয়ায়। এখন ফাইল বাছলেই queue-তে দেখাবে আর শিরোনাম ফাইলের নাম থেকে নিজে বসবে।"],
+  en:["YouTube Uploader file pick fixed","Choosing a video was not adding it to the queue — the browser's live file list was being cleared before it was read. Now the file appears in the queue at once, with the title filled from its name."],
+  hi:["YouTube अपलोडर में वीडियो चुनना ठीक हुआ","वीडियो फ़ाइल चुनने पर भी queue में नहीं जुड़ रही थी — browser की live file list पढ़ने से पहले साफ़ हो जाती थी। अब फ़ाइल तुरंत queue में दिखेगी और शीर्षक नाम से अपने आप भरेगा।"]}],
  ["1.6.1","2026-12-15","fix",{
   bn:["YouTube আপলোডে এখন সঙ্গে সঙ্গে ফল দেখা যাবে","আপলোড বোতাম চাপলেই ওপরে বড় বার্তা: আপলোড শুরু, শতাংশ, সফল লিংক, কিংবা YouTube-এর আসল error কারণসহ আর আবার চেষ্টার বোতাম। আগে বার্তা পেজের অনেক নিচে যেত বলে দেখা যেত না।"],
   en:["YouTube upload now shows instant feedback","Pressing Upload now shows a big banner right above the button: starting, live percentage, the success link, or YouTube's real error with its reason and a retry button. Before, the message landed far down the page and was easy to miss."],
