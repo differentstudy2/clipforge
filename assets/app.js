@@ -8940,6 +8940,19 @@ ur:{ytupName:"YouTube اپ لوڈر",ytupShort:"ClipForge سے اپنے YouTube 
 /* YouTube studio strings (v1.6.0), all 10 languages. */
 var YT2_UI={"en": {"ytStudio": "Upload studio", "ytQueue": "Upload queue", "ytAddVideos": "Add videos", "ytQueueEmpty": "No videos yet — add one or many; they upload one by one.", "ytRemove": "Remove", "ytStatusReady": "Ready", "ytStatusUploading": "Uploading", "ytStatusDone": "Done", "ytStatusError": "Failed", "ytStatusCancelled": "Cancelled", "ytOverall": "Finished", "ytThumb": "Custom thumbnail", "ytThumbNote": "JPG/PNG, 1280×720 works best. Custom thumbnails need a phone-verified channel; if YouTube rejects it, the video still uploads and the queue shows why.", "ytThumbPick": "Choose file", "ytMakeThumb": "Make one in Thumbnail Maker", "ytSchedule": "Schedule publish", "ytScheduleNote": "Pick a future date and time. The video uploads as private and YouTube publishes it then. Leave empty to publish by privacy choice.", "ytPlaylist": "Playlist", "ytPlaylistNone": "No playlist", "ytPlaylistNew": "Create new playlist…", "ytPlaylistName": "New playlist name", "ytCaption": "Caption file (SRT)", "ytCaptionNote": "Optional SRT subtitles, added after the video upload. Language is chosen beside the file button.", "ytChapters": "Chapters", "ytChapterAdd": "Add chapter", "ytChapterTitle": "Chapter title", "ytChapterNote": "Rows become a chapter list at the end of the description. First chapter starts at 00:00; YouTube needs at least 3 chapters, 10 seconds apart.", "ytTemplates": "Metadata templates", "ytTplName": "Template name", "ytTplSave": "Save template", "ytTplLoad": "Load", "ytTplDelete": "Delete", "ytTplExport": "Export JSON", "ytTplImport": "Import JSON", "ytTplNote": "Templates live in this tab only (nothing is stored). Export JSON to keep them for next time.", "ytHelper": "Title & tags helper", "ytHelperBtn": "Suggest from title", "ytHelperNote": "Local helper, not AI: title variants, a description skeleton and tags are built from your words on this device.", "ytStats": "Channel stats", "ytSubs": "Subscribers", "ytViews": "Views", "ytVideos": "Videos", "ytRecent": "Recent uploads", "ytHistory": "Uploaded in this session", "ytChannelPick": "Upload to channel", "ytChannelNote": "Brand accounts: Google sign-in decides which channels appear here; switch account on Google's page if yours is missing.", "ytSplitNote": "Long video? Split it into parts first, then add all parts here as a queue.", "ytSplitLink": "Open Video Splitter", "ytReconsent": "New studio features need extra YouTube permission (playlists, captions, thumbnails) — Google will ask you to approve again on connect.", "ytStepThumb": "Thumbnail", "ytStepPlaylist": "Playlist", "ytStepCaption": "Captions", "ytStepOk": "done", "ytStepFail": "failed — see YouTube Studio"}, "bn": {"ytStudio": "আপলোড স্টুডিও", "ytQueue": "আপলোডের সারি", "ytAddVideos": "ভিডিও যোগ করুন", "ytQueueEmpty": "এখনো ভিডিও নেই — একটা বা অনেকগুলো যোগ করুন; একে একে আপলোড হবে।", "ytRemove": "সরান", "ytStatusReady": "প্রস্তুত", "ytStatusUploading": "আপলোড হচ্ছে", "ytStatusDone": "হয়ে গেছে", "ytStatusError": "ব্যর্থ", "ytStatusCancelled": "বাতিল", "ytOverall": "শেষ হয়েছে", "ytThumb": "কাস্টম থাম্বনেইল", "ytThumbNote": "JPG/PNG, 1280×720 সবচেয়ে ভালো। কাস্টম থাম্বনেইলের জন্য ফোন-যাচাই করা চ্যানেল লাগে; YouTube না নিলে ভিডিও তবু উঠবে আর সারিতে কারণ দেখাবে।", "ytThumbPick": "ফাইল বাছুন", "ytMakeThumb": "Thumbnail Maker-এ বানান", "ytSchedule": "সময় ঠিক করে প্রকাশ", "ytScheduleNote": "ভবিষ্যতের তারিখ-সময় বাছুন। ভিডিও প্রাইভেট হয়ে উঠবে, ওই সময়ে YouTube প্রকাশ করবে। খালি রাখলে গোপনীয়তা অনুযায়ী প্রকাশ হবে।", "ytPlaylist": "প্লেলিস্ট", "ytPlaylistNone": "প্লেলিস্ট নয়", "ytPlaylistNew": "নতুন প্লেলিস্ট বানান…", "ytPlaylistName": "নতুন প্লেলিস্টের নাম", "ytCaption": "ক্যাপশন ফাইল (SRT)", "ytCaptionNote": "ঐচ্ছিক SRT সাবটাইটেল, ভিডিও ওঠার পর যোগ হবে। পাশের বোতামে ভাষা বাছুন।", "ytChapters": "অধ্যায়", "ytChapterAdd": "অধ্যায় যোগ করুন", "ytChapterTitle": "অধ্যায়ের শিরোনাম", "ytChapterNote": "সারিগুলো বর্ণনার শেষে অধ্যায়ের তালিকা হবে। প্রথম অধ্যায় 00:00 থেকে; YouTube-এর জন্য অন্তত ৩টা অধ্যায়, ১০ সেকেন্ড ব্যবধানে লাগে।", "ytTemplates": "মেটাডেটা টেমপ্লেট", "ytTplName": "টেমপ্লেটের নাম", "ytTplSave": "টেমপ্লেট রাখুন", "ytTplLoad": "বসান", "ytTplDelete": "মুছুন", "ytTplExport": "JSON রপ্তানি", "ytTplImport": "JSON আমদানি", "ytTplNote": "টেমপ্লেট শুধু এই ট্যাবেই থাকে (কিছু সংরক্ষিত হয় না)। পরেরবারের জন্য JSON রপ্তানি করে রাখুন।", "ytHelper": "শিরোনাম ও ট্যাগ সহায়ক", "ytHelperBtn": "শিরোনাম থেকে সাজেশন", "ytHelperNote": "স্থানীয় সহায়ক, AI নয়: আপনার শব্দ থেকেই এই ডিভাইসে শিরোনামের রূপ, বর্ণনার ছাঁচ আর ট্যাগ তৈরি হয়।", "ytStats": "চ্যানেলের হিসাব", "ytSubs": "সাবস্ক্রাইবার", "ytViews": "ভিউ", "ytVideos": "ভিডিও", "ytRecent": "সাম্প্রতিক আপলোড", "ytHistory": "এই সেশনে আপলোড", "ytChannelPick": "কোন চ্যানেলে উঠবে", "ytChannelNote": "Brand account: Google সাইন-ইনই ঠিক করে কোন চ্যানেল এখানে আসবে; আপনারটা না থাকলে Google পেজে অ্যাকাউন্ট বদলান।", "ytSplitNote": "লম্বা ভিডিও? আগে অংশে কেটে নিন, তারপর সব অংশ এখানে সারিতে যোগ করুন।", "ytSplitLink": "Video Splitter খুলুন", "ytReconsent": "নতুন স্টুডিও সুবিধায় বাড়তি YouTube অনুমতি লাগবে (প্লেলিস্ট, ক্যাপশন, থাম্বনেইল) — যুক্ত হওয়ার সময় Google আবার অনুমতি চাইবে।", "ytStepThumb": "থাম্বনেইল", "ytStepPlaylist": "প্লেলিস্ট", "ytStepCaption": "ক্যাপশন", "ytStepOk": "হয়ে গেছে", "ytStepFail": "ব্যর্থ — YouTube Studio দেখুন"}, "hi": {"ytStudio": "अपलोड स्टूडियो", "ytQueue": "अपलोड कतार", "ytAddVideos": "वीडियो जोड़ें", "ytQueueEmpty": "अभी वीडियो नहीं — एक या कई जोड़ें; एक-एक करके अपलोड होंगे।", "ytRemove": "हटाएँ", "ytStatusReady": "तैयार", "ytStatusUploading": "अपलोड हो रहा है", "ytStatusDone": "हो गया", "ytStatusError": "विफल", "ytStatusCancelled": "रद्द", "ytOverall": "पूरे हुए", "ytThumb": "कस्टम थंबनेल", "ytThumbNote": "JPG/PNG, 1280×720 सबसे अच्छा। कस्टम थंबनेल के लिए फ़ोन-सत्यापित चैनल चाहिए; YouTube न ले तो वीडियो फिर भी चढ़ेगा और कतार में कारण दिखेगा।", "ytThumbPick": "फ़ाइल चुनें", "ytMakeThumb": "Thumbnail Maker में बनाएँ", "ytSchedule": "समय तय करके प्रकाशित करें", "ytScheduleNote": "आने वाली तारीख़-समय चुनें। वीडियो प्राइवेट चढ़ेगा और YouTube तब प्रकाशित करेगा। खाली छोड़ें तो गोपनीयता अनुसार प्रकाशित होगा।", "ytPlaylist": "प्लेलिस्ट", "ytPlaylistNone": "कोई प्लेलिस्ट नहीं", "ytPlaylistNew": "नई प्लेलिस्ट बनाएँ…", "ytPlaylistName": "नई प्लेलिस्ट का नाम", "ytCaption": "कैप्शन फ़ाइल (SRT)", "ytCaptionNote": "वैकल्पिक SRT सबटाइटल, वीडियो चढ़ने के बाद जुड़ेगा। पास के बटन से भाषा चुनें।", "ytChapters": "अध्याय", "ytChapterAdd": "अध्याय जोड़ें", "ytChapterTitle": "अध्याय शीर्षक", "ytChapterNote": "पंक्तियाँ विवरण के अंत में अध्याय सूची बनेंगी। पहला अध्याय 00:00 से; YouTube को कम से कम 3 अध्याय, 10 सेकंड अंतर पर चाहिए।", "ytTemplates": "मेटाडेटा टेम्पलेट", "ytTplName": "टेम्पलेट नाम", "ytTplSave": "टेम्पलेट रखें", "ytTplLoad": "लगाएँ", "ytTplDelete": "मिटाएँ", "ytTplExport": "JSON निर्यात", "ytTplImport": "JSON आयात", "ytTplNote": "टेम्पलेट सिर्फ़ इस टैब में रहते हैं (कुछ संग्रहीत नहीं होता)। अगली बार के लिए JSON निर्यात करके रखें।", "ytHelper": "शीर्षक व टैग सहायक", "ytHelperBtn": "शीर्षक से सुझाव", "ytHelperNote": "स्थानीय सहायक, AI नहीं: आपके शब्दों से ही इस डिवाइस पर शीर्षक रूप, विवरण ढाँचा और टैग बनते हैं।", "ytStats": "चैनल आँकड़े", "ytSubs": "सब्सक्राइबर", "ytViews": "व्यू", "ytVideos": "वीडियो", "ytRecent": "हाल के अपलोड", "ytHistory": "इस सेशन में अपलोड", "ytChannelPick": "किस चैनल पर चढ़ेगा", "ytChannelNote": "Brand account: Google साइन-इन तय करता है कौन से चैनल यहाँ आएँगे; आपका न हो तो Google पेज पर खाता बदलें।", "ytSplitNote": "लंबा वीडियो? पहले हिस्सों में काटें, फिर सभी हिस्से यहाँ कतार में जोड़ें।", "ytSplitLink": "Video Splitter खोलें", "ytReconsent": "नई स्टूडियो सुविधाओं के लिए अतिरिक्त YouTube अनुमति चाहिए (प्लेलिस्ट, कैप्शन, थंबनेल) — जुड़ते समय Google फिर अनुमति माँगेगा।", "ytStepThumb": "थंबनेल", "ytStepPlaylist": "प्लेलिस्ट", "ytStepCaption": "कैप्शन", "ytStepOk": "हो गया", "ytStepFail": "विफल — YouTube Studio देखें"}, "es": {"ytStudio": "Estudio de subida", "ytQueue": "Cola de subida", "ytAddVideos": "Añadir vídeos", "ytQueueEmpty": "Sin vídeos aún: añade uno o varios; suben uno a uno.", "ytRemove": "Quitar", "ytStatusReady": "Listo", "ytStatusUploading": "Subiendo", "ytStatusDone": "Hecho", "ytStatusError": "Falló", "ytStatusCancelled": "Cancelado", "ytOverall": "Terminados", "ytThumb": "Miniatura personalizada", "ytThumbNote": "JPG/PNG, 1280×720 es ideal. Requiere canal verificado por teléfono; si YouTube la rechaza, el vídeo sube igual y la cola lo indica.", "ytThumbPick": "Elegir archivo", "ytMakeThumb": "Crear en Thumbnail Maker", "ytSchedule": "Programar publicación", "ytScheduleNote": "Elige fecha y hora futuras. El vídeo sube privado y YouTube lo publica entonces. Vacío = según privacidad.", "ytPlaylist": "Lista de reproducción", "ytPlaylistNone": "Sin lista", "ytPlaylistNew": "Crear lista nueva…", "ytPlaylistName": "Nombre de la lista", "ytCaption": "Archivo de subtítulos (SRT)", "ytCaptionNote": "SRT opcional, se añade tras subir el vídeo. Elige el idioma junto al botón.", "ytChapters": "Capítulos", "ytChapterAdd": "Añadir capítulo", "ytChapterTitle": "Título del capítulo", "ytChapterNote": "Las filas forman la lista de capítulos al final de la descripción. El primero empieza en 00:00; YouTube pide al menos 3, separados 10 s.", "ytTemplates": "Plantillas de metadatos", "ytTplName": "Nombre de plantilla", "ytTplSave": "Guardar plantilla", "ytTplLoad": "Cargar", "ytTplDelete": "Borrar", "ytTplExport": "Exportar JSON", "ytTplImport": "Importar JSON", "ytTplNote": "Las plantillas viven solo en esta pestaña. Exporta JSON para guardarlas.", "ytHelper": "Ayudante de título y etiquetas", "ytHelperBtn": "Sugerir desde el título", "ytHelperNote": "Ayudante local, no IA: variantes de título, descripción y etiquetas desde tus palabras.", "ytStats": "Estadísticas del canal", "ytSubs": "Suscriptores", "ytViews": "Vistas", "ytVideos": "Vídeos", "ytRecent": "Subidas recientes", "ytHistory": "Subidos en esta sesión", "ytChannelPick": "Subir al canal", "ytChannelNote": "Cuentas de marca: el inicio de sesión de Google decide qué canales aparecen aquí.", "ytSplitNote": "¿Vídeo largo? Divídelo primero y añade las partes a la cola.", "ytSplitLink": "Abrir Video Splitter", "ytReconsent": "Las nuevas funciones piden permiso extra de YouTube; Google lo pedirá al conectar.", "ytStepThumb": "Miniatura", "ytStepPlaylist": "Lista", "ytStepCaption": "Subtítulos", "ytStepOk": "hecho", "ytStepFail": "falló: mira YouTube Studio"}, "pt": {"ytStudio": "Estúdio de envio", "ytQueue": "Fila de envio", "ytAddVideos": "Adicionar vídeos", "ytQueueEmpty": "Sem vídeos ainda: adicione um ou vários; sobem um a um.", "ytRemove": "Remover", "ytStatusReady": "Pronto", "ytStatusUploading": "Enviando", "ytStatusDone": "Feito", "ytStatusError": "Falhou", "ytStatusCancelled": "Cancelado", "ytOverall": "Concluídos", "ytThumb": "Miniatura personalizada", "ytThumbNote": "JPG/PNG, 1280×720 é ideal. Exige canal verificado por telefone; se o YouTube recusar, o vídeo sobe mesmo assim.", "ytThumbPick": "Escolher arquivo", "ytMakeThumb": "Criar no Thumbnail Maker", "ytSchedule": "Agendar publicação", "ytScheduleNote": "Escolha data e hora futuras. O vídeo sobe privado e o YouTube publica então. Vazio = pela privacidade.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Sem playlist", "ytPlaylistNew": "Criar nova playlist…", "ytPlaylistName": "Nome da playlist", "ytCaption": "Arquivo de legendas (SRT)", "ytCaptionNote": "SRT opcional, adicionado após o envio. Escolha o idioma ao lado do botão.", "ytChapters": "Capítulos", "ytChapterAdd": "Adicionar capítulo", "ytChapterTitle": "Título do capítulo", "ytChapterNote": "As linhas viram a lista de capítulos no fim da descrição. O primeiro começa em 00:00; o YouTube pede ao menos 3, com 10 s de intervalo.", "ytTemplates": "Modelos de metadados", "ytTplName": "Nome do modelo", "ytTplSave": "Salvar modelo", "ytTplLoad": "Carregar", "ytTplDelete": "Excluir", "ytTplExport": "Exportar JSON", "ytTplImport": "Importar JSON", "ytTplNote": "Os modelos vivem só nesta aba. Exporte JSON para guardá-los.", "ytHelper": "Assistente de título e tags", "ytHelperBtn": "Sugerir do título", "ytHelperNote": "Assistente local, não IA: variantes de título, descrição e tags das suas palavras.", "ytStats": "Estatísticas do canal", "ytSubs": "Inscritos", "ytViews": "Visualizações", "ytVideos": "Vídeos", "ytRecent": "Envios recentes", "ytHistory": "Enviados nesta sessão", "ytChannelPick": "Enviar para o canal", "ytChannelNote": "Contas de marca: o login do Google decide quais canais aparecem aqui.", "ytSplitNote": "Vídeo longo? Divida primeiro e adicione as partes à fila.", "ytSplitLink": "Abrir Video Splitter", "ytReconsent": "Os novos recursos pedem permissão extra do YouTube; o Google pedirá ao conectar.", "ytStepThumb": "Miniatura", "ytStepPlaylist": "Playlist", "ytStepCaption": "Legendas", "ytStepOk": "feito", "ytStepFail": "falhou: veja o YouTube Studio"}, "fr": {"ytStudio": "Studio d'envoi", "ytQueue": "File d'envoi", "ytAddVideos": "Ajouter des vidéos", "ytQueueEmpty": "Aucune vidéo : ajoutez-en une ou plusieurs ; envoi une par une.", "ytRemove": "Retirer", "ytStatusReady": "Prêt", "ytStatusUploading": "Envoi en cours", "ytStatusDone": "Terminé", "ytStatusError": "Échec", "ytStatusCancelled": "Annulé", "ytOverall": "Terminées", "ytThumb": "Miniature personnalisée", "ytThumbNote": "JPG/PNG, 1280×720 idéal. Chaîne vérifiée par téléphone requise ; en cas de refus, la vidéo part quand même.", "ytThumbPick": "Choisir un fichier", "ytMakeThumb": "Créer dans Thumbnail Maker", "ytSchedule": "Programmer la publication", "ytScheduleNote": "Choisissez une date future. La vidéo part en privé, YouTube la publie alors. Vide = selon confidentialité.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Aucune playlist", "ytPlaylistNew": "Créer une playlist…", "ytPlaylistName": "Nom de la playlist", "ytCaption": "Fichier de sous-titres (SRT)", "ytCaptionNote": "SRT optionnel, ajouté après l'envoi. Langue à côté du bouton.", "ytChapters": "Chapitres", "ytChapterAdd": "Ajouter un chapitre", "ytChapterTitle": "Titre du chapitre", "ytChapterNote": "Les lignes forment la liste des chapitres en fin de description. Premier à 00:00 ; YouTube exige au moins 3 chapitres espacés de 10 s.", "ytTemplates": "Modèles de métadonnées", "ytTplName": "Nom du modèle", "ytTplSave": "Enregistrer", "ytTplLoad": "Charger", "ytTplDelete": "Supprimer", "ytTplExport": "Exporter JSON", "ytTplImport": "Importer JSON", "ytTplNote": "Les modèles vivent dans cet onglet seulement. Exportez en JSON pour les garder.", "ytHelper": "Aide titre et tags", "ytHelperBtn": "Suggérer depuis le titre", "ytHelperNote": "Aide locale, pas d'IA : variantes de titre, description et tags depuis vos mots.", "ytStats": "Statistiques de la chaîne", "ytSubs": "Abonnés", "ytViews": "Vues", "ytVideos": "Vidéos", "ytRecent": "Envois récents", "ytHistory": "Envoyées dans cette session", "ytChannelPick": "Envoyer sur la chaîne", "ytChannelNote": "Comptes de marque : la connexion Google décide des chaînes affichées ici.", "ytSplitNote": "Vidéo longue ? Découpez-la d'abord, puis ajoutez les parties à la file.", "ytSplitLink": "Ouvrir Video Splitter", "ytReconsent": "Les nouvelles fonctions demandent une autorisation YouTube supplémentaire.", "ytStepThumb": "Miniature", "ytStepPlaylist": "Playlist", "ytStepCaption": "Sous-titres", "ytStepOk": "fait", "ytStepFail": "échec : voir YouTube Studio"}, "de": {"ytStudio": "Upload-Studio", "ytQueue": "Upload-Warteschlange", "ytAddVideos": "Videos hinzufügen", "ytQueueEmpty": "Noch keine Videos — eines oder mehrere hinzufügen; Upload nacheinander.", "ytRemove": "Entfernen", "ytStatusReady": "Bereit", "ytStatusUploading": "Wird hochgeladen", "ytStatusDone": "Fertig", "ytStatusError": "Fehlgeschlagen", "ytStatusCancelled": "Abgebrochen", "ytOverall": "Fertig", "ytThumb": "Eigenes Thumbnail", "ytThumbNote": "JPG/PNG, 1280×720 ideal. Telefon-verifizierter Kanal nötig; bei Ablehnung lädt das Video trotzdem hoch.", "ytThumbPick": "Datei wählen", "ytMakeThumb": "Im Thumbnail Maker erstellen", "ytSchedule": "Veröffentlichung planen", "ytScheduleNote": "Zukünftiges Datum wählen. Video lädt privat hoch, YouTube veröffentlicht dann. Leer = nach Sichtbarkeit.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Keine Playlist", "ytPlaylistNew": "Neue Playlist erstellen…", "ytPlaylistName": "Name der Playlist", "ytCaption": "Untertiteldatei (SRT)", "ytCaptionNote": "Optionale SRT-Untertitel nach dem Upload. Sprache neben dem Button wählen.", "ytChapters": "Kapitel", "ytChapterAdd": "Kapitel hinzufügen", "ytChapterTitle": "Kapiteltitel", "ytChapterNote": "Zeilen werden zur Kapitelliste am Beschreibungsende. Erstes ab 00:00; YouTube braucht mind. 3 Kapitel, 10 s Abstand.", "ytTemplates": "Metadaten-Vorlagen", "ytTplName": "Vorlagenname", "ytTplSave": "Vorlage speichern", "ytTplLoad": "Laden", "ytTplDelete": "Löschen", "ytTplExport": "JSON exportieren", "ytTplImport": "JSON importieren", "ytTplNote": "Vorlagen leben nur in diesem Tab. JSON exportieren zum Aufbewahren.", "ytHelper": "Titel- & Tag-Hilfe", "ytHelperBtn": "Aus Titel vorschlagen", "ytHelperNote": "Lokale Hilfe, keine KI: Titelvarianten, Beschreibung und Tags aus Ihren Worten.", "ytStats": "Kanalstatistik", "ytSubs": "Abonnenten", "ytViews": "Aufrufe", "ytVideos": "Videos", "ytRecent": "Letzte Uploads", "ytHistory": "In dieser Sitzung hochgeladen", "ytChannelPick": "Auf Kanal hochladen", "ytChannelNote": "Markenkonten: Die Google-Anmeldung entscheidet, welche Kanäle hier erscheinen.", "ytSplitNote": "Langes Video? Zuerst teilen, dann Teile in die Warteschlange legen.", "ytSplitLink": "Video Splitter öffnen", "ytReconsent": "Neue Funktionen brauchen zusätzliche YouTube-Berechtigung.", "ytStepThumb": "Thumbnail", "ytStepPlaylist": "Playlist", "ytStepCaption": "Untertitel", "ytStepOk": "fertig", "ytStepFail": "fehlgeschlagen — YouTube Studio prüfen"}, "ar": {"ytStudio": "استوديو الرفع", "ytQueue": "قائمة الرفع", "ytAddVideos": "إضافة فيديوهات", "ytQueueEmpty": "لا فيديوهات بعد — أضف واحدًا أو أكثر؛ تُرفع واحدًا تلو الآخر.", "ytRemove": "إزالة", "ytStatusReady": "جاهز", "ytStatusUploading": "جارٍ الرفع", "ytStatusDone": "تم", "ytStatusError": "فشل", "ytStatusCancelled": "أُلغي", "ytOverall": "اكتملت", "ytThumb": "صورة مصغرة مخصصة", "ytThumbNote": "JPG/PNG بحجم 1280×720 الأفضل. يلزم قناة موثقة بالهاتف؛ إن رفضها YouTube يُرفع الفيديو على أي حال.", "ytThumbPick": "اختر ملفًا", "ytMakeThumb": "اصنعها في Thumbnail Maker", "ytSchedule": "جدولة النشر", "ytScheduleNote": "اختر تاريخًا مستقبليًا. يُرفع الفيديو خاصًا وينشره YouTube حينها. فارغ = حسب الخصوصية.", "ytPlaylist": "قائمة تشغيل", "ytPlaylistNone": "بدون قائمة", "ytPlaylistNew": "إنشاء قائمة جديدة…", "ytPlaylistName": "اسم القائمة", "ytCaption": "ملف ترجمة (SRT)", "ytCaptionNote": "ترجمة SRT اختيارية تُضاف بعد الرفع. اختر اللغة بجانب الزر.", "ytChapters": "الفصول", "ytChapterAdd": "إضافة فصل", "ytChapterTitle": "عنوان الفصل", "ytChapterNote": "تصبح الصفوف قائمة فصول في نهاية الوصف. الأول من 00:00؛ يطلب YouTube 3 فصول على الأقل بفاصل 10 ثوانٍ.", "ytTemplates": "قوالب البيانات", "ytTplName": "اسم القالب", "ytTplSave": "حفظ القالب", "ytTplLoad": "تحميل", "ytTplDelete": "حذف", "ytTplExport": "تصدير JSON", "ytTplImport": "استيراد JSON", "ytTplNote": "تعيش القوالب في هذا التبويب فقط. صدّر JSON لحفظها.", "ytHelper": "مساعد العنوان والوسوم", "ytHelperBtn": "اقتراح من العنوان", "ytHelperNote": "مساعد محلي، ليس ذكاءً اصطناعيًا: صيغ عنوان ووصف ووسوم من كلماتك.", "ytStats": "إحصاءات القناة", "ytSubs": "المشتركون", "ytViews": "المشاهدات", "ytVideos": "الفيديوهات", "ytRecent": "أحدث الرفع", "ytHistory": "رُفعت في هذه الجلسة", "ytChannelPick": "الرفع إلى القناة", "ytChannelNote": "حسابات العلامة: تسجيل دخول Google يقرر القنوات الظاهرة هنا.", "ytSplitNote": "فيديو طويل؟ قسّمه أولًا ثم أضف الأجزاء إلى القائمة.", "ytSplitLink": "افتح Video Splitter", "ytReconsent": "تحتاج الميزات الجديدة إذن YouTube إضافيًا؛ سيطلبه Google عند الاتصال.", "ytStepThumb": "الصورة المصغرة", "ytStepPlaylist": "القائمة", "ytStepCaption": "الترجمة", "ytStepOk": "تم", "ytStepFail": "فشل — راجع YouTube Studio"}, "id": {"ytStudio": "Studio unggah", "ytQueue": "Antrean unggah", "ytAddVideos": "Tambah video", "ytQueueEmpty": "Belum ada video — tambah satu atau banyak; diunggah satu per satu.", "ytRemove": "Hapus", "ytStatusReady": "Siap", "ytStatusUploading": "Mengunggah", "ytStatusDone": "Selesai", "ytStatusError": "Gagal", "ytStatusCancelled": "Dibatalkan", "ytOverall": "Selesai", "ytThumb": "Thumbnail khusus", "ytThumbNote": "JPG/PNG, 1280×720 terbaik. Perlu kanal terverifikasi telepon; jika ditolak YouTube, video tetap terunggah.", "ytThumbPick": "Pilih file", "ytMakeThumb": "Buat di Thumbnail Maker", "ytSchedule": "Jadwalkan terbit", "ytScheduleNote": "Pilih tanggal mendatang. Video terunggah privat, YouTube menerbitkannya saat itu. Kosong = sesuai privasi.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Tanpa playlist", "ytPlaylistNew": "Buat playlist baru…", "ytPlaylistName": "Nama playlist", "ytCaption": "File caption (SRT)", "ytCaptionNote": "SRT opsional, ditambah setelah unggah. Pilih bahasa di samping tombol.", "ytChapters": "Bab", "ytChapterAdd": "Tambah bab", "ytChapterTitle": "Judul bab", "ytChapterNote": "Baris menjadi daftar bab di akhir deskripsi. Pertama dari 00:00; YouTube butuh minimal 3 bab, jeda 10 detik.", "ytTemplates": "Template metadata", "ytTplName": "Nama template", "ytTplSave": "Simpan template", "ytTplLoad": "Muat", "ytTplDelete": "Hapus", "ytTplExport": "Ekspor JSON", "ytTplImport": "Impor JSON", "ytTplNote": "Template hanya di tab ini. Ekspor JSON untuk menyimpannya.", "ytHelper": "Pembantu judul & tag", "ytHelperBtn": "Sarankan dari judul", "ytHelperNote": "Pembantu lokal, bukan AI: varian judul, deskripsi, dan tag dari kata Anda.", "ytStats": "Statistik kanal", "ytSubs": "Subscriber", "ytViews": "Penayangan", "ytVideos": "Video", "ytRecent": "Unggahan terbaru", "ytHistory": "Diunggah di sesi ini", "ytChannelPick": "Unggah ke kanal", "ytChannelNote": "Akun brand: login Google menentukan kanal yang tampil di sini.", "ytSplitNote": "Video panjang? Potong dulu, lalu tambahkan bagian ke antrean.", "ytSplitLink": "Buka Video Splitter", "ytReconsent": "Fitur baru perlu izin YouTube tambahan; Google akan memintanya saat terhubung.", "ytStepThumb": "Thumbnail", "ytStepPlaylist": "Playlist", "ytStepCaption": "Caption", "ytStepOk": "selesai", "ytStepFail": "gagal — cek YouTube Studio"}, "ur": {"ytStudio": "اپ لوڈ اسٹوڈیو", "ytQueue": "اپ لوڈ قطار", "ytAddVideos": "ویڈیوز شامل کریں", "ytQueueEmpty": "ابھی ویڈیو نہیں — ایک یا کئی شامل کریں؛ ایک ایک کر کے اپ لوڈ ہوں گی۔", "ytRemove": "ہٹائیں", "ytStatusReady": "تیار", "ytStatusUploading": "اپ لوڈ ہو رہا ہے", "ytStatusDone": "ہو گیا", "ytStatusError": "ناکام", "ytStatusCancelled": "منسوخ", "ytOverall": "مکمل", "ytThumb": "حسب ضرورت تھمب نیل", "ytThumbNote": "JPG/PNG، 1280×720 بہترین۔ فون تصدیق شدہ چینل لازم؛ YouTube رد کرے تو بھی ویڈیو اپ لوڈ ہوگی۔", "ytThumbPick": "فائل چنیں", "ytMakeThumb": "Thumbnail Maker میں بنائیں", "ytSchedule": "اشاعت کا وقت مقرر کریں", "ytScheduleNote": "مستقبل کی تاریخ چنیں۔ ویڈیو نجی اپ لوڈ ہوگی، YouTube تب شائع کرے گا۔ خالی = رازداری کے مطابق۔", "ytPlaylist": "پلے لسٹ", "ytPlaylistNone": "کوئی پلے لسٹ نہیں", "ytPlaylistNew": "نئی پلے لسٹ بنائیں…", "ytPlaylistName": "پلے لسٹ کا نام", "ytCaption": "کیپشن فائل (SRT)", "ytCaptionNote": "اختیاری SRT سب ٹائٹل، اپ لوڈ کے بعد شامل ہوگا۔ بٹن کے پاس زبان چنیں۔", "ytChapters": "ابواب", "ytChapterAdd": "باب شامل کریں", "ytChapterTitle": "باب کا عنوان", "ytChapterNote": "قطاریں تفصیل کے آخر میں ابواب کی فہرست بنیں گی۔ پہلا 00:00 سے؛ YouTube کو کم از کم 3 ابواب، 10 سیکنڈ وقفے سے چاہئیں۔", "ytTemplates": "میٹا ڈیٹا ٹیمپلیٹ", "ytTplName": "ٹیمپلیٹ نام", "ytTplSave": "ٹیمپلیٹ محفوظ کریں", "ytTplLoad": "لوڈ کریں", "ytTplDelete": "حذف کریں", "ytTplExport": "JSON برآمد", "ytTplImport": "JSON درآمد", "ytTplNote": "ٹیمپلیٹ صرف اس ٹیب میں رہتے ہیں۔ محفوظ رکھنے کے لیے JSON برآمد کریں۔", "ytHelper": "عنوان و ٹیگ مددگار", "ytHelperBtn": "عنوان سے تجویز", "ytHelperNote": "مقامی مددگار، AI نہیں: آپ کے الفاظ سے عنوان کی صورتیں، تفصیل اور ٹیگز۔", "ytStats": "چینل اعداد", "ytSubs": "سبسکرائبر", "ytViews": "ویوز", "ytVideos": "ویڈیوز", "ytRecent": "حالیہ اپ لوڈ", "ytHistory": "اس سیشن میں اپ لوڈ", "ytChannelPick": "کس چینل پر اپ لوڈ ہو", "ytChannelNote": "برانڈ اکاؤنٹ: Google سائن ان طے کرتا ہے کون سے چینل یہاں آئیں گے۔", "ytSplitNote": "لمبی ویڈیو؟ پہلے حصوں میں کاٹیں، پھر سب حصے قطار میں شامل کریں۔", "ytSplitLink": "Video Splitter کھولیں", "ytReconsent": "نئی سہولتوں کے لیے اضافی YouTube اجازت چاہیے؛ Google جڑتے وقت مانگے گا۔", "ytStepThumb": "تھمب نیل", "ytStepPlaylist": "پلے لسٹ", "ytStepCaption": "کیپشن", "ytStepOk": "ہو گیا", "ytStepFail": "ناکام — YouTube Studio دیکھیں"}};
 ["bn","en","hi"].forEach(function(l){ for(var k in YT2_UI[l]) TT[l][k]=YT2_UI[l][k]; });
+/* YouTube upload-feedback strings (v1.6.1), all 10 languages. */
+var YT3_UI={
+en:{ytStarting:"Starting upload…",ytRetry:"Retry upload",ytErrDetail:"YouTube said",ytUploadingFile:"Uploading"},
+bn:{ytStarting:"আপলোড শুরু হচ্ছে…",ytRetry:"আবার আপলোড করুন",ytErrDetail:"YouTube বলেছে",ytUploadingFile:"আপলোড হচ্ছে"},
+hi:{ytStarting:"अपलोड शुरू हो रहा है…",ytRetry:"फिर अपलोड करें",ytErrDetail:"YouTube ने कहा",ytUploadingFile:"अपलोड हो रहा है"},
+es:{ytStarting:"Iniciando la subida…",ytRetry:"Reintentar subida",ytErrDetail:"YouTube dijo",ytUploadingFile:"Subiendo"},
+pt:{ytStarting:"Iniciando o envio…",ytRetry:"Tentar novamente",ytErrDetail:"O YouTube disse",ytUploadingFile:"Enviando"},
+fr:{ytStarting:"Démarrage de l'envoi…",ytRetry:"Réessayer l'envoi",ytErrDetail:"YouTube a dit",ytUploadingFile:"Envoi en cours"},
+de:{ytStarting:"Upload startet…",ytRetry:"Upload wiederholen",ytErrDetail:"YouTube meldet",ytUploadingFile:"Wird hochgeladen"},
+ar:{ytStarting:"بدء الرفع…",ytRetry:"إعادة الرفع",ytErrDetail:"قال YouTube",ytUploadingFile:"جارٍ الرفع"},
+id:{ytStarting:"Memulai unggahan…",ytRetry:"Ulangi unggahan",ytErrDetail:"Kata YouTube",ytUploadingFile:"Mengunggah"},
+ur:{ytStarting:"اپ لوڈ شروع ہو رہا ہے…",ytRetry:"دوبارہ اپ لوڈ کریں",ytErrDetail:"YouTube نے کہا",ytUploadingFile:"اپ لوڈ ہو رہا ہے"}};
+
 /* es/pt/fr/de/ar/id/ur packs overwrite TT later; build script merges
    YT_UI into every language again right before collectI18n(). */
 
@@ -8956,7 +8969,7 @@ toolState.ytup={file:null,url:null,ext:"",media:"video",duration:0,width:0,heigh
   ytCancelled:false,ytQueue:[],ytSel:-1,ytThumbFile:null,ytThumbUrl:"",
   ytSchedule:"",ytPlaylists:[],ytPlaylistId:"",ytPlaylistName:"",
   ytCapFile:null,ytCapLang:"en",ytChapters:[],ytTemplates:[],ytTplName:"",
-  ytSuggest:null,ytRecent:[],ytHistory:[]};
+  ytSuggest:null,ytRecent:[],ytHistory:[],ytBanner:null};
 DEMO_FILE.ytup="my-video.mp4";
 DEMO_VARIANT.ytup="rec";
 
@@ -9201,6 +9214,68 @@ function ytStatusLabel(s){
     s==="done"?"ytStatusDone":s==="error"?"ytStatusError":
     s==="cancelled"?"ytStatusCancelled":"ytStatusReady");
 }
+/* ---- upload feedback banner (v1.6.1): always visible above the
+   Upload button; validation, progress, success and the real Google
+   error all land here, never silently below the fold. ---- */
+function ytSetBanner(kind, text, detail, link){
+  var st=toolState.ytup;
+  st.ytBanner={kind:kind,text:text||"",detail:detail||"",link:link||""};
+}
+function ytBannerHtml(){
+  var st=toolState.ytup, b=st.ytBanner;
+  if(!b) return "";
+  var cur=st.ytQueue.filter(function(i){ return i.status==="uploading"; })[0];
+  var pct=cur?cur.pct:0;
+  var spin=b.kind==="busy"
+    ? '<span class="yt-spin" aria-hidden="true"></span>' : "";
+  var bar=b.kind==="busy"
+    ? '<span class="yt-qbar yt-banner-bar"><i id="yt-banner-bar-i" style="width:'+pct+'%"></i></span>' : "";
+  var pctHtml=b.kind==="busy"
+    ? ' <b id="yt-banner-pct">'+num(pct)+'%</b>' : "";
+  var link=b.link
+    ? ' <a href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(b.link)+'</a>' : "";
+  var detail=b.detail
+    ? '<small class="yt-banner-detail">'+esc(tt("ytErrDetail"))+": "+esc(b.detail)+'</small>' : "";
+  var retry=b.kind==="error" && !st.running
+    ? '<button class="btn btn-ghost btn-sm" id="yt-banner-retry">'+esc(tt("ytRetry"))+'</button>' : "";
+  return '<div class="yt-banner yt-banner-'+b.kind+'" id="ytup-banner" role="status" aria-live="polite">' +
+    '<div class="yt-banner-main">'+spin+'<span>'+esc(b.text)+pctHtml+link+'</span>'+retry+'</div>' +
+    detail+bar+'</div>';
+}
+function ytScrollBanner(){
+  var el=$("ytup-banner");
+  if(el && el.scrollIntoView)
+    el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+/* Parse a Google API error body into a friendly message + diagnosable
+   detail (reason + message). Never includes the token. */
+function ytParseApiError(text, status){
+  var reason="", message="";
+  try{
+    var j=JSON.parse(text||"");
+    var e=j&&j.error;
+    if(e){
+      message=e.message||"";
+      if(e.errors&&e.errors[0]) reason=e.errors[0].reason||"";
+      if(!reason && e.status) reason=e.status;
+    }
+  }catch(x){}
+  var detail=[reason,message].filter(function(s){ return !!s; }).join(" — ");
+  if(status===401 || /authError|invalidCredentials|unauthorized/i.test(reason))
+    return {msg:tt("ytAuthErr"),detail:detail,auth:true};
+  if(/quota|uploadLimit|dailyLimit|rateLimit/i.test(reason+" "+message+" "+(text||"")))
+    return {msg:tt("ytQuotaErr"),detail:detail,quota:true};
+  if(/insufficientPermissions|forbidden/i.test(reason))
+    return {msg:tt("ytAuthErr"),detail:detail,auth:true};
+  return {msg:tt("ytUploadErr"),detail:detail||("HTTP "+status)};
+}
+function ytFailItem(item, parsed){
+  var st=toolState.ytup;
+  item.status="error"; item.error=parsed.msg; item.errorDetail=parsed.detail||"";
+  st.ytMsg=parsed.msg;
+  ytSetBanner("error", parsed.msg, parsed.detail);
+  ytRender(); ytScrollBanner();
+}
 function ytRender(){
   var st=toolState.ytup, page=$("page-ytup");
   if(!page) return;
@@ -9270,17 +9345,26 @@ function ytRender(){
           '" target="_blank" rel="noopener">youtu.be/'+esc(it.doneId)+'</a>' : "";
       var notes=it.notes.length
         ? '<small class="yt-notes">'+it.notes.map(esc).join("<br>")+'</small>' : "";
+      var errHtml=it.status==="error"&&it.error
+        ? '<small class="yt-qerr">'+esc(it.error)+
+          (it.errorDetail?' — '+esc(it.errorDetail):"")+'</small>' : "";
       return '<li class="yt-qitem'+(i===st.ytSel?' sel':'')+
         '" data-qi="'+i+'"><button class="yt-qmain" data-qsel="'+i+'">' +
         '<b>'+esc(it.title||it.file.name)+'</b><small>'+
         sizeText(it.file.size)+' · '+esc(ytStatusLabel(it.status))+
-        (it.status==="uploading"?' · '+num(it.pct)+'%':'')+link+'</small>'+
-        notes+'</button>' +
+        (it.status==="uploading"
+          ? ' · <span class="yt-qpct">'+num(it.pct)+'%</span>' : '')+link+'</small>'+
+        notes+errHtml+'</button>' +
         (it.status==="uploading"
           ? '<span class="yt-qbar"><i style="width:'+it.pct+'%"></i></span>' : "") +
         (st.running && it.status==="uploading"
           ? '<button class="btn btn-ghost btn-sm" id="ytup-cancel">'+
             esc(tt("cancel"))+'</button>'
+          : it.status==="error" && !st.running
+            ? '<button class="btn btn-ghost btn-sm" data-qretry="'+i+'">' +
+              esc(tt("ytRetry"))+'</button>' +
+              '<button class="btn btn-ghost btn-sm" data-qrm="'+i+'">' +
+              esc(tt("ytRemove"))+'</button>'
           : it.status!=="done"
             ? '<button class="btn btn-ghost btn-sm" data-qrm="'+i+'">'+
               esc(tt("ytRemove"))+'</button>' : "") +
@@ -9425,10 +9509,16 @@ function ytRender(){
     '<p class="hint">'+esc(tt("ytDirectNote"))+'</p>' +
     '<div class="tool-summary" id="ytup-summary"></div>' +
     '<p class="hint bad" id="ytup-valid" style="margin-top:9px"></p>' +
-    '<div class="tool-go"><button class="btn btn-primary" id="ytup-run">'+
-    TOOL_ICONS.ytup+'<span id="ytup-run-label">'+esc(tt("ytupRun"))+'</span></button>' +
+    ytBannerHtml() +
+    '<div class="tool-go"><button class="btn btn-primary" id="ytup-run"' +
+    (st.running?' disabled':'')+'>' +
+    (st.running
+      ? '<span class="yt-spin" aria-hidden="true"></span><span id="ytup-run-label">' +
+        esc(tt("ytStatusUploading"))+'</span>'
+      : TOOL_ICONS.ytup+'<span id="ytup-run-label">'+esc(tt("ytupRun"))+'</span>') +
+    '</button>' +
     '<p class="note">'+esc(tt("freeLocal"))+'</p></div></div>';
-  var msg=st.ytMsg
+  var msg=st.ytMsg && !st.ytBanner
     ? '<div class="err on"><h3>'+esc(tt("ytupError"))+'</h3><p>'+esc(st.ytMsg)+'</p></div>'
     : "";
   var done="";
@@ -9646,6 +9736,10 @@ function ytBind(page){
     });
   });
   if($("ytup-run")) $("ytup-run").addEventListener("click",ytUploadQueue);
+  if($("yt-banner-retry")) $("yt-banner-retry").addEventListener("click",ytUploadQueue);
+  $$("[data-qretry]",page).forEach(function(b){
+    b.addEventListener("click",function(){ ytUploadQueue(); });
+  });
   if($("ytup-cancel")) $("ytup-cancel").addEventListener("click",function(){
     st.ytCancelled=true;
     if(st.ytXhr) try{ st.ytXhr.abort(); }catch(e){}
@@ -9677,15 +9771,25 @@ function ytUpdate(){
   sum.innerHTML=bits.map(function(b,i){
     return (i?"<span>·</span>":"")+"<span>"+b+"</span>"; }).join("");
   if($("ytup-valid")) $("ytup-valid").textContent=ytValidMsg();
-  if($("ytup-run")) $("ytup-run").disabled=!!ytValidMsg() || st.running;
+  if($("ytup-run")) $("ytup-run").disabled=!!st.running;
 }
 /* ---- upload pipeline ---- */
 function ytUploadQueue(){
   var st=toolState.ytup;
-  if(st.running || ytValidMsg()) return;
+  if(st.running) return;
+  var valid=ytValidMsg();
+  if(valid){
+    st.ytMsg=valid;
+    ytSetBanner("error", valid);
+    ytRender(); ytScrollBanner();
+    return;
+  }
   st.running=true; state.running=true; progressTool="ytup";
   st.ytMsg=""; st.ytCancelled=false;
-  ytRender();
+  var first=st.ytQueue.filter(function(i){
+    return i.status==="ready"||i.status==="error"; })[0];
+  ytSetBanner("busy", tt("ytStarting")+(first?" "+first.file.name:""));
+  ytRender(); ytScrollBanner();
   var pending=st.ytQueue.filter(function(i){
     return i.status==="ready"||i.status==="error"; });
   var chain=Promise.resolve();
@@ -9697,8 +9801,19 @@ function ytUploadQueue(){
   });
   chain.then(function(){
     st.running=false; state.running=false; st.ytXhr=null;
+    var doneItems=st.ytQueue.filter(function(i){ return i.status==="done"; });
+    var errItems=st.ytQueue.filter(function(i){ return i.status==="error"; });
+    if(errItems.length && !doneItems.length){
+      /* error banner already set by ytFailItem; keep it */
+    }else if(doneItems.length){
+      var last=doneItems[doneItems.length-1];
+      ytSetBanner("ok", tt("ytDone")+" — "+last.title, "",
+        "https://youtu.be/"+last.doneId);
+    }else if(st.ytCancelled){
+      ytSetBanner("error", tt("ytCancelled"));
+    }
     ytFetchRecent();
-    ytRender();
+    ytRender(); ytScrollBanner();
   });
 }
 function ytMetaFor(item){
@@ -9723,9 +9838,10 @@ function ytMetaFor(item){
 function ytUploadOne(item){
   var st=toolState.ytup, file=item.file;
   item.status="uploading"; item.pct=0; item.sent=0; item.error="";
-  item.notes=[];
+  item.errorDetail=""; item.notes=[];
   st.ytSel=st.ytQueue.indexOf(item);
-  ytRender();
+  ytSetBanner("busy", tt("ytUploadingFile")+" — "+file.name);
+  ytRender(); ytScrollBanner();
   return fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",{
     method:"POST",
     headers:{
@@ -9736,39 +9852,39 @@ function ytUploadOne(item){
     },
     body:JSON.stringify(ytMetaFor(item))
   }).then(function(r){
-    if(r.status===401){
-      st.ytToken=null; st.ytChannel=null;
-      item.status="error"; item.error=tt("ytAuthErr");
-      st.ytMsg=tt("ytAuthErr"); ytRender();
-      throw new Error("auth");
-    }
     if(!r.ok){
       return r.text().then(function(t){
-        item.status="error";
-        item.error=/quota|uploadLimit/i.test(t)
-          ? tt("ytQuotaErr") : tt("ytUploadErr");
-        st.ytMsg=item.error; ytRender();
+        var parsed=ytParseApiError(t, r.status);
+        if(parsed.auth){ st.ytToken=null; st.ytChannel=null; st.ytChannels=[]; }
+        ytFailItem(item, parsed);
         throw new Error("api");
       });
     }
     var session=r.headers.get("Location");
     if(!session){
-      item.status="error"; item.error=tt("ytUploadErr"); ytRender();
+      ytFailItem(item, {msg:tt("ytUploadErr"),
+        detail:"no upload session (HTTP "+r.status+")"});
       throw new Error("api");
     }
     return ytSendChunks(item, session, 0);
   }).then(function(id){
     item.doneId=id; item.status="done"; item.pct=100;
     st.ytHistory.unshift({id:id,title:item.title});
-    ytRender();
+    ytSetBanner("ok", tt("ytDone")+" — "+item.title, "",
+      "https://youtu.be/"+id);
+    ytRender(); ytScrollBanner();
     return ytPostSteps(item);
   }).catch(function(e){
     if(item.status==="uploading"){
-      item.status=st.ytCancelled?"cancelled":"error";
-      if(!item.error) item.error=st.ytCancelled
-        ? tt("ytCancelled") : tt("ytUploadErr");
+      if(st.ytCancelled){
+        item.status="cancelled"; item.error=tt("ytCancelled");
+        ytSetBanner("error", tt("ytCancelled"));
+        ytRender(); ytScrollBanner();
+      }else{
+        ytFailItem(item, {msg:tt("ytUploadErr"),
+          detail:(e&&e.message&&e.message!=="api")?e.message:"network"});
+      }
     }
-    ytRender();
   });
 }
 function ytSendChunks(item, session, start){
@@ -9790,6 +9906,13 @@ function ytSendChunks(item, session, start){
         var bar=document.querySelector(
           '.yt-qitem[data-qi="'+st.ytQueue.indexOf(item)+'"] .yt-qbar i');
         if(bar) bar.style.width=item.pct+"%";
+        var qp=document.querySelector(
+          '.yt-qitem[data-qi="'+st.ytQueue.indexOf(item)+'"] .yt-qpct');
+        if(qp) qp.textContent=num(item.pct)+"%";
+        var bb=$("yt-banner-bar-i"); if(bb) bb.style.width=item.pct+"%";
+        var bp=$("yt-banner-pct"); if(bp) bp.textContent=num(item.pct)+"%";
+        var rl=$("ytup-run-label");
+        if(rl) rl.textContent=tt("ytStatusUploading")+" "+num(item.pct)+"%";
       }
     };
     xhr.onload=function(){
@@ -9810,15 +9933,9 @@ function ytSendChunks(item, session, start){
         item.pct=Math.min(100,Math.floor(next/file.size*100));
         return ytSendChunks(item, session, next).then(resolve,reject);
       }
-      if(xhr.status===401){
-        st.ytToken=null; st.ytChannel=null;
-        item.error=tt("ytAuthErr"); st.ytMsg=item.error;
-        return reject(new Error("auth"));
-      }
-      if(xhr.status===403 && /quota|uploadLimit/i.test(xhr.responseText||"")){
-        item.error=tt("ytQuotaErr"); st.ytMsg=item.error;
-        return reject(new Error("quota"));
-      }
+      var parsed=ytParseApiError(xhr.responseText||"", xhr.status);
+      if(parsed.auth){ st.ytToken=null; st.ytChannel=null; st.ytChannels=[]; }
+      ytFailItem(item, parsed);
       reject(new Error("api"));
     };
     xhr.onerror=function(){
@@ -12047,7 +12164,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.6.0";
+var APP_VERSION="1.6.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -12133,6 +12250,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.6.1","2026-12-15","fix",{
+  bn:["YouTube আপলোডে এখন সঙ্গে সঙ্গে ফল দেখা যাবে","আপলোড বোতাম চাপলেই ওপরে বড় বার্তা: আপলোড শুরু, শতাংশ, সফল লিংক, কিংবা YouTube-এর আসল error কারণসহ আর আবার চেষ্টার বোতাম। আগে বার্তা পেজের অনেক নিচে যেত বলে দেখা যেত না।"],
+  en:["YouTube upload now shows instant feedback","Pressing Upload now shows a big banner right above the button: starting, live percentage, the success link, or YouTube's real error with its reason and a retry button. Before, the message landed far down the page and was easy to miss."],
+  hi:["YouTube अपलोड में अब तुरंत परिणाम दिखेगा","अपलोड बटन दबाते ही ऊपर बड़ा संदेश: शुरुआत, प्रतिशत, सफल लिंक, या YouTube की असली त्रुटि कारण सहित और फिर कोशिश का बटन। पहले संदेश पेज के बहुत नीचे जाता था।"]}],
  ["1.6.0","2026-12-15","tool",{
   bn:["YouTube আপলোডার এখন পূর্ণ স্টুডিও","থাম্বনেইল, সময় ঠিক করে প্রকাশ, প্লেলিস্ট, SRT ক্যাপশন, অধ্যায়, একসঙ্গে অনেক ভিডিওর সারি, মেটাডেটা টেমপ্লেট, শিরোনাম-ট্যাগ সহায়ক, চ্যানেলের হিসাব আর সাম্প্রতিক আপলোড — সব এক স্টুডিও পেজে।"],
   en:["YouTube Uploader is now a full studio","Custom thumbnail, scheduled publish, playlists, SRT captions, chapters, a bulk upload queue, metadata templates, a title and tags helper, channel stats and recent uploads — one studio page."],
@@ -12311,6 +12432,8 @@ Object.keys(YT_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT_UI[l]) TT[l][k]=YT_UI[l][k]; });
 Object.keys(YT2_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT2_UI[l]) TT[l][k]=YT2_UI[l][k]; });
+Object.keys(YT3_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
+  for(var k in YT3_UI[l]) TT[l][k]=YT3_UI[l][k]; });
 
 collectI18n();
 syncTheme();

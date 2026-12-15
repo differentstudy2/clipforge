@@ -140,6 +140,24 @@ not deployed).
 
 ## What's new in this update
 
+- **YouTube Uploader upload-feedback fix** (v1.6.1, 2026-12-15): owner
+  test showed pressing Upload gave no visible feedback. Root cause:
+  validation silently disabled the button (small hint only), progress
+  lived in the side queue with the % text never updating, queue items
+  never rendered their error text, and the message/done cards rendered
+  below the whole studio grid, off-screen from the button. Fix: a
+  prominent banner directly above the Upload button shows starting →
+  live % → success link, or the real Google error (parsed reason +
+  message, e.g. insufficientPermissions/uploadLimitExceeded, quota/auth
+  friendly text kept) with a Retry button; the button stays clickable
+  so validation explains itself in the banner and scrolls into view;
+  queue items show error text + retry; run button shows spinner + %.
+  New strings in all 10 languages (`YT3_UI`). APP_VERSION 1.6.0 → 1.6.1
+  with timeline entry; cache `?v=20261215-ytfeedback`. Built by
+  `tools-build/build_yt_feedback.py`; checked by
+  `tools-build/verify_yt_feedback.js`. Real OAuth/upload still needs
+  the owner retest.
+
 - **YouTube Uploader studio** (v1.6.0, 2026-12-15): the uploader became a
   complete professional studio — left metadata form / right preview +
   queue on desktop, stacked on mobile. Added: custom thumbnail upload
@@ -158,7 +176,7 @@ not deployed).
   connect; Client ID unchanged, token still memory-only. Core UI strings
   in all 10 languages (`YT2_UI`), prose bn/en/hi + English fallback.
   APP_VERSION 1.5.0 → 1.6.0 with timeline entry; cache
-  `?v=20261215-ytstudio`. Built by `tools-build/build_yt_studio.py`
+  `?v=20261215-ytfeedback`. Built by `tools-build/build_yt_studio.py`
   (+ `yt_studio_block.js`, `yt_studio.css`); checked by
   `tools-build/verify_yt_studio.js`. Real OAuth/upload still needs the
   owner test as a test user.
@@ -434,7 +452,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytstudio`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-ytfeedback`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -459,11 +477,15 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 YouTube Uploader feedback fix (v1.6.1): upload banner
+  above the button (starting/%/success/Google error reason + retry),
+  validation no longer silently disables, queue error text + retry.
+  45 live tools, sitemap 55 URLs. Cache `?v=20261215-ytfeedback`.
 - 2026-12-15 YouTube Uploader studio (v1.6.0): thumbnail, schedule,
   playlists, SRT captions, chapters, bulk queue, metadata templates,
   title/tags helper, channel stats/recent/history, split bridge;
   scope +youtube.force-ssl (re-consent on connect). 45 live tools,
-  sitemap 55 URLs. Cache `?v=20261215-ytstudio`.
+  sitemap 55 URLs. Cache `?v=20261215-ytfeedback`.
 - 2026-12-15 YouTube Uploader (v1.5.0): direct browser-to-YouTube API
   upload tool at `/youtube-uploader/` (GIS token client + resumable
   upload, token in memory only); Testing-mode/private-lock/quota limits
