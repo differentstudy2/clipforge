@@ -10079,10 +10079,8 @@ function ytSendToYt(items,scheduleIso){
     " — "+files[0].name,"",null,null,true);
   ytRender(); ytScrollBanner();
 }
-function ytRender(){
-
-  var st=toolState.ytup, page=$("page-ytup");
-  if(!page) return;
+function ytBodyHtml(){
+  var st=toolState.ytup;
   ytSyncSel();
   var inputHtml='<input type="file" id="ytup-file" class="sr" multiple aria-label="'+
     esc(tt("ytupName"))+'" accept="video/*,.mp4,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.m4v,.3gp" />' +
@@ -10421,10 +10419,24 @@ function ytRender(){
       '<button class="btn btn-ghost" id="yt-copy">'+esc(tt("ytCopy"))+'</button>' +
       '</div></div>';
   }
-  page.innerHTML=xToolHead("ytup", inputHtml)+connectCard+
+  return inputHtml+connectCard+
     '<div class="yt-studio"><div class="yt-studio-main">'+form+'</div>' +
     '<div class="yt-studio-side">'+preview+importHtml+queueHtml+recentHtml+'</div></div>'+
-    msg+done+seoToolInfo("ytup");
+    msg+done;
+}
+function ytRender(){
+  /* Publish centre embeds the same YouTube form: render there instead
+     of the standalone tool page (and clear it, so element ids stay
+     unique). Scope handling is unchanged: YouTube scopes only here,
+     Drive gets its own token client. */
+  if(typeof currentPage!=="undefined"&&currentPage==="studio"&&
+     typeof ST!=="undefined"&&ST&&ST.publishOpen&&
+     typeof renderStudio==="function"){
+    var yp=$("page-ytup"); if(yp) yp.innerHTML="";
+    renderStudio(); return;
+  }
+  var page=$("page-ytup"); if(!page) return;
+  page.innerHTML=xToolHead("ytup","")+ytBodyHtml()+seoToolInfo("ytup");
   ytBind(page);
   ytUpdate();
 }
@@ -10432,9 +10444,10 @@ function slugPath(id){
   var slug=PAGE_SLUGS[id]||"";
   return slug?siteRoot()+slug+"/":siteRoot();
 }
-function ytBind(page){
+function ytBind(page,opts){
   var st=toolState.ytup;
-  initToolAnim(page, "ytup", !!(st.ytQueue.length||st.ytChannel));
+  if(!opts||!opts.skipAnim)
+    initToolAnim(page, "ytup", !!(st.ytQueue.length||st.ytChannel));
   var input=$("ytup-file");
   $$("[data-pick]",page).forEach(function(b){
     b.addEventListener("click",function(){
@@ -10499,7 +10512,7 @@ function ytBind(page){
       if(files.length&&!st.running) ytAddFiles(files);
     });
   }
-  $$("[data-go]",page).forEach(function(a){
+  if(!opts||!opts.skipGo) $$("[data-go]",page).forEach(function(a){
     a.addEventListener("click",function(ev){
       ev.preventDefault(); go(a.dataset.go);
     });
@@ -13130,7 +13143,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.0.0";
+var APP_VERSION="3.1.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13216,6 +13229,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.1.0","2026-12-16","design",{
+  bn:["Publish centre পুরো ready","MdjMiah Studio-র Publish page এখন একদম publish-ready: YouTube connect ও channel, export result / ফাইল / Drive / Archive.org / URL থেকে ভিডিও, শিরোনাম-বিবরণ-tag-category-privacy, thumbnail ও preview, schedule, playlist, SRT caption, chapter, প্রথম comment, duplicate সতর্কতা, title score, upload progress/cancel/retry আর সফল link — সব এক page-এ, আলাদা uploader-এ যেতে হবে না। Facebook, Instagram, TikTok ও X-এর জন্য aspect, caption আর hashtag প্রস্তুত করে project-এ save রাখা যায়, caption এক tap-এ copy; সরাসরি publish platform review পর্যন্ত সৎভাবে 'শীঘ্রই'। Queue অবস্থা, সাম্প্রতিক publish আর schedule সারাংশও একই page-এ।"],
+  en:["Publish centre, fully ready","The MdjMiah Studio Publish page is now publish-ready end to end: YouTube connect and channel, video from the export result, a file, Drive, Archive.org or a URL, title, description, tags, category and privacy, thumbnail with preview, schedule, playlist, SRT captions, chapters, first comment, duplicate warning, title score, upload progress with cancel/retry and the success link — all on one page, no trip to a separate uploader. For Facebook, Instagram, TikTok and X you can prepare the aspect, caption and hashtags, saved in the project with one-tap caption copy; direct publishing stays honestly 'Upcoming' until platform review. Queue status, recent publishes and the schedule summary live on the same page."],
+  hi:["Publish centre पूरी तरह ready","MdjMiah Studio का Publish page अब पूरी तरह publish-ready है: YouTube connect व channel, export result / फ़ाइल / Drive / Archive.org / URL से वीडियो, शीर्षक-विवरण-tag-category-privacy, thumbnail व preview, schedule, playlist, SRT caption, chapter, पहला comment, duplicate चेतावनी, title score, upload progress/cancel/retry और सफल link — सब एक page पर, अलग uploader में नहीं जाना होगा। Facebook, Instagram, TikTok व X के लिए aspect, caption और hashtag तैयार करके project में save रख सकते हैं, caption एक tap में copy; सीधा publish platform review तक ईमानदारी से 'जल्द'। Queue स्थिति, हाल के publish और schedule सारांश भी उसी page पर।"]}],
  ["3.0.0","2026-12-16","design",{
   bn:["Analytics-এ আসল data ও channel management","MdjMiah Studio Analytics এখন YouTube Analytics API থেকে আসল data দেখায়: 7/28/90/365 দিন ও lifetime range-এ view, watch time, subscriber, like, comment, share, traffic source, দেশ, device, demographics আর সেরা ভিডিও। Revenue tab-এ আলাদা monetary অনুমতিতে আসল আয়/RPM/CPM (monetized channel হলে)। নতুন Manage tab ও Video Inspector থেকে শিরোনাম, বিবরণ, privacy বদলানো, confirm করে ভিডিও মোছা, comment moderate করা আর playlist দেখা যায় — সব এক page থেকে।"],
   en:["Real analytics data + channel management","MdjMiah Studio Analytics now shows real YouTube Analytics API data: views, watch time, subscribers, likes, comments, shares, traffic sources, countries, devices, demographics and top videos across 7/28/90/365-day and lifetime ranges. The Revenue tab requests the monetary permission separately for real revenue/RPM/CPM on monetized channels. A new Manage tab and the Video Inspector let you edit title, description and privacy, delete with confirmation, moderate comments and see playlists — all from one page."],
@@ -14302,6 +14319,56 @@ Object.assign(STUDIO_UI.hi,{stAiTools:"AI Tools",stVideo:"Video",stImage:"Image"
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
+/* Publish centre ready (v3.1.0) labels — all 10 languages. */
+Object.assign(STUDIO_UI.en,{stPubSub:"YouTube publish is fully ready here. Other platforms are prepared honestly until their review opens.",
+ stPubSource:"Video source",stPubExportAdd:"Add export result to queue",
+ stPubExportRun:"Export, then add to queue",stPubFile:"Choose video file",
+ stPubNoExport:"No export yet — export the timeline, or pick a file / Drive / Archive.org / URL below.",
+ stPubQueue:"Upload queue",stPubQueueNote:"Ready · uploading · done in this session.",
+ stPubRecent:"Recently published",stPubRecentNote:"Connect YouTube to see your real recent uploads here.",
+ stPubVariants:"Other platforms — prepare the variant",
+ stPubVariantNote:"Direct publish needs platform review, so it is marked Upcoming. Prepare the aspect, caption and hashtags now; they are saved in the project and one tap copies the caption for manual posting.",
+ stPubCaption:"Caption",stPubHashtags:"Hashtags",stPubHashHelp:"Suggest hashtags",
+ stPubCopyCaption:"Copy caption",stPubCopied:"Copied ✓",stPubAspect:"Aspect",
+ stXReview:"Needs an X developer app with write access approved for posting. Until then, export here and post manually — or keep a plan entry in the calendar.",
+ stPubChannel:"Channel",stPubNotConnected:"Not connected yet"});
+Object.assign(STUDIO_UI.bn,{stPubSub:"YouTube publish এখানেই পুরো ready। অন্য platform-গুলো review খোলা পর্যন্ত সৎভাবে প্রস্তুতি হিসেবে আছে।",
+ stPubSource:"ভিডিওর উৎস",stPubExportAdd:"Export result queue-তে যোগ করুন",
+ stPubExportRun:"Export করে queue-তে যোগ করুন",stPubFile:"ভিডিও ফাইল বাছুন",
+ stPubNoExport:"এখনো export হয়নি — timeline export করুন, অথবা নিচে ফাইল / Drive / Archive.org / URL থেকে নিন।",
+ stPubQueue:"Upload queue",stPubQueueNote:"এই session-এ ready · uploading · done।",
+ stPubRecent:"সম্প্রতি publish হয়েছে",stPubRecentNote:"আসল সাম্প্রতিক upload দেখতে YouTube connect করুন।",
+ stPubVariants:"অন্য platform — variant প্রস্তুত করুন",
+ stPubVariantNote:"সরাসরি publish-এর জন্য platform review লাগে, তাই শীঘ্রই লেখা। এখন aspect, caption আর hashtag প্রস্তুত রাখুন; project-এ save থাকে, এক tap-এ caption copy করে নিজে post করা যাবে।",
+ stPubCaption:"Caption",stPubHashtags:"Hashtag",stPubHashHelp:"Hashtag সাজিয়ে দিন",
+ stPubCopyCaption:"Caption copy করুন",stPubCopied:"Copy হয়েছে ✓",stPubAspect:"Aspect",
+ stXReview:"Post করার জন্য write access অনুমোদিত X developer app লাগে। ততদিন এখানে export করে নিজে post করুন — অথবা calendar-এ plan রাখুন।",
+ stPubChannel:"Channel",stPubNotConnected:"এখনো connect হয়নি"});
+Object.assign(STUDIO_UI.hi,{stPubSub:"YouTube publish यहीं पूरा ready है। बाकी platform review खुलने तक ईमानदारी से तैयारी के रूप में हैं।",
+ stPubSource:"वीडियो का स्रोत",stPubExportAdd:"Export result queue में जोड़ें",
+ stPubExportRun:"Export करके queue में जोड़ें",stPubFile:"वीडियो फ़ाइल चुनें",
+ stPubNoExport:"अभी export नहीं हुआ — timeline export करें, या नीचे फ़ाइल / Drive / Archive.org / URL से लें।",
+ stPubQueue:"Upload queue",stPubQueueNote:"इस session में ready · uploading · done।",
+ stPubRecent:"हाल में publish हुए",stPubRecentNote:"असली हाल के upload देखने के लिए YouTube connect करें।",
+ stPubVariants:"अन्य platform — variant तैयार करें",
+ stPubVariantNote:"सीधे publish के लिए platform review चाहिए, इसलिए जल्द लिखा है। अभी aspect, caption और hashtag तैयार रखें; project में save रहता है, एक tap में caption copy करके खुद post कर सकेंगे।",
+ stPubCaption:"Caption",stPubHashtags:"Hashtag",stPubHashHelp:"Hashtag सुझाएँ",
+ stPubCopyCaption:"Caption copy करें",stPubCopied:"Copy हो गया ✓",stPubAspect:"Aspect",
+ stXReview:"Post करने के लिए write access स्वीकृत X developer app चाहिए। तब तक यहाँ export करके खुद post करें — या calendar में plan रखें।",
+ stPubChannel:"Channel",stPubNotConnected:"अभी connect नहीं हुआ"});
+[["es",{stPubSource:"Origen del vídeo",stPubFile:"Elegir archivo",stPubQueue:"Cola de subida",stPubRecent:"Publicados recientemente",stPubCaption:"Texto",stPubHashtags:"Hashtags",stPubCopyCaption:"Copiar texto",stPubCopied:"Copiado ✓",stPubChannel:"Canal",stPubNotConnected:"Aún no conectado"}],
+ ["pt",{stPubSource:"Origem do vídeo",stPubFile:"Escolher ficheiro",stPubQueue:"Fila de envio",stPubRecent:"Publicados recentemente",stPubCaption:"Legenda",stPubHashtags:"Hashtags",stPubCopyCaption:"Copiar legenda",stPubCopied:"Copiado ✓",stPubChannel:"Canal",stPubNotConnected:"Ainda não ligado"}],
+ ["fr",{stPubSource:"Source de la vidéo",stPubFile:"Choisir un fichier",stPubQueue:"File d'envoi",stPubRecent:"Publiés récemment",stPubCaption:"Légende",stPubHashtags:"Hashtags",stPubCopyCaption:"Copier la légende",stPubCopied:"Copié ✓",stPubChannel:"Chaîne",stPubNotConnected:"Pas encore connecté"}],
+ ["de",{stPubSource:"Videoquelle",stPubFile:"Datei wählen",stPubQueue:"Upload-Warteschlange",stPubRecent:"Zuletzt veröffentlicht",stPubCaption:"Bildunterschrift",stPubHashtags:"Hashtags",stPubCopyCaption:"Text kopieren",stPubCopied:"Kopiert ✓",stPubChannel:"Kanal",stPubNotConnected:"Noch nicht verbunden"}],
+ ["ar",{stPubSource:"مصدر الفيديو",stPubFile:"اختر ملفًا",stPubQueue:"قائمة الرفع",stPubRecent:"نُشر مؤخرًا",stPubCaption:"النص",stPubHashtags:"الوسوم",stPubCopyCaption:"نسخ النص",stPubCopied:"تم النسخ ✓",stPubChannel:"القناة",stPubNotConnected:"غير متصل بعد"}],
+ ["id",{stPubSource:"Sumber video",stPubFile:"Pilih berkas",stPubQueue:"Antrean unggahan",stPubRecent:"Baru diterbitkan",stPubCaption:"Keterangan",stPubHashtags:"Hashtag",stPubCopyCaption:"Salin keterangan",stPubCopied:"Tersalin ✓",stPubChannel:"Saluran",stPubNotConnected:"Belum terhubung"}],
+ ["ur",{stPubSource:"ویڈیو کا ذریعہ",stPubFile:"فائل چنیں",stPubQueue:"اپ لوڈ قطار",stPubRecent:"حال ہی میں شائع",stPubCaption:"کیپشن",stPubHashtags:"ہیش ٹیگز",stPubCopyCaption:"کیپشن کاپی کریں",stPubCopied:"کاپی ہو گیا ✓",stPubChannel:"چینل",stPubNotConnected:"ابھی منسلک نہیں"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
 function stUi(){ return STUDIO_UI[LANG]||STUDIO_UI.en; }
 function stT(k){ var u=stUi(); return u[k]||STUDIO_UI.en[k]||k; }
 Object.keys(STUDIO_UI).forEach(function(l){
@@ -14344,6 +14411,10 @@ var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
   logoSize:14,textSize:"m",textColor:"#ffffff",intro:"",outro:""},
  playing:false,recent:[],activity:[],dash:false,propsOpen:true,waveNote:"",screen:"",schedule:[],
  calOff:0,an:{status:"idle",channel:null,recent:[],msg:"",tab:"overview",metric:"views",range:"28d",inspect:-1,sort:"views",fmt:"all",anToken:"",monToken:"",real:null,realStatus:"idle",cache:{},rev:null,revStatus:"idle",revCache:{},revMsg:"",playlists:[],comments:[],commentsStatus:"idle",delConfirm:""},
+ publishVariants:{facebook:{aspect:"16:9",caption:"",tags:""},
+  instagram:{aspect:"9:16",caption:"",tags:""},
+  tiktok:{aspect:"9:16",caption:"",tags:""},
+  x:{aspect:"16:9",caption:"",tags:""}},
  acct:{status:"idle",user:null,profile:null,projects:[],msg:"",msgKind:"",cloudId:""}};
 /* direct load / refresh / bookmark: open the screen the URL names */
 stSetView((window.CLIPFORGE_PAGE&&window.CLIPFORGE_PAGE.indexOf("studio-")===0)
@@ -14567,7 +14638,7 @@ function stSnapshot(){
   return JSON.stringify({name:ST.name,aspect:ST.aspect,bg:ST.bg,bgColor:ST.bgColor,fps:ST.fps,
     muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
-    schedule:ST.schedule,
+    schedule:ST.schedule,publishVariants:ST.publishVariants,
     template:ST.template,
     brand:{color:ST.brand.color,logoName:ST.brand.logoName,
      logoPos:ST.brand.logoPos,logoSize:ST.brand.logoSize,
@@ -14590,6 +14661,12 @@ function stRestore(json){
   ST.captions=s.captions||[]; ST.capStyle=s.capStyle||"classic";
   ST.template=s.template||"";
   ST.schedule=Array.isArray(s.schedule)?s.schedule:[];
+  if(s.publishVariants&&typeof s.publishVariants==="object")
+    ["facebook","instagram","tiktok","x"].forEach(function(p){
+      var v=s.publishVariants[p];
+      if(v) ST.publishVariants[p]={aspect:v.aspect||"16:9",
+        caption:String(v.caption||""),tags:String(v.tags||"")};
+    });
   if(s.brand) Object.assign(ST.brand,s.brand);
   ST.selClip=ST.clips.length?0:-1; ST.selText=ST.texts.length?0:-1;
   ST.selCap=ST.captions.length?0:-1;
@@ -14932,7 +15009,8 @@ function stExport(thenPublish){
     ST.msg=stT("stExportDone")+" — "+ST.result.name+" · "+sizeText(blob.size);
     ST.msgKind="ok";
     renderStudio();
-    if(thenPublish) ytSendToYt([ST.result]);
+    if(thenPublish){ if(ST.publishOpen) stPubAddResult();
+      else ytSendToYt([ST.result]); }
   }).catch(function(e){
     state._onProgress=null;
     ST.running=false; ST.progress=null;
@@ -15116,7 +15194,7 @@ function stProjectJson(){
     music:ST.music?{name:ST.music.name}:null,
     media:ST.media.map(function(m){return {id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h};}),
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
-    schedule:ST.schedule,
+    schedule:ST.schedule,publishVariants:ST.publishVariants,
     template:ST.template,
     brand:{color:ST.brand.color,logoName:ST.brand.logoName,
      logoPos:ST.brand.logoPos,logoSize:ST.brand.logoSize,
@@ -15140,6 +15218,12 @@ function stLoadProject(text){
   ST.captions=s.captions||[]; ST.capStyle=s.capStyle||"classic";
   ST.template=s.template||"";
   ST.schedule=Array.isArray(s.schedule)?s.schedule:[];
+  if(s.publishVariants&&typeof s.publishVariants==="object")
+    ["facebook","instagram","tiktok","x"].forEach(function(p){
+      var v=s.publishVariants[p];
+      if(v) ST.publishVariants[p]={aspect:v.aspect||"16:9",
+        caption:String(v.caption||""),tags:String(v.tags||"")};
+    });
   if(s.brand){ var lf=ST.brand.logoFile,lu=ST.brand.logoUrl;
     Object.assign(ST.brand,s.brand);
     if(ST.brand.logoName&&lf){ ST.brand.logoFile=lf; ST.brand.logoUrl=lu; }
@@ -16077,13 +16161,14 @@ function stFutureSched(){
 }
 function stPlatName(p){
   return {youtube:"YouTube",facebook:"Facebook",instagram:"Instagram",
-    tiktok:"TikTok"}[p]||p;
+    tiktok:"TikTok",x:"X"}[p]||p;
 }
 function stPlatLogo(p){
   var inner={youtube:'<rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff"/>',
    facebook:'<circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7z" fill="#fff"/>',
    instagram:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#d62976"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/>',
-   tiktok:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#111"/><path d="M14 5v8.2a3.4 3.4 0 1 1-2.4-3.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14 5c.4 2 1.8 3.4 4 3.8" fill="none" stroke="#25f4ee" stroke-width="2" stroke-linecap="round"/>'};
+   tiktok:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#111"/><path d="M14 5v8.2a3.4 3.4 0 1 1-2.4-3.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14 5c.4 2 1.8 3.4 4 3.8" fill="none" stroke="#25f4ee" stroke-width="2" stroke-linecap="round"/>',
+   x:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#000"/><path d="M7 6l10 12M17 6L7 18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'};
   return '<span class="st-plat-logo" aria-hidden="true"><svg viewBox="0 0 24 24">'+
     (inner[p]||inner.youtube)+'</svg></span>';
 }
@@ -16216,35 +16301,149 @@ function stDashHtml(total){
      :'<p class="hint">'+esc(stT("stDashCloudNote"))+'</p>')+
    '</section></aside></div></div>';
 }
-function stPublishHtml(total){
-  var sched=stFutureSched();
-  function platCard(p,title,note,action){
-    return '<article class="st-plat-card">'+stPlatLogo(p)+
-      '<div class="st-plat-main"><b>'+esc(title)+'</b><p class="hint">'+
-      esc(note)+'</p></div>'+action+'</article>';
+/* ---- Publish centre ready (v3.1.0) ----
+   YouTube is the real, complete publish flow: the same engine and
+   form as the YouTube Uploader tool (connect/channel, source file /
+   Drive / Archive.org / URL, title/description/tags/category/privacy/
+   made-for-kids, thumbnail + mock preview, schedule, playlist,
+   captions, chapters, first comment, duplicate warning, title score,
+   progress/cancel/retry banner, success link) embedded here.
+   Facebook/Instagram/TikTok/X stay honest Upcoming + review note,
+   with per-platform variant prep saved in the project. */
+function stPubQueueCounts(queue){
+  var c={ready:0,uploading:0,done:0,error:0,total:(queue||[]).length};
+  (queue||[]).forEach(function(i){
+    if(c[i.status]!==undefined) c[i.status]++; });
+  return c;
+}
+function stPubHashSuggest(title,tags,platform){
+  var words=String(title||"")+" "+String(tags||"").replace(/,/g," ");
+  var seen={},out=[];
+  words.split(/\s+/).forEach(function(w){
+    var clean=w.replace(/[^a-z0-9\u0980-\u09FF\u0900-\u097F]/gi,"");
+    if(clean.length<3) return;
+    var key=clean.toLowerCase();
+    if(seen[key]) return; seen[key]=1;
+    out.push("#"+clean);
+  });
+  var cap=platform==="x"?3:platform==="instagram"?12:8;
+  return out.slice(0,cap).join(" ");
+}
+function stPubAddResult(){
+  if(!ST.result) return false;
+  var st=toolState.ytup;
+  var dup=st.ytQueue.some(function(i){
+    return i.file&&i.file.name===ST.result.name&&
+      i.file.size===ST.result.blob.size&&i.status!=="done"; });
+  if(!dup){
+    var file;
+    try{ file=new File([ST.result.blob],ST.result.name,
+      {type:ST.result.blob.type||"video/mp4"}); }
+    catch(e){ file=ST.result.blob; file.name=ST.result.name; }
+    ytAddFiles([file]);
   }
-  return '<div class="st-publish st-pro-screen"><div class="st-screen-head"><h3>'+
-   esc(stT("stPublishTitle"))+'</h3>'+
-   '<button class="btn btn-ghost btn-sm" id="st-pub-close">← '+esc(stT("stEditor"))+'</button></div>'+
+  ytSetBanner("ok",tt("ytImported")+" — "+ST.result.name,"",null,null,true);
+  ytRender(); ytScrollBanner();
+  return true;
+}
+function stPubVariantHtml(p,note){
+  var v=ST.publishVariants[p]||{aspect:"16:9",caption:"",tags:""};
+  var aspects=["9:16","1:1","16:9"];
+  return '<article class="st-pub-variant st-mock-card">'+
+   '<div class="st-pub-var-head">'+stPlatLogo(p)+
+   '<span class="st-side-main"><b>'+esc(stPlatName(p))+'</b>'+
+   '<small>'+esc(stT("stReviewNeeded"))+'</small></span>'+stUpBadge()+'</div>'+
+   '<p class="hint">'+esc(note)+'</p>'+
+   '<div class="fld"><span class="lab">'+esc(stT("stPubAspect"))+'</span>'+
+   '<div class="st-chips">'+aspects.map(function(a){
+     return '<button class="chip" data-st-var-aspect="'+p+'" data-value="'+a+
+      '" aria-pressed="'+(v.aspect===a)+'">'+a+'</button>'; }).join("")+
+   '</div></div>'+
+   '<div class="fld"><span class="lab">'+esc(stT("stPubCaption"))+'</span>'+
+   '<textarea class="w-text" rows="3" data-st-var-caption="'+p+'">'+
+   esc(v.caption)+'</textarea></div>'+
+   '<div class="fld"><span class="lab">'+esc(stT("stPubHashtags"))+'</span>'+
+   '<input type="text" class="w-text" data-st-var-tags="'+p+'" value="'+
+   esc(v.tags)+'" placeholder="#video #shorts" /></div>'+
+   '<div class="st-btn-row">'+
+   '<button class="btn btn-ghost btn-sm" data-st-var-hash="'+p+'">'+
+   esc(stT("stPubHashHelp"))+'</button>'+
+   '<button class="btn btn-primary btn-sm" data-st-var-copy="'+p+'">'+
+   esc(stT("stPubCopyCaption"))+'</button></div></article>';
+}
+function stPublishHtml(total){
+  var sched=stFutureSched(), st=toolState.ytup;
+  var qc=stPubQueueCounts(st.ytQueue);
+  var recent=(st.ytRecent||[]).slice(0,6);
+  var source='<section class="st-side-card st-pub-source"><h4 class="st-grp">'+
+   esc(stT("stPubSource"))+'</h4>'+
+   (ST.result
+     ? '<p class="hint"><b>'+esc(ST.result.name)+'</b> · '+
+       sizeText(ST.result.blob.size)+'</p>'+
+       '<div class="st-btn-row"><button class="btn btn-primary btn-sm" '+
+       'id="st-pub-export-add">'+esc(stT("stPubExportAdd"))+'</button>'+
+       '<button class="btn btn-ghost btn-sm" id="st-pub-file">'+
+       esc(stT("stPubFile"))+'</button></div>'
+     : '<p class="hint">'+esc(stT("stPubNoExport"))+'</p>'+
+       '<div class="st-btn-row"><button class="btn btn-primary btn-sm" '+
+       'id="st-pub-export-run"'+(ST.clips.length?'':' disabled')+'>'+
+       esc(stT("stPubExportRun"))+'</button>'+
+       '<button class="btn btn-ghost btn-sm" id="st-pub-file">'+
+       esc(stT("stPubFile"))+'</button></div>')+
+   '</section>';
+  var queueCard='<section class="st-side-card"><h4 class="st-grp">'+
+   esc(stT("stPubQueue"))+'</h4><p class="st-pub-qcounts"><b>'+
+   num(qc.ready)+'</b> ready · <b>'+num(qc.uploading)+
+   '</b> uploading · <b>'+num(qc.done)+'</b> done'+
+   (qc.error?' · <b>'+num(qc.error)+'</b> error':'')+'</p>'+
+   '<p class="hint">'+esc(stT("stPubQueueNote"))+'</p></section>';
+  var recentCard='<section class="st-side-card"><h4 class="st-grp">'+
+   esc(stT("stPubRecent"))+'</h4>'+
+   (recent.length
+     ? '<ul class="st-side-list">'+recent.map(function(r){
+         return '<li>'+stPlatLogo("youtube")+
+          '<span class="st-side-main"><b>'+esc(r.title||r.id)+'</b>'+
+          '<small>'+(r.views!=null?num(r.views)+" views · ":"")+
+          '<a href="https://youtu.be/'+esc(r.id)+'" target="_blank" '+
+          'rel="noopener">youtu.be/'+esc(r.id)+'</a></small></span></li>';
+       }).join("")+'</ul>'
+     : '<p class="hint">'+esc(stT("stPubRecentNote"))+'</p>')+
+   '</section>';
+  return '<div class="st-publish st-pro-screen st-pub-pro">'+
+   '<div class="st-dash-hero"><div><h3>'+esc(stT("stPublishTitle"))+
+   '</h3><p class="hint">'+esc(stT("stPubSub"))+'</p></div>'+
+   '<button class="btn btn-ghost btn-sm" id="st-pub-close">← '+
+   esc(stT("stEditor"))+'</button></div>'+
    '<div class="st-stat-grid st-stat4">'+
    stStatCard(stT("stStatScheduled"),sched.length,
-     sched.length?stT("stNextPublish")+": "+stFmtWhen(new Date(sched[0].when).getTime())
+     sched.length?stT("stNextPublish")+": "+
+       stFmtWhen(new Date(sched[0].when).getTime())
        :stT("stNoSchedYet"),false)+
-   stStatCard(stT("stCurrentProject"),null,ST.name+" · "+ST.aspect+" · "+tcDec(total),false)+
-   stStatCard(stT("stClips"),ST.clips.length,"",false)+
-   '<div class="st-stat st-stat-pro st-mock-card"><small>'+esc(stT("stPlaylistSummary"))+
-   ' '+stUpBadge()+'</small><b>—</b><span class="st-stat-sub">'+
-   esc(stT("stUpcomingNote"))+'</span></div></div>'+
-   platCard("youtube","YouTube",stT("stPublishYtNote"),
-     '<button class="btn btn-primary btn-sm" id="st-pub-yt">'+esc(stT("stPublishYt"))+'</button>')+
-   platCard("facebook","Facebook",stT("stFbReview"),
-     stUpBadge()+' <span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span>')+
-   platCard("instagram","Instagram",stT("stFbReview"),
-     stUpBadge()+' <span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span>')+
-   platCard("tiktok","TikTok",stT("stTtReview"),
-     stUpBadge()+' <span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span>')+
-   '<section class="st-side-card"><h4 class="st-grp">'+esc(stT("stSchedSummary"))+'</h4>'+
-   (sched.length?stSchedListHtml(6):stMockSchedHtml())+'</section></div>';
+   stStatCard(stT("stPubQueue"),qc.total,
+     qc.ready+" ready · "+qc.done+" done",false)+
+   stStatCard(stT("stCurrentProject"),null,
+     ST.name+" · "+ST.aspect+" · "+tcDec(total),false)+
+   stStatCard(stT("stPubChannel"),null,
+     st.ytChannel?st.ytChannel.name:stT("stPubNotConnected"),false)+
+   '</div>'+source+
+   '<section class="st-pub-yt"><div class="st-pub-var-head">'+
+   stPlatLogo("youtube")+'<span class="st-side-main"><b>YouTube</b>'+
+   '<small>'+esc(stT("stPublishYtNote"))+'</small></span></div>'+
+   ytBodyHtml()+'</section>'+
+   '<section class="st-side-card"><h4 class="st-grp">'+
+   esc(stT("stPubVariants"))+' '+stUpBadge()+'</h4>'+
+   '<p class="hint">'+esc(stT("stPubVariantNote"))+'</p>'+
+   '<div class="st-pub-var-grid">'+
+   stPubVariantHtml("facebook",stT("stFbReview"))+
+   stPubVariantHtml("instagram",stT("stFbReview"))+
+   stPubVariantHtml("tiktok",stT("stTtReview"))+
+   stPubVariantHtml("x",stT("stXReview"))+
+   '</div></section>'+
+   '<div class="st-pub-cols">'+queueCard+recentCard+
+   '<section class="st-side-card"><h4 class="st-grp">'+
+   esc(stT("stSchedSummary"))+'</h4>'+
+   (sched.length?stSchedListHtml(6):stMockSchedHtml())+
+   '</section></div></div>';
 }
 function stExportHtml(total){
   var cv=ST_CANVAS[ST.aspect];
@@ -17127,6 +17326,58 @@ function stSeqTick(){
 }
 function stBind(page){
   function on(id,ev,fn){ var el=$(id); if(el) el.addEventListener(ev,fn); }
+  /* Publish centre ready: embedded YouTube form + variant prep. */
+  if(ST.publishOpen){
+    var yp=$("page-ytup"); if(yp) yp.innerHTML="";
+    ytBind(page,{skipAnim:true,skipGo:true});
+    ytUpdate();
+    on("st-pub-export-add","click",function(){ stPubAddResult(); });
+    on("st-pub-export-run","click",function(){ stExport(true); });
+    on("st-pub-file","click",function(){
+      var inp=$("ytup-file"); if(inp) inp.click(); });
+    $$("[data-st-var-aspect]",page).forEach(function(b){
+      b.addEventListener("click",function(){
+        var p=b.dataset.stVarAspect;
+        ST.publishVariants[p].aspect=b.dataset.value;
+        $$('[data-st-var-aspect="'+p+'"]',page).forEach(function(x){
+          x.setAttribute("aria-pressed",
+            x.dataset.value===b.dataset.value?"true":"false"); });
+      });
+    });
+    $$("[data-st-var-caption]",page).forEach(function(el){
+      el.addEventListener("input",function(){
+        ST.publishVariants[el.dataset.stVarCaption].caption=el.value; });
+    });
+    $$("[data-st-var-tags]",page).forEach(function(el){
+      el.addEventListener("input",function(){
+        ST.publishVariants[el.dataset.stVarTags].tags=el.value; });
+    });
+    $$("[data-st-var-hash]",page).forEach(function(b){
+      b.addEventListener("click",function(){
+        var p=b.dataset.stVarHash, yst=toolState.ytup;
+        var sug=stPubHashSuggest(yst.ytTitle||ST.name,yst.ytTags,p);
+        if(sug) ST.publishVariants[p].tags=sug;
+        renderStudio();
+      });
+    });
+    $$("[data-st-var-copy]",page).forEach(function(b){
+      b.addEventListener("click",function(){
+        var p=b.dataset.stVarCopy, v=ST.publishVariants[p];
+        var text=[v.caption,v.tags].filter(function(x){
+          return x&&x.trim(); }).join("\n\n");
+        function done(){ b.textContent=stT("stPubCopied"); }
+        if(navigator.clipboard&&navigator.clipboard.writeText)
+          navigator.clipboard.writeText(text).then(done,function(){});
+        else{
+          var ta=document.createElement("textarea");
+          ta.value=text; document.body.appendChild(ta); ta.select();
+          try{ document.execCommand("copy"); done(); }catch(e){}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  }
+
   $$("[data-st-panel]",page).forEach(function(b){
     b.addEventListener("click",function(ev){
       var k=b.dataset.stPanel;
@@ -17354,7 +17605,7 @@ function stBind(page){
   on("st-publish-btn","click",function(ev){ ev.preventDefault(); stGo("publish"); });
   on("st-pub-close","click",function(){ stGo("editor"); });
   on("st-pub-yt","click",function(){
-    if(ST.result) ytSendToYt([ST.result]); else stExport(true);
+    if(ST.result) stPubAddResult(); else stExport(true);
   });
   on("st-download","click",function(){
     if(ST.result) openDownload({kind:"clip",item:ST.result,back:"studio"});

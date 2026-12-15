@@ -3895,3 +3895,23 @@ body.studio-mode .st-app .st-studio{height:100dvh;min-height:0;
 .st-an-table tbody tr:hover{background:rgba(255,107,0,.06)}
 .st-an-kpi:focus-visible,.st-an-tab:focus-visible,.st-an-chip:focus-visible{outline:2px solid #ff6b00;outline-offset:2px}
 @media(max-width:760px){.st-an-edit-grid{grid-template-columns:1fr}.st-an-manage-list li{flex-wrap:wrap}}
+
+/* Publish centre ready (v3.1.0): embedded YouTube form + variant prep. */
+.st-pub-pro .st-stat-grid{margin-bottom:16px}
+.st-pub-source{margin-top:0}
+.st-pub-yt{margin-top:16px}
+.st-pub-var-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.st-pub-var-head .st-plat-logo{flex-basis:40px;width:40px;height:40px}
+.st-pub-var-head .st-plat-logo svg{width:40px;height:40px}
+.st-pub-var-head b{font-size:17px}
+.st-pub-var-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.st-pub-variant{background:var(--st-panel);border:1.5px dashed var(--st-line);
+ border-radius:14px;padding:16px;min-width:0}
+.st-pub-variant .fld{margin-top:10px}
+.st-pub-variant .hint{margin:0}
+.st-pub-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.st-pub-qcounts{font-size:15px;margin:6px 0}
+.st-pub-qcounts b{font-size:20px}
+.st-publish .yt-studio{margin-top:0}
+@media(max-width:980px){.st-pub-cols{grid-template-columns:1fr}}
+@media(max-width:760px){.st-pub-var-grid{grid-template-columns:1fr}}

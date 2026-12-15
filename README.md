@@ -142,6 +142,28 @@ not deployed).
 
 ## What's new in this update
 
+- **Publish centre ready** (v3.1.0, 2026-12-16):
+  `/studio/publish/` is now the complete publish flow. The YouTube
+  Uploader engine/form is embedded in the Studio Publish screen
+  (`ytBodyHtml()` shared with `/youtube-uploader/`; `ytRender()`
+  renders into Publish when it is open and clears the tool page so
+  element ids stay unique; YouTube scopes only, Drive keeps its own
+  token client — never mixed). Connect/channel, video source
+  (export result added to the queue in place, file, Drive,
+  Archive.org search/import, URL), title/description/tags/category/
+  privacy/made-for-kids, thumbnail upload + mock preview, schedule
+  (`publishAt`), playlist select/create, SRT captions, chapters,
+  first comment, duplicate warning, title score, upload
+  progress/cancel/retry banner and success link. Facebook,
+  Instagram, TikTok and X cards stay honest Upcoming + review/audit
+  requirement, with per-platform variant prep (aspect 9:16/1:1/16:9,
+  caption, hashtag helper, copy-caption) saved in the project JSON
+  (`publishVariants`) — no fake publish buttons. Queue status,
+  real recent uploads (when connected) and the schedule summary are
+  on the same page. Cache `?v=20261216-publishready`, SW
+  `clipforge-shell-v3.1.0`.
+
+
 
 - **Analytics real data + channel management** (v3.0.0, 2026-12-16):
   `/studio/analytics/` now uses the YouTube Analytics API v2 with a
@@ -1211,4 +1233,5 @@ languages, light/dark, category colour grading throughout.
   at the top of `UPD_TIMELINE` in the same file, and adds a dated entry to
   this README log — all in the same commit.
 
+- 2026-12-16 Publish centre ready (v3.1.0): embedded YouTube publish flow in /studio/publish/, FB/IG/TikTok/X variant prep saved in project, queue/recent/schedule; QC 10/10.
 - 2026-12-16 Analytics real data + management (v3.0.0): YouTube Analytics API v2 real reports, monetary revenue scope, Manage tab (edit/delete-confirm/comments/playlists); QC 10/10.
