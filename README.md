@@ -142,6 +142,25 @@ not deployed).
 
 ## What's new in this update
 
+
+- **Analytics real data + channel management** (v3.0.0, 2026-12-16):
+  `/studio/analytics/` now uses the YouTube Analytics API v2 with a
+  separate token client (`yt-analytics.readonly`); monetary scope
+  (`yt-analytics-monetary.readonly`) is requested only from the
+  Revenue tab and denial/non-monetized channels show an honest
+  unavailable note. Date ranges 7/28/90/365/lifetime drive real
+  views, watch time, subscribers, likes/comments/shares, traffic
+  sources, geography, device, demographics and top videos;
+  impressions/CTR shown only when the API returns them. Reports
+  are cached per range for the session (quota). Manage tab +
+  Video Inspector: edit title/description/privacy
+  (`videos.update`), delete only after confirm modal, comment
+  list/hide (`comments.setModerationStatus`), playlist summary.
+  Mock remains only for realtime/retention/heatmap/AI tips,
+  badged Upcoming. Google Cloud note: YouTube Analytics API must
+  be enabled and the two analytics scopes added to the OAuth
+  consent screen for the owner account to grant them.
+
 - **Analytics Pro: full channel analytics page** (v2.9.0,
   2026-12-16): owner-supplied design file
   (`clipforge_studio_youtube_analytics_studio.html`, "YouTube
@@ -166,7 +185,7 @@ not deployed).
   file, always dashed + "Upcoming/শীঘ্রই" badge, never fake-real.
   Core labels bn/en/hi + English fallback in the other 7.
   APP_VERSION 2.8.3 → 2.9.0, timeline entry,
-  cache `?v=20261216-analyticspro`, SW `clipforge-shell-v2.9.0`.
+  cache `?v=20261216-analyticsreal`, SW `clipforge-shell-v2.9.0`.
   QC 10/10 (`tools-build/verify_analyticspro.js`).
 
 - **MdjMiah Studio: wider, fixed header, profile avatar** (v2.8.3,
@@ -1036,7 +1055,7 @@ languages, light/dark, category colour grading throughout.
   audience heatmap, revenue, scheduled queue + reschedule, video
   inspector; SVG charts, no Tailwind/Chart.js). Real channel +
   recent-upload data; rest example content badged Upcoming.
-  QC 10/10. Cache `?v=20261216-analyticspro`.
+  QC 10/10. Cache `?v=20261216-analyticsreal`.
 - 2026-12-16 MdjMiah Studio (v2.8.3): Studio renamed MdjMiah,
   app-shell fixed header (only work area scrolls), wider rail/
   panel/content, profile avatar at header far right. QC 10/10.
@@ -1191,3 +1210,5 @@ languages, light/dark, category colour grading throughout.
   tool/feature/design upgrade, major = big relaunch), adds a dated entry
   at the top of `UPD_TIMELINE` in the same file, and adds a dated entry to
   this README log — all in the same commit.
+
+- 2026-12-16 Analytics real data + management (v3.0.0): YouTube Analytics API v2 real reports, monetary revenue scope, Manage tab (edit/delete-confirm/comments/playlists); QC 10/10.

@@ -3878,3 +3878,20 @@ body.studio-mode .st-app .st-studio{height:100dvh;min-height:0;
  .st-an-tabs{border-radius:16px}}
 @media(max-width:520px){.st-an-kpis,.st-an-kpis3{grid-template-columns:1fr}
  .st-an-bar-row{grid-template-columns:1fr auto}.st-an-bar-row .st-an-bar{display:none}}
+
+/* Analytics real data + management (v3.0.0) */
+.st-an-loading{position:relative;padding-inline-start:22px}
+.st-an-loading::before{content:"";position:absolute;inset-inline-start:0;top:2px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,107,0,.25);border-top-color:#ff6b00;animation:stAnSpin .8s linear infinite}
+@keyframes stAnSpin{to{transform:rotate(360deg)}}
+.st-an-manage-list,.st-an-comments{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.st-an-manage-list li,.st-an-comments li{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--st-line);border-radius:12px;background:var(--st-panel)}
+.st-an-manage-list img,.st-an-thumb-ph{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:linear-gradient(135deg,#ff6b00,#d62976);flex:0 0 auto}
+.st-an-edit-grid{display:grid;grid-template-columns:1fr 220px;gap:12px;margin:10px 0}
+.st-an-edit-desc{grid-column:1/-1}
+.st-an-danger{color:#dc2626!important}
+.st-an-danger-btn{background:#dc2626!important}
+.st-an-modal-back{position:fixed;inset:0;background:rgba(2,6,23,.55);display:grid;place-items:center;z-index:90;padding:18px}
+.st-an-modal{background:var(--st-panel);color:inherit;border:1px solid var(--st-line);border-radius:16px;padding:22px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.st-an-table tbody tr:hover{background:rgba(255,107,0,.06)}
+.st-an-kpi:focus-visible,.st-an-tab:focus-visible,.st-an-chip:focus-visible{outline:2px solid #ff6b00;outline-offset:2px}
+@media(max-width:760px){.st-an-edit-grid{grid-template-columns:1fr}.st-an-manage-list li{flex-wrap:wrap}}
