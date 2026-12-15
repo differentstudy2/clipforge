@@ -140,6 +140,27 @@ not deployed).
 
 ## What's new in this update
 
+- **YouTube Uploader feature batch** (v1.8.0, 2026-12-15):
+  Archive.org in-app search (advancedsearch + metadata APIs send
+  CORS `*`, so browser-direct; the chosen file still imports
+  through the restricted `/api/fetch` proxy), ClipForge tool
+  result → YouTube handoff (per-part + all-parts buttons on
+  Results, button on the download page for video outputs;
+  in-memory File, title prefilled), first comment after upload
+  (`commentThreads.insert`, force-ssl; pinning stays Studio-only,
+  noted in UI), duplicate warnings (queue/session/recent,
+  non-blocking), local title score with tips (live while typing),
+  auto chapter suggestions from silence gaps (WebAudio decode,
+  200 MB cap, editable rows), thumbnail desktop+mobile preview
+  mock. DEFERRED honestly: Dropbox/OneDrive import (needs
+  separate app registration with Dropbox/Microsoft; UI note says
+  so, no dead buttons) and end screens/cards (YouTube API does
+  not support them; FAQ says use Studio). Core strings 10
+  languages (`YT7_UI`), SEO/FAQ bn/en/hi + static JSON-LD.
+  APP_VERSION 1.7.2 → 1.8.0 with timeline entry; cache
+  `?v=20261215-ytbatch18`. Checked by
+  `tools-build/verify_yt_batch18.js`.
+
 - **YouTube Uploader Archive.org import** (v1.7.2, 2026-12-15):
   owner wanted to import an Archive.org video link
   (`archive.org/download/...mp4`). Archive.org and its
@@ -524,7 +545,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytarchive`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-ytbatch18`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -549,6 +570,12 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 YouTube Uploader feature batch (v1.8.0):
+  Archive.org search import, tool→YouTube handoff, first comment,
+  duplicate warning, title score, auto chapters, thumbnail mock;
+  Dropbox/OneDrive + end screens deferred honestly (registration /
+  API limits). 45 live tools, sitemap 55 URLs.
+  Cache `?v=20261215-ytbatch18`.
 - 2026-12-15 YouTube Uploader Archive.org import (v1.7.2):
   restricted `api/fetch.js` proxy (archive.org hosts only, 403
   otherwise) so Archive.org file links import despite no CORS;

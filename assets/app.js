@@ -1789,8 +1789,10 @@ function renderResults(){
       '<div class="v">'+media+"</div>"+
       '<div class="in"><div class="t"><h3>'+esc(tf("part",{n:num(x.i+1)}))+"</h3>"+badge+"</div>"+
       '<p class="m">'+meta+"</p>"+
-      '<button class="btn btn-dark btn-sm dl" data-dl="'+k+'">'+esc(t("download"))+'</button>'+
-      '<p class="fn" title="'+esc(x.name)+'">'+esc(x.name)+"</p>"+
+      '<button class="btn btn-dark btn-sm dl" data-dl="'+k+'">'+esc(t("download"))+'</button>' +
+      (typeof ytIsVideoResult==="function" && ytIsVideoResult(x)
+        ? '<button class="btn btn-ghost btn-sm" data-yt-send="'+k+'">'+
+          esc(tt("ytSendYt"))+'</button>' : "") +      '<p class="fn" title="'+esc(x.name)+'">'+esc(x.name)+"</p>"+
       "</div></article>";
   }).join("");
   $$("[data-dl]").forEach(function(b){
@@ -1799,6 +1801,28 @@ function renderResults(){
       if(x) openDownload({kind:"clip", item:x});
     });
   });
+  $$("[data-yt-send]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var x=state.results[+b.dataset.ytSend];
+      if(x && typeof ytSendToYt==="function") ytSendToYt([x]);
+    });
+  });
+  var acts=document.querySelector("#res-main .acts");
+  if(acts){
+    var allBtn=$("yt-send-all");
+    if(!allBtn){
+      allBtn=document.createElement("button");
+      allBtn.id="yt-send-all"; allBtn.className="btn btn-ghost";
+      allBtn.addEventListener("click",function(){
+        if(typeof ytSendToYt==="function") ytSendToYt(state.results);
+      });
+      acts.appendChild(allBtn);
+    }
+    var vids=r.filter(function(x){
+      return typeof ytIsVideoResult==="function" && ytIsVideoResult(x); });
+    allBtn.hidden=vids.length<2;
+    allBtn.textContent=tt("ytSendAllYt");
+  }
 }
 function save(url,name){
   var a=document.createElement("a");
@@ -2050,6 +2074,21 @@ function updateDownloadProgress(){
   $("dl-start").disabled=!d.ready;
   $("dl-note").textContent=d.started ? t("dlStarted")
     : t(d.ready ? "dlNoteReady" : "dlNoteWait");
+  var dlYt=$("dl-yt-send");
+  if(!dlYt && $("dl-start")){
+    dlYt=document.createElement("button");
+    dlYt.id="dl-yt-send"; dlYt.className="btn btn-ghost dl-yt-send";
+    dlYt.addEventListener("click",function(){
+      if(pendingDl && pendingDl.kind==="clip" && pendingDl.item &&
+         typeof ytSendToYt==="function") ytSendToYt([pendingDl.item]);
+    });
+    $("dl-start").parentNode.insertBefore(dlYt, $("dl-start").nextSibling);
+  }
+  if(dlYt){
+    dlYt.hidden=!(d.kind==="clip" && d.item &&
+      typeof ytIsVideoResult==="function" && ytIsVideoResult(d.item));
+    dlYt.textContent=tt("ytSendYt");
+  }
   var lis=$$("#dl-steps li");
   var stage=d.ready ? 3 : (f<.34 ? 0 : (f<.92 ? 1 : 2));
   lis.forEach(function(li,i){
@@ -9112,7 +9151,9 @@ toolState.ytup={file:null,url:null,ext:"",media:"video",duration:0,width:0,heigh
   ytCapFile:null,ytCapLang:"en",ytChapters:[],ytTemplates:[],ytTplName:"",
   ytSuggest:null,ytRecent:[],ytHistory:[],ytBanner:null,
   ytImportUrl:"",ytImporting:false,ytImportAbort:null,
-  ytImportPct:0,ytImportName:""};
+  ytImportPct:0,ytImportName:"",ytFirstComment:"",
+  ytArchQ:"",ytArchResults:null,ytArchFiles:null,ytArchTitle:"",
+  ytArchBusy:false,ytAutoChapBusy:false,ytAutoChapMsg:""};
 DEMO_FILE.ytup="my-video.mp4";
 DEMO_VARIANT.ytup="rec";
 
@@ -9679,7 +9720,260 @@ function ytOpenDrivePicker(){
     }catch(e){ ytImportFail(tt("ytDriveErr")); }
   });
 }
+
+/* ---- v1.8.0 batch: Archive.org search, duplicate check, title
+   score, auto chapters, first comment, tool -> YouTube handoff ---- */
+function ytNormTitle(s){
+  return String(s||"").toLowerCase().replace(/\.[a-z0-9]{2,5}$/,"")
+    .replace(/[^a-z0-9\u0980-\u09ff\u0900-\u097f]+/g," ").trim();
+}
+/* Non-blocking duplicate warnings: same title in queue / session
+   history / recent uploads, or same filename+size twice in queue. */
+function ytDupCheck(queue, recent, history){
+  var out=[], seen={};
+  (queue||[]).forEach(function(it,i){
+    var key=ytNormTitle(it.title||(it.file&&it.file.name));
+    if(key && seen[key]!==undefined)
+      out.push({title:it.title,why:"queue"});
+    else if(key) seen[key]=i;
+    (queue||[]).forEach(function(other,j){
+      if(j>i && it.file && other.file &&
+         it.file.name===other.file.name && it.file.size===other.file.size)
+        out.push({title:it.title,why:"queue"});
+    });
+    (recent||[]).forEach(function(r){
+      if(key && ytNormTitle(r.title)===key)
+        out.push({title:it.title,why:"recent"});
+    });
+    (history||[]).forEach(function(h){
+      if(key && ytNormTitle(h.title)===key && it.doneId!==h.id)
+        out.push({title:it.title,why:"history"});
+    });
+  });
+  var uniq={}, res=[];
+  out.forEach(function(w){
+    var k=w.why+"|"+ytNormTitle(w.title);
+    if(!uniq[k]){ uniq[k]=1; res.push(w); }
+  });
+  return res;
+}
+/* Local title score (helper only, no ranking promise). */
+function ytTitleScore(title){
+  var t=String(title||"").trim(), tips=[], score=40;
+  if(!t) return {score:0,tips:["short"]};
+  var len=t.length, words=t.split(/\s+/).filter(Boolean);
+  if(len>=40&&len<=60) score+=25;
+  else if(len>=30&&len<=70) score+=15;
+  else if(len>=20&&len<=90) score+=5;
+  if(len>70) tips.push("len");
+  if(words.length>=4) score+=10; else tips.push("short");
+  if(/\d/.test(t)||/[\[\(\|]/.test(t)) score+=10; else tips.push("num");
+  var caps=words.filter(function(w){
+    return w.length>=3 && w===w.toUpperCase() && /[A-Z]/.test(w); });
+  if(words.length && caps.length/words.length>0.3){
+    score-=20; tips.push("caps");
+  }else if(caps.length) score-=5;
+  var front=words.slice(0,3).some(function(w){ return w.length>=5; });
+  if(front) score+=5; else tips.push("front");
+  if(/[?!]/.test(t)) score+=5;
+  score=Math.max(0,Math.min(100,score));
+  return {score:score,tips:tips.slice(0,3)};
+}
+function ytSeoHtml(){
+  var st=toolState.ytup, r=ytTitleScore(st.ytTitle);
+  var label=r.score>=75?tt("ytSeoGood"):r.score>=50?tt("ytSeoOk"):tt("ytSeoWeak");
+  var tipKeys={len:"ytSeoTipLen",short:"ytSeoTipShort",caps:"ytSeoTipCaps",
+               num:"ytSeoTipNum",front:"ytSeoTipFront"};
+  return '<div class="yt-seo"><div class="yt-seo-head"><span>'+
+    esc(tt("ytSeoScore"))+': <b>'+num(r.score)+'/100</b> · '+esc(label)+
+    '</span><span class="yt-seo-bar"><i style="width:'+r.score+'%"></i></span></div>'+
+    (r.tips.length?'<ul class="yt-seo-tips">'+r.tips.map(function(k){
+      return '<li>'+esc(tt(tipKeys[k]))+'</li>'; }).join("")+'</ul>':"")+
+    '<p class="hint">'+esc(tt("ytSeoNote"))+'</p></div>';
+}
+function ytDupHtml(){
+  var st=toolState.ytup;
+  var warns=ytDupCheck(st.ytQueue, st.ytRecent, st.ytHistory);
+  if(!warns.length) return "";
+  return '<div class="yt-dup" role="status"><b>⚠ '+esc(tt("ytDupWarn"))+
+    ':</b> '+warns.map(function(w){ return esc(w.title); }).join(" · ")+
+    '<p class="hint">'+esc(tt("ytDupNote"))+'</p></div>';
+}
+/* Silence-gap chapter suggestions from decoded audio samples.
+   Returns chapter start seconds (speech resuming after a quiet gap). */
+function ytSilenceChapters(samples, sampleRate, opts){
+  opts=opts||{};
+  var win=Math.floor(sampleRate*(opts.winSec||0.25));
+  var minGap=opts.minGapSec||1.2, minDist=opts.minDistSec||20;
+  if(!samples||!samples.length||win<1) return [];
+  var rms=[], peak=0, i, j;
+  for(i=0;i+win<=samples.length;i+=win){
+    var sum=0;
+    for(j=i;j<i+win;j++) sum+=samples[j]*samples[j];
+    var v=Math.sqrt(sum/win); rms.push(v);
+    if(v>peak) peak=v;
+  }
+  if(!rms.length||peak<=0) return [];
+  var thresh=Math.max(0.008, peak*0.12), out=[], last=0;
+  var runStart=-1;
+  for(i=0;i<=rms.length;i++){
+    var silent=i<rms.length && rms[i]<thresh;
+    if(silent && runStart<0) runStart=i;
+    if(!silent && runStart>=0){
+      var gapSec=(i-runStart)*(opts.winSec||0.25);
+      var at=i*(opts.winSec||0.25);
+      if(gapSec>=minGap && at>=10 && at-last>=minDist &&
+         runStart*(opts.winSec||0.25)>2){
+        out.push(Math.round(at)); last=at;
+        if(out.length>=19) break;
+      }
+      runStart=-1;
+    }
+  }
+  return out;
+}
+function ytFmtChapTime(secs){
+  var h=Math.floor(secs/3600), m=Math.floor(secs%3600/60), s=secs%60;
+  function p(n){ return (n<10?"0":"")+n; }
+  return (h?h+":"+p(m):p(m))+":"+p(s);
+}
+function ytAutoChapters(){
+  var st=toolState.ytup, sel=ytSelItem();
+  if(!sel || st.ytAutoChapBusy) return;
+  if(sel.file.size>200*1024*1024){
+    st.ytAutoChapMsg=tt("ytAutoChapBig"); ytRender(); return;
+  }
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){ st.ytAutoChapMsg=tt("ytAutoChapErr"); ytRender(); return; }
+  st.ytAutoChapBusy=true; st.ytAutoChapMsg=tt("ytAutoChapBusy");
+  ytRender();
+  sel.file.arrayBuffer().then(function(buf){
+    var ctx=new AC();
+    return ctx.decodeAudioData(buf).then(function(audio){
+      var secs=ytSilenceChapters(audio.getChannelData(0), audio.sampleRate);
+      if(ctx.close) ctx.close();
+      st.ytAutoChapBusy=false;
+      if(!secs.length){ st.ytAutoChapMsg=tt("ytAutoChapNone"); ytRender(); return; }
+      st.ytChapters=[{t:"00:00",title:tt("ytChapWord")+" 1"}].concat(
+        secs.map(function(s,i){
+          return {t:ytFmtChapTime(s),title:tt("ytChapWord")+" "+(i+2)}; }));
+      st.ytAutoChapMsg=tt("ytAutoChapDone");
+      ytRender();
+    });
+  }).catch(function(){
+    st.ytAutoChapBusy=false;
+    st.ytAutoChapMsg=tt("ytAutoChapErr");
+    ytRender();
+  });
+}
+/* ---- Archive.org search (API sends CORS *, direct from browser;
+   the file itself still imports through the restricted proxy) ---- */
+function ytArchParseSearch(json){
+  var docs=(json&&json.response&&json.response.docs)||[];
+  return docs.filter(function(d){ return d&&d.identifier; }).map(function(d){
+    return {id:String(d.identifier),
+      title:String(d.title||d.identifier),
+      year:d.date?String(d.date).slice(0,4):"",
+      downloads:+d.downloads||0};
+  });
+}
+function ytArchParseFiles(json, id){
+  var files=(json&&json.files)||[];
+  return files.filter(function(f){
+    return f&&f.name&&YT_VIDEO_EXTS[ytExtOf(f.name)];
+  }).map(function(f){
+    return {id:id,name:String(f.name),size:+f.size||0,
+      format:String(f.format||"")};
+  }).sort(function(a,b){
+    var am=ytExtOf(a.name)==="mp4"?0:1, bm=ytExtOf(b.name)==="mp4"?0:1;
+    return am-bm || a.size-b.size;
+  });
+}
+function ytArchSearch(){
+  var st=toolState.ytup, q=String(st.ytArchQ||"").trim();
+  if(!q||st.ytArchBusy||st.ytImporting||st.running) return;
+  st.ytArchBusy=true; st.ytArchResults=null; st.ytArchFiles=null;
+  ytRender();
+  var url="https://archive.org/advancedsearch.php?q="+
+    encodeURIComponent("("+q+") AND mediatype:movies")+
+    "&fl[]=identifier&fl[]=title&fl[]=date&fl[]=downloads"+
+    "&sort[]=downloads+desc&rows=12&page=1&output=json";
+  fetch(url).then(function(r){
+    if(!r.ok) throw new Error("http");
+    return r.json();
+  }).then(function(j){
+    st.ytArchBusy=false;
+    st.ytArchResults=ytArchParseSearch(j);
+    ytRender();
+  }).catch(function(){
+    st.ytArchBusy=false; st.ytArchResults=[];
+    ytSetBanner("error",tt("ytArchErr"),"",null,null,true);
+    ytRender(); ytScrollBanner();
+  });
+}
+function ytArchOpen(id, title){
+  var st=toolState.ytup;
+  if(st.ytArchBusy||st.ytImporting||st.running) return;
+  st.ytArchBusy=true; st.ytArchTitle=title||id; st.ytArchFiles=null;
+  ytRender();
+  fetch("https://archive.org/metadata/"+encodeURIComponent(id))
+  .then(function(r){
+    if(!r.ok) throw new Error("http");
+    return r.json();
+  }).then(function(j){
+    st.ytArchBusy=false;
+    st.ytArchFiles=ytArchParseFiles(j,id);
+    ytRender();
+  }).catch(function(){
+    st.ytArchBusy=false; st.ytArchFiles=[];
+    ytSetBanner("error",tt("ytArchErr"),"",null,null,true);
+    ytRender(); ytScrollBanner();
+  });
+}
+function ytArchImport(file){
+  var st=toolState.ytup;
+  if(st.ytImporting||st.running) return;
+  var url="https://archive.org/download/"+
+    encodeURIComponent(file.id)+"/"+encodeURIComponent(file.name);
+  ytImportStart(file.name);
+  ytDownloadToFile("/api/fetch?url="+encodeURIComponent(url),{},
+    file.name,"",file.size,tt("ytArchErr"),url)
+  .then(function(f){
+    st.ytImporting=false; st.ytImportAbort=null; st.ytImportPct=0;
+    ytAddFiles([f]);
+    var it=st.ytQueue[st.ytQueue.length-1];
+    if(it&&st.ytArchTitle) it.title=st.ytArchTitle.slice(0,100);
+    ytSetBanner("ok",tt("ytImported")+" — "+f.name,"",null,null,true);
+    ytRender(); ytScrollBanner();
+  }).catch(function(e){
+    if(e&&e.kind==="cancelled") ytImportFail(tt("ytImportCancelled"));
+    else if(e&&e.message==="http")
+      ytImportFail(tt("ytUrlHttp"),"HTTP "+e.status);
+    else ytImportFail(tt("ytArchErr"));
+  });
+}
+/* ---- ClipForge tool result -> YouTube queue handoff (in-memory) ---- */
+function ytIsVideoResult(x){
+  return !!(x&&x.blob&&(x.kind==="video"||x.kind==="file")&&
+    YT_VIDEO_EXTS[ytExtOf(x.name||("x."+(x.ext||"mp4")))]);
+}
+function ytSendToYt(items){
+  var files=(items||[]).filter(ytIsVideoResult).map(function(x){
+    try{
+      return new File([x.blob],x.name,
+        {type:x.blob.type||"video/mp4"});
+    }catch(e){ var b=x.blob; b.name=x.name; return b; }
+  });
+  if(!files.length) return;
+  ytAddFiles(files);
+  go("ytup");
+  ytSetBanner("ok",tt("ytImported")+
+    (files.length>1?" ("+num(files.length)+")":"")+
+    " — "+files[0].name,"",null,null,true);
+  ytRender(); ytScrollBanner();
+}
 function ytRender(){
+
   var st=toolState.ytup, page=$("page-ytup");
   if(!page) return;
   ytSyncSel();
@@ -9751,6 +10045,39 @@ function ytRender(){
     (st.ytImporting||st.running?' disabled':'')+'>'+
     esc(tt("ytUrlBtn"))+'</button></div>' +
     '<p class="hint">'+esc(tt("ytUrlNote"))+'</p>' +
+    '<h3 class="yt-sec" style="margin-top:16px">'+esc(tt("ytArchSearch"))+'</h3>' +
+    '<div class="yt-row"><input type="search" id="yt-arch-q" class="w-text" ' +
+    'value="'+esc(st.ytArchQ)+'" placeholder="'+esc(tt("ytArchPh"))+'" />' +
+    '<button class="btn btn-ghost btn-sm" id="yt-arch-btn"' +
+    (st.ytArchBusy||st.ytImporting||st.running?' disabled':'')+'>' +
+    esc(tt("ytArchBtn"))+'</button></div>' +
+    '<p class="hint">'+esc(tt("ytArchNote"))+'</p>' +
+    (st.ytArchBusy
+      ? '<p class="hint"><span class="yt-spin" aria-hidden="true"></span> '+
+        esc(tt("ytArchSearching"))+'</p>' : "") +
+    (st.ytArchResults!==null && !st.ytArchBusy
+      ? (st.ytArchResults.length
+        ? '<ul class="yt-arch-list">'+st.ytArchResults.map(function(r){
+            return '<li><button class="btn btn-ghost btn-sm yt-arch-open" '+
+              'data-arch-id="'+esc(r.id)+'" data-arch-title="'+esc(r.title)+'">'+
+              '<b>'+esc(r.title)+'</b><small>'+
+              (r.year?esc(r.year)+' · ':'')+num(r.downloads)+' '+
+              esc(tt("ytDownloads"))+'</small></button></li>';
+          }).join("")+'</ul>'
+        : '<p class="hint">'+esc(tt("ytArchNone"))+'</p>') : "") +
+    (st.ytArchFiles!==null && !st.ytArchBusy
+      ? '<p class="hint"><b>'+esc(st.ytArchTitle)+'</b> · '+
+        esc(tt("ytArchFiles"))+'</p>' +
+        (st.ytArchFiles.length
+          ? '<ul class="yt-arch-list">'+st.ytArchFiles.map(function(f,i){
+              return '<li><span class="yt-arch-file"><b>'+esc(f.name)+
+                '</b><small>'+sizeText(f.size)+
+                (f.format?' · '+esc(f.format):'')+'</small></span>'+
+                '<button class="btn btn-ghost btn-sm" data-arch-file="'+i+'">'+
+                esc(tt("ytArchImport"))+'</button></li>';
+            }).join("")+'</ul>'
+          : '<p class="hint">'+esc(tt("ytArchNone"))+'</p>') : "") +
+    '<p class="hint yt-cloud-soon">'+esc(tt("ytCloudSoon"))+'</p>' +
     (st.ytImporting
       ? '<p class="hint" id="yt-import-label">'+esc(tt("ytImporting"))+
         (st.ytImportName?' — '+esc(st.ytImportName):'')+'</p>' +
@@ -9838,7 +10165,21 @@ function ytRender(){
         esc(tt("ytRemove"))+'</button>' : "") +
     '<a class="btn btn-ghost btn-sm" href="'+esc(slugPath("thumbnail"))+
     '" data-go="thumbnail">'+esc(tt("ytMakeThumb"))+'</a></div>' +
-    '<p class="hint">'+esc(tt("ytThumbNote"))+'</p></div>';
+    '<p class="hint">'+esc(tt("ytThumbNote"))+'</p>' +
+    (st.ytThumbUrl
+      ? '<div class="yt-mock"><span class="lab">'+esc(tt("ytThumbMock"))+
+        '</span><div class="yt-mock-row">' +
+        ["desktop","mobile"].map(function(kind){
+          return '<figure class="yt-mock-card yt-mock-'+kind+'">' +
+            '<span class="yt-mock-img"><img src="'+st.ytThumbUrl+'" alt="" />' +
+            '<i class="yt-mock-dur">--:--</i></span>' +
+            '<figcaption><b class="yt-mock-title">'+
+            esc(st.ytTitle||tt("ytTitlePh"))+'</b><small>'+
+            esc(st.ytChannel?st.ytChannel.name:"ClipForge")+
+            '</small></figcaption></figure>';
+        }).join("")+'</div>' +
+        '<p class="hint">'+esc(tt("ytThumbMockNote"))+'</p></div>' : "") +
+    '</div>';
   var playlistOpts='<option value="">'+esc(tt("ytPlaylistNone"))+'</option>' +
     st.ytPlaylists.map(function(p){
       return '<option value="'+esc(p.id)+'"'+
@@ -9855,9 +10196,16 @@ function ytRender(){
         '<button class="btn btn-ghost btn-sm" data-chap-rm="'+i+'">'+
         esc(tt("ytRemove"))+'</button></div>';
     }).join("") +
-    '<button class="btn btn-ghost btn-sm" id="yt-chap-add">'+
+    '<div class="yt-row"><button class="btn btn-ghost btn-sm" id="yt-chap-add">' +
     esc(tt("ytChapterAdd"))+'</button>' +
-    '<p class="hint">'+esc(tt("ytChapterNote"))+'</p></div>';
+    '<button class="btn btn-ghost btn-sm" id="yt-auto-chap"' +
+    (sel&&!st.ytAutoChapBusy?'':' disabled')+'>' +
+    esc(tt("ytAutoChapBtn"))+'</button></div>' +
+    '<p class="hint">'+esc(tt("ytChapterNote"))+'</p>' +
+    '<p class="hint">'+esc(tt("ytAutoChapNote"))+'</p>' +
+    (st.ytAutoChapMsg
+      ? '<p class="hint" id="yt-auto-chap-msg">'+esc(st.ytAutoChapMsg)+'</p>'
+      : "") + '</div>';
   var tplHtml='<div class="fld"><span class="lab">'+esc(tt("ytTemplates"))+'</span>' +
     '<div class="yt-row"><input type="text" id="yt-tpl-name" class="w-text" value="'+
     esc(st.ytTplName)+'" placeholder="'+esc(tt("ytTplName"))+'" />' +
@@ -9888,7 +10236,8 @@ function ytRender(){
   var form='<div class="card controls">' +
     '<div class="fld"><span class="lab">'+esc(tt("ytTitle"))+'</span>' +
     '<input type="text" id="yt-title" class="w-text" maxlength="100" value="'+
-    esc(st.ytTitle)+'" placeholder="'+esc(tt("ytTitlePh"))+'" /></div>' +
+    esc(st.ytTitle)+'" placeholder="'+esc(tt("ytTitlePh"))+'" />' +
+    '<div id="yt-seo-box">'+ytSeoHtml()+'</div></div>' +
     '<div class="fld"><span class="lab">'+esc(tt("ytDesc"))+'</span>' +
     '<textarea id="yt-desc" class="w-text" rows="5" placeholder="'+
     esc(tt("ytDescPh"))+'">'+esc(st.ytDesc)+'</textarea></div>' +
@@ -9931,9 +10280,15 @@ function ytRender(){
         (st.ytCapLang===c[0]?' selected':'')+'>'+esc(c[1])+'</option>';
     }).join("")+'</select></div>' +
     '<p class="hint">'+esc(tt("ytCaptionNote"))+'</p></div>' +
-    chaptersHtml + tplHtml + helperHtml +
+    chaptersHtml +
+    '<div class="fld"><span class="lab">'+esc(tt("ytFirstComment"))+'</span>' +
+    '<textarea id="yt-first-comment" class="w-text" rows="3" placeholder="' +
+    esc(tt("ytFirstCommentPh"))+'">'+esc(st.ytFirstComment)+'</textarea>' +
+    '<p class="hint">'+esc(tt("ytFirstCommentNote"))+'</p></div>' +
+    tplHtml + helperHtml +
     '<p class="tool-warn on">'+esc(tt("ytPrivateNote"))+'</p>' +
     '<p class="hint">'+esc(tt("ytDirectNote"))+'</p>' +
+    '<div id="yt-dup-box">'+ytDupHtml()+'</div>' +
     '<div class="tool-summary" id="ytup-summary"></div>' +
     '<p class="hint bad" id="ytup-valid" style="margin-top:9px"></p>' +
     ytBannerHtml() +
@@ -9996,6 +10351,28 @@ function ytBind(page){
     $("yt-import-url").addEventListener("keydown",function(ev){
       if(ev.key==="Enter"){ ev.preventDefault(); ytImportUrl(); } });
   }
+  if($("yt-arch-btn")) $("yt-arch-btn")
+    .addEventListener("click",ytArchSearch);
+  if($("yt-arch-q")){
+    $("yt-arch-q").addEventListener("input",function(){
+      st.ytArchQ=this.value; });
+    $("yt-arch-q").addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"){ ev.preventDefault(); ytArchSearch(); } });
+  }
+  $$(".yt-arch-open",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ytArchOpen(b.dataset.archId, b.dataset.archTitle); });
+  });
+  $$("[data-arch-file]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var f=st.ytArchFiles&&st.ytArchFiles[+b.dataset.archFile];
+      if(f) ytArchImport(f);
+    });
+  });
+  if($("yt-first-comment")) $("yt-first-comment")
+    .addEventListener("input",function(){ st.ytFirstComment=this.value; });
+  if($("yt-auto-chap")) $("yt-auto-chap")
+    .addEventListener("click",ytAutoChapters);
   if($("yt-import-cancel")) $("yt-import-cancel")
     .addEventListener("click",function(){
       if(st.ytImportAbort) try{ st.ytImportAbort.abort(); }catch(e){}
@@ -10216,6 +10593,10 @@ function ytUpdate(){
   sum.innerHTML=bits.map(function(b,i){
     return (i?"<span>·</span>":"")+"<span>"+b+"</span>"; }).join("");
   if($("ytup-valid")) $("ytup-valid").textContent=ytValidMsg();
+  if($("yt-seo-box")) $("yt-seo-box").innerHTML=ytSeoHtml();
+  if($("yt-dup-box")) $("yt-dup-box").innerHTML=ytDupHtml();
+  $$(".yt-mock-title").forEach(function(el){
+    el.textContent=st.ytTitle||tt("ytTitlePh"); });
   if($("ytup-run")) $("ytup-run").disabled=!!st.running;
 }
 /* ---- upload pipeline ---- */
@@ -10463,6 +10844,19 @@ function ytPostSteps(item){
       item.notes.push(tt("ytStepCaption")+": "+tt("ytStepFail"));
     }));
   }
+  if(String(st.ytFirstComment||"").trim()){
+    steps.push(ytApi("commentThreads?part=snippet",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({snippet:{videoId:item.doneId,
+        topLevelComment:{snippet:{
+          textOriginal:String(st.ytFirstComment).trim().slice(0,9000)}}}})
+    }).then(function(){
+      item.notes.push(tt("ytStepComment")+": "+tt("ytStepOk"));
+    }).catch(function(){
+      item.notes.push(tt("ytStepComment")+": "+tt("ytStepFail"));
+    }));
+  }
   return Promise.all(steps).then(function(){ ytRender(); });
 }
 
@@ -10482,6 +10876,17 @@ LAND2.ytup.hi.about.push("वीडियो Google Drive में हो त�
 LAND2.ytup.bn.faq.push(["Google Drive বা URL থেকে ভিডিও আনা যাবে?","হ্যাঁ। Drive বোতামে আপনার Drive থেকে ভিডিও বাছা যায় (Google বাছা ফাইলের অনুমতি চাইবে), আর URL ঘরে সরাসরি ভিডিও ফাইলের link বসালে সেটা queue-তে যোগ হয়। ফাইল আগে browser-এ নামে, তারপর YouTube-এ ওঠে। YouTube/Facebook পেজের link চলবে না, Archive.org-এর সরাসরি ফাইল link কাজ করবে। আর কিছু site browser download বন্ধ রাখলে ফাইল নিজে নামিয়ে যোগ করতে হবে।"]);
 LAND2.ytup.en.faq.push(["Can I import a video from Google Drive or a URL?","Yes. The Drive button lets you pick videos from your Drive (Google asks permission for the files you pick), and the URL box adds a direct video file link to the queue. The file downloads to your browser first, then uploads to YouTube. YouTube or Facebook page links will not work, Archive.org direct file links work. If another site blocks browser downloads you will need to download the file yourself and add it."]);
 LAND2.ytup.hi.faq.push(["Google Drive या URL से वीडियो ला सकते हैं?","हाँ। Drive बटन से अपने Drive से वीडियो चुन सकते हैं (Google चुनी फ़ाइलों की अनुमति माँगेगा), और URL खाने में सीधा वीडियो फ़ाइल link डालने से वह queue में जुड़ जाता है। फ़ाइल पहले browser में उतरती है, फिर YouTube पर चढ़ती है। YouTube/Facebook पेज link नहीं चलेगा, Archive.org के सीधे फ़ाइल link काम करेंगे। कोई और site browser download रोके तो फ़ाइल खुद उतारकर जोड़नी होगी।"]);
+
+/* v1.8.0 batch SEO prose: bn/en/hi, English fallback else. */
+LAND2.ytup.bn.about.push("এখন app-এর ভেতরেই Archive.org-এ পুরনো film ও public-domain video খুঁজে সরাসরি queue-তে আনা যায়, আর ClipForge-এর অন্য tool-এ তৈরি video download না করেই Upload to YouTube বোতামে এখানে পাঠানো যায়। Upload-এর পর প্রথম comment বসানো, duplicate সতর্কতা, শিরোনামের score, নীরব ফাঁক থেকে অধ্যায় সাজেশন আর thumbnail-এর YouTube preview mock-ও আছে। Dropbox/OneDrive আমদানি আর end screen এখনো নেই — প্রথমটায় আলাদা app registration লাগে, দ্বিতীয়টা YouTube API দেয় না।");
+LAND2.ytup.en.about.push("You can now search Archive.org for old films and public-domain videos inside the app and bring one straight into the queue, and a video made in another ClipForge tool can be sent here with the Upload to YouTube button instead of downloading it first. After upload a first comment can be posted, and there are duplicate warnings, a title score, chapter suggestions from quiet gaps, and a YouTube thumbnail preview mock. Dropbox/OneDrive import and end screens are not here yet — the first needs separate app registration, the second is not offered by the YouTube API.");
+LAND2.ytup.hi.about.push("अब app के अंदर ही Archive.org पर पुरानी film और public-domain video खोजकर सीधे queue में लाया जा सकता है, और ClipForge के दूसरे tool में बना video download किए बिना Upload to YouTube बटन से यहाँ भेजा जा सकता है। Upload के बाद पहला comment, duplicate चेतावनी, शीर्षक score, शांत अंतराल से अध्याय सुझाव और thumbnail का YouTube preview mock भी है। Dropbox/OneDrive आयात और end screen अभी नहीं — पहले को अलग app registration चाहिए, दूसरा YouTube API देता नहीं।");
+LAND2.ytup.bn.faq.push(["Archive.org থেকে video খুঁজে আনা যাবে?","হ্যাঁ। Import কার্ডে Archive.org search-এ পুরনো film খুঁজুন, ফল বেছে video ফাইল বাছলেই queue-তে যোগ হবে। ফাইল আগে browser-এ নামে, তারপর YouTube-এ ওঠে। শুধু নিজের অধিকার আছে এমন video-ই upload করুন।"]);
+LAND2.ytup.en.faq.push(["Can I search Archive.org and import a video?","Yes. Use the Archive.org search in the import card, pick a result and then a video file, and it joins the queue. The file downloads to your browser first, then uploads to YouTube. Only upload videos you have the rights to."]);
+LAND2.ytup.hi.faq.push(["Archive.org से video खोजकर लाया जा सकता है?","हाँ। Import कार्ड में Archive.org search से पुरानी film खोजें, परिणाम चुनकर video फ़ाइल चुनते ही queue में जुड़ जाएगी। फ़ाइल पहले browser में उतरती है, फिर YouTube पर चढ़ती है। सिर्फ़ वही video upload करें जिसका अधिकार आपके पास हो।"]);
+LAND2.ytup.bn.faq.push(["Dropbox, OneDrive বা end screen আছে কি?","এখনো নেই। Dropbox/OneDrive আমদানিতে ওই কোম্পানিগুলোর কাছে আলাদা app registration লাগে, আর end screen/card YouTube API দিয়ে বসানো যায় না — ওগুলো YouTube Studio-তে করতে হয়। প্রথম comment এখান থেকে বসানো যায়, তবে pin Studio-তেই করতে হবে।"]);
+LAND2.ytup.en.faq.push(["Is Dropbox, OneDrive or end-screen support included?","Not yet. Dropbox/OneDrive import needs separate app registration with those companies, and end screens/cards cannot be set through the YouTube API — use YouTube Studio for those. A first comment can be posted here, but pinning it still needs Studio."]);
+LAND2.ytup.hi.faq.push(["Dropbox, OneDrive या end screen है क्या?","अभी नहीं। Dropbox/OneDrive आयात को उन कंपनियों के पास अलग app registration चाहिए, और end screen/card YouTube API से नहीं लगते — वे YouTube Studio में करने होते हैं। पहला comment यहाँ से लग सकता है, पर pin Studio में ही करना होगा।"]);
 Object.assign(LAND_GUIDE,{"ytup":{"bn":"আগে যুক্ত হয়ে দেখানো চ্যানেলের নামটা মিলিয়ে নিন — যে Google অ্যাকাউন্ট বাছবেন সেটাই চ্যানেল ঠিক করে। গোপনীয়তা ভেবে বাছুন: শিরোনাম, থাম্বনেইল, বর্ণনা YouTube-এ যাচাইয়ের সময় প্রাইভেট, ক্লাস বা ক্লায়েন্টকে লিংক পাঠাতে আনলিস্টেড, সব তৈরি হলেই পাবলিক। শিশুদের জন্য কিনা প্রশ্নের উত্তর সৎভাবে দিন, কারণ মন্তব্য আর বিজ্ঞাপনে YouTube সেটা প্রয়োগ করে। Google সংযোগ প্রত্যাখ্যান করলে আপনার অ্যাকাউন্ট সম্ভবত এখনো অনুমোদিত টেস্ট তালিকায় নেই; এটা টেস্টিং পর্যায়ের সীমা, আপনার চ্যানেলের সমস্যা নয়।","en":"Connect first and confirm the channel name shown is the one you mean to publish on — the Google account you pick decides the channel. Choose privacy deliberately: private while you check title, thumbnail and description on YouTube, unlisted for sharing a link with a class or client, public only when everything is ready. Answer the made-for-kids question honestly, because YouTube applies it to comments and ads. If Google refuses the connection, your account is probably not on the approved test list yet; that is a testing-phase limit, not a problem with your channel.","hi":"पहले जुड़कर दिखाया चैनल नाम मिला लें — जो Google खाता चुनेंगे वही चैनल तय करता है। गोपनीयता सोचकर चुनें: शीर्षक, थंबनेल, विवरण YouTube पर जाँचते समय प्राइवेट, क्लास या ग्राहक को लिंक भेजने के लिए अनलिस्टेड, सब तैयार हो तभी पब्लिक। बच्चों के लिए है या नहीं, इसका उत्तर ईमानदारी से दें, क्योंकि टिप्पणियों और विज्ञापनों पर YouTube उसे लागू करता है। Google कनेक्शन ठुकराए तो आपका खाता शायद अभी स्वीकृत टेस्ट सूची में नहीं है; यह परीक्षण चरण की सीमा है, आपके चैनल की समस्या नहीं।"}});
 
 /* ===== all-tools directory (#all-tools): the 45 live tools first, then the
@@ -12617,7 +13022,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.7.2";
+var APP_VERSION="1.8.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -12703,6 +13108,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.8.0","2026-12-15","tool",{
+  bn:["YouTube আপলোডারে Archive.org search আর tool থেকে সরাসরি upload","app-এর ভেতরে Archive.org-এ পুরনো film খুঁজে queue-তে আনা, ClipForge tool-এর ফল download না করেই YouTube-এ পাঠানো, প্রথম comment, duplicate সতর্কতা, শিরোনাম score, নীরব ফাঁক থেকে অধ্যায় সাজেশন আর thumbnail preview। Dropbox/OneDrive ও end screen সৎভাবে এখনো বাকি।"],
+  en:["Archive.org search and tool-to-YouTube handoff","Search Archive.org for old films inside the app and queue one, send a ClipForge tool result to YouTube without downloading it first, plus first comment, duplicate warnings, title score, chapter suggestions from quiet gaps and a thumbnail preview. Dropbox/OneDrive and end screens honestly still pending."],
+  hi:["YouTube अपलोडर में Archive.org search और tool से सीधा upload","app के अंदर Archive.org पर पुरानी film खोजकर queue में लाना, ClipForge tool का परिणाम download किए बिना YouTube भेजना, पहला comment, duplicate चेतावनी, शीर्षक score, शांत अंतराल से अध्याय सुझाव और thumbnail preview। Dropbox/OneDrive और end screen ईमानदारी से अभी बाकी।"]}],
  ["1.7.2","2026-12-15","tool",{
   bn:["Archive.org link থেকে ভিডিও আমদানি","URL ঘরে Archive.org-এর সরাসরি ফাইল link বসালেই ভিডিও queue-তে যোগ হবে — Archive.org browser download-এর অনুমতি দেয় না বলে ফাইলটা আমাদের সীমিত proxy দিয়ে আসে, যা শুধু archive.org-এর জন্যই খোলা।"],
   en:["Import videos from Archive.org links","Paste an Archive.org direct file link into the URL box and the video joins the queue — Archive.org blocks browser downloads, so the file comes through our restricted proxy, open to archive.org hosts only."],
@@ -12954,6 +13363,11 @@ id:{ytUrlNote:"Hanya link file video langsung — link Archive.org juga bisa. Li
 ur:{ytUrlNote:"صرف براہ راست ویڈیو فائل link — Archive.org فائل link بھی چلے گا۔ YouTube یا Facebook صفحے کے link نہیں چلیں گے، اور کچھ site browser download روکتی ہیں۔"}};
 Object.keys(YT6_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT6_UI[l]) TT[l][k]=YT6_UI[l][k]; });
+
+/* YouTube batch strings (v1.8.0), all 10 languages. */
+var YT7_UI={"en": {"ytArchSearch": "Search Archive.org", "ytArchPh": "Search old films and videos…", "ytArchBtn": "Search", "ytArchNote": "Free public-domain and community videos from Archive.org. Pick a result, then a video file — it downloads here first, then joins the queue.", "ytArchSearching": "Searching Archive.org…", "ytArchNone": "No videos found. Try other words.", "ytArchErr": "Archive.org search failed. Check your connection and try again.", "ytArchFiles": "Video files", "ytArchImport": "Import", "ytDownloads": "downloads", "ytCloudSoon": "Dropbox / OneDrive import is not set up yet — it needs separate app registration with Dropbox/Microsoft. For now download the file and add it here, or use Google Drive.", "ytFirstComment": "First comment (optional)", "ytFirstCommentPh": "Write the first comment for this video…", "ytFirstCommentNote": "Posted after the upload. Pinning must be done in YouTube Studio — the API cannot pin comments.", "ytStepComment": "First comment", "ytDupWarn": "Possible duplicate", "ytDupNote": "This looks like a video already in the queue, uploaded in this session, or in your recent uploads. Uploading is not blocked — check before you continue.", "ytSeoScore": "Title score", "ytSeoNote": "Local helper, not AI or a ranking promise.", "ytSeoGood": "Strong title", "ytSeoOk": "Decent title", "ytSeoWeak": "Weak title", "ytSeoTipLen": "Aim for about 40–60 characters so the title is not cut off.", "ytSeoTipShort": "Add a few descriptive words — very short titles are hard to find.", "ytSeoTipCaps": "Avoid ALL-CAPS words; they look like spam.", "ytSeoTipNum": "A number, year or bracket detail often earns clicks.", "ytSeoTipFront": "Put the main keyword near the start.", "ytAutoChapBtn": "Suggest chapters", "ytAutoChapNote": "Listens for quiet gaps in the selected video (files up to 200 MB) and suggests chapter rows you can edit. Works best on speech with pauses.", "ytAutoChapBusy": "Listening for quiet gaps…", "ytAutoChapNone": "No clear quiet gaps found. Add chapters by hand above.", "ytAutoChapDone": "Chapter suggestions added — edit the titles before uploading.", "ytAutoChapErr": "This browser could not analyse the audio of this file. Add chapters by hand.", "ytAutoChapBig": "File is over 200 MB — too large to analyse here. Add chapters by hand.", "ytChapWord": "Chapter", "ytThumbMock": "How it may look on YouTube", "ytThumbMockNote": "Preview mock only — YouTube may crop or place text differently.", "ytSendYt": "Upload to YouTube", "ytSendAllYt": "Upload all parts to YouTube"}, "bn": {"ytArchSearch": "Archive.org-এ খুঁজুন", "ytArchPh": "পুরনো film ও video খুঁজুন…", "ytArchBtn": "খুঁজুন", "ytArchNote": "Archive.org-এর ফ্রি public-domain ও community video। ফল বেছে video ফাইল বাছুন — আগে এখানে নামবে, তারপর queue-তে যোগ হবে।", "ytArchSearching": "Archive.org-এ খোঁজা হচ্ছে…", "ytArchNone": "কোনো video মিলল না। অন্য শব্দ দিয়ে চেষ্টা করুন।", "ytArchErr": "Archive.org খোঁজা ব্যর্থ। সংযোগ দেখে আবার চেষ্টা করুন।", "ytArchFiles": "Video ফাইল", "ytArchImport": "আমদানি", "ytDownloads": "download", "ytCloudSoon": "Dropbox / OneDrive থেকে আমদানি এখনো চালু নয় — Dropbox/Microsoft-এর কাছে আলাদা app registration লাগবে। আপাতত ফাইল নামিয়ে এখানে যোগ করুন, নয়তো Google Drive ব্যবহার করুন।", "ytFirstComment": "প্রথম comment (ঐচ্ছিক)", "ytFirstCommentPh": "এই video-র প্রথম comment লিখুন…", "ytFirstCommentNote": "Upload-এর পর বসবে। Pin করতে YouTube Studio লাগবে — API দিয়ে pin করা যায় না।", "ytStepComment": "প্রথম comment", "ytDupWarn": "সম্ভাব্য duplicate", "ytDupNote": "মনে হচ্ছে এই video queue-তে, এই session-এ upload করা, বা সাম্প্রতিক upload-এ আগেই আছে। Upload বন্ধ হবে না — এগোনোর আগে দেখে নিন।", "ytSeoScore": "শিরোনামের score", "ytSeoNote": "স্থানীয় সহায়ক, AI নয়, ranking-এর প্রতিশ্রুতিও নয়।", "ytSeoGood": "শক্ত শিরোনাম", "ytSeoOk": "মোটামুটি শিরোনাম", "ytSeoWeak": "দুর্বল শিরোনাম", "ytSeoTipLen": "প্রায় ৪০–৬০ অক্ষরে রাখুন, যাতে শিরোনাম কেটে না যায়।", "ytSeoTipShort": "আরও কিছু বর্ণনামূলক শব্দ দিন — খুব ছোট শিরোনাম খুঁজে পাওয়া কঠিন।", "ytSeoTipCaps": "সব বড় হাতের শব্দ এড়ান; spam মনে হয়।", "ytSeoTipNum": "সংখ্যা, সাল বা bracket-এর তথ্য প্রায়ই click আনে।", "ytSeoTipFront": "মূল keyword শুরুর দিকে রাখুন।", "ytAutoChapBtn": "অধ্যায় সাজেশন", "ytAutoChapNote": "বাছা video-র নীরব ফাঁক শুনে (২০০ MB পর্যন্ত ফাইল) সম্পাদনযোগ্য অধ্যায় সারি সাজায়। বিরতিসহ কথায় সবচেয়ে ভালো কাজ করে।", "ytAutoChapBusy": "নীরব ফাঁক শোনা হচ্ছে…", "ytAutoChapNone": "স্পষ্ট নীরব ফাঁক মিলল না। ওপরে হাতে অধ্যায় যোগ করুন।", "ytAutoChapDone": "অধ্যায় সাজেশন যোগ হয়েছে — upload-এর আগে শিরোনাম বদলে নিন।", "ytAutoChapErr": "এই browser ফাইলটির শব্দ বিশ্লেষণ করতে পারল না। হাতে অধ্যায় যোগ করুন।", "ytAutoChapBig": "ফাইল ২০০ MB-এর বেশি — এখানে বিশ্লেষণের জন্য বড়। হাতে অধ্যায় যোগ করুন।", "ytChapWord": "অধ্যায়", "ytThumbMock": "YouTube-এ কেমন দেখাতে পারে", "ytThumbMockNote": "শুধু preview mock — YouTube crop বা লেখার জায়গা বদলাতে পারে।", "ytSendYt": "YouTube-এ upload করুন", "ytSendAllYt": "সব অংশ YouTube-এ upload করুন"}, "hi": {"ytArchSearch": "Archive.org पर खोजें", "ytArchPh": "पुरानी film और video खोजें…", "ytArchBtn": "खोजें", "ytArchNote": "Archive.org के मुफ़्त public-domain और community video। परिणाम चुनकर video फ़ाइल चुनें — पहले यहाँ उतरेगी, फिर queue में जुड़ेगी।", "ytArchSearching": "Archive.org पर खोजा जा रहा है…", "ytArchNone": "कोई video नहीं मिला। दूसरे शब्द आज़माएँ।", "ytArchErr": "Archive.org खोज विफल। कनेक्शन देखकर फिर कोशिश करें।", "ytArchFiles": "Video फ़ाइलें", "ytArchImport": "आयात", "ytDownloads": "download", "ytCloudSoon": "Dropbox / OneDrive आयात अभी चालू नहीं — Dropbox/Microsoft के पास अलग app registration चाहिए। फ़िलहाल फ़ाइल उतारकर यहाँ जोड़ें, या Google Drive उपयोग करें।", "ytFirstComment": "पहला comment (वैकल्पिक)", "ytFirstCommentPh": "इस video का पहला comment लिखें…", "ytFirstCommentNote": "Upload के बाद लगेगा। Pin YouTube Studio से करना होगा — API से pin नहीं होता।", "ytStepComment": "पहला comment", "ytDupWarn": "संभावित duplicate", "ytDupNote": "लगता है यह video queue में, इस session में upload, या हाल के upload में पहले से है। Upload रुकेगा नहीं — आगे बढ़ने से पहले देख लें।", "ytSeoScore": "शीर्षक score", "ytSeoNote": "स्थानीय सहायक, AI नहीं, ranking का वादा भी नहीं।", "ytSeoGood": "मज़बूत शीर्षक", "ytSeoOk": "ठीक-ठाक शीर्षक", "ytSeoWeak": "कमज़ोर शीर्षक", "ytSeoTipLen": "लगभग 40–60 अक्षर रखें ताकि शीर्षक कटे नहीं।", "ytSeoTipShort": "कुछ वर्णनात्मक शब्द जोड़ें — बहुत छोटे शीर्षक खोजना कठिन।", "ytSeoTipCaps": "सभी बड़े अक्षरों वाले शब्द टालें; spam लगते हैं।", "ytSeoTipNum": "संख्या, साल या bracket जानकारी अक्सर click लाती है।", "ytSeoTipFront": "मुख्य keyword शुरुआत के पास रखें।", "ytAutoChapBtn": "अध्याय सुझाव", "ytAutoChapNote": "चुने video के शांत अंतराल सुनकर (200 MB तक फ़ाइल) संपादन योग्य अध्याय पंक्तियाँ सुझाता है। विराम वाली बातचीत पर सबसे अच्छा।", "ytAutoChapBusy": "शांत अंतराल सुने जा रहे हैं…", "ytAutoChapNone": "स्पष्ट शांत अंतराल नहीं मिला। ऊपर हाथ से अध्याय जोड़ें।", "ytAutoChapDone": "अध्याय सुझाव जुड़ गए — upload से पहले शीर्षक बदल लें।", "ytAutoChapErr": "यह browser फ़ाइल की आवाज़ का विश्लेषण नहीं कर सका। हाथ से अध्याय जोड़ें।", "ytAutoChapBig": "फ़ाइल 200 MB से बड़ी — यहाँ विश्लेषण के लिए बहुत बड़ी। हाथ से अध्याय जोड़ें।", "ytChapWord": "अध्याय", "ytThumbMock": "YouTube पर कैसा दिख सकता है", "ytThumbMockNote": "सिर्फ़ preview mock — YouTube crop या पाठ स्थान बदल सकता है।", "ytSendYt": "YouTube पर upload करें", "ytSendAllYt": "सभी भाग YouTube पर upload करें"}, "es": {"ytArchSearch": "Buscar en Archive.org", "ytArchPh": "Busca películas y vídeos antiguos…", "ytArchBtn": "Buscar", "ytArchNote": "Vídeos gratuitos de dominio público y comunidad de Archive.org. Elige un resultado y un archivo: se descarga aquí y entra en la cola.", "ytArchSearching": "Buscando en Archive.org…", "ytArchNone": "Sin vídeos. Prueba otras palabras.", "ytArchErr": "La búsqueda en Archive.org falló. Revisa tu conexión.", "ytArchFiles": "Archivos de vídeo", "ytArchImport": "Importar", "ytDownloads": "descargas", "ytCloudSoon": "Dropbox / OneDrive aún no está configurado: necesita registro de app en Dropbox/Microsoft. Descarga el archivo y añádelo aquí, o usa Google Drive.", "ytFirstComment": "Primer comentario (opcional)", "ytFirstCommentPh": "Escribe el primer comentario…", "ytFirstCommentNote": "Se publica tras la subida. Fijarlo debe hacerse en YouTube Studio: la API no puede fijar.", "ytStepComment": "Primer comentario", "ytDupWarn": "Posible duplicado", "ytDupNote": "Parece que ya está en la cola, subido en esta sesión o en tus subidas recientes. No se bloquea: revísalo antes.", "ytSeoScore": "Puntuación del título", "ytSeoNote": "Ayudante local, no IA ni promesa de ranking.", "ytSeoGood": "Título fuerte", "ytSeoOk": "Título aceptable", "ytSeoWeak": "Título débil", "ytSeoTipLen": "Apunta a 40–60 caracteres para que no se corte.", "ytSeoTipShort": "Añade palabras descriptivas: los títulos muy cortos no se encuentran.", "ytSeoTipCaps": "Evita palabras en MAYÚSCULAS; parecen spam.", "ytSeoTipNum": "Un número, año o detalle entre corchetes suele ganar clics.", "ytSeoTipFront": "Pon la palabra clave principal al principio.", "ytAutoChapBtn": "Sugerir capítulos", "ytAutoChapNote": "Escucha silencios en el vídeo elegido (hasta 200 MB) y sugiere capítulos editables. Mejor con voz y pausas.", "ytAutoChapBusy": "Escuchando silencios…", "ytAutoChapNone": "Sin silencios claros. Añade capítulos a mano.", "ytAutoChapDone": "Capítulos sugeridos añadidos: edita los títulos antes de subir.", "ytAutoChapErr": "Este navegador no pudo analizar el audio. Añade capítulos a mano.", "ytAutoChapBig": "Archivo de más de 200 MB: demasiado grande para analizar. Añade capítulos a mano.", "ytChapWord": "Capítulo", "ytThumbMock": "Cómo puede verse en YouTube", "ytThumbMockNote": "Solo una maqueta: YouTube puede recortar distinto.", "ytSendYt": "Subir a YouTube", "ytSendAllYt": "Subir todas las partes a YouTube"}, "pt": {"ytArchSearch": "Pesquisar no Archive.org", "ytArchPh": "Pesquise filmes e vídeos antigos…", "ytArchBtn": "Pesquisar", "ytArchNote": "Vídeos gratuitos de domínio público e comunidade do Archive.org. Escolha um resultado e um arquivo: baixa aqui e entra na fila.", "ytArchSearching": "Pesquisando no Archive.org…", "ytArchNone": "Nenhum vídeo. Tente outras palavras.", "ytArchErr": "A pesquisa no Archive.org falhou. Verifique a conexão.", "ytArchFiles": "Arquivos de vídeo", "ytArchImport": "Importar", "ytDownloads": "downloads", "ytCloudSoon": "Dropbox / OneDrive ainda não configurado: precisa de registro de app no Dropbox/Microsoft. Baixe o arquivo e adicione aqui, ou use o Google Drive.", "ytFirstComment": "Primeiro comentário (opcional)", "ytFirstCommentPh": "Escreva o primeiro comentário…", "ytFirstCommentNote": "Publicado após o envio. Fixar deve ser no YouTube Studio: a API não fixa.", "ytStepComment": "Primeiro comentário", "ytDupWarn": "Possível duplicado", "ytDupNote": "Parece já estar na fila, enviado nesta sessão ou nos envios recentes. Não bloqueia: confira antes.", "ytSeoScore": "Nota do título", "ytSeoNote": "Assistente local, não IA nem promessa de ranking.", "ytSeoGood": "Título forte", "ytSeoOk": "Título razoável", "ytSeoWeak": "Título fraco", "ytSeoTipLen": "Mire 40–60 caracteres para não cortar.", "ytSeoTipShort": "Adicione palavras descritivas: títulos muito curtos não são encontrados.", "ytSeoTipCaps": "Evite palavras em MAIÚSCULAS; parecem spam.", "ytSeoTipNum": "Número, ano ou detalhe em colchetes costuma ganhar cliques.", "ytSeoTipFront": "Coloque a palavra-chave principal no início.", "ytAutoChapBtn": "Sugerir capítulos", "ytAutoChapNote": "Escuta silêncios no vídeo escolhido (até 200 MB) e sugere capítulos editáveis. Melhor com fala e pausas.", "ytAutoChapBusy": "Escutando silêncios…", "ytAutoChapNone": "Sem silêncios claros. Adicione capítulos à mão.", "ytAutoChapDone": "Capítulos sugeridos adicionados: edite os títulos antes de enviar.", "ytAutoChapErr": "Este navegador não analisou o áudio. Adicione capítulos à mão.", "ytAutoChapBig": "Arquivo acima de 200 MB: grande demais para analisar. Adicione capítulos à mão.", "ytChapWord": "Capítulo", "ytThumbMock": "Como pode parecer no YouTube", "ytThumbMockNote": "Apenas maquete: o YouTube pode cortar diferente.", "ytSendYt": "Enviar ao YouTube", "ytSendAllYt": "Enviar todas as partes ao YouTube"}, "fr": {"ytArchSearch": "Chercher sur Archive.org", "ytArchPh": "Chercher de vieux films et vidéos…", "ytArchBtn": "Chercher", "ytArchNote": "Vidéos gratuites du domaine public et de la communauté Archive.org. Choisissez un résultat puis un fichier : il se télécharge ici puis entre dans la file.", "ytArchSearching": "Recherche sur Archive.org…", "ytArchNone": "Aucune vidéo. Essayez d'autres mots.", "ytArchErr": "La recherche Archive.org a échoué. Vérifiez la connexion.", "ytArchFiles": "Fichiers vidéo", "ytArchImport": "Importer", "ytDownloads": "téléchargements", "ytCloudSoon": "Dropbox / OneDrive pas encore configuré : il faut un enregistrement d'app chez Dropbox/Microsoft. Téléchargez le fichier et ajoutez-le ici, ou utilisez Google Drive.", "ytFirstComment": "Premier commentaire (optionnel)", "ytFirstCommentPh": "Écrivez le premier commentaire…", "ytFirstCommentNote": "Publié après l'envoi. L'épinglage se fait dans YouTube Studio : l'API ne peut pas épingler.", "ytStepComment": "Premier commentaire", "ytDupWarn": "Doublon possible", "ytDupNote": "Semble déjà dans la file, envoyé dans cette session ou dans vos envois récents. Non bloquant : vérifiez avant.", "ytSeoScore": "Score du titre", "ytSeoNote": "Aide locale, pas d'IA ni promesse de classement.", "ytSeoGood": "Titre fort", "ytSeoOk": "Titre correct", "ytSeoWeak": "Titre faible", "ytSeoTipLen": "Visez 40–60 caractères pour éviter la coupure.", "ytSeoTipShort": "Ajoutez des mots descriptifs : les titres très courts sont introuvables.", "ytSeoTipCaps": "Évitez les mots en MAJUSCULES ; effet spam.", "ytSeoTipNum": "Un nombre, une année ou un détail entre crochets gagne souvent des clics.", "ytSeoTipFront": "Mettez le mot-clé principal au début.", "ytAutoChapBtn": "Suggérer des chapitres", "ytAutoChapNote": "Écoute les silences de la vidéo choisie (200 Mo max) et suggère des chapitres modifiables. Mieux avec voix et pauses.", "ytAutoChapBusy": "Écoute des silences…", "ytAutoChapNone": "Aucun silence clair. Ajoutez les chapitres à la main.", "ytAutoChapDone": "Chapitres suggérés ajoutés : modifiez les titres avant l'envoi.", "ytAutoChapErr": "Ce navigateur n'a pas pu analyser l'audio. Ajoutez les chapitres à la main.", "ytAutoChapBig": "Fichier de plus de 200 Mo : trop gros à analyser. Ajoutez les chapitres à la main.", "ytChapWord": "Chapitre", "ytThumbMock": "Aperçu possible sur YouTube", "ytThumbMockNote": "Maquette seulement : YouTube peut recadrer autrement.", "ytSendYt": "Envoyer sur YouTube", "ytSendAllYt": "Envoyer toutes les parties sur YouTube"}, "de": {"ytArchSearch": "Auf Archive.org suchen", "ytArchPh": "Alte Filme und Videos suchen…", "ytArchBtn": "Suchen", "ytArchNote": "Kostenlose Public-Domain- und Community-Videos von Archive.org. Ergebnis und Datei wählen: lädt hier herunter und kommt in die Warteschlange.", "ytArchSearching": "Suche auf Archive.org…", "ytArchNone": "Keine Videos. Andere Wörter versuchen.", "ytArchErr": "Archive.org-Suche fehlgeschlagen. Verbindung prüfen.", "ytArchFiles": "Videodateien", "ytArchImport": "Importieren", "ytDownloads": "Downloads", "ytCloudSoon": "Dropbox / OneDrive noch nicht eingerichtet: braucht App-Registrierung bei Dropbox/Microsoft. Datei herunterladen und hier hinzufügen oder Google Drive nutzen.", "ytFirstComment": "Erster Kommentar (optional)", "ytFirstCommentPh": "Ersten Kommentar schreiben…", "ytFirstCommentNote": "Wird nach dem Upload gepostet. Anpinnen geht nur in YouTube Studio — die API kann nicht anpinnen.", "ytStepComment": "Erster Kommentar", "ytDupWarn": "Mögliches Duplikat", "ytDupNote": "Scheint schon in der Warteschlange, in dieser Sitzung oder bei letzten Uploads zu sein. Nicht blockiert — vorher prüfen.", "ytSeoScore": "Titel-Score", "ytSeoNote": "Lokale Hilfe, keine KI, kein Ranking-Versprechen.", "ytSeoGood": "Starker Titel", "ytSeoOk": "Ordentlicher Titel", "ytSeoWeak": "Schwacher Titel", "ytSeoTipLen": "Etwa 40–60 Zeichen, damit nichts abgeschnitten wird.", "ytSeoTipShort": "Beschreibende Wörter ergänzen — sehr kurze Titel findet man kaum.", "ytSeoTipCaps": "Wörter in GROSSBUCHSTABEN vermeiden; wirkt wie Spam.", "ytSeoTipNum": "Zahl, Jahr oder Klammer-Detail bringt oft Klicks.", "ytSeoTipFront": "Haupt-Keyword an den Anfang stellen.", "ytAutoChapBtn": "Kapitel vorschlagen", "ytAutoChapNote": "Hört auf stille Stellen im gewählten Video (bis 200 MB) und schlägt editierbare Kapitel vor. Am besten bei Sprache mit Pausen.", "ytAutoChapBusy": "Stille Stellen werden gesucht…", "ytAutoChapNone": "Keine klaren stillen Stellen. Kapitel von Hand ergänzen.", "ytAutoChapDone": "Kapitelvorschläge ergänzt — Titel vor Upload bearbeiten.", "ytAutoChapErr": "Browser konnte Audio nicht analysieren. Kapitel von Hand ergänzen.", "ytAutoChapBig": "Datei über 200 MB — zu groß zum Analysieren. Kapitel von Hand ergänzen.", "ytChapWord": "Kapitel", "ytThumbMock": "So könnte es auf YouTube aussehen", "ytThumbMockNote": "Nur Vorschau-Mock — YouTube kann anders zuschneiden.", "ytSendYt": "Zu YouTube hochladen", "ytSendAllYt": "Alle Teile zu YouTube hochladen"}, "ar": {"ytArchSearch": "البحث في Archive.org", "ytArchPh": "ابحث عن أفلام وفيديوهات قديمة…", "ytArchBtn": "بحث", "ytArchNote": "فيديوهات مجانية من الملكية العامة ومجتمع Archive.org. اختر نتيجة ثم ملف فيديو: يُنزَّل هنا ثم يدخل القائمة.", "ytArchSearching": "جارٍ البحث في Archive.org…", "ytArchNone": "لا فيديوهات. جرّب كلمات أخرى.", "ytArchErr": "فشل بحث Archive.org. تحقق من الاتصال.", "ytArchFiles": "ملفات الفيديو", "ytArchImport": "استيراد", "ytDownloads": "تنزيلات", "ytCloudSoon": "استيراد Dropbox / OneDrive غير مُعد بعد: يحتاج تسجيل تطبيق لدى Dropbox/Microsoft. نزّل الملف وأضفه هنا أو استخدم Google Drive.", "ytFirstComment": "أول تعليق (اختياري)", "ytFirstCommentPh": "اكتب أول تعليق…", "ytFirstCommentNote": "يُنشر بعد الرفع. التثبيت يتم في YouTube Studio — لا تستطيع API التثبيت.", "ytStepComment": "أول تعليق", "ytDupWarn": "تكرار محتمل", "ytDupNote": "يبدو أنه في القائمة أو رُفع في هذه الجلسة أو في أحدث رفعك. لا يُحظر الرفع — تحقق قبل المتابعة.", "ytSeoScore": "نقاط العنوان", "ytSeoNote": "مساعد محلي، ليس ذكاءً اصطناعيًا ولا وعد ترتيب.", "ytSeoGood": "عنوان قوي", "ytSeoOk": "عنوان مقبول", "ytSeoWeak": "عنوان ضعيف", "ytSeoTipLen": "استهدف 40–60 حرفًا حتى لا يُقطع العنوان.", "ytSeoTipShort": "أضف كلمات وصفية — العناوين القصيرة جدًا يصعب العثور عليها.", "ytSeoTipCaps": "تجنب كلمات ALL-CAPS؛ تبدو كرسائل مزعجة.", "ytSeoTipNum": "رقم أو سنة أو تفصيل بين قوسين يجلب نقرات غالبًا.", "ytSeoTipFront": "ضع الكلمة المفتاحية الرئيسية في البداية.", "ytAutoChapBtn": "اقتراح الفصول", "ytAutoChapNote": "يستمع للصمت في الفيديو المختار (حتى 200 MB) ويقترح فصولًا قابلة للتحرير. الأفضل مع كلام وفواصل.", "ytAutoChapBusy": "جارٍ الاستماع للصمت…", "ytAutoChapNone": "لا صمت واضح. أضف الفصول يدويًا.", "ytAutoChapDone": "أُضيفت الفصول المقترحة — حرّر العناوين قبل الرفع.", "ytAutoChapErr": "لم يستطع المتصفح تحليل الصوت. أضف الفصول يدويًا.", "ytAutoChapBig": "الملف أكبر من 200 MB — كبير جدًا للتحليل. أضف الفصول يدويًا.", "ytChapWord": "الفصل", "ytThumbMock": "كيف قد يبدو على YouTube", "ytThumbMockNote": "نموذج معاينة فقط — قد يقص YouTube بشكل مختلف.", "ytSendYt": "الرفع إلى YouTube", "ytSendAllYt": "رفع كل الأجزاء إلى YouTube"}, "id": {"ytArchSearch": "Cari di Archive.org", "ytArchPh": "Cari film dan video lama…", "ytArchBtn": "Cari", "ytArchNote": "Video gratis domain publik dan komunitas Archive.org. Pilih hasil lalu file video: diunduh di sini lalu masuk antrean.", "ytArchSearching": "Mencari di Archive.org…", "ytArchNone": "Tidak ada video. Coba kata lain.", "ytArchErr": "Pencarian Archive.org gagal. Periksa koneksi.", "ytArchFiles": "File video", "ytArchImport": "Impor", "ytDownloads": "unduhan", "ytCloudSoon": "Impor Dropbox / OneDrive belum disiapkan: perlu registrasi app di Dropbox/Microsoft. Unduh file dan tambahkan di sini, atau pakai Google Drive.", "ytFirstComment": "Komentar pertama (opsional)", "ytFirstCommentPh": "Tulis komentar pertama…", "ytFirstCommentNote": "Diposting setelah unggah. Menyematkan harus di YouTube Studio — API tidak bisa menyematkan.", "ytStepComment": "Komentar pertama", "ytDupWarn": "Kemungkinan duplikat", "ytDupNote": "Sepertinya sudah di antrean, diunggah di sesi ini, atau di unggahan terbaru. Tidak diblokir — periksa dulu.", "ytSeoScore": "Skor judul", "ytSeoNote": "Pembantu lokal, bukan AI atau janji peringkat.", "ytSeoGood": "Judul kuat", "ytSeoOk": "Judul lumayan", "ytSeoWeak": "Judul lemah", "ytSeoTipLen": "Targetkan 40–60 karakter agar tidak terpotong.", "ytSeoTipShort": "Tambah kata deskriptif — judul sangat pendek sulit ditemukan.", "ytSeoTipCaps": "Hindari kata HURUF BESAR semua; terkesan spam.", "ytSeoTipNum": "Angka, tahun, atau detail kurung sering meraih klik.", "ytSeoTipFront": "Letakkan kata kunci utama di awal.", "ytAutoChapBtn": "Sarankan bab", "ytAutoChapNote": "Mendengar jeda senyap di video terpilih (maks 200 MB) dan menyarankan bab yang bisa diedit. Terbaik untuk ucapan berjeda.", "ytAutoChapBusy": "Mendengar jeda senyap…", "ytAutoChapNone": "Tidak ada jeda senyap jelas. Tambah bab manual.", "ytAutoChapDone": "Saran bab ditambahkan — edit judul sebelum unggah.", "ytAutoChapErr": "Browser tidak bisa menganalisis audio. Tambah bab manual.", "ytAutoChapBig": "File di atas 200 MB — terlalu besar dianalisis. Tambah bab manual.", "ytChapWord": "Bab", "ytThumbMock": "Tampilan di YouTube nanti", "ytThumbMockNote": "Hanya mock pratinjau — YouTube bisa memotong berbeda.", "ytSendYt": "Unggah ke YouTube", "ytSendAllYt": "Unggah semua bagian ke YouTube"}, "ur": {"ytArchSearch": "Archive.org پر تلاش کریں", "ytArchPh": "پرانی فلمیں اور ویڈیوز تلاش کریں…", "ytArchBtn": "تلاش", "ytArchNote": "Archive.org کی مفت public-domain اور community ویڈیوز۔ نتیجہ چن کر ویڈیو فائل چنیں: پہلے یہاں اترے گی، پھر قطار میں شامل ہوگی۔", "ytArchSearching": "Archive.org پر تلاش ہو رہی ہے…", "ytArchNone": "کوئی ویڈیو نہیں ملی۔ دوسرے الفاظ آزمائیں۔", "ytArchErr": "Archive.org تلاش ناکام۔ کنکشن دیکھیں۔", "ytArchFiles": "ویڈیو فائلیں", "ytArchImport": "درآمد", "ytDownloads": "ڈاؤن لوڈز", "ytCloudSoon": "Dropbox / OneDrive درآمد ابھی تیار نہیں: Dropbox/Microsoft کے پاس الگ app registration چاہیے۔ فائل اتار کر یہاں شامل کریں یا Google Drive استعمال کریں۔", "ytFirstComment": "پہلا comment (اختیاری)", "ytFirstCommentPh": "پہلا comment لکھیں…", "ytFirstCommentNote": "اپ لوڈ کے بعد لگے گا۔ Pin YouTube Studio سے کرنا ہوگا — API pin نہیں کر سکتی۔", "ytStepComment": "پہلا comment", "ytDupWarn": "ممکنہ duplicate", "ytDupNote": "لگتا ہے یہ قطار میں، اس سیشن میں اپ لوڈ، یا حالیہ اپ لوڈ میں پہلے سے ہے۔ اپ لوڈ نہیں رکے گا — پہلے دیکھ لیں۔", "ytSeoScore": "عنوان score", "ytSeoNote": "مقامی مددگار، AI نہیں، ranking کا وعدہ بھی نہیں۔", "ytSeoGood": "مضبوط عنوان", "ytSeoOk": "ٹھیک عنوان", "ytSeoWeak": "کمزور عنوان", "ytSeoTipLen": "تقریباً 40–60 حروف رکھیں تاکہ عنوان کٹے نہیں۔", "ytSeoTipShort": "کچھ وضاحتی الفاظ شامل کریں — بہت چھوٹے عنوان ملنا مشکل۔", "ytSeoTipCaps": "تمام بڑے حروف والے الفاظ ٹالیں؛ spam لگتے ہیں۔", "ytSeoTipNum": "عدد، سال یا bracket تفصیل اکثر click لاتی ہے۔", "ytSeoTipFront": "اہم keyword شروع میں رکھیں۔", "ytAutoChapBtn": "ابواب تجویز", "ytAutoChapNote": "چنی ویڈیو کے خاموش وقفے سن کر (200 MB تک) قابل ترمیم ابواب تجویز کرتا ہے۔ وقفوں والی گفتگو پر بہترین۔", "ytAutoChapBusy": "خاموش وقفے سنے جا رہے ہیں…", "ytAutoChapNone": "واضح خاموش وقفہ نہیں ملا۔ اوپر ہاتھ سے ابواب شامل کریں۔", "ytAutoChapDone": "ابواب تجاویز شامل ہو گئیں — اپ لوڈ سے پہلے عنوان بدل لیں۔", "ytAutoChapErr": "یہ browser آواز کا تجزیہ نہ کر سکا۔ ہاتھ سے ابواب شامل کریں۔", "ytAutoChapBig": "فائل 200 MB سے بڑی — تجزیے کے لیے بہت بڑی۔ ہاتھ سے ابواب شامل کریں۔", "ytChapWord": "باب", "ytThumbMock": "YouTube پر کیسا لگ سکتا ہے", "ytThumbMockNote": "صرف preview mock — YouTube crop مختلف کر سکتا ہے۔", "ytSendYt": "YouTube پر اپ لوڈ کریں", "ytSendAllYt": "تمام حصے YouTube پر اپ لوڈ کریں"}};
+Object.keys(YT7_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
+  for(var k in YT7_UI[l]) TT[l][k]=YT7_UI[l][k]; });
 
 collectI18n();
 syncTheme();
