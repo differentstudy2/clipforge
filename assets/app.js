@@ -8723,7 +8723,11 @@ Object.assign(LAND_GUIDE,{"ringtone":{"bn":"সেটিং বাছাই: স
    App is in Google Testing mode: only approved test users can connect,
    and YouTube may lock API uploads to private until the app audit. */
 var YT_CLIENT_ID="1093486741130-vlu3420m8ffumqf5rvmbmjtvsp42iinh.apps.googleusercontent.com";
-var YT_SCOPE="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/drive.file";
+/* Google rejects youtube.* + drive.file in ONE request (Error 400
+   invalid_request, owner test 2026-12-15), so Connect asks only for
+   YouTube scopes and Drive import gets its own token on click. */
+var YT_SCOPE="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl";
+var YT_DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
 /* Public browser key, referrer-restricted (Vercel domain + localhost:8000), Drive + Picker APIs only — safe in client code. */
 var YT_PICKER_KEY="AIzaSyBhy9vk1DiMcs-_43Wuk2sjCcm7bBTyESw";
 var YT_APP_ID="1093486741130";
@@ -9101,7 +9105,7 @@ toolState.ytup={file:null,url:null,ext:"",media:"video",duration:0,width:0,heigh
   preview:false,start:0,end:null,result:null,error:null,invalid:"",
   running:false,progress:null,seq:0,quality:"balanced",res:0,gifWidth:480,fps:15,
   bitrate:192,format:"mp4",
-  ytToken:null,ytChannel:null,ytChannels:[],ytTitle:"",ytDesc:"",ytTags:"",
+  ytToken:null,ytDriveToken:null,ytChannel:null,ytChannels:[],ytTitle:"",ytDesc:"",ytTags:"",
   ytCat:"22",ytPriv:"private",ytKids:"no",ytMsg:"",ytXhr:null,
   ytCancelled:false,ytQueue:[],ytSel:-1,ytThumbFile:null,ytThumbUrl:"",
   ytSchedule:"",ytPlaylists:[],ytPlaylistId:"",ytPlaylistName:"",
@@ -9237,13 +9241,16 @@ function ytFetchRecent(){
   }).catch(function(){ /* recent list is optional */ });
 }
 function ytDisconnect(){
-  var st=toolState.ytup, tok=st.ytToken;
-  st.ytToken=null; st.ytChannel=null; st.ytChannels=[];
+  var st=toolState.ytup, toks=[st.ytToken,st.ytDriveToken];
+  st.ytToken=null; st.ytDriveToken=null;
+  st.ytChannel=null; st.ytChannels=[];
   st.ytPlaylists=[]; st.ytRecent=[]; st.ytMsg="";
-  if(tok && window.google && google.accounts && google.accounts.oauth2 &&
-     google.accounts.oauth2.revoke){
-    try{ google.accounts.oauth2.revoke(tok,function(){}); }catch(e){}
-  }
+  toks.forEach(function(tok){
+    if(tok && window.google && google.accounts && google.accounts.oauth2 &&
+       google.accounts.oauth2.revoke){
+      try{ google.accounts.oauth2.revoke(tok,function(){}); }catch(e){}
+    }
+  });
   ytRender();
 }
 /* ---- queue ---- */
@@ -9581,6 +9588,34 @@ function ytImportDrive(){
   var st=toolState.ytup;
   if(st.ytImporting||st.running) return;
   if(!st.ytToken){ ytImportFail(tt("ytDriveNeedConnect")); return; }
+  if(st.ytDriveToken){ ytOpenDrivePicker(); return; }
+  /* Incremental authorization: Drive permission is requested on its
+     own (never mixed with youtube.* scopes, which Google rejects). */
+  ytLoadGis(function(ok){
+    if(!ok){ ytImportFail(tt("ytDriveAuthErr")); return; }
+    try{
+      var client=google.accounts.oauth2.initTokenClient({
+        client_id:YT_CLIENT_ID, scope:YT_DRIVE_SCOPE,
+        callback:function(resp){
+          if(!resp || resp.error || !resp.access_token){
+            ytImportFail(tt("ytDriveAuthErr"),
+              resp&&resp.error?String(resp.error):"");
+            return;
+          }
+          st.ytDriveToken=resp.access_token;
+          ytOpenDrivePicker();
+        },
+        error_callback:function(err){
+          ytImportFail(tt("ytDriveAuthErr"),
+            err&&err.type?String(err.type):"");
+        }
+      });
+      client.requestAccessToken({prompt:""});
+    }catch(e){ ytImportFail(tt("ytDriveAuthErr")); }
+  });
+}
+function ytOpenDrivePicker(){
+  var st=toolState.ytup;
   ytLoadPicker(function(ok){
     if(!ok){ ytImportFail(tt("ytDriveErr")); return; }
     try{
@@ -9592,7 +9627,7 @@ function ytImportDrive(){
       var picker=new google.picker.PickerBuilder()
         .addView(view)
         .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
-        .setOAuthToken(st.ytToken)
+        .setOAuthToken(st.ytDriveToken)
         .setDeveloperKey(YT_PICKER_KEY)
         .setAppId(YT_APP_ID)
         .setTitle(tt("ytDriveBtn"))
@@ -9609,7 +9644,7 @@ function ytImportDrive(){
               return ytDownloadToFile(
                 "https://www.googleapis.com/drive/v3/files/"+
                   encodeURIComponent(doc.id)+"?alt=media",
-                {Authorization:"Bearer "+st.ytToken},
+                {Authorization:"Bearer "+st.ytDriveToken},
                 doc.name||"video.mp4",doc.mimeType||"",
                 +doc.sizeBytes||0,tt("ytDriveErr"))
               .then(function(file){
@@ -12574,7 +12609,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.7.0";
+var APP_VERSION="1.7.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -12660,6 +12695,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.7.1","2026-12-15","fix",{
+  bn:["Drive অনুমতি এখন আলাদা করে চাওয়া হবে","Google YouTube ও Drive-এর অনুমতি একসঙ্গে চাইলে error দিচ্ছিল, তাই Connect-এ শুধু YouTube অনুমতি, আর Drive আমদানির সময় আলাদা popup-এ Drive অনুমতি চাওয়া হবে।"],
+  en:["Drive permission is now asked separately","Google rejects YouTube and Drive permissions in one request, so Connect asks only for YouTube, and Drive import asks for Drive permission in its own popup."],
+  hi:["Drive अनुमति अब अलग से माँगी जाएगी","Google YouTube और Drive अनुमति एक साथ माँगने पर error देता था, इसलिए Connect में सिर्फ़ YouTube अनुमति, और Drive आयात के समय अलग popup में Drive अनुमति माँगी जाएगी।"]}],
  ["1.7.0","2026-12-15","tool",{
   bn:["YouTube আপলোডারে Drive ও URL থেকে ভিডিও","এখন Google Drive থেকে ভিডিও বেছে, কিংবা সরাসরি ভিডিও ফাইলের link বসিয়ে queue-তে যোগ করা যাবে। ফাইল আগে browser-এ নামবে, তারপর YouTube-এ উঠবে; অগ্রগতি আর error স্পষ্ট দেখাবে।"],
   en:["Drive and URL import for the YouTube Uploader","Pick videos from Google Drive, or paste a direct video file link to add it to the queue. The file downloads to your browser first, then uploads to YouTube, with clear progress and errors."],
@@ -12852,8 +12891,42 @@ Object.keys(YT2_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT2_UI[l]) TT[l][k]=YT2_UI[l][k]; });
 Object.keys(YT3_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT3_UI[l]) TT[l][k]=YT3_UI[l][k]; });
+/* Separate Drive permission strings (v1.7.1), all 10 languages. */
+var YT5_UI={
+en:{ytDriveNote:"Pick videos from your Drive. Each file downloads to this browser first, then uploads to YouTube — large files take longer and use memory. Drive import asks Google for a separate Drive permission (a second popup) for the files you pick.",
+ ytDriveNeedConnect:"Connect your YouTube channel first. Drive import then asks Google for a separate Drive permission.",
+ ytDriveAuthErr:"Drive permission was not granted, so nothing was imported. Your YouTube connection is unchanged — try Import from Google Drive again and approve the Drive permission."},
+bn:{ytDriveNote:"আপনার Drive থেকে ভিডিও বাছুন। প্রতিটা ফাইল আগে এই browser-এ নামবে, তারপর YouTube-এ উঠবে — বড় ফাইলে সময় ও memory বেশি লাগবে। Drive আমদানিতে বাছা ফাইলের জন্য Google আলাদা Drive অনুমতি চাইবে (দ্বিতীয় popup)।",
+ ytDriveNeedConnect:"আগে YouTube channel যুক্ত করুন। তারপর Drive আমদানিতে Google আলাদা Drive অনুমতি চাইবে।",
+ ytDriveAuthErr:"Drive-এর অনুমতি পাওয়া যায়নি, তাই কিছু আমদানি হয়নি। YouTube সংযোগ আগের মতোই আছে — আবার Import from Google Drive চেপে Drive অনুমতি দিন।"},
+hi:{ytDriveNote:"अपने Drive से वीडियो चुनें। हर फ़ाइल पहले इस browser में उतरेगी, फिर YouTube पर चढ़ेगी — बड़ी फ़ाइल में समय और memory ज़्यादा लगेगी। Drive आयात में चुनी फ़ाइलों के लिए Google अलग Drive अनुमति माँगेगा (दूसरा popup)।",
+ ytDriveNeedConnect:"पहले YouTube channel जोड़ें। फिर Drive आयात में Google अलग Drive अनुमति माँगेगा।",
+ ytDriveAuthErr:"Drive अनुमति नहीं मिली, इसलिए कुछ आयात नहीं हुआ। YouTube कनेक्शन वैसा ही है — फिर Import from Google Drive दबाकर Drive अनुमति दें।"},
+es:{ytDriveNote:"Elige vídeos de tu Drive. Cada archivo se descarga primero a este navegador y luego sube a YouTube: los archivos grandes tardan más y usan memoria. La importación de Drive pide a Google un permiso de Drive separado (una segunda ventana) para los archivos elegidos.",
+ ytDriveNeedConnect:"Conecta primero tu canal de YouTube. La importación de Drive pedirá después un permiso de Drive separado.",
+ ytDriveAuthErr:"No se concedió el permiso de Drive, así que no se importó nada. Tu conexión de YouTube sigue igual: prueba de nuevo Importar de Google Drive y aprueba el permiso."},
+pt:{ytDriveNote:"Escolha vídeos do seu Drive. Cada arquivo baixa primeiro para este navegador e depois sobe para o YouTube — arquivos grandes demoram mais e usam memória. A importação do Drive pede ao Google uma permissão do Drive separada (segunda janela) para os arquivos escolhidos.",
+ ytDriveNeedConnect:"Conecte primeiro seu canal do YouTube. A importação do Drive pedirá depois uma permissão do Drive separada.",
+ ytDriveAuthErr:"A permissão do Drive não foi concedida, então nada foi importado. Sua conexão do YouTube continua igual — tente Importar do Google Drive de novo e aprove a permissão."},
+fr:{ytDriveNote:"Choisissez des vidéos dans votre Drive. Chaque fichier se télécharge d'abord dans ce navigateur, puis part sur YouTube — les gros fichiers prennent plus de temps et de mémoire. L'import Drive demande à Google une autorisation Drive séparée (deuxième fenêtre) pour les fichiers choisis.",
+ ytDriveNeedConnect:"Connectez d'abord votre chaîne YouTube. L'import Drive demandera ensuite une autorisation Drive séparée.",
+ ytDriveAuthErr:"L'autorisation Drive n'a pas été accordée, rien n'a été importé. Votre connexion YouTube est inchangée — réessayez Importer de Google Drive et approuvez l'autorisation."},
+de:{ytDriveNote:"Videos aus Ihrem Drive wählen. Jede Datei lädt zuerst in diesen Browser und dann zu YouTube hoch — große Dateien dauern länger und brauchen Speicher. Der Drive-Import bittet Google um eine separate Drive-Berechtigung (zweites Popup) für die gewählten Dateien.",
+ ytDriveNeedConnect:"Zuerst den YouTube-Kanal verbinden. Der Drive-Import bittet danach um eine separate Drive-Berechtigung.",
+ ytDriveAuthErr:"Die Drive-Berechtigung wurde nicht erteilt, nichts wurde importiert. Ihre YouTube-Verbindung bleibt unverändert — Import aus Google Drive erneut versuchen und Berechtigung erteilen."},
+ar:{ytDriveNote:"اختر فيديوهات من Drive. يُنزَّل كل ملف أولًا إلى هذا المتصفح ثم يُرفع إلى YouTube — الملفات الكبيرة تستغرق وقتًا وذاكرة أكثر. يطلب استيراد Drive من Google إذن Drive منفصلًا (نافذة ثانية) للملفات التي تختارها.",
+ ytDriveNeedConnect:"اتصل بقناة YouTube أولًا. سيطلب استيراد Drive بعدها إذن Drive منفصلًا.",
+ ytDriveAuthErr:"لم يُمنح إذن Drive، فلم يُستورد شيء. اتصال YouTube كما هو — جرّب الاستيراد من Google Drive مجددًا ووافق على الإذن."},
+id:{ytDriveNote:"Pilih video dari Drive Anda. Setiap file diunduh dulu ke browser ini, lalu diunggah ke YouTube — file besar lebih lama dan memakai memori. Impor Drive meminta izin Drive terpisah ke Google (popup kedua) untuk file yang Anda pilih.",
+ ytDriveNeedConnect:"Hubungkan kanal YouTube dulu. Impor Drive kemudian meminta izin Drive terpisah.",
+ ytDriveAuthErr:"Izin Drive tidak diberikan, jadi tidak ada yang diimpor. Koneksi YouTube Anda tetap — coba Impor dari Google Drive lagi dan setujui izinnya."},
+ur:{ytDriveNote:"اپنے Drive سے ویڈیوز چنیں۔ ہر فائل پہلے اس browser میں اترے گی، پھر YouTube پر چڑھے گی — بڑی فائل میں وقت اور memory زیادہ لگے گی۔ Drive درآمد میں چنی فائلوں کے لیے Google الگ Drive اجازت مانگے گا (دوسرا popup)۔",
+ ytDriveNeedConnect:"پہلے YouTube چینل جوڑیں۔ پھر Drive درآمد میں Google الگ Drive اجازت مانگے گا۔",
+ ytDriveAuthErr:"Drive اجازت نہیں ملی، اس لیے کچھ درآمد نہیں ہوا۔ YouTube کنکشن ویسا ہی ہے — دوبارہ Import from Google Drive دبا کر اجازت دیں۔"}};
 Object.keys(YT4_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT4_UI[l]) TT[l][k]=YT4_UI[l][k]; });
+Object.keys(YT5_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
+  for(var k in YT5_UI[l]) TT[l][k]=YT5_UI[l][k]; });
 
 collectI18n();
 syncTheme();

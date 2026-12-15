@@ -140,6 +140,22 @@ not deployed).
 
 ## What's new in this update
 
+- **YouTube Uploader OAuth scope fix** (v1.7.1, 2026-12-15): owner
+  connect hit Google Error 400 `invalid_request` — "scopes that
+  cannot be requested together" (`youtube.*` + `drive.file` in one
+  request). Fix: separate token requests. Connect asks only for
+  YouTube scopes (`youtube.upload`/`readonly`/`force-ssl`); Drive
+  import requests only `drive.file` on click (incremental
+  authorization, second popup). Picker + Drive download use the
+  Drive token, YouTube upload/stats the YouTube token; both
+  memory-only, Disconnect revokes both. Drive denial shows a banner
+  with the reason and leaves the YouTube connection intact. UI note
+  updated in all 10 languages (`YT5_UI`). APP_VERSION 1.7.0 → 1.7.1
+  with timeline entry; cache `?v=20261215-ytscopes`. Checked by
+  `tools-build/verify_yt_scopes.js`. Owner retest: refresh, Connect
+  (YouTube only), Import from Google Drive (second permission
+  popup), pick a file.
+
 - **YouTube Uploader Drive + URL import** (v1.7.0, 2026-12-15):
   "Import from Google Drive" (Picker API, video mime types,
   multiselect; public referrer-restricted browser key + app id
@@ -487,7 +503,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytimport`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-ytscopes`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -512,6 +528,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 YouTube Uploader OAuth scope fix (v1.7.1): Google
+  rejects youtube.* + drive.file together (Error 400); Connect now
+  requests YouTube scopes only, Drive import its own drive.file
+  token on click. 45 live tools, sitemap 55 URLs. Cache
+  `?v=20261215-ytscopes`.
 - 2026-12-15 YouTube Uploader Drive + URL import (v1.7.0): Drive
   Picker (drive.file scope, re-consent on connect) + direct-URL
   import with progress/cancel and honest CORS/not-video errors;
