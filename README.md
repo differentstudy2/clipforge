@@ -60,7 +60,9 @@ visitor's device.
 | Intro Maker (animated title intro MP4) | `/intro-maker/` |
 | YouTube Uploader (connect channel, direct API upload) | `/youtube-uploader/` |
 
-Plus `/studio/` (ClipForge Studio, below), `/all-tools/` (the All Tools directory, below), `/guide/`, `/about/`,
+Plus `/studio/` (ClipForge Studio editor, below) with its own screen pages
+`/studio/dashboard/`, `/studio/publish/`, `/studio/analytics/`,
+`/studio/calendar/`, `/studio/account/` and `/studio/export/`, `/all-tools/` (the All Tools directory, below), `/guide/`, `/about/`,
 `/privacy-policy/`, `/terms-of-service/`, `/contact/`, `/disclaimer/` and
 `/cookie-policy/`. Every tool result downloads through a styled download-wait page with
 three ad slots (demo creatives until AdSense IDs are added, see below).
@@ -139,6 +141,21 @@ counts, duplicates, labels and icons. `tools-build/` is git-ignored (working fil
 not deployed).
 
 ## What's new in this update
+
+- **Studio screens are separate pages** (v2.6.0, 2026-12-16): owner
+  asked for separate pages — `/studio/` is the Editor and Dashboard,
+  Publish, Analytics, Calendar, Account and Export each have their
+  own folder page (`/studio/dashboard/`, `/studio/publish/`,
+  `/studio/analytics/`, `/studio/calendar/`, `/studio/account/`,
+  `/studio/export/`) with unique title/meta/OG/JSON-LD/noscript,
+  boot skeleton and sitemap entries (62 pages total). In-app
+  switching (segmented pill + rail, now real links) uses pushState
+  with no reload, so project state is preserved; direct load,
+  refresh and bookmarks open the right screen; browser back/forward
+  works via popstate. APP_VERSION 2.5.0 → 2.6.0 with timeline
+  entry; cache `?v=20261216-studioroutes`; SW cache
+  `clipforge-shell-v2.6.0`. QC 10/10
+  (`tools-build/verify_studioroutes.js`).
 
 - **Studio full workspace screens, no popups** (v2.5.0, 2026-12-16):
   owner feedback "pop up ta keno" — Dashboard, Analytics, Calendar,
@@ -867,6 +884,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio screens separate pages (v2.6.0): /studio/ editor,
+  /studio/dashboard|publish|analytics|calendar|account|export/ own
+  folder pages + sitemap; pushState switching, direct load/bookmark/
+  back-forward; pill + rail are real links. QC 10/10.
+  Cache `?v=20261216-studioroutes`.
 - 2026-12-16 Studio full workspace screens (v2.5.0): dashboard/
   analytics/calendar/account/publish/export are full screens below
   the topbar, not popup modals; pill + rail switch exclusively;

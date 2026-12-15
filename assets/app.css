@@ -3420,3 +3420,8 @@ body.studio-mode .st-app .st-studio{height:100dvh;min-height:0;overflow:hidden}
  .st-acct-form{max-width:none}
  .st-app .st-pub-row{flex-direction:column;align-items:flex-start}
 }
+
+/* Studio screen links (v2.6.0): segmented pill + rail screens are real
+   anchors to /studio/<screen>/ — keep the button look, no underline. */
+a.st-seg-btn,a.st-rail-btn{text-decoration:none}
+a.st-seg-btn{display:inline-flex;align-items:center}

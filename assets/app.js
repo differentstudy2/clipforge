@@ -887,11 +887,74 @@ var ffmpeg=null, ffmpegReady=false, ffLogs=[];
 /* ---------- routing ---------- */
 var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro","ytup","studio","all-tools","updates","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
 var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","ringtone":"ringtone-maker","audiomerge":"audio-merger","bass":"bass-booster","imgresize":"image-resizer","qr":"qr-code-generator","pdf2img":"pdf-to-image","img2pdf":"image-to-pdf","filters":"video-filters","meme":"meme-maker","intro":"intro-maker","ytup":"youtube-uploader","studio":"studio","all-tools":"all-tools","updates":"updates","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
-function siteRoot(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(!slug)continue;var suf="/"+slug+"/";if(p.slice(-suf.length)===suf)return p.slice(0,p.length-suf.length+1);var suf2="/"+slug;if(p.slice(-suf2.length)===suf2)return p.slice(0,p.length-suf2.length+1);}return p.charAt(p.length-1)==="/"?p:p.replace(/[^/]*$/,"");}
+/* Studio screens are separate pages/URLs (v2.6.0): /studio/ is the
+   editor, /studio/dashboard|publish|analytics|calendar|account|export/
+   are their own folder pages. In-app switching uses pushState so the
+   project state survives; direct load/refresh/bookmark opens the right
+   screen and browser back/forward works via popstate. */
+var STUDIO_VIEWS=["editor","dashboard","publish","analytics","calendar","account","export"];
+function studioViewFromPath(path){
+  var p=(path||location.pathname).replace(/index\.html$/,"");
+  var m=p.match(/\/studio\/(dashboard|publish|analytics|calendar|account|export)\/?$/);
+  if(m) return m[1];
+  if(/\/studio\/?$/.test(p)) return "editor";
+  return null;
+}
+function siteRoot(){var p=location.pathname.replace(/index\.html$/,"");
+  if(studioViewFromPath(p)!==null)
+    return p.replace(/studio\/(?:dashboard|publish|analytics|calendar|account|export)?\/?$/,"");
+  for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(!slug)continue;var suf="/"+slug+"/";if(p.slice(-suf.length)===suf)return p.slice(0,p.length-suf.length+1);var suf2="/"+slug;if(p.slice(-suf2.length)===suf2)return p.slice(0,p.length-suf2.length+1);}return p.charAt(p.length-1)==="/"?p:p.replace(/[^/]*$/,"");}
 function pageUrl(page){if(!(page in PAGE_SLUGS))return location.pathname+"#"+page;var slug=PAGE_SLUGS[page];return siteRoot()+(slug?slug+"/":"");}
-function pageFromPath(){var p=location.pathname.replace(/index\.html$/,"");for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(slug&&(p.slice(-slug.length-2)==="/"+slug+"/"||p.slice(-slug.length-1)==="/"+slug))return k;}return "home";}
+function studioUrl(view){return siteRoot()+"studio/"+(view&&view!=="editor"?view+"/":"");}
+function pageFromPath(){var p=location.pathname.replace(/index\.html$/,"");
+  if(studioViewFromPath(p)!==null) return "studio";
+  for(var k in PAGE_SLUGS){var slug=PAGE_SLUGS[k];if(slug&&(p.slice(-slug.length-2)==="/"+slug+"/"||p.slice(-slug.length-1)==="/"+slug))return k;}return "home";}
+function stCurrentView(){
+  if(typeof ST==="undefined"||!ST) return studioViewFromPath()||"editor";
+  return ST.exportOpen?"export":ST.publishOpen?"publish":
+    ST.screen?ST.screen:(ST.dash?"dashboard":"editor");
+}
+function stSetView(view){
+  if(STUDIO_VIEWS.indexOf(view)<0) view="editor";
+  if(typeof ST!=="undefined"&&ST){
+    ST.exportOpen=view==="export";
+    ST.publishOpen=view==="publish";
+    ST.dash=view==="dashboard";
+    ST.screen=(view==="analytics"||view==="calendar"||view==="account")?view:"";
+  }
+  return view;
+}
+function stGo(view,push){
+  view=stSetView(view);
+  var pageEl=$("page-studio");
+  if(pageEl&&!pageEl.classList.contains("on")&&typeof go==="function")
+    go("studio",false);
+  if(push!==false){
+    var url=studioUrl(view);
+    if(location.pathname!==url){
+      try{ history.pushState(null,"",url); }catch(e){}
+    }
+  }
+  if(view==="account"&&typeof cfFbReady==="function"&&cfFbReady()&&
+     typeof ST!=="undefined"&&ST&&ST.acct.status==="idle"){
+    ST.acct.status="loading";
+    cfFbInit().then(function(ok){
+      if(!ok){ ST.acct.status="out"; cfAcctMsg(stT("stAcctErr"),"err"); }
+    });
+  }
+  if(typeof updateSeo==="function"&&typeof TT!=="undefined"&&TT)
+    updateSeo("studio");
+  if(typeof renderStudio==="function") renderStudio();
+  if(view==="analytics"&&typeof toolState!=="undefined"&&toolState.ytup&&
+     toolState.ytup.ytToken&&typeof ST!=="undefined"&&ST&&
+     ST.an.status!=="ok"&&ST.an.status!=="loading"&&
+     typeof stAnLoad==="function") stAnLoad();
+  return view;
+}
 function go(page, push){
   if(PAGES.indexOf(page)<0) page="home";
+  if(page==="studio"&&push!==false&&typeof stSetView==="function")
+    stSetView("editor");
   PAGES.forEach(function(p){ $("page-"+p).classList.toggle("on", p===page); });
   if(document.body&&document.body.classList)
     document.body.classList.toggle("studio-mode", page==="studio");
@@ -932,6 +995,8 @@ window.addEventListener("hashchange",function(){
   if(PAGES.indexOf(h)>=0) go(h, false);
 });
 window.addEventListener("popstate",function(){
+  var sv=studioViewFromPath();
+  if(sv!==null){ stGo(sv,false); return; }
   var h=location.hash.replace("#","");
   go(PAGES.indexOf(h)>=0 ? h : pageFromPath(), false);
 });
@@ -946,6 +1011,8 @@ document.addEventListener("click",function(ev){
     var path;
     try{ path=new URL(a.href).pathname; }catch(e){ return; }
     if(new URL(a.href).origin!==location.origin) return;
+    var sv=studioViewFromPath(path);
+    if(sv!==null){ ev.preventDefault(); stGo(sv); return; }
     for(var k in PAGE_SLUGS){
       if(path===pageUrl(k) || path==="/"+(PAGE_SLUGS[k]?PAGE_SLUGS[k]+"/":"")){ page=k; break; }
     }
@@ -6291,7 +6358,11 @@ function updateSeo(page){
     title=dirUi().seoTitle+" | "+u.brand;
     desc=seoFill(dirUi().sub,{live:num(TOOL_DEFS.length)});
   }else if(page==="studio" && typeof STUDIO_UI!=="undefined" && STUDIO_UI){
-    title=stT("stSeoTitle")+" | "+u.brand;
+    var sv=(typeof stCurrentView==="function")?stCurrentView():"editor";
+    var svKey={dashboard:"stDash",publish:"stPublishTitle",
+      analytics:"stAnalytics",calendar:"stCalendar",
+      account:"stAccount",export:"stExport"}[sv];
+    title=(svKey?stT(svKey)+" — ClipForge Studio":stT("stSeoTitle"))+" | "+u.brand;
     desc=stT("stSeoDesc");
   }else if(page==="updates" && typeof UPD_UI!=="undefined" && UPD_UI){
     title=updUi().seoTitle+" | "+u.brand;
@@ -6302,7 +6373,15 @@ function updateSeo(page){
   }
   document.title=title;
   var canon=document.querySelector("link[rel=canonical]");
-  if(canon && page in PAGE_SLUGS) canon.setAttribute("href", location.origin+pageUrl(page));
+  if(canon && page in PAGE_SLUGS)
+    canon.setAttribute("href", location.origin+
+      (page==="studio"&&typeof studioUrl==="function"&&typeof stCurrentView==="function"
+        ?studioUrl(stCurrentView()):pageUrl(page)));
+  var ogu=document.querySelector("meta[property='og:url']");
+  if(ogu && page in PAGE_SLUGS)
+    ogu.setAttribute("content", location.origin+
+      (page==="studio"&&typeof studioUrl==="function"&&typeof stCurrentView==="function"
+        ?studioUrl(stCurrentView()):pageUrl(page)));
   [["meta[name=description]",desc],["meta[property='og:title']",title],
    ["meta[property='og:description']",desc],["meta[name='twitter:title']",title],
    ["meta[name='twitter:description']",desc]].forEach(function(p){
@@ -10348,7 +10427,8 @@ function ytRender(){
   ytUpdate();
 }
 function slugPath(id){
-  return (window.CLIPFORGE_PAGE?"../":"")+(PAGE_SLUGS[id]||"")+"/";
+  var slug=PAGE_SLUGS[id]||"";
+  return slug?siteRoot()+slug+"/":siteRoot();
 }
 function ytBind(page){
   var st=toolState.ytup;
@@ -13048,7 +13128,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.5.0";
+var APP_VERSION="2.6.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13134,6 +13214,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.6.0","2026-12-16","design",{
+  bn:["Studio-র প্রতিটা screen-এর আলাদা page","Editor এখন /studio/, আর Dashboard, Publish, Analytics, Calendar, Account ও Export প্রতিটার নিজের link (/studio/dashboard/ ইত্যাদি) — bookmark, share আর browser back button সব ঠিকমতো কাজ করবে। ভেতরে screen বদলালে page reload হয় না, project যেমন ছিল তেমনই থাকে।"],
+  en:["Every Studio screen gets its own page","The editor is /studio/, and Dashboard, Publish, Analytics, Calendar, Account and Export each have their own link (/studio/dashboard/ and so on) — bookmarks, sharing and the browser back button all work properly. Switching screens inside still needs no reload, and your project stays exactly as it was."],
+  hi:["Studio के हर screen का अलग page","Editor अब /studio/ है, और Dashboard, Publish, Analytics, Calendar, Account व Export हर एक का अपना link है (/studio/dashboard/ आदि) — bookmark, share और browser back button सब ठीक काम करेंगे। अंदर screen बदलने पर page reload नहीं होता, project जैसा था वैसा रहता है।"]}],
  ["2.5.0","2026-12-16","design",{
   bn:["Studio-তে popup নয়, পুরো screen","Dashboard, Analytics, Calendar, Account, Publish আর Export এখন popup নয় — প্রতিটা Studio-র ভেতরে পুরো workspace screen, ওপরের Dashboard/Edit/Publish pill আর বাঁয়ের rail দিয়ে বদলানো যায়। Editor আগের মতোই।"],
   en:["Studio screens, not popups","Dashboard, Analytics, Calendar, Account, Publish and Export are no longer popups — each is a full workspace screen inside the Studio, switched from the Dashboard/Edit/Publish pill and the left rail. The editor works exactly as before."],
@@ -13972,9 +14056,12 @@ var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
  captions:[],selCap:-1,capStyle:"classic",template:"",
  brand:{color:"#ff7a1a",logoName:"",logoFile:null,logoUrl:"",logoPos:"tr",
   logoSize:14,textSize:"m",textColor:"#ffffff",intro:"",outro:""},
- playing:false,recent:[],dash:true,propsOpen:true,waveNote:"",screen:"",schedule:[],
+ playing:false,recent:[],dash:false,propsOpen:true,waveNote:"",screen:"",schedule:[],
  calOff:0,an:{status:"idle",channel:null,recent:[],msg:""},
  acct:{status:"idle",user:null,profile:null,projects:[],msg:"",msgKind:"",cloudId:""}};
+/* direct load / refresh / bookmark: open the screen the URL names */
+stSetView((window.CLIPFORGE_PAGE&&window.CLIPFORGE_PAGE.indexOf("studio-")===0)
+  ?window.CLIPFORGE_PAGE.slice(7):(studioViewFromPath()||"editor"));
 var ST_CANVAS={"16:9":[1280,720],"9:16":[720,1280],"1:1":[960,960]};
 var ST_FILTERS=["original","gray","sepia","vintage","vivid","warm","cool","blur","sharp","invert"];
 function stFilterChain(name){
@@ -14164,8 +14251,7 @@ function stApplyTemplate(id){
   stPushHistory();
   ST.template=id; ST.aspect=t.aspect; ST.capStyle=t.capStyle;
   ST.musicVol=t.musicVol; ST.brand.textSize=t.textSize;
-  ST.dash=false;
-  renderStudio();
+  stGo("editor");
   return true;
 }
 function stPeaksFromBuffer(buf,n){
@@ -14625,12 +14711,11 @@ function stLoadProject(text){
     if(ST.brand.logoName&&lf){ ST.brand.logoFile=lf; ST.brand.logoUrl=lu; }
     else { ST.brand.logoFile=null; ST.brand.logoUrl=""; } }
   ST.music=s.music?{name:s.music.name,file:null,url:""}:null;
-  ST.dash=false;
   stRememberRecent();
   ST.selClip=ST.clips.length?0:-1; ST.selText=ST.texts.length?0:-1;
   ST.playhead=0; ST.result=null;
   ST.msg=stT("stLoaded"); ST.msgKind="ok";
-  renderStudio();
+  stGo("editor");
   return true;
 }
 function stRememberRecent(){
@@ -14937,9 +15022,9 @@ function cfOpenCloud(id){
     if(!doc.exists||!stLoadProject(doc.data().data||"")){
       cfAcctMsg(stT("stCloudErr"),"err"); return;
     }
-    ST.acct.cloudId=id; ST.screen="";
+    ST.acct.cloudId=id;
     ST.msg=stT("stCloudLoaded"); ST.msgKind="ok";
-    renderStudio();
+    stGo("editor");
   }).catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
 }
 function cfDeleteCloud(id){
@@ -15056,9 +15141,14 @@ function renderStudio(){
   var rail='<span class="st-rail-lab">'+esc(stT("stBuild"))+'</span>'+panels.map(function(p){
     var on=(p[0]==="analytics"||p[0]==="calendar"||p[0]==="account")?stView===p[0]:
       (stView==="editor"&&ST.panel===p[0]);
-    return '<button class="st-rail-btn'+(on?' on':'')+
-      '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'">'+
-      '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span><span class="st-rail-tx">'+esc(p[1])+'</span></button>';
+    var isScreen=(p[0]==="analytics"||p[0]==="calendar"||p[0]==="account");
+    var inner='<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span><span class="st-rail-tx">'+esc(p[1])+'</span>';
+    return isScreen
+      ?'<a class="st-rail-btn'+(on?' on':'')+'" href="'+studioUrl(p[0])+
+        '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'"'+
+        (on?' aria-current="page"':'')+'>'+inner+'</a>'
+      :'<button class="st-rail-btn'+(on?' on':'')+
+        '" data-st-panel="'+p[0]+'" aria-pressed="'+on+'">'+inner+'</button>';
   }).join("")+
   '<span class="st-rail-foot"><b>'+num(ST.clips.length)+'</b> '+esc(stT("stClips"))+
   ' · '+tcDec(total)+'</span>';
@@ -15465,9 +15555,9 @@ function renderStudio(){
    '<button class="btn btn-ghost btn-sm st-hist" id="st-redo" aria-label="'+esc(stT("stRedo"))+'" title="'+esc(stT("stRedo"))+'"'+(ST.redo.length?'':' disabled')+'>↪</button>'+
    '<span class="st-top-sp"></span>'+
    '<nav class="st-seg" aria-label="Studio">'+
-   '<button class="st-seg-btn'+(stView==="dashboard"?' on':'')+'" id="st-dash-btn" aria-pressed="'+(stView==="dashboard")+'">'+esc(stT("stDash"))+'</button>'+
-   '<button class="st-seg-btn'+(stView==="editor"?' on':'')+'" id="st-edit-btn" aria-pressed="'+(stView==="editor")+'">'+esc(stT("stEditor"))+'</button>'+
-   '<button class="st-seg-btn'+(stView==="publish"?' on':'')+'" id="st-publish-btn" aria-pressed="'+(stView==="publish")+'">'+esc(stT("stPublish"))+'</button></nav>'+
+   '<a class="st-seg-btn'+(stView==="dashboard"?' on':'')+'" id="st-dash-btn" href="'+studioUrl("dashboard")+'" aria-pressed="'+(stView==="dashboard")+'"'+(stView==="dashboard"?' aria-current="page"':'')+'>'+esc(stT("stDash"))+'</a>'+
+   '<a class="st-seg-btn'+(stView==="editor"?' on':'')+'" id="st-edit-btn" href="'+studioUrl("editor")+'" aria-pressed="'+(stView==="editor")+'"'+(stView==="editor"?' aria-current="page"':'')+'>'+esc(stT("stEditor"))+'</a>'+
+   '<a class="st-seg-btn'+(stView==="publish"?' on':'')+'" id="st-publish-btn" href="'+studioUrl("publish")+'" aria-pressed="'+(stView==="publish")+'"'+(stView==="publish"?' aria-current="page"':'')+'>'+esc(stT("stPublish"))+'</a></nav>'+
    '<span class="st-top-sp"></span>'+
    '<button class="btn btn-primary btn-sm st-pub-btn" id="st-export"'+(ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button>'+
    '<select id="st-lang" class="st-lang" aria-label="Language">'+
@@ -15616,20 +15706,11 @@ function stSeqTick(){
 function stBind(page){
   function on(id,ev,fn){ var el=$(id); if(el) el.addEventListener(ev,fn); }
   $$("[data-st-panel]",page).forEach(function(b){
-    b.addEventListener("click",function(){
+    b.addEventListener("click",function(ev){
       var k=b.dataset.stPanel;
       if(k==="analytics"||k==="calendar"||k==="account"){
-        ST.screen=k; ST.dash=false; ST.publishOpen=false; ST.exportOpen=false;
-        if(k==="account"&&cfFbReady()&&ST.acct.status==="idle"){
-          ST.acct.status="loading"; cfFbInit().then(function(ok){
-            if(!ok){ ST.acct.status="out"; cfAcctMsg(stT("stAcctErr"),"err"); }
-          });
-        }
-        renderStudio();
-        if(k==="analytics"&&toolState.ytup.ytToken&&
-           ST.an.status!=="ok"&&ST.an.status!=="loading") stAnLoad();
-      }else{ ST.screen=""; ST.dash=false; ST.publishOpen=false;
-        ST.exportOpen=false; ST.panel=k; renderStudio(); }
+        ev.preventDefault(); stGo(k);
+      }else{ ST.panel=k; stGo("editor"); }
     });
   });
 
@@ -15693,7 +15774,7 @@ function stBind(page){
       if(!e) return;
       if(!ST.result){
         ST.msg=stT("stCalNeedResult"); ST.msgKind="err";
-        ST.screen=""; renderStudio(); return;
+        stGo("editor"); return;
       }
       ytSendToYt([ST.result],e.when);
     });
@@ -15704,20 +15785,18 @@ function stBind(page){
   on("st-name","input",function(){ ST.name=this.value; });
   on("st-undo","click",stUndo);
   on("st-redo","click",stRedo);
-  on("st-export","click",function(){ ST.exportOpen=true; ST.publishOpen=false;
-    ST.dash=false; ST.screen=""; renderStudio(); });
-  on("st-export-close","click",function(){ ST.exportOpen=false; renderStudio(); });
-  on("st-export-start","click",function(){ ST.exportOpen=false; stExport(false); });
+  on("st-export","click",function(){ stGo("export"); });
+  on("st-export-close","click",function(){ stGo("editor"); });
+  on("st-export-start","click",function(){ stGo("editor"); stExport(false); });
   $$("[data-st-start]",page).forEach(function(b){
     b.addEventListener("click",function(){
-      ST.aspect=b.dataset.stStart; ST.panel="media"; ST.dash=false; renderStudio();
+      ST.aspect=b.dataset.stStart; ST.panel="media"; stGo("editor");
       if($("st-media-file")) $("st-media-file").click();
     });
   });
   on("st-export-cancel","click",function(){ ST.seq++; });
-  on("st-publish-btn","click",function(){ ST.publishOpen=true; ST.exportOpen=false;
-    ST.dash=false; ST.screen=""; renderStudio(); });
-  on("st-pub-close","click",function(){ ST.publishOpen=false; renderStudio(); });
+  on("st-publish-btn","click",function(ev){ ev.preventDefault(); stGo("publish"); });
+  on("st-pub-close","click",function(){ stGo("editor"); });
   on("st-pub-yt","click",function(){
     if(ST.result) ytSendToYt([ST.result]); else stExport(true);
   });
@@ -15892,12 +15971,10 @@ function stBind(page){
     ST.selClip=Math.min(ST.selClip,ST.clips.length-1);
     renderStudio();
   });
-  on("st-dash-btn","click",function(){ ST.dash=true; ST.screen="";
-    ST.publishOpen=false; ST.exportOpen=false; renderStudio(); });
-  on("st-edit-btn","click",function(){ ST.dash=false; ST.publishOpen=false;
-    ST.exportOpen=false; ST.screen=""; renderStudio(); });
+  on("st-dash-btn","click",function(ev){ ev.preventDefault(); stGo("dashboard"); });
+  on("st-edit-btn","click",function(ev){ ev.preventDefault(); stGo("editor"); });
   on("st-props-close","click",function(){ ST.propsOpen=false; renderStudio(); });
-  on("st-dash-close","click",function(){ ST.dash=false; renderStudio(); });
+  on("st-dash-close","click",function(){ stGo("editor"); });
   $$("[data-st-template]",page).forEach(function(b){
     b.addEventListener("click",function(){ stApplyTemplate(b.dataset.stTemplate); });
   });
@@ -16022,8 +16099,18 @@ initTools();
 applyLanguage(detectLang()); /* first visit: browser language, else English */
 $("lang").addEventListener("change",function(){ applyLanguage(this.value); });
 var initHash=location.hash.replace("#","");
-go((initHash==="results"||initHash==="download") ? initHash
-   : (window.CLIPFORGE_PAGE || (PAGES.indexOf(initHash)>=0 ? initHash : pageFromPath())), false);
+var initPage=window.CLIPFORGE_PAGE ||
+  (PAGES.indexOf(initHash)>=0 ? initHash : pageFromPath());
+var initStudioView=null;
+if(initPage&&initPage.indexOf("studio-")===0){
+  initStudioView=initPage.slice(7); initPage="studio";
+}else if(initPage==="studio"){
+  initStudioView=studioViewFromPath()||"editor";
+}
+if(initStudioView) stSetView(initStudioView);
+go((initHash==="results"||initHash==="download") ? initHash : initPage, false);
+if(initStudioView&&initHash!=="results"&&initHash!=="download")
+  stGo(initStudioView,false);
 /* first render done: fade out the boot skeleton */
 window.__cfBooted=true;
 var cfBoot=document.getElementById("cf-boot");
