@@ -142,6 +142,38 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio professional screens with useful data** (v2.7.0,
+  2026-12-16): owner instruction — every Studio page professional UI
+  with useful data inside; where real data/content does not exist
+  yet, mock content clearly labelled "Upcoming"/"শীঘ্রই" (dashed
+  `.st-mock` + `.st-up-badge`, `stUpcoming` in all 10 languages,
+  bn/en/hi full + core labels in the other 7), never presented as
+  real. Dashboard: greeting (account name when signed in), New
+  project, stat cards (projects/scheduled real; published/views
+  real only when YouTube connected, else Upcoming-labelled),
+  Continue editing project cards (current/cloud/recent with
+  gradient thumb, aspect badge, clips, last edited, bar; empty →
+  labelled example cards), start + template rows, quick tools,
+  right column upcoming publishes (real calendar entries; empty →
+  labelled examples), recent activity (real session actions via
+  `stLogActivity` on project save/export/schedule; empty →
+  labelled examples), cloud summary. Editor: media thumbnails get
+  duration badges, media count chip. Publish: platform cards with
+  logos/status (YouTube real; Facebook/Instagram/TikTok Upcoming +
+  review note), schedule summary + next publish, playlist summary
+  Upcoming-labelled. Analytics: stat cards + views-by-video bar
+  chart from real recent uploads when connected; disconnected →
+  connect button + Upcoming-labelled mock stats/chart (no fake
+  numbers). Calendar: platform colour legend + upcoming list
+  (real or labelled examples), today highlight kept. Account:
+  profile card (initial avatar, name/email, cloud + favourite
+  counts), plan/storage Upcoming-labelled mock. Export: quality
+  cards (selected = real canvas; 1080p/4K Upcoming), progress,
+  download + publish actions. APP_VERSION 2.6.0 → 2.7.0 with
+  timeline entry; cache `?v=20261216-studiopro`; SW cache
+  `clipforge-shell-v2.7.0`. QC 10/10
+  (`tools-build/verify_studiopro2.js`).
+
 - **Studio screens are separate pages** (v2.6.0, 2026-12-16): owner
   asked for separate pages — `/studio/` is the Editor and Dashboard,
   Publish, Analytics, Calendar, Account and Export each have their
@@ -884,6 +916,13 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio professional screens (v2.7.0): every screen
+  professional UI with useful data; real data first, mock content
+  always labelled Upcoming/শীঘ্রই (dashboard stats/continue/
+  upcoming/activity, publish platform cards, analytics chart,
+  calendar legend/upcoming, account profile + plan mock, export
+  quality cards, editor duration badges). QC 10/10.
+  Cache `?v=20261216-studiopro`.
 - 2026-12-16 Studio screens separate pages (v2.6.0): /studio/ editor,
   /studio/dashboard|publish|analytics|calendar|account|export/ own
   folder pages + sitemap; pushState switching, direct load/bookmark/

@@ -13128,7 +13128,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.6.0";
+var APP_VERSION="2.7.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13214,6 +13214,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.7.0","2026-12-16","design",{
+  bn:["Studio-র প্রতিটা screen-এ professional UI আর দরকারি তথ্য","Dashboard-এ greeting, আসল stat card, Continue editing project card, template, আসন্ন publish আর সাম্প্রতিক কাজ; Publish-এ platform card ও schedule সারাংশ; Analytics-এ আসল সংখ্যা আর chart; Calendar-এ রঙের legend আর আসন্ন তালিকা; Account-এ profile card; Export-এ quality card। যেখানে আসল তথ্য এখনো নেই, সেখানে উদাহরণ content স্পষ্ট 'শীঘ্রই' badge দিয়ে — কখনো আসল বলে চালানো নয়।"],
+  en:["Professional UI and useful data on every Studio screen","Dashboard gains a greeting, real stat cards, Continue editing project cards, templates, upcoming publishes and recent activity; Publish gets platform cards and a schedule summary; Analytics real numbers with a chart; Calendar a colour legend and upcoming list; Account a profile card; Export quality cards. Where real data does not exist yet, example content is clearly labelled 'Upcoming' — never passed off as real."],
+  hi:["Studio के हर screen पर professional UI और उपयोगी जानकारी","Dashboard में greeting, असली stat card, Continue editing project card, template, आने वाले publish और हाल का काम; Publish में platform card व schedule सारांश; Analytics में असली आँकड़े व chart; Calendar में रंग legend व आने वाली सूची; Account में profile card; Export में quality card। जहाँ असली data अभी नहीं, वहाँ उदाहरण content साफ़ 'जल्द' badge के साथ — कभी असली बताकर नहीं।"]}],
  ["2.6.0","2026-12-16","design",{
   bn:["Studio-র প্রতিটা screen-এর আলাদা page","Editor এখন /studio/, আর Dashboard, Publish, Analytics, Calendar, Account ও Export প্রতিটার নিজের link (/studio/dashboard/ ইত্যাদি) — bookmark, share আর browser back button সব ঠিকমতো কাজ করবে। ভেতরে screen বদলালে page reload হয় না, project যেমন ছিল তেমনই থাকে।"],
   en:["Every Studio screen gets its own page","The editor is /studio/, and Dashboard, Publish, Analytics, Calendar, Account and Export each have their own link (/studio/dashboard/ and so on) — bookmarks, sharing and the browser back button all work properly. Switching screens inside still needs no reload, and your project stays exactly as it was."],
@@ -14018,6 +14022,73 @@ Object.assign(STUDIO_UI.hi,{stAccount:"Account",stAcctTitle:"Account व cloud p
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
+/* Studio professional screens (v2.7.0): useful data on every screen.
+   Real data first; anything not real yet is mock content and is ALWAYS
+   labelled with stUpcoming — never presented as real numbers. */
+Object.assign(STUDIO_UI.en,{stUpcoming:"Upcoming",stUpcomingNote:"Preview of what is coming — example content, not your real data yet.",
+ stWelcomeBack:"Welcome back",stDashSub:"Pick up where you left off, or start something new.",
+ stStatProjects:"Projects",stStatPublished:"Published",stStatViews:"Total views",
+ stStatScheduled:"Scheduled",stContinueEditing:"Continue editing",
+ stCurrentProject:"Current project",stLastEdited:"Last edited",
+ stUpcomingSched:"Upcoming publishes",stRecentActivity:"Recent activity",
+ stNoSchedYet:"No publishes scheduled yet.",stConnectForViews:"Connect YouTube to see real views",
+ stChartTitle:"Views by recent video",stPlanTitle:"Plan & storage",
+ stPlanFree:"Free plan",stStorageTitle:"Cloud storage",
+ stQuality:"Export quality",stQualityNote:"The selected quality is your real canvas. Higher qualities are on the way.",
+ stSchedSummary:"Schedule summary",stPlaylistSummary:"Playlists",
+ stNextPublish:"Next publish",stActivityProject:"Project saved",
+ stActivityExport:"Video exported",stActivitySched:"Publish scheduled",
+ stOpenEditor:"Open editor",stExampleProject:"Example project",
+ stExampleSched:"Example scheduled video",stExampleActivity:"Example activity",
+ stCalLegend:"Platform colours",stProfileCard:"Your profile",
+ stCloudCount:"Cloud projects",stFavCount:"Favourite tools"});
+Object.assign(STUDIO_UI.bn,{stUpcoming:"শীঘ্রই",stUpcomingNote:"সামনে যা আসছে তার ঝলক — উদাহরণ content, এখনো আপনার আসল তথ্য নয়।",
+ stWelcomeBack:"আবার স্বাগতম",stDashSub:"যেখানে থেমেছিলেন সেখান থেকে শুরু করুন, বা নতুন কিছু বানান।",
+ stStatProjects:"Project",stStatPublished:"প্রকাশিত",stStatViews:"মোট view",
+ stStatScheduled:"Scheduled",stContinueEditing:"Editing চালিয়ে যান",
+ stCurrentProject:"বর্তমান project",stLastEdited:"শেষ edit",
+ stUpcomingSched:"আসন্ন publish",stRecentActivity:"সাম্প্রতিক কাজ",
+ stNoSchedYet:"এখনো কোনো publish schedule করা নেই।",stConnectForViews:"আসল view দেখতে YouTube connect করুন",
+ stChartTitle:"সাম্প্রতিক ভিডিও অনুযায়ী view",stPlanTitle:"Plan ও storage",
+ stPlanFree:"ফ্রি plan",stStorageTitle:"Cloud storage",
+ stQuality:"Export quality",stQualityNote:"বাছাই করা quality-টাই আপনার আসল canvas। বেশি quality সামনে আসছে।",
+ stSchedSummary:"Schedule-এর সারাংশ",stPlaylistSummary:"Playlist",
+ stNextPublish:"পরের publish",stActivityProject:"Project save হয়েছে",
+ stActivityExport:"ভিডিও export হয়েছে",stActivitySched:"Publish schedule হয়েছে",
+ stOpenEditor:"Editor খুলুন",stExampleProject:"উদাহরণ project",
+ stExampleSched:"উদাহরণ scheduled ভিডিও",stExampleActivity:"উদাহরণ কাজ",
+ stCalLegend:"Platform-এর রঙ",stProfileCard:"আপনার profile",
+ stCloudCount:"Cloud project",stFavCount:"প্রিয় tool"});
+Object.assign(STUDIO_UI.hi,{stUpcoming:"जल्द",stUpcomingNote:"आगे जो आ रहा है उसकी झलक — उदाहरण content, अभी आपका असली data नहीं।",
+ stWelcomeBack:"वापसी पर स्वागत है",stDashSub:"जहाँ रुके थे वहाँ से शुरू करें, या कुछ नया बनाएँ।",
+ stStatProjects:"Project",stStatPublished:"प्रकाशित",stStatViews:"कुल view",
+ stStatScheduled:"Scheduled",stContinueEditing:"Editing जारी रखें",
+ stCurrentProject:"मौजूदा project",stLastEdited:"आख़िरी edit",
+ stUpcomingSched:"आने वाले publish",stRecentActivity:"हाल का काम",
+ stNoSchedYet:"अभी कोई publish schedule नहीं है।",stConnectForViews:"असली view देखने के लिए YouTube connect करें",
+ stChartTitle:"हाल के वीडियो के हिसाब से view",stPlanTitle:"Plan व storage",
+ stPlanFree:"मुफ़्त plan",stStorageTitle:"Cloud storage",
+ stQuality:"Export quality",stQualityNote:"चुनी हुई quality ही आपका असली canvas है। ज़्यादा quality आगे आ रही है।",
+ stSchedSummary:"Schedule सारांश",stPlaylistSummary:"Playlist",
+ stNextPublish:"अगला publish",stActivityProject:"Project save हुआ",
+ stActivityExport:"वीडियो export हुआ",stActivitySched:"Publish schedule हुआ",
+ stOpenEditor:"Editor खोलें",stExampleProject:"उदाहरण project",
+ stExampleSched:"उदाहरण scheduled वीडियो",stExampleActivity:"उदाहरण काम",
+ stCalLegend:"Platform रंग",stProfileCard:"आपकी profile",
+ stCloudCount:"Cloud project",stFavCount:"पसंदीदा tool"});
+[["es",{stUpcoming:"Próximamente",stWelcomeBack:"Hola de nuevo",stContinueEditing:"Seguir editando",stRecentActivity:"Actividad reciente",stUpcomingSched:"Próximas publicaciones",stQuality:"Calidad de exportación"}],
+ ["pt",{stUpcoming:"Em breve",stWelcomeBack:"Bem-vindo de volta",stContinueEditing:"Continuar a editar",stRecentActivity:"Atividade recente",stUpcomingSched:"Próximas publicações",stQuality:"Qualidade de exportação"}],
+ ["fr",{stUpcoming:"Bientôt",stWelcomeBack:"Bon retour",stContinueEditing:"Continuer le montage",stRecentActivity:"Activité récente",stUpcomingSched:"Prochaines publications",stQuality:"Qualité d'export"}],
+ ["de",{stUpcoming:"Demnächst",stWelcomeBack:"Willkommen zurück",stContinueEditing:"Weiter bearbeiten",stRecentActivity:"Letzte Aktivität",stUpcomingSched:"Anstehende Veröffentlichungen",stQuality:"Exportqualität"}],
+ ["ar",{stUpcoming:"قريبًا",stWelcomeBack:"مرحبًا بعودتك",stContinueEditing:"متابعة التحرير",stRecentActivity:"النشاط الأخير",stUpcomingSched:"المنشورات القادمة",stQuality:"جودة التصدير"}],
+ ["id",{stUpcoming:"Segera",stWelcomeBack:"Selamat datang kembali",stContinueEditing:"Lanjutkan edit",stRecentActivity:"Aktivitas terbaru",stUpcomingSched:"Publikasi mendatang",stQuality:"Kualitas ekspor"}],
+ ["ur",{stUpcoming:"جلد",stWelcomeBack:"واپسی پر خوش آمدید",stContinueEditing:"Editing جاری رکھیں",stRecentActivity:"حالیہ سرگرمی",stUpcomingSched:"آنے والی اشاعت",stQuality:"Export quality"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
 function stUi(){ return STUDIO_UI[LANG]||STUDIO_UI.en; }
 function stT(k){ var u=stUi(); return u[k]||STUDIO_UI.en[k]||k; }
 Object.keys(STUDIO_UI).forEach(function(l){
@@ -14056,7 +14127,7 @@ var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
  captions:[],selCap:-1,capStyle:"classic",template:"",
  brand:{color:"#ff7a1a",logoName:"",logoFile:null,logoUrl:"",logoPos:"tr",
   logoSize:14,textSize:"m",textColor:"#ffffff",intro:"",outro:""},
- playing:false,recent:[],dash:false,propsOpen:true,waveNote:"",screen:"",schedule:[],
+ playing:false,recent:[],activity:[],dash:false,propsOpen:true,waveNote:"",screen:"",schedule:[],
  calOff:0,an:{status:"idle",channel:null,recent:[],msg:""},
  acct:{status:"idle",user:null,profile:null,projects:[],msg:"",msgKind:"",cloudId:""}};
 /* direct load / refresh / bookmark: open the screen the URL names */
@@ -14663,6 +14734,7 @@ function stExport(thenPublish){
     ST.result={tool:"studio",kind:"video",ext:"mp4",srcExt:"mp4",blob:blob,
       url:URL.createObjectURL(blob),name:safe+".mp4",dur:total};
     ST.running=false; ST.progress=null;
+    stLogActivity("export",ST.result.name);
     stRememberRecent();
     ST.msg=stT("stExportDone")+" — "+ST.result.name+" · "+sizeText(blob.size);
     ST.msgKind="ok";
@@ -14719,6 +14791,7 @@ function stLoadProject(text){
   return true;
 }
 function stRememberRecent(){
+  stLogActivity("project",ST.name);
   var entry={name:ST.name,aspect:ST.aspect,clips:ST.clips.length,
     when:new Date().toLocaleTimeString()};
   ST.recent=ST.recent.filter(function(r){ return r.name!==entry.name; });
@@ -14776,17 +14849,39 @@ function stAnConnect(){
     }catch(e){ ST.an.status="err"; ST.an.msg=stT("stAnErr"); renderStudio(); }
   });
 }
+function stAnChartHtml(rows,mock){
+  var max=1;
+  rows.forEach(function(r){ if(r.views>max) max=r.views; });
+  return '<div class="st-chart'+(mock?' st-mock':'')+'">'+
+    (mock?stMockHead(stT("stChartTitle"))
+      :'<h4 class="st-grp">'+esc(stT("stChartTitle"))+'</h4>')+
+    '<div class="st-chart-bars">'+rows.map(function(r){
+      var h=Math.max(4,Math.round((r.views||0)/max*100));
+      return '<div class="st-chart-col"><span class="st-chart-val">'+
+        (mock?stUpBadge():num((+r.views).toLocaleString("en-US")))+
+        '</span><i style="height:'+h+'%"></i><small>'+esc(r.title)+'</small></div>';
+    }).join("")+'</div></div>';
+}
 function stAnalyticsHtml(){
   var an=ST.an, connected=!!toolState.ytup.ytToken;
-  var h='<div class="st-screen"><div class="st-screen-head"><h3>'+
+  var h='<div class="st-screen st-pro-screen"><div class="st-screen-head"><h3>'+
     esc(stT("stAnTitle"))+'</h3>'+
     (connected?'<button class="btn btn-ghost btn-sm" id="st-an-refresh">'+
       esc(stT("stAnRefresh"))+'</button>':"")+'</div>'+
     '<p class="hint">'+esc(stT("stAnNote"))+'</p>';
   if(an.msg) h+='<p class="st-msg st-msg-err" role="status">'+esc(an.msg)+'</p>';
   if(!connected){
+    var mockRows=[{title:"Video 1",views:82},{title:"Video 2",views:64},
+      {title:"Video 3",views:91},{title:"Video 4",views:47},
+      {title:"Video 5",views:73},{title:"Video 6",views:58}];
     h+='<button class="btn btn-primary" id="st-an-connect">'+
-      esc(stT("stAnConnect"))+'</button></div>';
+      esc(stT("stAnConnect"))+'</button>'+
+      '<div class="st-stat-grid st-stat4">'+
+      stStatCard(stT("stSubs"),null,stT("stConnectForViews"),true)+
+      stStatCard(stT("stViews"),null,stT("stConnectForViews"),true)+
+      stStatCard(stT("stVideos"),null,stT("stConnectForViews"),true)+
+      stStatCard(stT("stStatScheduled"),stFutureSched().length,"",false)+
+      '</div>'+stAnChartHtml(mockRows,true)+'</div>';
     return h;
   }
   if(an.status==="loading"||!an.channel){
@@ -14794,16 +14889,18 @@ function stAnalyticsHtml(){
     return h;
   }
   var ch=an.channel;
-  function stat(label,val){
-    return '<div class="st-stat"><small>'+esc(label)+'</small><b>'+
-      (val==null?"—":num((+val).toLocaleString("en-US")))+'</b></div>';
-  }
   h+='<div class="st-an-chan">'+(ch.avatar?
       '<img src="'+esc(ch.avatar)+'" alt="" />':"")+
     '<b>'+esc(ch.name)+'</b></div>'+
-    '<div class="st-stat-grid">'+stat(stT("stSubs"),ch.subs)+
-    stat(stT("stViews"),ch.views)+stat(stT("stVideos"),ch.videos)+'</div>'+
-    '<h4 class="st-grp">'+esc(stT("stRecentUploads"))+'</h4>';
+    '<div class="st-stat-grid st-stat4">'+
+    stStatCard(stT("stSubs"),ch.subs==null?null:(+ch.subs).toLocaleString("en-US"),"",false)+
+    stStatCard(stT("stViews"),ch.views==null?null:(+ch.views).toLocaleString("en-US"),"",false)+
+    stStatCard(stT("stVideos"),ch.videos==null?null:(+ch.videos).toLocaleString("en-US"),"",false)+
+    stStatCard(stT("stStatScheduled"),stFutureSched().length,"",false)+'</div>';
+  var rows=an.recent.filter(function(r){ return r.views!=null; })
+    .map(function(r){ return {title:(r.title||r.id).slice(0,18),views:+r.views}; });
+  if(rows.length) h+=stAnChartHtml(rows,false);
+  h+='<h4 class="st-grp">'+esc(stT("stRecentUploads"))+'</h4>';
   if(!an.recent.length) h+='<p class="hint">'+esc(stT("stAnEmpty"))+'</p>';
   else h+='<ul class="st-an-list">'+an.recent.map(function(r){
     return '<li><a href="https://youtu.be/'+esc(r.id)+
@@ -14872,7 +14969,15 @@ function stCalendarHtml(){
     '<button class="btn btn-primary btn-sm" id="st-cal-add">'+
     esc(stT("stCalAdd"))+'</button></div>'+
     (monthCount?"":'<p class="hint">'+esc(stT("stCalEmpty"))+'</p>')+
-    '<div class="st-cal-grid">'+grid+'</div></div>';
+    '<div class="st-cal-legend"><span>'+esc(stT("stCalLegend"))+':</span>'+
+    ["youtube","facebook","instagram","tiktok"].map(function(p){
+      return '<span class="st-cal-chip st-cal-'+p+'">'+stPlatLogo(p)+
+        esc(stPlatName(p))+'</span>'; }).join("")+'</div>'+
+    '<div class="st-cal-grid">'+grid+'</div>'+
+    '<section class="st-side-card"><h4 class="st-grp">'+
+    esc(stT("stUpcomingSched"))+'</h4>'+
+    (stFutureSched().length?stSchedListHtml(6):stMockSchedHtml())+
+    '</section></div>';
 }
 
 /* ---- Phase 4: optional Firebase account + cloud projects ----
@@ -15071,7 +15176,16 @@ function stAccountHtml(){
       '</div></div>';
   }else{
     var p=a.profile||{name:"",favourites:[],recentTools:[]};
-    h+='<p class="hint">'+esc(stT("stSignedInAs"))+' <b>'+
+    h+='<section class="st-profile-card"><span class="st-avatar" aria-hidden="true">'+
+      esc(String(p.name||a.user.name||a.user.email||"?").trim().charAt(0).toUpperCase())+
+      '</span><div class="st-profile-main"><b>'+
+      esc(p.name||a.user.name||a.user.email)+'</b><small>'+
+      esc(a.user.email||"")+'</small></div>'+
+      '<span class="st-profile-stats"><b>'+num(a.projects.length)+'</b><small>'+
+      esc(stT("stCloudCount"))+'</small></span>'+
+      '<span class="st-profile-stats"><b>'+num(p.favourites.length)+'</b><small>'+
+      esc(stT("stFavCount"))+'</small></span></section>'+
+      '<p class="hint">'+esc(stT("stSignedInAs"))+' <b>'+
       esc(p.name||a.user.name||a.user.email)+'</b>'+
       (a.user.email?' · '+esc(a.user.email):"")+'</p>'+
       '<div class="st-acct-form">'+
@@ -15107,11 +15221,245 @@ function stAccountHtml(){
       (p.recentTools.length?cfChips(p.recentTools)
         :'<p class="hint">'+esc(stT("stNoRecentTools"))+'</p>');
   }
-  h+='<h4 class="st-grp">'+esc(stT("stInstallApp"))+'</h4>'+
+  h+='<section class="st-side-card st-mock"><div class="st-mock-head"><b>'+
+     esc(stT("stPlanTitle"))+'</b>'+stUpBadge()+'</div>'+
+     '<p class="hint st-mock-note">'+esc(stT("stUpcomingNote"))+'</p>'+
+     '<div class="st-plan-row"><span><b>'+esc(stT("stPlanFree"))+'</b><small>'+
+     esc(stT("stStorageTitle"))+'</small></span>'+stUpBadge()+'</div>'+
+     '<span class="st-proj-bar" aria-hidden="true"><i style="width:12%"></i></span></section>'+
+     '<h4 class="st-grp">'+esc(stT("stInstallApp"))+'</h4>'+
      '<p class="hint">'+esc(stT("stInstallNote"))+'</p>'+
      '<button class="btn btn-ghost btn-sm" id="st-install"'+
      (window.__cfInstallPrompt?'':' hidden')+'>'+esc(stT("stInstallApp"))+'</button>';
   return h+'</div>';
+}
+/* ---- Professional screens helpers (v2.7.0) ----
+   Real data first. Mock/example content is wrapped in .st-mock and
+   always carries the stUpcoming badge in the current language. */
+function stUpBadge(){
+  return '<span class="st-up-badge">'+esc(stT("stUpcoming"))+'</span>';
+}
+function stMockHead(title){
+  return '<div class="st-mock-head"><b>'+esc(title)+'</b>'+stUpBadge()+'</div>'+
+    '<p class="hint st-mock-note">'+esc(stT("stUpcomingNote"))+'</p>';
+}
+function stLogActivity(kind,label){
+  if(!ST.activity) ST.activity=[];
+  ST.activity.unshift({kind:kind,label:String(label||""),when:Date.now()});
+  ST.activity=ST.activity.slice(0,8);
+}
+function stFmtWhen(ts){
+  var d=new Date(ts), now=new Date();
+  var sameDay=d.toDateString()===now.toDateString();
+  return sameDay?d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})
+    :d.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" · "+
+     d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
+}
+function stFutureSched(){
+  var now=Date.now();
+  return ST.schedule.filter(function(e){ return new Date(e.when).getTime()>=now; })
+    .slice().sort(function(a,b){ return a.when<b.when?-1:1; });
+}
+function stPlatName(p){
+  return {youtube:"YouTube",facebook:"Facebook",instagram:"Instagram",
+    tiktok:"TikTok"}[p]||p;
+}
+function stPlatLogo(p){
+  var inner={youtube:'<rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff"/>',
+   facebook:'<circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7z" fill="#fff"/>',
+   instagram:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#d62976"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/>',
+   tiktok:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#111"/><path d="M14 5v8.2a3.4 3.4 0 1 1-2.4-3.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14 5c.4 2 1.8 3.4 4 3.8" fill="none" stroke="#25f4ee" stroke-width="2" stroke-linecap="round"/>'};
+  return '<span class="st-plat-logo" aria-hidden="true"><svg viewBox="0 0 24 24">'+
+    (inner[p]||inner.youtube)+'</svg></span>';
+}
+function stSchedListHtml(limit){
+  var list=stFutureSched().slice(0,limit||4);
+  if(!list.length) return "";
+  return '<ul class="st-side-list">'+list.map(function(e){
+    return '<li>'+stPlatLogo(e.platform)+'<span class="st-side-main"><b>'+
+      esc(e.title)+'</b><small>'+esc(stPlatName(e.platform))+' · '+
+      esc(stFmtWhen(new Date(e.when).getTime()))+' · '+
+      esc(e.platform==="youtube"?stT("stCalReal"):stT("stCalPlan"))+
+      '</small></span></li>'; }).join("")+'</ul>';
+}
+function stMockSchedHtml(){
+  var ex=[[stT("stExampleSched")+" · YouTube","youtube"],
+          [stT("stExampleSched")+" · Instagram","instagram"]];
+  return '<div class="st-mock">'+stMockHead(stT("stUpcomingSched"))+
+    '<ul class="st-side-list">'+ex.map(function(x){
+      return '<li>'+stPlatLogo(x[1])+'<span class="st-side-main"><b>'+esc(x[0])+
+        '</b><small>'+esc(stPlatName(x[1]))+'</small></span>'+stUpBadge()+'</li>';
+    }).join("")+'</ul></div>';
+}
+function stActivityHtml(){
+  if(ST.activity&&ST.activity.length){
+    var lab={project:stT("stActivityProject"),export:stT("stActivityExport"),
+      sched:stT("stActivitySched")};
+    return '<ul class="st-side-list">'+ST.activity.slice(0,5).map(function(a){
+      return '<li><span class="st-act-dot st-act-'+esc(a.kind)+'" aria-hidden="true"></span>'+
+        '<span class="st-side-main"><b>'+esc(lab[a.kind]||a.kind)+'</b><small>'+
+        esc(a.label)+' · '+esc(stFmtWhen(a.when))+'</small></span></li>';
+    }).join("")+'</ul>';
+  }
+  return '<div class="st-mock">'+stMockHead(stT("stRecentActivity"))+
+    '<ul class="st-side-list">'+[stT("stActivityExport"),stT("stActivitySched")]
+    .map(function(x){
+      return '<li><span class="st-act-dot" aria-hidden="true"></span>'+
+        '<span class="st-side-main"><b>'+esc(stT("stExampleActivity"))+'</b><small>'+
+        esc(x)+'</small></span>'+stUpBadge()+'</li>'; }).join("")+'</ul></div>';
+}
+function stStatCard(label,value,sub,mock){
+  return '<div class="st-stat st-stat-pro'+(mock?' st-mock-card':'')+'"><small>'+
+    esc(label)+(mock?' '+stUpBadge():'')+'</small><b>'+
+    (value==null?"—":num(value))+'</b>'+
+    (sub?'<span class="st-stat-sub">'+esc(sub)+'</span>':"")+'</div>';
+}
+function stProjCard(name,aspect,clips,when,openId,current){
+  var grad={"16:9":"st-grad-a","9:16":"st-grad-b","1:1":"st-grad-c"}[aspect]||"st-grad-a";
+  var pct=Math.max(6,Math.min(100,(clips||0)*20));
+  return '<article class="st-proj-card"><div class="st-proj-thumb '+grad+'">'+
+    '<span class="st-proj-play" aria-hidden="true">▶</span>'+
+    '<span class="st-dur-badge">'+esc(aspect)+'</span></div>'+
+    '<div class="st-proj-meta"><b>'+esc(name)+'</b><small>'+
+    num(clips||0)+' '+esc(stT("stClips"))+
+    (when?' · '+esc(stT("stLastEdited"))+' '+esc(when):"")+'</small>'+
+    '<span class="st-proj-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+
+    (current?'<button class="btn btn-primary btn-sm" id="st-dash-close">← '+
+       esc(stT("stOpenEditor"))+'</button>'
+     :openId?'<button class="btn btn-ghost btn-sm" data-st-cloud-open="'+esc(openId)+'">'+
+       esc(stT("stOpenCloud"))+'</button>':"")+
+    '</div></article>';
+}
+function stMockProjHtml(){
+  return '<div class="st-mock">'+stMockHead(stT("stContinueEditing"))+
+    '<div class="st-proj-grid">'+
+    ["16:9","9:16"].map(function(a){
+      return '<article class="st-proj-card st-mock-card"><div class="st-proj-thumb '+
+        (a==="16:9"?"st-grad-a":"st-grad-b")+'"><span class="st-proj-play" aria-hidden="true">▶</span>'+
+        '<span class="st-dur-badge">'+a+'</span></div><div class="st-proj-meta"><b>'+
+        esc(stT("stExampleProject"))+'</b><small>'+esc(a)+'</small>'+stUpBadge()+
+        '</div></article>'; }).join("")+'</div></div>';
+}
+function stDashHtml(total){
+  var a=ST.acct, an=ST.an;
+  var greetName=(a.profile&&a.profile.name)||(a.user&&a.user.name)||"";
+  var projects=(a.projects?a.projects.length:0)+ST.recent.length+(ST.clips.length?1:0);
+  var sched=stFutureSched();
+  var views=an.channel?an.channel.views:null;
+  var published=an.channel?an.channel.videos:null;
+  var cards="";
+  if(ST.clips.length)
+    cards+=stProjCard(ST.name,ST.aspect,ST.clips.length,"",null,true);
+  if(a.user&&a.projects.length)
+    cards+=a.projects.slice(0,3).map(function(r){
+      return stProjCard(r.name,r.aspect,r.clips,
+        String(r.updatedAt||"").slice(0,10),r.id,false); }).join("");
+  if(ST.recent.length)
+    cards+=ST.recent.slice(0,3).map(function(r){
+      return stProjCard(r.name,r.aspect,r.clips,r.when,null,false); }).join("");
+  var tplNames={shorts:stT("stTplShorts"),lecture:stT("stTplLecture"),
+    story:stT("stTplStory"),promo:stT("stTplPromo")};
+  return '<div class="st-start st-dash st-pro-screen">'+
+   '<div class="st-dash-hero"><div><h3>'+esc(stT("stWelcomeBack"))+
+   (greetName?', '+esc(greetName):"")+'</h3><p class="hint">'+
+   esc(stT("stDashSub"))+'</p></div>'+
+   '<button class="btn btn-primary st-new-btn" data-st-start="16:9">+ '+
+   esc(stT("stNewProject"))+'</button></div>'+
+   '<div class="st-stat-grid st-stat4">'+
+   stStatCard(stT("stStatProjects"),projects,"",false)+
+   stStatCard(stT("stStatPublished"),published,
+     published==null?stT("stConnectForViews"):"",published==null)+
+   stStatCard(stT("stStatViews"),views,
+     views==null?stT("stConnectForViews"):"",views==null)+
+   stStatCard(stT("stStatScheduled"),sched.length,
+     sched.length?stT("stNextPublish")+": "+stFmtWhen(new Date(sched[0].when).getTime()):"",false)+
+   '</div><div class="st-dash-cols"><div class="st-dash-main">'+
+   '<h4 class="st-grp">'+esc(stT("stContinueEditing"))+'</h4>'+
+   (cards?'<div class="st-proj-grid">'+cards+'</div>':stMockProjHtml())+
+   '<h4 class="st-grp">'+esc(stT("stNewProject"))+'</h4><div class="st-start-grid">'+
+   [["16:9","YouTube · 1280×720"],["9:16","Shorts / Reels · 720×1280"],["1:1","Square · 960×960"]]
+   .map(function(o){ return '<button class="st-start-card" data-st-start="'+o[0]+'">'+
+     '<b>'+o[0]+'</b><small>'+o[1]+'</small><span>+ '+esc(stT("stAddMedia"))+'</span></button>'; }).join("")+
+   '</div><h4 class="st-grp">'+esc(stT("stTplGallery"))+'</h4><div class="st-start-grid">'+
+   ST_TEMPLATES.map(function(t){
+     return '<button class="st-start-card" data-st-template="'+t.id+'"><b>'+
+       esc(tplNames[t.id])+'</b><small>'+t.aspect+'</small><span>'+
+       esc(stT("stTplApply"))+'</span></button>'; }).join("")+
+   '</div><h4 class="st-grp">'+esc(stT("stQuickTools"))+'</h4><div class="st-btn-row">'+
+   [["split","Video Splitter"],["compress","Video Compressor"],
+    ["subtitles","Add Subtitles"],["thumbnail","Thumbnail Maker"],["ytup","YouTube Uploader"]]
+   .map(function(q){ return '<button class="btn btn-ghost btn-sm" data-go="'+q[0]+'">'+q[1]+'</button>'; }).join("")+
+   '</div></div><aside class="st-dash-side">'+
+   '<section class="st-side-card"><h4 class="st-grp">'+esc(stT("stUpcomingSched"))+'</h4>'+
+   (sched.length?stSchedListHtml(4):stMockSchedHtml())+'</section>'+
+   '<section class="st-side-card"><h4 class="st-grp">'+esc(stT("stRecentActivity"))+'</h4>'+
+   stActivityHtml()+'</section>'+
+   '<section class="st-side-card"><h4 class="st-grp">'+esc(stT("stCloudProjects"))+'</h4>'+
+   (a.user?(a.projects.length?'<p class="hint">'+num(a.projects.length)+' '+
+      esc(stT("stCloudCount"))+'</p>'
+      :'<p class="hint">'+esc(stT("stCloudEmpty"))+'</p>')
+     :'<p class="hint">'+esc(stT("stDashCloudNote"))+'</p>')+
+   '</section></aside></div></div>';
+}
+function stPublishHtml(total){
+  var sched=stFutureSched();
+  function platCard(p,title,note,action){
+    return '<article class="st-plat-card">'+stPlatLogo(p)+
+      '<div class="st-plat-main"><b>'+esc(title)+'</b><p class="hint">'+
+      esc(note)+'</p></div>'+action+'</article>';
+  }
+  return '<div class="st-publish st-pro-screen"><div class="st-screen-head"><h3>'+
+   esc(stT("stPublishTitle"))+'</h3>'+
+   '<button class="btn btn-ghost btn-sm" id="st-pub-close">← '+esc(stT("stEditor"))+'</button></div>'+
+   '<div class="st-stat-grid st-stat4">'+
+   stStatCard(stT("stStatScheduled"),sched.length,
+     sched.length?stT("stNextPublish")+": "+stFmtWhen(new Date(sched[0].when).getTime())
+       :stT("stNoSchedYet"),false)+
+   stStatCard(stT("stCurrentProject"),null,ST.name+" · "+ST.aspect+" · "+tcDec(total),false)+
+   stStatCard(stT("stClips"),ST.clips.length,"",false)+
+   '<div class="st-stat st-stat-pro st-mock-card"><small>'+esc(stT("stPlaylistSummary"))+
+   ' '+stUpBadge()+'</small><b>—</b><span class="st-stat-sub">'+
+   esc(stT("stUpcomingNote"))+'</span></div></div>'+
+   platCard("youtube","YouTube",stT("stPublishYtNote"),
+     '<button class="btn btn-primary btn-sm" id="st-pub-yt">'+esc(stT("stPublishYt"))+'</button>')+
+   platCard("facebook","Facebook",stT("stFbReview"),
+     stUpBadge()+' <span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span>')+
+   platCard("instagram","Instagram",stT("stFbReview"),
+     stUpBadge()+' <span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span>')+
+   platCard("tiktok","TikTok",stT("stTtReview"),
+     stUpBadge()+' <span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span>')+
+   '<section class="st-side-card"><h4 class="st-grp">'+esc(stT("stSchedSummary"))+'</h4>'+
+   (sched.length?stSchedListHtml(6):stMockSchedHtml())+'</section></div>';
+}
+function stExportHtml(total){
+  var cv=ST_CANVAS[ST.aspect];
+  function qCard(label,res,state){
+    return '<article class="st-q-card'+(state==="on"?' on':' st-mock-card')+'">'+
+      '<b>'+esc(label)+'</b><small>'+esc(res)+'</small>'+
+      (state==="on"?'<span class="st-q-on">✓ '+esc(stT("stAspect"))+' '+ST.aspect+'</span>'
+        :stUpBadge())+'</article>';
+  }
+  return '<div class="st-export-panel st-pro-screen"><div class="st-screen-head"><h3>'+
+   esc(stT("stExport"))+'</h3>'+
+   '<button class="btn btn-ghost btn-sm" id="st-export-close">← '+esc(stT("stEditor"))+'</button></div>'+
+   '<div class="st-exp-grid">'+
+   '<span><small>Format</small><b>MP4 · H.264 + AAC</b></span>'+
+   '<span><small>'+esc(stT("stAspect"))+'</small><b>'+ST.aspect+' · '+cv[0]+'×'+cv[1]+'</b></span>'+
+   '<span><small>'+esc(stT("stDuration"))+'</small><b>'+tcDec(total)+'</b></span>'+
+   '<span><small>'+esc(stT("stClips"))+'</small><b>'+num(ST.clips.length)+'</b></span></div>'+
+   '<h4 class="st-grp">'+esc(stT("stQuality"))+'</h4>'+
+   '<div class="st-q-grid">'+qCard(cv[1]+"p",cv[0]+"×"+cv[1],"on")+
+   qCard("1080p","1920×1080","soon")+qCard("4K","3840×2160","soon")+'</div>'+
+   '<p class="hint">'+esc(stT("stQualityNote"))+'</p>'+
+   (ST.running?'<div class="st-exp-prog"><div class="bar"><i style="width:'+
+     Math.round((ST.progress?ST.progress.frac:0)*100)+'%"></i></div><b>'+
+     num(Math.round((ST.progress?ST.progress.frac:0)*100))+'%</b></div>':"")+
+   (ST.result?'<div class="st-result"><b>'+esc(stT("stExportDone"))+'</b><span>'+
+     esc(ST.result.name)+' · '+sizeText(ST.result.blob.size)+'</span>'+
+     '<button class="btn btn-primary btn-sm" data-st-dl="1">'+esc(stT("stDownload"))+'</button>'+
+     '<button class="btn btn-ghost btn-sm" data-st-yt="1">'+esc(stT("stPublishYt"))+'</button></div>':"")+
+   '<div class="st-btn-row"><button class="btn btn-primary" id="st-export-start"'+
+   (ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button></div></div>';
 }
 function renderStudio(){
   var page=$("page-studio"); if(!page) return;
@@ -15154,7 +15502,9 @@ function renderStudio(){
   ' · '+tcDec(total)+'</span>';
   var panelHtml="";
   if(ST.panel==="media"){
-    panelHtml='<h3 class="st-sec">'+esc(stT("stImportSources"))+'</h3>'+
+    panelHtml='<h3 class="st-sec">'+esc(stT("stImportSources"))+
+      (ST.media.length?' <span class="st-count-chip">'+num(ST.media.length)+'</span>':"")+
+      '</h3>'+
       '<div class="st-src-grid">'+
       '<button class="st-src" id="st-add-media"><b>+ '+esc(stT("stAddMedia"))+'</b><small>MP4 · MOV · WebM</small></button>'+
       '<button class="st-src" data-go="ytup"><b>Google Drive</b><small>Archive.org · URL</small></button>'+
@@ -15163,7 +15513,8 @@ function renderStudio(){
       (ST.media.length?'<ul class="st-media-list">'+ST.media.map(function(m){
         return '<li><span class="st-thumb">'+(m.url?
           '<video muted playsinline preload="metadata" src="'+m.url+'#t=0.5"></video>':
-          '<b>'+esc(stT("stMissing"))+'</b>')+'</span>'+
+          '<b>'+esc(stT("stMissing"))+'</b>')+
+          (m.dur?'<span class="st-dur-badge">'+tcDec(m.dur)+'</span>':"")+'</span>'+
           '<span class="st-media-meta"><b>'+esc(m.name)+'</b><small>'+
           (m.dur?tcDec(m.dur):"—")+(m.w?" · "+m.w+"×"+m.h:"")+'</small></span>'+
           (m.file?'<button class="btn btn-ghost btn-sm" data-st-addclip="'+m.id+'">'+
@@ -15490,58 +15841,9 @@ function renderStudio(){
     '<label class="st-playhead-row"><span>'+esc(stT("stPlayhead"))+' '+tcDec(ST.playhead)+'</span>'+
     '<input type="range" id="st-playhead" min="0" max="'+Math.max(total,0.1)+
     '" step="0.1" value="'+Math.min(ST.playhead,total)+'" /></label></div>';
-  var exportPanel=ST.exportOpen?
-    '<div class="st-export-panel"><h3 class="st-sec">'+esc(stT("stExport"))+'</h3>'+
-    '<div class="st-exp-grid">'+
-    '<span><small>Format</small><b>MP4 · H.264 + AAC</b></span>'+
-    '<span><small>'+esc(stT("stAspect"))+'</small><b>'+ST.aspect+' · '+
-      ST_CANVAS[ST.aspect][0]+'×'+ST_CANVAS[ST.aspect][1]+'</b></span>'+
-    '<span><small>'+esc(stT("stDuration"))+'</small><b>'+tcDec(total)+'</b></span>'+
-    '<span><small>'+esc(stT("stClips"))+'</small><b>'+num(ST.clips.length)+'</b></span></div>'+
-    '<div class="st-btn-row"><button class="btn btn-primary btn-sm" id="st-export-start">'+
-    esc(stT("stExport"))+'</button>'+
-    '<button class="btn btn-ghost btn-sm" id="st-export-close">← '+esc(stT("stEditor"))+'</button></div></div>':"";
-  var startScreen=ST.dash?
-    '<div class="st-start st-dash"><div class="st-dash-head"><h3>'+esc(stT("stDash"))+
-    '</h3><button class="btn btn-ghost btn-sm" id="st-dash-close">← '+esc(stT("stEditor"))+'</button></div>'+
-    '<h4 class="st-grp">'+esc(stT("stNewProject"))+'</h4><div class="st-start-grid">'+
-    [["16:9","YouTube · 1280×720"],["9:16","Shorts / Reels · 720×1280"],["1:1","Square · 960×960"]]
-    .map(function(o){ return '<button class="st-start-card" data-st-start="'+o[0]+'">'+
-      '<b>'+o[0]+'</b><small>'+o[1]+'</small><span>+ '+esc(stT("stAddMedia"))+'</span></button>'; }).join("")+
-    '</div><h4 class="st-grp">'+esc(stT("stTplGallery"))+'</h4><div class="st-start-grid">'+
-    ST_TEMPLATES.map(function(t){
-      var nm={shorts:stT("stTplShorts"),lecture:stT("stTplLecture"),
-        story:stT("stTplStory"),promo:stT("stTplPromo")}[t.id];
-      return '<button class="st-start-card" data-st-template="'+t.id+'"><b>'+esc(nm)+
-        '</b><small>'+t.aspect+'</small><span>'+esc(stT("stTplApply"))+'</span></button>'; }).join("")+
-    '</div><h4 class="st-grp">'+esc(stT("stCloudProjects"))+'</h4>'+
-    (ST.acct.user?
-      (ST.acct.projects.length?'<ul class="st-recent">'+ST.acct.projects.map(function(r){
-        return '<li><b>'+esc(r.name)+'</b><small>'+esc(r.aspect)+' · '+num(r.clips)+' '+
-          esc(stT("stClips"))+' · '+esc(String(r.updatedAt||"").slice(0,10))+'</small>'+
-          '<button class="btn btn-ghost btn-sm" data-st-cloud-open="'+esc(r.id)+'">'+
-          esc(stT("stOpenCloud"))+'</button></li>'; }).join("")+'</ul>'
-        :'<p class="hint">'+esc(stT("stCloudEmpty"))+'</p>')
-      :'<p class="hint">'+esc(stT("stDashCloudNote"))+'</p>')+
-    '<h4 class="st-grp">'+esc(stT("stRecent"))+'</h4>'+
-    (ST.recent.length?'<ul class="st-recent">'+ST.recent.map(function(r){
-      return '<li><b>'+esc(r.name)+'</b><small>'+r.aspect+' · '+num(r.clips)+' '+
-        esc(stT("stClips"))+' · '+esc(r.when)+'</small></li>'; }).join("")+'</ul>'
-      :'<p class="hint">'+esc(stT("stRecentEmpty"))+'</p>')+
-    '<h4 class="st-grp">'+esc(stT("stQuickTools"))+'</h4><div class="st-btn-row">'+
-    [["split","Video Splitter"],["compress","Video Compressor"],
-     ["subtitles","Add Subtitles"],["thumbnail","Thumbnail Maker"],["ytup","YouTube Uploader"]]
-    .map(function(q){ return '<button class="btn btn-ghost btn-sm" data-go="'+q[0]+'">'+q[1]+'</button>'; }).join("")+
-    '</div></div>':"";
-  var publish=ST.publishOpen?
-    '<div class="st-publish card"><h3 class="st-sec">'+esc(stT("stPublishTitle"))+'</h3>'+
-    '<div class="st-pub-row"><div><b>YouTube</b><p class="hint">'+esc(stT("stPublishYtNote"))+'</p></div>'+
-    '<button class="btn btn-primary btn-sm" id="st-pub-yt">'+esc(stT("stPublishYt"))+'</button></div>'+
-    '<div class="st-pub-row"><div><b>Facebook · Instagram</b><p class="hint">'+esc(stT("stFbReview"))+
-    '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
-    '<div class="st-pub-row"><div><b>TikTok</b><p class="hint">'+esc(stT("stTtReview"))+
-    '</p></div><span class="st-soon">'+esc(stT("stReviewNeeded"))+'</span></div>'+
-    '<button class="btn btn-ghost btn-sm" id="st-pub-close">← '+esc(stT("stEditor"))+'</button></div>':"";
+  var exportPanel=ST.exportOpen?stExportHtml(total):"";
+  var startScreen=ST.dash?stDashHtml(total):"";
+  var publish=ST.publishOpen?stPublishHtml(total):"";
   var seo=STUDIO_SEO[LANG]||STUDIO_SEO.en;
   page.innerHTML=
    '<div class="st-app"><div class="st-studio">'+
@@ -15758,6 +16060,7 @@ function stBind(page){
     stPushHistory();
     entry.when=new Date(entry.when).toISOString();
     ST.schedule.push(entry);
+    stLogActivity("sched",entry.title);
     ST.schedule.sort(function(a,b){ return a.when<b.when?-1:1; });
     ST.msg=""; renderStudio();
   });
@@ -15804,6 +16107,11 @@ function stBind(page){
     if(ST.result) openDownload({kind:"clip",item:ST.result,back:"studio"});
   });
   on("st-result-yt","click",function(){ if(ST.result) ytSendToYt([ST.result]); });
+  $$("[data-st-dl]",page).forEach(function(b){ b.addEventListener("click",function(){
+    var a=document.createElement("a"); a.href=ST.result.url;
+    a.download=ST.result.name; a.click(); }); });
+  $$("[data-st-yt]",page).forEach(function(b){ b.addEventListener("click",function(){
+    if(ST.result) ytSendToYt([ST.result]); }); });
   on("st-add-media","click",function(){ if($("st-media-file")) $("st-media-file").click(); });
   on("st-relink","click",function(){ if($("st-media-file")) $("st-media-file").click(); });
   on("st-media-file","change",function(){
