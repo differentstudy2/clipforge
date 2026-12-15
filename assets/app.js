@@ -13048,7 +13048,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.3.2";
+var APP_VERSION="2.3.3";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13134,6 +13134,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.3.3","2026-12-16","design",{
+  bn:["Studio UI আরও professional","Dashboard এখন compact panel — ছোট card, সারিতে ৪টা; editor-এর topbar, rail, panel, preview আর timeline ঘন ও পরিমার্জিত, concept image-এর মতো। সব সুবিধা আগের মতোই।"],
+  en:["Studio UI more professional","The dashboard is now a compact panel with smaller cards, four per row; the editor topbar, rail, panels, preview and timeline are denser and refined, matching the concept images. Every feature works as before."],
+  hi:["Studio UI और professional","Dashboard अब compact panel है — छोटे card, एक पंक्ति में 4; editor के topbar, rail, panel, preview और timeline घने व परिष्कृत, concept image जैसे। सभी सुविधाएँ पहले जैसी।"]}],
  ["2.3.2","2026-12-16","fix",{
   bn:["প্রথম লোডের ঝলক ঠিক হলো","Link খুললেই আগে header/footer দেখা যেত, তারপর page আসত — এখন branded loading skeleton প্রথমে আসে, page তৈরি হলেই মিলিয়ে যায়।"],
   en:["First-load flash fixed","Opening a link used to show the header and footer first, then the page. A branded loading skeleton now covers the shell until the page is ready."],

@@ -140,6 +140,20 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio UI professional polish** (v2.3.3, 2026-12-16): owner
+  asked for a more professional Studio UI. Dashboard is now a
+  compact centred panel (max 1180px) with smaller template/start
+  cards **4 per row**, 2-column recent/cloud lists, dashed empty
+  states and tile quick-tools; editor chrome denser and refined
+  to the concept images — compact 54px topbar, narrower rail/
+  panels, 13.5px type, hairline borders, soft shadows, hover/
+  active/focus-visible states, polished preview/transport/
+  timeline/track headers, analytics/calendar/account screens
+  matched. CSS override layer only; all IDs/functionality kept.
+  APP_VERSION 2.3.2 → 2.3.3 with timeline entry; cache
+  `?v=20261216-studiopro`; SW cache `clipforge-shell-v2.3.3`.
+  QC 10/10 (`tools-build/verify_studiopro.js`).
+
 - **First-load flash fixed** (v2.3.2, 2026-12-16): opening a link
   used to paint the static Bengali header/footer (with a stale
   v1.4.0 footer badge) over an empty main area until the ~3.4MB
@@ -774,7 +788,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261216-bootfix`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-studiopro`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -799,6 +813,10 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio UI professional polish (v2.3.3): dashboard
+  compact panel, cards 4/row, denser refined editor chrome to
+  concept images, CSS-only, IDs/functionality kept. QC 10/10.
+  Cache `?v=20261216-studiopro`.
 - 2026-12-16 First-load flash fixed (v2.3.2): inline critical
   CSS + branded boot skeleton in all 56 shells covers header/
   footer/empty-main until first render; static footer badge no

@@ -2850,3 +2850,141 @@ body.studio-mode .st-app .st-work{flex:1}
 .st-recent li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .st-recent li small{opacity:.75}
 @media (max-width:640px){.st-acct-form{max-width:none}}
+
+/* ===== Studio professional polish (v2.3.3) — concept-image density =====
+   Denser, refined editor chrome: compact topbar/rail/panels, dashboard
+   as a proper compact panel with 4-per-row cards, consistent 13-14px
+   type, 1px hairlines, soft shadows, hover/active/focus states. */
+.st-app .st-studio{font-size:13.5px;line-height:1.45;letter-spacing:.001em;
+ --st-line2:rgba(148,163,184,.16)}
+:root:not([data-theme="dark"]) .st-app .st-studio{--st-line2:rgba(15,23,42,.09)}
+.st-app .st-topbar{padding:8px 14px;gap:8px;min-height:54px;
+ box-shadow:0 1px 0 var(--st-line2),0 10px 30px rgba(0,0,0,.18);position:relative;z-index:6}
+.st-logo{width:36px;height:36px;flex-basis:36px;border-radius:10px;
+ box-shadow:0 6px 18px rgba(255,106,0,.35)}
+.st-logo svg{width:18px;height:18px}
+.st-brand{font-size:17px;font-weight:800}
+.st-app .btn-sm,.st-app .st-hist{padding:7px 12px;border-radius:9px;font-size:13px;
+ font-weight:650;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.st-app .btn-sm:hover:not(:disabled),.st-app .st-hist:hover:not(:disabled){
+ transform:translateY(-1px);border-color:rgba(255,122,24,.55)}
+.st-app .st-pub-btn{padding:8px 16px;box-shadow:0 8px 22px rgba(255,106,0,.32)}
+.st-app .st-name{font-size:13.5px;padding:7px 10px;border-radius:9px}
+.st-lang{padding:7px 8px;font-size:13px}
+.st-theme-btn{width:34px;height:34px;flex-basis:34px}
+.st-app .st-work{grid-template-columns:184px 284px minmax(0,1fr) 292px}
+.st-app .st-rail{padding:14px 10px;gap:2px}
+.st-rail-lab{font-size:10.5px;padding:0 10px 7px}
+.st-app .st-rail-btn{padding:9px 11px;border-radius:10px;font-size:13.5px;gap:10px;
+ transition:background .12s ease,color .12s ease,transform .12s ease}
+.st-app .st-rail-btn:hover{transform:translateX(2px)}
+[dir=rtl] .st-app .st-rail-btn:hover{transform:translateX(-2px)}
+.st-app .st-rail-btn.on{box-shadow:0 8px 20px rgba(255,106,0,.28)}
+.st-rail-ic{width:20px;height:20px;flex-basis:20px}
+.st-rail-ic svg{width:19px;height:19px}
+.st-rail-foot{font-size:12px;padding:10px 10px 2px}
+.st-app .st-panel,.st-app .st-props{padding:14px;scrollbar-width:thin;
+ scrollbar-color:rgba(148,163,184,.45) transparent}
+.st-app .st-panel::-webkit-scrollbar,.st-app .st-props::-webkit-scrollbar{width:8px}
+.st-app .st-panel::-webkit-scrollbar-thumb,.st-app .st-props::-webkit-scrollbar-thumb{
+ background:rgba(148,163,184,.4);border-radius:99px}
+.st-app .st-sec{font-size:14px;font-weight:750;margin:0 0 10px;letter-spacing:.01em}
+.st-grp{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+ color:var(--st-mut);margin:16px 0 8px;padding-top:12px}
+.st-src-grid{gap:7px;margin-bottom:12px}
+.st-src{padding:10px 12px;border-radius:11px;transition:border-color .12s ease,transform .12s ease}
+.st-src:hover{transform:translateY(-1px)}
+.st-src b{font-size:13.5px}.st-src small{font-size:11.5px}
+.st-app .st-media-list{gap:7px;margin:10px 0}
+.st-app .st-media-list li{padding:7px;border-radius:11px;gap:9px}
+.st-thumb{width:64px;height:38px;flex-basis:64px;border-radius:7px}
+.st-media-meta b{font-size:12.5px}.st-media-meta small{font-size:11.5px}
+.st-app .st-text-row{padding:8px 10px;border-radius:10px;font-size:13px}
+.st-app .hint{font-size:12.5px;line-height:1.55}
+.st-app .st-stage{padding:12px 16px 14px;
+ background:radial-gradient(900px 420px at 50% -10%,rgba(255,122,24,.07),transparent 60%),var(--st-bg)}
+.st-stage-head{padding:0 2px 10px}
+.st-stage-head b{font-size:14px;font-weight:750}
+.st-fit,.st-ov-chip{padding:5px 11px;font-size:12px;border-radius:8px}
+.st-app .st-frame{border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.42),
+ 0 0 0 1px var(--st-line2)}
+.st-transport{gap:11px;padding:10px 2px 0}
+.st-play-btn{width:40px;height:40px;flex-basis:40px;box-shadow:0 8px 20px rgba(255,106,0,.35);
+ transition:transform .12s ease}
+.st-play-btn:hover{transform:scale(1.06)}
+.st-play-btn svg{width:18px;height:18px}
+.st-tc{font-size:13.5px;font-variant-numeric:tabular-nums}
+.st-app .chip{padding:6px 11px;font-size:12.5px;border-radius:8px;
+ transition:border-color .12s ease,background .12s ease}
+.st-app .chip:hover{border-color:rgba(255,122,24,.55)}
+.st-sel-clip{padding:8px 10px;border-radius:10px;margin-bottom:12px}
+.st-sel-clip b{font-size:13px}
+.st-app .st-fld{font-size:12.5px;gap:5px;margin:8px 0}
+.st-app .st-fld input[type=number],.st-app .st-fld select,.st-app .st-fld input[type=text]{
+ padding:7px 9px;border-radius:8px;font-size:13px;min-height:34px}
+.st-app input[type=range]{height:22px;cursor:pointer}
+.st-app .st-timeline{padding:10px 14px 12px}
+.st-tl-tc{padding:5px 11px;font-size:13px;border-radius:8px;font-variant-numeric:tabular-nums}
+.st-zoom{font-size:12px}.st-zoom input{width:130px}
+.st-tl-total{font-size:12.5px}
+.st-tl-body{grid-template-columns:104px minmax(0,1fr);margin-top:10px;border-radius:11px;
+ box-shadow:inset 0 1px 0 var(--st-line2)}
+.st-th{padding:0 10px;font-size:10.5px;gap:7px}
+.st-ruler-mark{font-size:10.5px;font-variant-numeric:tabular-nums}
+.st-app .st-clip{border-radius:8px;transition:box-shadow .12s ease}
+.st-app .st-clip:hover{box-shadow:0 0 0 2px rgba(255,122,24,.5)}
+.st-clip-lab{padding:8px 8px 3px}
+.st-app .st-tclip,.st-app .st-aclip,.st-cclip{font-size:12px;border-radius:7px}
+.st-app .st-playhead-row{font-size:12.5px;margin-top:9px}
+/* dashboard: compact panel, 4-per-row cards (concept 07) */
+.st-app .st-dash{max-width:1180px;margin:14px auto 4px;padding:18px 20px 16px;
+ border-radius:16px;background:linear-gradient(180deg,var(--st-panel2),var(--st-panel));
+ border:1px solid var(--st-line);box-shadow:0 22px 54px rgba(0,0,0,.32)}
+.st-dash-head h3{font-size:20px;font-weight:820;letter-spacing:-.015em;margin:0}
+.st-app .st-dash .st-grp{margin:18px 0 9px;padding-top:0;border-top:0}
+.st-app .st-dash .st-start-grid{grid-template-columns:repeat(4,1fr);gap:10px}
+.st-app .st-dash .st-start-card{padding:14px 15px;border-radius:13px;gap:3px;min-height:96px;
+ align-content:start;box-shadow:0 10px 26px rgba(0,0,0,.24);
+ transition:transform .13s ease,filter .13s ease,box-shadow .13s ease}
+.st-app .st-dash .st-start-card:hover{transform:translateY(-2px);
+ box-shadow:0 16px 34px rgba(0,0,0,.34)}
+.st-app .st-dash .st-start-card b{font-size:16.5px;font-weight:780;line-height:1.25}
+.st-app .st-dash .st-start-card small{font-size:12px;opacity:.88}
+.st-app .st-dash .st-start-card span{font-size:12.5px;margin-top:7px}
+.st-app .st-dash .st-recent{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.st-app .st-dash .st-recent li{margin:0;padding:9px 12px;border-radius:11px;
+ background:var(--st-panel);border-color:var(--st-line);font-size:13px}
+.st-app .st-dash .hint{border:1px dashed var(--st-line);border-radius:11px;
+ padding:11px 13px;margin:0;background:rgba(148,163,184,.05)}
+.st-app .st-dash .st-btn-row{gap:8px;margin-top:0}
+.st-app .st-dash .st-btn-row .btn{padding:9px 14px;border-radius:10px;font-size:13px}
+.st-export-panel{max-width:1180px;margin:14px auto 4px;border-radius:16px;
+ box-shadow:0 22px 54px rgba(0,0,0,.3)}
+.st-exp-grid span{padding:10px 12px;border-radius:10px}
+.st-app .st-publish{max-width:1180px;margin:14px auto 4px;padding:16px 18px;
+ border-radius:16px;box-shadow:0 22px 54px rgba(0,0,0,.3)}
+.st-app .st-msg{border-radius:11px;padding:9px 13px;font-size:13px}
+/* analytics / calendar / account screens */
+.st-screen{background:var(--st-panel);border-color:var(--st-line);border-radius:14px;
+ padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.st-screen-head h3{font-size:17px;font-weight:800}
+.st-stat{background:var(--st-panel2);border-color:var(--st-line);border-radius:12px;padding:12px 14px}
+.st-stat b{font-size:23px;font-variant-numeric:tabular-nums}
+.st-an-list li,.st-cal-day{background:var(--st-panel2);border-color:var(--st-line)}
+.st-cal-day{min-height:78px;border-radius:10px}
+.st-tpl-card{background:var(--st-panel2);border-color:var(--st-line);border-radius:11px;
+ padding:10px 12px;font-size:13px;transition:border-color .12s ease,transform .12s ease}
+.st-tpl-card:hover{border-color:rgba(255,122,24,.6);transform:translateY(-1px)}
+.st-fav{border-color:var(--st-line);font-size:12.5px;padding:6px 12px}
+.st-app button:focus-visible,.st-app input:focus-visible,.st-app select:focus-visible{
+ outline:2px solid rgba(255,122,24,.75);outline-offset:2px}
+@media(max-width:1280px){.st-app .st-work{grid-template-columns:168px 252px minmax(0,1fr) 264px}}
+@media(max-width:1020px){.st-app .st-dash .st-start-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .st-app .st-dash{margin:10px 8px 2px;padding:14px}
+ .st-app .st-dash .st-start-grid{grid-template-columns:1fr 1fr}
+ .st-app .st-dash .st-recent{grid-template-columns:1fr}
+ .st-dash-head h3{font-size:17px}
+ .st-app .st-rail-btn:hover{transform:none}
+ .st-tl-body{grid-template-columns:82px minmax(0,1fr)}
+}
