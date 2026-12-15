@@ -8723,7 +8723,7 @@ Object.assign(LAND_GUIDE,{"ringtone":{"bn":"সেটিং বাছাই: স
    App is in Google Testing mode: only approved test users can connect,
    and YouTube may lock API uploads to private until the app audit. */
 var YT_CLIENT_ID="1093486741130-vlu3420m8ffumqf5rvmbmjtvsp42iinh.apps.googleusercontent.com";
-var YT_SCOPE="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly";
+var YT_SCOPE="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl";
 var YT_UI={
 en:{ytConnect:"Connect YouTube",ytDisconnect:"Disconnect",ytConnectedAs:"Connected channel",
  ytConnectNote:"Sign in on Google's own page and approve upload access. ClipForge never sees your password.",
@@ -8937,6 +8937,9 @@ ur:{ytupName:"YouTube اپ لوڈر",ytupShort:"ClipForge سے اپنے YouTube 
  ytAnother:"ایک اور ویڈیو اپ لوڈ کریں"}
 };
 ["bn","en","hi"].forEach(function(l){ for(var k in YT_UI[l]) TT[l][k]=YT_UI[l][k]; });
+/* YouTube studio strings (v1.6.0), all 10 languages. */
+var YT2_UI={"en": {"ytStudio": "Upload studio", "ytQueue": "Upload queue", "ytAddVideos": "Add videos", "ytQueueEmpty": "No videos yet — add one or many; they upload one by one.", "ytRemove": "Remove", "ytStatusReady": "Ready", "ytStatusUploading": "Uploading", "ytStatusDone": "Done", "ytStatusError": "Failed", "ytStatusCancelled": "Cancelled", "ytOverall": "Finished", "ytThumb": "Custom thumbnail", "ytThumbNote": "JPG/PNG, 1280×720 works best. Custom thumbnails need a phone-verified channel; if YouTube rejects it, the video still uploads and the queue shows why.", "ytThumbPick": "Choose file", "ytMakeThumb": "Make one in Thumbnail Maker", "ytSchedule": "Schedule publish", "ytScheduleNote": "Pick a future date and time. The video uploads as private and YouTube publishes it then. Leave empty to publish by privacy choice.", "ytPlaylist": "Playlist", "ytPlaylistNone": "No playlist", "ytPlaylistNew": "Create new playlist…", "ytPlaylistName": "New playlist name", "ytCaption": "Caption file (SRT)", "ytCaptionNote": "Optional SRT subtitles, added after the video upload. Language is chosen beside the file button.", "ytChapters": "Chapters", "ytChapterAdd": "Add chapter", "ytChapterTitle": "Chapter title", "ytChapterNote": "Rows become a chapter list at the end of the description. First chapter starts at 00:00; YouTube needs at least 3 chapters, 10 seconds apart.", "ytTemplates": "Metadata templates", "ytTplName": "Template name", "ytTplSave": "Save template", "ytTplLoad": "Load", "ytTplDelete": "Delete", "ytTplExport": "Export JSON", "ytTplImport": "Import JSON", "ytTplNote": "Templates live in this tab only (nothing is stored). Export JSON to keep them for next time.", "ytHelper": "Title & tags helper", "ytHelperBtn": "Suggest from title", "ytHelperNote": "Local helper, not AI: title variants, a description skeleton and tags are built from your words on this device.", "ytStats": "Channel stats", "ytSubs": "Subscribers", "ytViews": "Views", "ytVideos": "Videos", "ytRecent": "Recent uploads", "ytHistory": "Uploaded in this session", "ytChannelPick": "Upload to channel", "ytChannelNote": "Brand accounts: Google sign-in decides which channels appear here; switch account on Google's page if yours is missing.", "ytSplitNote": "Long video? Split it into parts first, then add all parts here as a queue.", "ytSplitLink": "Open Video Splitter", "ytReconsent": "New studio features need extra YouTube permission (playlists, captions, thumbnails) — Google will ask you to approve again on connect.", "ytStepThumb": "Thumbnail", "ytStepPlaylist": "Playlist", "ytStepCaption": "Captions", "ytStepOk": "done", "ytStepFail": "failed — see YouTube Studio"}, "bn": {"ytStudio": "আপলোড স্টুডিও", "ytQueue": "আপলোডের সারি", "ytAddVideos": "ভিডিও যোগ করুন", "ytQueueEmpty": "এখনো ভিডিও নেই — একটা বা অনেকগুলো যোগ করুন; একে একে আপলোড হবে।", "ytRemove": "সরান", "ytStatusReady": "প্রস্তুত", "ytStatusUploading": "আপলোড হচ্ছে", "ytStatusDone": "হয়ে গেছে", "ytStatusError": "ব্যর্থ", "ytStatusCancelled": "বাতিল", "ytOverall": "শেষ হয়েছে", "ytThumb": "কাস্টম থাম্বনেইল", "ytThumbNote": "JPG/PNG, 1280×720 সবচেয়ে ভালো। কাস্টম থাম্বনেইলের জন্য ফোন-যাচাই করা চ্যানেল লাগে; YouTube না নিলে ভিডিও তবু উঠবে আর সারিতে কারণ দেখাবে।", "ytThumbPick": "ফাইল বাছুন", "ytMakeThumb": "Thumbnail Maker-এ বানান", "ytSchedule": "সময় ঠিক করে প্রকাশ", "ytScheduleNote": "ভবিষ্যতের তারিখ-সময় বাছুন। ভিডিও প্রাইভেট হয়ে উঠবে, ওই সময়ে YouTube প্রকাশ করবে। খালি রাখলে গোপনীয়তা অনুযায়ী প্রকাশ হবে।", "ytPlaylist": "প্লেলিস্ট", "ytPlaylistNone": "প্লেলিস্ট নয়", "ytPlaylistNew": "নতুন প্লেলিস্ট বানান…", "ytPlaylistName": "নতুন প্লেলিস্টের নাম", "ytCaption": "ক্যাপশন ফাইল (SRT)", "ytCaptionNote": "ঐচ্ছিক SRT সাবটাইটেল, ভিডিও ওঠার পর যোগ হবে। পাশের বোতামে ভাষা বাছুন।", "ytChapters": "অধ্যায়", "ytChapterAdd": "অধ্যায় যোগ করুন", "ytChapterTitle": "অধ্যায়ের শিরোনাম", "ytChapterNote": "সারিগুলো বর্ণনার শেষে অধ্যায়ের তালিকা হবে। প্রথম অধ্যায় 00:00 থেকে; YouTube-এর জন্য অন্তত ৩টা অধ্যায়, ১০ সেকেন্ড ব্যবধানে লাগে।", "ytTemplates": "মেটাডেটা টেমপ্লেট", "ytTplName": "টেমপ্লেটের নাম", "ytTplSave": "টেমপ্লেট রাখুন", "ytTplLoad": "বসান", "ytTplDelete": "মুছুন", "ytTplExport": "JSON রপ্তানি", "ytTplImport": "JSON আমদানি", "ytTplNote": "টেমপ্লেট শুধু এই ট্যাবেই থাকে (কিছু সংরক্ষিত হয় না)। পরেরবারের জন্য JSON রপ্তানি করে রাখুন।", "ytHelper": "শিরোনাম ও ট্যাগ সহায়ক", "ytHelperBtn": "শিরোনাম থেকে সাজেশন", "ytHelperNote": "স্থানীয় সহায়ক, AI নয়: আপনার শব্দ থেকেই এই ডিভাইসে শিরোনামের রূপ, বর্ণনার ছাঁচ আর ট্যাগ তৈরি হয়।", "ytStats": "চ্যানেলের হিসাব", "ytSubs": "সাবস্ক্রাইবার", "ytViews": "ভিউ", "ytVideos": "ভিডিও", "ytRecent": "সাম্প্রতিক আপলোড", "ytHistory": "এই সেশনে আপলোড", "ytChannelPick": "কোন চ্যানেলে উঠবে", "ytChannelNote": "Brand account: Google সাইন-ইনই ঠিক করে কোন চ্যানেল এখানে আসবে; আপনারটা না থাকলে Google পেজে অ্যাকাউন্ট বদলান।", "ytSplitNote": "লম্বা ভিডিও? আগে অংশে কেটে নিন, তারপর সব অংশ এখানে সারিতে যোগ করুন।", "ytSplitLink": "Video Splitter খুলুন", "ytReconsent": "নতুন স্টুডিও সুবিধায় বাড়তি YouTube অনুমতি লাগবে (প্লেলিস্ট, ক্যাপশন, থাম্বনেইল) — যুক্ত হওয়ার সময় Google আবার অনুমতি চাইবে।", "ytStepThumb": "থাম্বনেইল", "ytStepPlaylist": "প্লেলিস্ট", "ytStepCaption": "ক্যাপশন", "ytStepOk": "হয়ে গেছে", "ytStepFail": "ব্যর্থ — YouTube Studio দেখুন"}, "hi": {"ytStudio": "अपलोड स्टूडियो", "ytQueue": "अपलोड कतार", "ytAddVideos": "वीडियो जोड़ें", "ytQueueEmpty": "अभी वीडियो नहीं — एक या कई जोड़ें; एक-एक करके अपलोड होंगे।", "ytRemove": "हटाएँ", "ytStatusReady": "तैयार", "ytStatusUploading": "अपलोड हो रहा है", "ytStatusDone": "हो गया", "ytStatusError": "विफल", "ytStatusCancelled": "रद्द", "ytOverall": "पूरे हुए", "ytThumb": "कस्टम थंबनेल", "ytThumbNote": "JPG/PNG, 1280×720 सबसे अच्छा। कस्टम थंबनेल के लिए फ़ोन-सत्यापित चैनल चाहिए; YouTube न ले तो वीडियो फिर भी चढ़ेगा और कतार में कारण दिखेगा।", "ytThumbPick": "फ़ाइल चुनें", "ytMakeThumb": "Thumbnail Maker में बनाएँ", "ytSchedule": "समय तय करके प्रकाशित करें", "ytScheduleNote": "आने वाली तारीख़-समय चुनें। वीडियो प्राइवेट चढ़ेगा और YouTube तब प्रकाशित करेगा। खाली छोड़ें तो गोपनीयता अनुसार प्रकाशित होगा।", "ytPlaylist": "प्लेलिस्ट", "ytPlaylistNone": "कोई प्लेलिस्ट नहीं", "ytPlaylistNew": "नई प्लेलिस्ट बनाएँ…", "ytPlaylistName": "नई प्लेलिस्ट का नाम", "ytCaption": "कैप्शन फ़ाइल (SRT)", "ytCaptionNote": "वैकल्पिक SRT सबटाइटल, वीडियो चढ़ने के बाद जुड़ेगा। पास के बटन से भाषा चुनें।", "ytChapters": "अध्याय", "ytChapterAdd": "अध्याय जोड़ें", "ytChapterTitle": "अध्याय शीर्षक", "ytChapterNote": "पंक्तियाँ विवरण के अंत में अध्याय सूची बनेंगी। पहला अध्याय 00:00 से; YouTube को कम से कम 3 अध्याय, 10 सेकंड अंतर पर चाहिए।", "ytTemplates": "मेटाडेटा टेम्पलेट", "ytTplName": "टेम्पलेट नाम", "ytTplSave": "टेम्पलेट रखें", "ytTplLoad": "लगाएँ", "ytTplDelete": "मिटाएँ", "ytTplExport": "JSON निर्यात", "ytTplImport": "JSON आयात", "ytTplNote": "टेम्पलेट सिर्फ़ इस टैब में रहते हैं (कुछ संग्रहीत नहीं होता)। अगली बार के लिए JSON निर्यात करके रखें।", "ytHelper": "शीर्षक व टैग सहायक", "ytHelperBtn": "शीर्षक से सुझाव", "ytHelperNote": "स्थानीय सहायक, AI नहीं: आपके शब्दों से ही इस डिवाइस पर शीर्षक रूप, विवरण ढाँचा और टैग बनते हैं।", "ytStats": "चैनल आँकड़े", "ytSubs": "सब्सक्राइबर", "ytViews": "व्यू", "ytVideos": "वीडियो", "ytRecent": "हाल के अपलोड", "ytHistory": "इस सेशन में अपलोड", "ytChannelPick": "किस चैनल पर चढ़ेगा", "ytChannelNote": "Brand account: Google साइन-इन तय करता है कौन से चैनल यहाँ आएँगे; आपका न हो तो Google पेज पर खाता बदलें।", "ytSplitNote": "लंबा वीडियो? पहले हिस्सों में काटें, फिर सभी हिस्से यहाँ कतार में जोड़ें।", "ytSplitLink": "Video Splitter खोलें", "ytReconsent": "नई स्टूडियो सुविधाओं के लिए अतिरिक्त YouTube अनुमति चाहिए (प्लेलिस्ट, कैप्शन, थंबनेल) — जुड़ते समय Google फिर अनुमति माँगेगा।", "ytStepThumb": "थंबनेल", "ytStepPlaylist": "प्लेलिस्ट", "ytStepCaption": "कैप्शन", "ytStepOk": "हो गया", "ytStepFail": "विफल — YouTube Studio देखें"}, "es": {"ytStudio": "Estudio de subida", "ytQueue": "Cola de subida", "ytAddVideos": "Añadir vídeos", "ytQueueEmpty": "Sin vídeos aún: añade uno o varios; suben uno a uno.", "ytRemove": "Quitar", "ytStatusReady": "Listo", "ytStatusUploading": "Subiendo", "ytStatusDone": "Hecho", "ytStatusError": "Falló", "ytStatusCancelled": "Cancelado", "ytOverall": "Terminados", "ytThumb": "Miniatura personalizada", "ytThumbNote": "JPG/PNG, 1280×720 es ideal. Requiere canal verificado por teléfono; si YouTube la rechaza, el vídeo sube igual y la cola lo indica.", "ytThumbPick": "Elegir archivo", "ytMakeThumb": "Crear en Thumbnail Maker", "ytSchedule": "Programar publicación", "ytScheduleNote": "Elige fecha y hora futuras. El vídeo sube privado y YouTube lo publica entonces. Vacío = según privacidad.", "ytPlaylist": "Lista de reproducción", "ytPlaylistNone": "Sin lista", "ytPlaylistNew": "Crear lista nueva…", "ytPlaylistName": "Nombre de la lista", "ytCaption": "Archivo de subtítulos (SRT)", "ytCaptionNote": "SRT opcional, se añade tras subir el vídeo. Elige el idioma junto al botón.", "ytChapters": "Capítulos", "ytChapterAdd": "Añadir capítulo", "ytChapterTitle": "Título del capítulo", "ytChapterNote": "Las filas forman la lista de capítulos al final de la descripción. El primero empieza en 00:00; YouTube pide al menos 3, separados 10 s.", "ytTemplates": "Plantillas de metadatos", "ytTplName": "Nombre de plantilla", "ytTplSave": "Guardar plantilla", "ytTplLoad": "Cargar", "ytTplDelete": "Borrar", "ytTplExport": "Exportar JSON", "ytTplImport": "Importar JSON", "ytTplNote": "Las plantillas viven solo en esta pestaña. Exporta JSON para guardarlas.", "ytHelper": "Ayudante de título y etiquetas", "ytHelperBtn": "Sugerir desde el título", "ytHelperNote": "Ayudante local, no IA: variantes de título, descripción y etiquetas desde tus palabras.", "ytStats": "Estadísticas del canal", "ytSubs": "Suscriptores", "ytViews": "Vistas", "ytVideos": "Vídeos", "ytRecent": "Subidas recientes", "ytHistory": "Subidos en esta sesión", "ytChannelPick": "Subir al canal", "ytChannelNote": "Cuentas de marca: el inicio de sesión de Google decide qué canales aparecen aquí.", "ytSplitNote": "¿Vídeo largo? Divídelo primero y añade las partes a la cola.", "ytSplitLink": "Abrir Video Splitter", "ytReconsent": "Las nuevas funciones piden permiso extra de YouTube; Google lo pedirá al conectar.", "ytStepThumb": "Miniatura", "ytStepPlaylist": "Lista", "ytStepCaption": "Subtítulos", "ytStepOk": "hecho", "ytStepFail": "falló: mira YouTube Studio"}, "pt": {"ytStudio": "Estúdio de envio", "ytQueue": "Fila de envio", "ytAddVideos": "Adicionar vídeos", "ytQueueEmpty": "Sem vídeos ainda: adicione um ou vários; sobem um a um.", "ytRemove": "Remover", "ytStatusReady": "Pronto", "ytStatusUploading": "Enviando", "ytStatusDone": "Feito", "ytStatusError": "Falhou", "ytStatusCancelled": "Cancelado", "ytOverall": "Concluídos", "ytThumb": "Miniatura personalizada", "ytThumbNote": "JPG/PNG, 1280×720 é ideal. Exige canal verificado por telefone; se o YouTube recusar, o vídeo sobe mesmo assim.", "ytThumbPick": "Escolher arquivo", "ytMakeThumb": "Criar no Thumbnail Maker", "ytSchedule": "Agendar publicação", "ytScheduleNote": "Escolha data e hora futuras. O vídeo sobe privado e o YouTube publica então. Vazio = pela privacidade.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Sem playlist", "ytPlaylistNew": "Criar nova playlist…", "ytPlaylistName": "Nome da playlist", "ytCaption": "Arquivo de legendas (SRT)", "ytCaptionNote": "SRT opcional, adicionado após o envio. Escolha o idioma ao lado do botão.", "ytChapters": "Capítulos", "ytChapterAdd": "Adicionar capítulo", "ytChapterTitle": "Título do capítulo", "ytChapterNote": "As linhas viram a lista de capítulos no fim da descrição. O primeiro começa em 00:00; o YouTube pede ao menos 3, com 10 s de intervalo.", "ytTemplates": "Modelos de metadados", "ytTplName": "Nome do modelo", "ytTplSave": "Salvar modelo", "ytTplLoad": "Carregar", "ytTplDelete": "Excluir", "ytTplExport": "Exportar JSON", "ytTplImport": "Importar JSON", "ytTplNote": "Os modelos vivem só nesta aba. Exporte JSON para guardá-los.", "ytHelper": "Assistente de título e tags", "ytHelperBtn": "Sugerir do título", "ytHelperNote": "Assistente local, não IA: variantes de título, descrição e tags das suas palavras.", "ytStats": "Estatísticas do canal", "ytSubs": "Inscritos", "ytViews": "Visualizações", "ytVideos": "Vídeos", "ytRecent": "Envios recentes", "ytHistory": "Enviados nesta sessão", "ytChannelPick": "Enviar para o canal", "ytChannelNote": "Contas de marca: o login do Google decide quais canais aparecem aqui.", "ytSplitNote": "Vídeo longo? Divida primeiro e adicione as partes à fila.", "ytSplitLink": "Abrir Video Splitter", "ytReconsent": "Os novos recursos pedem permissão extra do YouTube; o Google pedirá ao conectar.", "ytStepThumb": "Miniatura", "ytStepPlaylist": "Playlist", "ytStepCaption": "Legendas", "ytStepOk": "feito", "ytStepFail": "falhou: veja o YouTube Studio"}, "fr": {"ytStudio": "Studio d'envoi", "ytQueue": "File d'envoi", "ytAddVideos": "Ajouter des vidéos", "ytQueueEmpty": "Aucune vidéo : ajoutez-en une ou plusieurs ; envoi une par une.", "ytRemove": "Retirer", "ytStatusReady": "Prêt", "ytStatusUploading": "Envoi en cours", "ytStatusDone": "Terminé", "ytStatusError": "Échec", "ytStatusCancelled": "Annulé", "ytOverall": "Terminées", "ytThumb": "Miniature personnalisée", "ytThumbNote": "JPG/PNG, 1280×720 idéal. Chaîne vérifiée par téléphone requise ; en cas de refus, la vidéo part quand même.", "ytThumbPick": "Choisir un fichier", "ytMakeThumb": "Créer dans Thumbnail Maker", "ytSchedule": "Programmer la publication", "ytScheduleNote": "Choisissez une date future. La vidéo part en privé, YouTube la publie alors. Vide = selon confidentialité.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Aucune playlist", "ytPlaylistNew": "Créer une playlist…", "ytPlaylistName": "Nom de la playlist", "ytCaption": "Fichier de sous-titres (SRT)", "ytCaptionNote": "SRT optionnel, ajouté après l'envoi. Langue à côté du bouton.", "ytChapters": "Chapitres", "ytChapterAdd": "Ajouter un chapitre", "ytChapterTitle": "Titre du chapitre", "ytChapterNote": "Les lignes forment la liste des chapitres en fin de description. Premier à 00:00 ; YouTube exige au moins 3 chapitres espacés de 10 s.", "ytTemplates": "Modèles de métadonnées", "ytTplName": "Nom du modèle", "ytTplSave": "Enregistrer", "ytTplLoad": "Charger", "ytTplDelete": "Supprimer", "ytTplExport": "Exporter JSON", "ytTplImport": "Importer JSON", "ytTplNote": "Les modèles vivent dans cet onglet seulement. Exportez en JSON pour les garder.", "ytHelper": "Aide titre et tags", "ytHelperBtn": "Suggérer depuis le titre", "ytHelperNote": "Aide locale, pas d'IA : variantes de titre, description et tags depuis vos mots.", "ytStats": "Statistiques de la chaîne", "ytSubs": "Abonnés", "ytViews": "Vues", "ytVideos": "Vidéos", "ytRecent": "Envois récents", "ytHistory": "Envoyées dans cette session", "ytChannelPick": "Envoyer sur la chaîne", "ytChannelNote": "Comptes de marque : la connexion Google décide des chaînes affichées ici.", "ytSplitNote": "Vidéo longue ? Découpez-la d'abord, puis ajoutez les parties à la file.", "ytSplitLink": "Ouvrir Video Splitter", "ytReconsent": "Les nouvelles fonctions demandent une autorisation YouTube supplémentaire.", "ytStepThumb": "Miniature", "ytStepPlaylist": "Playlist", "ytStepCaption": "Sous-titres", "ytStepOk": "fait", "ytStepFail": "échec : voir YouTube Studio"}, "de": {"ytStudio": "Upload-Studio", "ytQueue": "Upload-Warteschlange", "ytAddVideos": "Videos hinzufügen", "ytQueueEmpty": "Noch keine Videos — eines oder mehrere hinzufügen; Upload nacheinander.", "ytRemove": "Entfernen", "ytStatusReady": "Bereit", "ytStatusUploading": "Wird hochgeladen", "ytStatusDone": "Fertig", "ytStatusError": "Fehlgeschlagen", "ytStatusCancelled": "Abgebrochen", "ytOverall": "Fertig", "ytThumb": "Eigenes Thumbnail", "ytThumbNote": "JPG/PNG, 1280×720 ideal. Telefon-verifizierter Kanal nötig; bei Ablehnung lädt das Video trotzdem hoch.", "ytThumbPick": "Datei wählen", "ytMakeThumb": "Im Thumbnail Maker erstellen", "ytSchedule": "Veröffentlichung planen", "ytScheduleNote": "Zukünftiges Datum wählen. Video lädt privat hoch, YouTube veröffentlicht dann. Leer = nach Sichtbarkeit.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Keine Playlist", "ytPlaylistNew": "Neue Playlist erstellen…", "ytPlaylistName": "Name der Playlist", "ytCaption": "Untertiteldatei (SRT)", "ytCaptionNote": "Optionale SRT-Untertitel nach dem Upload. Sprache neben dem Button wählen.", "ytChapters": "Kapitel", "ytChapterAdd": "Kapitel hinzufügen", "ytChapterTitle": "Kapiteltitel", "ytChapterNote": "Zeilen werden zur Kapitelliste am Beschreibungsende. Erstes ab 00:00; YouTube braucht mind. 3 Kapitel, 10 s Abstand.", "ytTemplates": "Metadaten-Vorlagen", "ytTplName": "Vorlagenname", "ytTplSave": "Vorlage speichern", "ytTplLoad": "Laden", "ytTplDelete": "Löschen", "ytTplExport": "JSON exportieren", "ytTplImport": "JSON importieren", "ytTplNote": "Vorlagen leben nur in diesem Tab. JSON exportieren zum Aufbewahren.", "ytHelper": "Titel- & Tag-Hilfe", "ytHelperBtn": "Aus Titel vorschlagen", "ytHelperNote": "Lokale Hilfe, keine KI: Titelvarianten, Beschreibung und Tags aus Ihren Worten.", "ytStats": "Kanalstatistik", "ytSubs": "Abonnenten", "ytViews": "Aufrufe", "ytVideos": "Videos", "ytRecent": "Letzte Uploads", "ytHistory": "In dieser Sitzung hochgeladen", "ytChannelPick": "Auf Kanal hochladen", "ytChannelNote": "Markenkonten: Die Google-Anmeldung entscheidet, welche Kanäle hier erscheinen.", "ytSplitNote": "Langes Video? Zuerst teilen, dann Teile in die Warteschlange legen.", "ytSplitLink": "Video Splitter öffnen", "ytReconsent": "Neue Funktionen brauchen zusätzliche YouTube-Berechtigung.", "ytStepThumb": "Thumbnail", "ytStepPlaylist": "Playlist", "ytStepCaption": "Untertitel", "ytStepOk": "fertig", "ytStepFail": "fehlgeschlagen — YouTube Studio prüfen"}, "ar": {"ytStudio": "استوديو الرفع", "ytQueue": "قائمة الرفع", "ytAddVideos": "إضافة فيديوهات", "ytQueueEmpty": "لا فيديوهات بعد — أضف واحدًا أو أكثر؛ تُرفع واحدًا تلو الآخر.", "ytRemove": "إزالة", "ytStatusReady": "جاهز", "ytStatusUploading": "جارٍ الرفع", "ytStatusDone": "تم", "ytStatusError": "فشل", "ytStatusCancelled": "أُلغي", "ytOverall": "اكتملت", "ytThumb": "صورة مصغرة مخصصة", "ytThumbNote": "JPG/PNG بحجم 1280×720 الأفضل. يلزم قناة موثقة بالهاتف؛ إن رفضها YouTube يُرفع الفيديو على أي حال.", "ytThumbPick": "اختر ملفًا", "ytMakeThumb": "اصنعها في Thumbnail Maker", "ytSchedule": "جدولة النشر", "ytScheduleNote": "اختر تاريخًا مستقبليًا. يُرفع الفيديو خاصًا وينشره YouTube حينها. فارغ = حسب الخصوصية.", "ytPlaylist": "قائمة تشغيل", "ytPlaylistNone": "بدون قائمة", "ytPlaylistNew": "إنشاء قائمة جديدة…", "ytPlaylistName": "اسم القائمة", "ytCaption": "ملف ترجمة (SRT)", "ytCaptionNote": "ترجمة SRT اختيارية تُضاف بعد الرفع. اختر اللغة بجانب الزر.", "ytChapters": "الفصول", "ytChapterAdd": "إضافة فصل", "ytChapterTitle": "عنوان الفصل", "ytChapterNote": "تصبح الصفوف قائمة فصول في نهاية الوصف. الأول من 00:00؛ يطلب YouTube 3 فصول على الأقل بفاصل 10 ثوانٍ.", "ytTemplates": "قوالب البيانات", "ytTplName": "اسم القالب", "ytTplSave": "حفظ القالب", "ytTplLoad": "تحميل", "ytTplDelete": "حذف", "ytTplExport": "تصدير JSON", "ytTplImport": "استيراد JSON", "ytTplNote": "تعيش القوالب في هذا التبويب فقط. صدّر JSON لحفظها.", "ytHelper": "مساعد العنوان والوسوم", "ytHelperBtn": "اقتراح من العنوان", "ytHelperNote": "مساعد محلي، ليس ذكاءً اصطناعيًا: صيغ عنوان ووصف ووسوم من كلماتك.", "ytStats": "إحصاءات القناة", "ytSubs": "المشتركون", "ytViews": "المشاهدات", "ytVideos": "الفيديوهات", "ytRecent": "أحدث الرفع", "ytHistory": "رُفعت في هذه الجلسة", "ytChannelPick": "الرفع إلى القناة", "ytChannelNote": "حسابات العلامة: تسجيل دخول Google يقرر القنوات الظاهرة هنا.", "ytSplitNote": "فيديو طويل؟ قسّمه أولًا ثم أضف الأجزاء إلى القائمة.", "ytSplitLink": "افتح Video Splitter", "ytReconsent": "تحتاج الميزات الجديدة إذن YouTube إضافيًا؛ سيطلبه Google عند الاتصال.", "ytStepThumb": "الصورة المصغرة", "ytStepPlaylist": "القائمة", "ytStepCaption": "الترجمة", "ytStepOk": "تم", "ytStepFail": "فشل — راجع YouTube Studio"}, "id": {"ytStudio": "Studio unggah", "ytQueue": "Antrean unggah", "ytAddVideos": "Tambah video", "ytQueueEmpty": "Belum ada video — tambah satu atau banyak; diunggah satu per satu.", "ytRemove": "Hapus", "ytStatusReady": "Siap", "ytStatusUploading": "Mengunggah", "ytStatusDone": "Selesai", "ytStatusError": "Gagal", "ytStatusCancelled": "Dibatalkan", "ytOverall": "Selesai", "ytThumb": "Thumbnail khusus", "ytThumbNote": "JPG/PNG, 1280×720 terbaik. Perlu kanal terverifikasi telepon; jika ditolak YouTube, video tetap terunggah.", "ytThumbPick": "Pilih file", "ytMakeThumb": "Buat di Thumbnail Maker", "ytSchedule": "Jadwalkan terbit", "ytScheduleNote": "Pilih tanggal mendatang. Video terunggah privat, YouTube menerbitkannya saat itu. Kosong = sesuai privasi.", "ytPlaylist": "Playlist", "ytPlaylistNone": "Tanpa playlist", "ytPlaylistNew": "Buat playlist baru…", "ytPlaylistName": "Nama playlist", "ytCaption": "File caption (SRT)", "ytCaptionNote": "SRT opsional, ditambah setelah unggah. Pilih bahasa di samping tombol.", "ytChapters": "Bab", "ytChapterAdd": "Tambah bab", "ytChapterTitle": "Judul bab", "ytChapterNote": "Baris menjadi daftar bab di akhir deskripsi. Pertama dari 00:00; YouTube butuh minimal 3 bab, jeda 10 detik.", "ytTemplates": "Template metadata", "ytTplName": "Nama template", "ytTplSave": "Simpan template", "ytTplLoad": "Muat", "ytTplDelete": "Hapus", "ytTplExport": "Ekspor JSON", "ytTplImport": "Impor JSON", "ytTplNote": "Template hanya di tab ini. Ekspor JSON untuk menyimpannya.", "ytHelper": "Pembantu judul & tag", "ytHelperBtn": "Sarankan dari judul", "ytHelperNote": "Pembantu lokal, bukan AI: varian judul, deskripsi, dan tag dari kata Anda.", "ytStats": "Statistik kanal", "ytSubs": "Subscriber", "ytViews": "Penayangan", "ytVideos": "Video", "ytRecent": "Unggahan terbaru", "ytHistory": "Diunggah di sesi ini", "ytChannelPick": "Unggah ke kanal", "ytChannelNote": "Akun brand: login Google menentukan kanal yang tampil di sini.", "ytSplitNote": "Video panjang? Potong dulu, lalu tambahkan bagian ke antrean.", "ytSplitLink": "Buka Video Splitter", "ytReconsent": "Fitur baru perlu izin YouTube tambahan; Google akan memintanya saat terhubung.", "ytStepThumb": "Thumbnail", "ytStepPlaylist": "Playlist", "ytStepCaption": "Caption", "ytStepOk": "selesai", "ytStepFail": "gagal — cek YouTube Studio"}, "ur": {"ytStudio": "اپ لوڈ اسٹوڈیو", "ytQueue": "اپ لوڈ قطار", "ytAddVideos": "ویڈیوز شامل کریں", "ytQueueEmpty": "ابھی ویڈیو نہیں — ایک یا کئی شامل کریں؛ ایک ایک کر کے اپ لوڈ ہوں گی۔", "ytRemove": "ہٹائیں", "ytStatusReady": "تیار", "ytStatusUploading": "اپ لوڈ ہو رہا ہے", "ytStatusDone": "ہو گیا", "ytStatusError": "ناکام", "ytStatusCancelled": "منسوخ", "ytOverall": "مکمل", "ytThumb": "حسب ضرورت تھمب نیل", "ytThumbNote": "JPG/PNG، 1280×720 بہترین۔ فون تصدیق شدہ چینل لازم؛ YouTube رد کرے تو بھی ویڈیو اپ لوڈ ہوگی۔", "ytThumbPick": "فائل چنیں", "ytMakeThumb": "Thumbnail Maker میں بنائیں", "ytSchedule": "اشاعت کا وقت مقرر کریں", "ytScheduleNote": "مستقبل کی تاریخ چنیں۔ ویڈیو نجی اپ لوڈ ہوگی، YouTube تب شائع کرے گا۔ خالی = رازداری کے مطابق۔", "ytPlaylist": "پلے لسٹ", "ytPlaylistNone": "کوئی پلے لسٹ نہیں", "ytPlaylistNew": "نئی پلے لسٹ بنائیں…", "ytPlaylistName": "پلے لسٹ کا نام", "ytCaption": "کیپشن فائل (SRT)", "ytCaptionNote": "اختیاری SRT سب ٹائٹل، اپ لوڈ کے بعد شامل ہوگا۔ بٹن کے پاس زبان چنیں۔", "ytChapters": "ابواب", "ytChapterAdd": "باب شامل کریں", "ytChapterTitle": "باب کا عنوان", "ytChapterNote": "قطاریں تفصیل کے آخر میں ابواب کی فہرست بنیں گی۔ پہلا 00:00 سے؛ YouTube کو کم از کم 3 ابواب، 10 سیکنڈ وقفے سے چاہئیں۔", "ytTemplates": "میٹا ڈیٹا ٹیمپلیٹ", "ytTplName": "ٹیمپلیٹ نام", "ytTplSave": "ٹیمپلیٹ محفوظ کریں", "ytTplLoad": "لوڈ کریں", "ytTplDelete": "حذف کریں", "ytTplExport": "JSON برآمد", "ytTplImport": "JSON درآمد", "ytTplNote": "ٹیمپلیٹ صرف اس ٹیب میں رہتے ہیں۔ محفوظ رکھنے کے لیے JSON برآمد کریں۔", "ytHelper": "عنوان و ٹیگ مددگار", "ytHelperBtn": "عنوان سے تجویز", "ytHelperNote": "مقامی مددگار، AI نہیں: آپ کے الفاظ سے عنوان کی صورتیں، تفصیل اور ٹیگز۔", "ytStats": "چینل اعداد", "ytSubs": "سبسکرائبر", "ytViews": "ویوز", "ytVideos": "ویڈیوز", "ytRecent": "حالیہ اپ لوڈ", "ytHistory": "اس سیشن میں اپ لوڈ", "ytChannelPick": "کس چینل پر اپ لوڈ ہو", "ytChannelNote": "برانڈ اکاؤنٹ: Google سائن ان طے کرتا ہے کون سے چینل یہاں آئیں گے۔", "ytSplitNote": "لمبی ویڈیو؟ پہلے حصوں میں کاٹیں، پھر سب حصے قطار میں شامل کریں۔", "ytSplitLink": "Video Splitter کھولیں", "ytReconsent": "نئی سہولتوں کے لیے اضافی YouTube اجازت چاہیے؛ Google جڑتے وقت مانگے گا۔", "ytStepThumb": "تھمب نیل", "ytStepPlaylist": "پلے لسٹ", "ytStepCaption": "کیپشن", "ytStepOk": "ہو گیا", "ytStepFail": "ناکام — YouTube Studio دیکھیں"}};
+["bn","en","hi"].forEach(function(l){ for(var k in YT2_UI[l]) TT[l][k]=YT2_UI[l][k]; });
 /* es/pt/fr/de/ar/id/ur packs overwrite TT later; build script merges
    YT_UI into every language again right before collectI18n(). */
 
@@ -8948,9 +8951,12 @@ toolState.ytup={file:null,url:null,ext:"",media:"video",duration:0,width:0,heigh
   preview:false,start:0,end:null,result:null,error:null,invalid:"",
   running:false,progress:null,seq:0,quality:"balanced",res:0,gifWidth:480,fps:15,
   bitrate:192,format:"mp4",
-  ytToken:null,ytChannel:null,ytTitle:"",ytDesc:"",ytTags:"",ytCat:"22",
-  ytPriv:"private",ytKids:"no",ytPct:0,ytSent:0,ytDoneId:"",ytMsg:"",ytXhr:null,
-  ytCancelled:false};
+  ytToken:null,ytChannel:null,ytChannels:[],ytTitle:"",ytDesc:"",ytTags:"",
+  ytCat:"22",ytPriv:"private",ytKids:"no",ytMsg:"",ytXhr:null,
+  ytCancelled:false,ytQueue:[],ytSel:-1,ytThumbFile:null,ytThumbUrl:"",
+  ytSchedule:"",ytPlaylists:[],ytPlaylistId:"",ytPlaylistName:"",
+  ytCapFile:null,ytCapLang:"en",ytChapters:[],ytTemplates:[],ytTplName:"",
+  ytSuggest:null,ytRecent:[],ytHistory:[]};
 DEMO_FILE.ytup="my-video.mp4";
 DEMO_VARIANT.ytup="rec";
 
@@ -8959,6 +8965,10 @@ var YT_CATS=[["22","People & Blogs"],["27","Education"],["24","Entertainment"],
  ["26","Howto & Style"],["28","Science & Technology"],["1","Film & Animation"],
  ["2","Autos & Vehicles"],["15","Pets & Animals"],["19","Travel & Events"],
  ["23","Comedy"],["29","Nonprofits & Activism"]];
+var YT_CAP_LANGS=[["en","English"],["bn","বাংলা"],["hi","हिन्दी"],["es","Español"],
+ ["pt","Português"],["fr","Français"],["de","Deutsch"],["ar","العربية"],
+ ["id","Bahasa Indonesia"],["ur","اردو"]];
+var YT_SEQ=0;
 
 function ytLoadGis(cb){
   if(window.google && google.accounts && google.accounts.oauth2) return cb(true);
@@ -8984,7 +8994,7 @@ function ytConnect(){
             st.ytMsg=tt("ytAuthErr"); ytRender(); return;
           }
           st.ytToken=resp.access_token; st.ytMsg="";
-          ytFetchChannel();
+          ytFetchChannels();
         },
         error_callback:function(){ st.ytMsg=tt("ytAuthErr"); ytRender(); }
       });
@@ -8992,93 +9002,384 @@ function ytConnect(){
     }catch(e){ st.ytMsg=tt("ytAuthErr"); ytRender(); }
   });
 }
-function ytFetchChannel(){
+function ytApi(path, opts){
   var st=toolState.ytup;
-  fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
-    {headers:{Authorization:"Bearer "+st.ytToken}})
-  .then(function(r){ return r.json(); })
+  opts=opts||{};
+  opts.headers=opts.headers||{};
+  opts.headers.Authorization="Bearer "+st.ytToken;
+  return fetch("https://www.googleapis.com/youtube/v3/"+path, opts)
+  .then(function(r){
+    if(r.status===401){
+      st.ytToken=null; st.ytChannel=null; st.ytChannels=[];
+      var e=new Error("auth"); e.code=401; throw e;
+    }
+    return r.text().then(function(t){
+      var j=null; try{ j=t?JSON.parse(t):null; }catch(e){}
+      if(!r.ok){
+        var err=new Error("api"); err.code=r.status; err.body=t;
+        err.quota=/quota|uploadLimit/i.test(t||"");
+        throw err;
+      }
+      return j;
+    });
+  });
+}
+function ytFetchChannels(){
+  var st=toolState.ytup;
+  ytApi("channels?part=snippet,statistics,contentDetails&mine=true&maxResults=50")
   .then(function(j){
-    var it=j && j.items && j.items[0];
-    if(it && it.snippet){
-      st.ytChannel={name:it.snippet.title||"",
-        avatar:(it.snippet.thumbnails&&it.snippet.thumbnails.default&&
-                it.snippet.thumbnails.default.url)||""};
+    var items=(j&&j.items)||[];
+    st.ytChannels=items.map(function(it){
+      return {id:it.id,
+        name:(it.snippet&&it.snippet.title)||"",
+        avatar:(it.snippet&&it.snippet.thumbnails&&
+          it.snippet.thumbnails.default&&
+          it.snippet.thumbnails.default.url)||"",
+        subs:it.statistics?it.statistics.subscriberCount:null,
+        views:it.statistics?it.statistics.viewCount:null,
+        videos:it.statistics?it.statistics.videoCount:null,
+        uploads:it.contentDetails&&it.contentDetails.relatedPlaylists?
+          it.contentDetails.relatedPlaylists.uploads:""};
+    });
+    if(st.ytChannels.length){
+      var keep=null;
+      st.ytChannels.forEach(function(c){
+        if(st.ytChannel && c.id===st.ytChannel.id) keep=c; });
+      st.ytChannel=keep||st.ytChannels[0];
+      ytFetchPlaylists(); ytFetchRecent();
     }else st.ytMsg=tt("ytAuthErr");
     ytRender();
   })
   .catch(function(){ st.ytMsg=tt("ytAuthErr"); ytRender(); });
 }
+function ytFetchPlaylists(){
+  var st=toolState.ytup;
+  ytApi("playlists?part=snippet&mine=true&maxResults=50")
+  .then(function(j){
+    st.ytPlaylists=((j&&j.items)||[]).map(function(it){
+      return {id:it.id,title:(it.snippet&&it.snippet.title)||it.id}; });
+    ytRender();
+  }).catch(function(){ /* playlist list is optional */ });
+}
+function ytFetchRecent(){
+  var st=toolState.ytup, ch=st.ytChannel;
+  if(!ch || !ch.uploads) return;
+  ytApi("playlistItems?part=snippet,contentDetails&maxResults=6&playlistId="+
+        encodeURIComponent(ch.uploads))
+  .then(function(j){
+    var ids=((j&&j.items)||[]).map(function(it){
+      return it.contentDetails&&it.contentDetails.videoId; })
+      .filter(function(x){ return !!x; });
+    st.ytRecent=((j&&j.items)||[]).map(function(it){
+      return {id:it.contentDetails?it.contentDetails.videoId:"",
+        title:(it.snippet&&it.snippet.title)||"", views:null}; });
+    if(!ids.length){ ytRender(); return; }
+    return ytApi("videos?part=statistics&id="+ids.join(","))
+    .then(function(v){
+      var byId={};
+      ((v&&v.items)||[]).forEach(function(it){
+        byId[it.id]=it.statistics?it.statistics.viewCount:null; });
+      st.ytRecent.forEach(function(r){ r.views=byId[r.id]; });
+      ytRender();
+    });
+  }).catch(function(){ /* recent list is optional */ });
+}
 function ytDisconnect(){
   var st=toolState.ytup, tok=st.ytToken;
-  st.ytToken=null; st.ytChannel=null; st.ytMsg="";
+  st.ytToken=null; st.ytChannel=null; st.ytChannels=[];
+  st.ytPlaylists=[]; st.ytRecent=[]; st.ytMsg="";
   if(tok && window.google && google.accounts && google.accounts.oauth2 &&
      google.accounts.oauth2.revoke){
     try{ google.accounts.oauth2.revoke(tok,function(){}); }catch(e){}
   }
   ytRender();
 }
-function ytSetFile(file){
+/* ---- queue ---- */
+function ytAddFiles(files){
   var st=toolState.ytup;
-  if(!file) return;
-  if(st.url) URL.revokeObjectURL(st.url);
-  st.file=file; st.url=URL.createObjectURL(file);
-  var m=/\.([a-z0-9]+)$/i.exec(file.name);
-  st.ext=m?m[1].toLowerCase():"mp4";
-  if(!st.ytTitle) st.ytTitle=file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ");
-  st.ytDoneId=""; st.ytMsg="";
-  ytRender();
+  Array.prototype.forEach.call(files||[],function(file){
+    if(!file) return;
+    var item={id:++YT_SEQ,file:file,url:URL.createObjectURL(file),
+      title:file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").slice(0,100),
+      priv:st.ytPriv,status:"ready",pct:0,sent:0,doneId:"",error:"",notes:[]};
+    st.ytQueue.push(item);
+  });
+  if(st.ytQueue.length && st.ytSel<0) st.ytSel=0;
+  ytSyncSel();
+  st.ytMsg=""; ytRender();
+}
+function ytSelItem(){
+  var st=toolState.ytup;
+  return st.ytQueue[st.ytSel]||null;
+}
+function ytSyncSel(){
+  var st=toolState.ytup, it=ytSelItem();
+  st.file=it?it.file:null; st.url=it?it.url:null;
+  if(it){
+    var m=/\.([a-z0-9]+)$/i.exec(it.file.name);
+    st.ext=m?m[1].toLowerCase():"mp4";
+    st.ytTitle=it.title; st.ytPriv=it.priv;
+  }
 }
 function ytValidMsg(){
   var st=toolState.ytup;
   if(!st.ytToken) return tt("ytNeedConnect");
-  if(!st.file) return tt("ytNeedFile");
-  if(!st.ytTitle.trim()) return tt("ytNeedTitle");
+  var pending=st.ytQueue.filter(function(i){
+    return i.status==="ready"||i.status==="error"; });
+  if(!pending.length) return tt("ytNeedFile");
+  for(var i=0;i<pending.length;i++)
+    if(!pending[i].title.trim()) return tt("ytNeedTitle");
+  if(st.ytSchedule){
+    var when=new Date(st.ytSchedule);
+    if(isNaN(when.getTime()) || when.getTime()<=Date.now()+60000)
+      return tt("ytScheduleNote");
+  }
   return "";
+}
+/* ---- pure helpers (unit-tested) ---- */
+function ytParseChapters(rows){
+  var out=[], seen={};
+  (rows||[]).forEach(function(r){
+    var t=String(r.t||"").trim(), title=String(r.title||"").trim();
+    var m=/^(\d{1,2}):([0-5]\d)(?::([0-5]\d))?$/.exec(t);
+    if(!m || !title) return;
+    var secs=m[3]!==undefined
+      ? (+m[1])*3600+(+m[2])*60+(+m[3])
+      : (+m[1])*60+(+m[2]);
+    if(seen[secs]) return; seen[secs]=1;
+    out.push({secs:secs,title:title});
+  });
+  out.sort(function(a,b){ return a.secs-b.secs; });
+  return out;
+}
+function ytChapterText(rows){
+  var ch=ytParseChapters(rows);
+  if(!ch.length) return "";
+  if(ch[0].secs!==0) ch.unshift({secs:0,title:ch[0].title});
+  return ch.map(function(c){
+    var h=Math.floor(c.secs/3600), m=Math.floor(c.secs%3600/60),
+        s=c.secs%60;
+    function p(n){ return (n<10?"0":"")+n; }
+    return (h?h+":"+p(m):p(m))+":"+p(s)+" "+c.title;
+  }).join("\n");
+}
+function ytBuildDesc(desc, rows){
+  var base=String(desc||"").trim(), ch=ytChapterText(rows);
+  if(!ch) return base;
+  return (base?base+"\n\n":"")+ch;
+}
+function ytSuggest(title, filename){
+  var raw=String(title||filename||"").replace(/\.[^.]+$/,"")
+    .replace(/[-_]+/g," ").replace(/\s+/g," ").trim();
+  if(!raw) return {titles:[],desc:"",tags:""};
+  var words=raw.split(" ").filter(function(w){ return w.length>2; });
+  var cap=raw.replace(/\b\w/g,function(c){ return c.toUpperCase(); });
+  var titles=[cap, cap+" | Full Video", "Watch: "+cap,
+              cap+" — Explained Simply"];
+  var tags=words.slice(0,10).map(function(w){
+    return w.toLowerCase(); }).join(", ");
+  var desc=cap+"\n\nIn this video: \n\nChapters:\n00:00 Intro\n\n"+
+    "Links:\n\n#"+words.slice(0,3).map(function(w){
+      return w.replace(/[^a-z0-9]/gi,""); }).join(" #");
+  return {titles:titles,desc:desc,tags:tags};
+}
+function ytTplFromState(st){
+  return {desc:st.ytDesc,tags:st.ytTags,cat:st.ytCat,priv:st.ytPriv,
+          kids:st.ytKids};
+}
+function ytFmtCount(n){
+  if(n===null||n===undefined||n==="") return "—";
+  n=+n;
+  if(isNaN(n)) return "—";
+  if(n>=1e6) return (Math.round(n/1e5)/10)+"M";
+  if(n>=1e3) return (Math.round(n/100)/10)+"K";
+  return String(n);
+}
+/* ---- render ---- */
+function ytStatusLabel(s){
+  return tt(s==="uploading"?"ytStatusUploading":
+    s==="done"?"ytStatusDone":s==="error"?"ytStatusError":
+    s==="cancelled"?"ytStatusCancelled":"ytStatusReady");
 }
 function ytRender(){
   var st=toolState.ytup, page=$("page-ytup");
   if(!page) return;
-  var inputHtml='<input type="file" id="ytup-file" class="sr" aria-label="'+
-    esc(tt("ytupName"))+'" accept="video/*,.mp4,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.m4v,.3gp" />';
+  ytSyncSel();
+  var inputHtml='<input type="file" id="ytup-file" class="sr" multiple aria-label="'+
+    esc(tt("ytupName"))+'" accept="video/*,.mp4,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.m4v,.3gp" />' +
+    '<input type="file" id="yt-thumb-file" class="sr" accept="image/jpeg,image/png" aria-label="'+esc(tt("ytThumb"))+'" />' +
+    '<input type="file" id="yt-cap-file" class="sr" accept=".srt,text/plain" aria-label="'+esc(tt("ytCaption"))+'" />' +
+    '<input type="file" id="yt-tpl-file" class="sr" accept=".json,application/json" aria-label="'+esc(tt("ytTplImport"))+'" />';
   var connectCard;
   if(st.ytChannel){
+    var ch=st.ytChannel;
+    var chanPick=st.ytChannels.length>1
+      ? '<div class="fld yt-chan-pick"><span class="lab">'+
+        esc(tt("ytChannelPick"))+'</span><select id="yt-channel" class="w-text yt-select">' +
+        st.ytChannels.map(function(c){
+          return '<option value="'+esc(c.id)+'"'+
+            (c.id===ch.id?' selected':'')+'>'+esc(c.name)+'</option>';
+        }).join("")+'</select><p class="hint">'+esc(tt("ytChannelNote"))+'</p></div>'
+      : "";
+    var stats='<div class="yt-stats">' +
+      [[tt("ytSubs"),ch.subs],[tt("ytViews"),ch.views],
+       [tt("ytVideos"),ch.videos]].map(function(s){
+        return '<span><b>'+esc(ytFmtCount(s[1]))+'</b><small>'+
+          esc(s[0])+'</small></span>'; }).join("")+'</div>';
     connectCard='<div class="card controls yt-connect-card"><div class="yt-chan">' +
-      (st.ytChannel.avatar
-        ? '<img class="yt-avatar" src="'+esc(st.ytChannel.avatar)+'" alt="" />'
+      (ch.avatar
+        ? '<img class="yt-avatar" src="'+esc(ch.avatar)+'" alt="" />'
         : '<span class="ic" aria-hidden="true">'+TOOL_ICONS.ytup+'</span>') +
       '<span class="nm"><small>'+esc(tt("ytConnectedAs"))+'</small><b>'+
-      esc(st.ytChannel.name)+'</b></span>' +
+      esc(ch.name)+'</b></span>' + stats +
       '<button class="btn btn-ghost btn-sm" id="yt-disconnect">'+
-      esc(tt("ytDisconnect"))+'</button></div></div>';
+      esc(tt("ytDisconnect"))+'</button></div>'+chanPick+'</div>';
   }else{
     connectCard='<div class="card controls yt-connect-card">' +
       '<button class="btn btn-primary yt-connect-btn" id="yt-connect">'+
       TOOL_ICONS.ytup+'<span>'+esc(tt("ytConnect"))+'</span></button>' +
       '<p class="hint">'+esc(tt("ytConnectNote"))+'</p>' +
-      '<p class="tool-warn on">'+esc(tt("ytTestingNote"))+'</p></div>';
+      '<p class="tool-warn on">'+esc(tt("ytTestingNote"))+'</p>' +
+      '<p class="hint">'+esc(tt("ytReconsent"))+'</p></div>';
   }
-  var fileHtml;
-  if(!st.file){
-    fileHtml='<div class="drop" id="ytup-drop"><div class="ic">' +
+  var sel=ytSelItem();
+  var preview;
+  if(!sel){
+    preview='<div class="drop" id="ytup-drop"><div class="ic">' +
       '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m7 9.5 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>' +
       '<h2>'+esc(tt("ytDrop"))+'</h2><p>'+esc(tt("dropSub"))+'</p>' +
-      '<button class="btn btn-primary" data-pick="1">'+esc(tt("chooseFile"))+'</button>' +
+      '<button class="btn btn-primary" data-pick="1">'+esc(tt("ytAddVideos"))+'</button>' +
       '<div class="fmts">'+esc(toolDef("ytup").formats)+'</div></div>';
   }else{
-    fileHtml='<div class="card src"><div class="tool-src-media">' +
-      '<video controls playsinline preload="metadata" src="'+st.url+'"></video></div>' +
-      '<div class="in"><h3>'+esc(st.file.name)+'</h3><div class="rows">' +
-      '<div><span>'+esc(tt("fileSize"))+'</span><b>'+sizeText(st.file.size)+'</b></div>' +
+    preview='<div class="card src"><div class="tool-src-media">' +
+      '<video controls playsinline preload="metadata" src="'+sel.url+'"></video></div>' +
+      '<div class="in"><h3>'+esc(sel.file.name)+'</h3><div class="rows">' +
+      '<div><span>'+esc(tt("fileSize"))+'</span><b>'+sizeText(sel.file.size)+'</b></div>' +
       '<div><span>'+esc(tt("format"))+'</span><b class="mono">'+esc(st.ext.toUpperCase())+'</b></div>' +
       '</div><button class="btn btn-ghost btn-sm" data-pick="1" style="margin-top:14px">' +
-      esc(tt("changeFile"))+'</button></div></div>';
+      esc(tt("ytAddVideos"))+'</button></div></div>';
   }
+  var queueHtml='<div class="card controls yt-queue-card"><h3 class="yt-sec">'+
+    esc(tt("ytQueue"))+'</h3>';
+  if(!st.ytQueue.length){
+    queueHtml+='<p class="hint">'+esc(tt("ytQueueEmpty"))+'</p>';
+  }else{
+    queueHtml+='<ul class="yt-queue">'+st.ytQueue.map(function(it,i){
+      var link=it.doneId
+        ? ' <a href="https://youtu.be/'+esc(it.doneId)+
+          '" target="_blank" rel="noopener">youtu.be/'+esc(it.doneId)+'</a>' : "";
+      var notes=it.notes.length
+        ? '<small class="yt-notes">'+it.notes.map(esc).join("<br>")+'</small>' : "";
+      return '<li class="yt-qitem'+(i===st.ytSel?' sel':'')+
+        '" data-qi="'+i+'"><button class="yt-qmain" data-qsel="'+i+'">' +
+        '<b>'+esc(it.title||it.file.name)+'</b><small>'+
+        sizeText(it.file.size)+' · '+esc(ytStatusLabel(it.status))+
+        (it.status==="uploading"?' · '+num(it.pct)+'%':'')+link+'</small>'+
+        notes+'</button>' +
+        (it.status==="uploading"
+          ? '<span class="yt-qbar"><i style="width:'+it.pct+'%"></i></span>' : "") +
+        (st.running && it.status==="uploading"
+          ? '<button class="btn btn-ghost btn-sm" id="ytup-cancel">'+
+            esc(tt("cancel"))+'</button>'
+          : it.status!=="done"
+            ? '<button class="btn btn-ghost btn-sm" data-qrm="'+i+'">'+
+              esc(tt("ytRemove"))+'</button>' : "") +
+        '</li>';
+    }).join("")+'</ul>';
+    var doneN=st.ytQueue.filter(function(i){ return i.status==="done"; }).length;
+    queueHtml+='<p class="hint">'+esc(tt("ytOverall"))+': '+num(doneN)+
+      ' / '+num(st.ytQueue.length)+' · '+esc(tt("ytQuotaNote"))+'</p>';
+  }
+  queueHtml+='<p class="hint">'+esc(tt("ytSplitNote"))+
+    ' <a href="'+esc(slugPath("split"))+'" data-go="split">'+
+    esc(tt("ytSplitLink"))+'</a></p></div>';
+  var recentHtml="";
+  if(st.ytRecent.length || st.ytHistory.length){
+    recentHtml='<div class="card controls yt-recent-card">';
+    if(st.ytHistory.length){
+      recentHtml+='<h3 class="yt-sec">'+esc(tt("ytHistory"))+'</h3><ul class="yt-recent">'+
+        st.ytHistory.map(function(h){
+          return '<li><a href="https://youtu.be/'+esc(h.id)+
+            '" target="_blank" rel="noopener">'+esc(h.title)+'</a></li>';
+        }).join("")+'</ul>';
+    }
+    if(st.ytRecent.length){
+      recentHtml+='<h3 class="yt-sec">'+esc(tt("ytRecent"))+'</h3><ul class="yt-recent">'+
+        st.ytRecent.map(function(r){
+          return '<li><a href="https://youtu.be/'+esc(r.id)+
+            '" target="_blank" rel="noopener">'+esc(r.title)+'</a>'+
+            (r.views!==null&&r.views!==undefined
+              ? ' <small>'+esc(ytFmtCount(r.views))+' '+esc(tt("ytViews"))+'</small>' : "")+
+            '</li>';
+        }).join("")+'</ul>';
+    }
+    recentHtml+='</div>';
+  }
+  var thumbHtml='<div class="fld"><span class="lab">'+esc(tt("ytThumb"))+'</span>' +
+    (st.ytThumbUrl
+      ? '<img class="yt-thumb-prev" src="'+st.ytThumbUrl+'" alt="" />'
+      : "") +
+    '<div class="yt-row"><button class="btn btn-ghost btn-sm" id="yt-thumb-pick">'+
+    esc(tt("ytThumbPick"))+'</button>' +
+    (st.ytThumbFile
+      ? '<span class="hint">'+esc(st.ytThumbFile.name)+'</span>'+
+        '<button class="btn btn-ghost btn-sm" id="yt-thumb-rm">'+
+        esc(tt("ytRemove"))+'</button>' : "") +
+    '<a class="btn btn-ghost btn-sm" href="'+esc(slugPath("thumbnail"))+
+    '" data-go="thumbnail">'+esc(tt("ytMakeThumb"))+'</a></div>' +
+    '<p class="hint">'+esc(tt("ytThumbNote"))+'</p></div>';
+  var playlistOpts='<option value="">'+esc(tt("ytPlaylistNone"))+'</option>' +
+    st.ytPlaylists.map(function(p){
+      return '<option value="'+esc(p.id)+'"'+
+        (st.ytPlaylistId===p.id?' selected':'')+'>'+esc(p.title)+'</option>';
+    }).join("") +
+    '<option value="__new"'+(st.ytPlaylistId==="__new"?' selected':'')+'>'+
+    esc(tt("ytPlaylistNew"))+'</option>';
+  var chaptersHtml='<div class="fld"><span class="lab">'+esc(tt("ytChapters"))+'</span>' +
+    st.ytChapters.map(function(c,i){
+      return '<div class="yt-row yt-chap"><input type="text" class="w-text yt-chap-t" '+
+        'data-chap-t="'+i+'" value="'+esc(c.t)+'" placeholder="00:00" />' +
+        '<input type="text" class="w-text" data-chap-title="'+i+'" value="'+
+        esc(c.title)+'" placeholder="'+esc(tt("ytChapterTitle"))+'" />' +
+        '<button class="btn btn-ghost btn-sm" data-chap-rm="'+i+'">'+
+        esc(tt("ytRemove"))+'</button></div>';
+    }).join("") +
+    '<button class="btn btn-ghost btn-sm" id="yt-chap-add">'+
+    esc(tt("ytChapterAdd"))+'</button>' +
+    '<p class="hint">'+esc(tt("ytChapterNote"))+'</p></div>';
+  var tplHtml='<div class="fld"><span class="lab">'+esc(tt("ytTemplates"))+'</span>' +
+    '<div class="yt-row"><input type="text" id="yt-tpl-name" class="w-text" value="'+
+    esc(st.ytTplName)+'" placeholder="'+esc(tt("ytTplName"))+'" />' +
+    '<button class="btn btn-ghost btn-sm" id="yt-tpl-save">'+
+    esc(tt("ytTplSave"))+'</button></div>' +
+    (st.ytTemplates.length
+      ? '<ul class="yt-tpls">'+st.ytTemplates.map(function(t,i){
+          return '<li><b>'+esc(t.name)+'</b>' +
+            '<button class="btn btn-ghost btn-sm" data-tpl-load="'+i+'">'+
+            esc(tt("ytTplLoad"))+'</button>' +
+            '<button class="btn btn-ghost btn-sm" data-tpl-del="'+i+'">'+
+            esc(tt("ytTplDelete"))+'</button></li>';
+        }).join("")+'</ul>' : "") +
+    '<div class="yt-row"><button class="btn btn-ghost btn-sm" id="yt-tpl-export">'+
+    esc(tt("ytTplExport"))+'</button>' +
+    '<button class="btn btn-ghost btn-sm" id="yt-tpl-import">'+
+    esc(tt("ytTplImport"))+'</button></div>' +
+    '<p class="hint">'+esc(tt("ytTplNote"))+'</p></div>';
+  var helperHtml='<div class="fld"><span class="lab">'+esc(tt("ytHelper"))+'</span>' +
+    '<button class="btn btn-ghost btn-sm" id="yt-helper-btn">'+
+    esc(tt("ytHelperBtn"))+'</button>' +
+    (st.ytSuggest && st.ytSuggest.titles.length
+      ? '<ul class="yt-suggest">'+st.ytSuggest.titles.map(function(t,i){
+          return '<li><button class="btn btn-ghost btn-sm" data-sug="'+i+'">'+
+            esc(t)+'</button></li>';
+        }).join("")+'</ul>' : "") +
+    '<p class="hint">'+esc(tt("ytHelperNote"))+'</p></div>';
   var form='<div class="card controls">' +
     '<div class="fld"><span class="lab">'+esc(tt("ytTitle"))+'</span>' +
     '<input type="text" id="yt-title" class="w-text" maxlength="100" value="'+
     esc(st.ytTitle)+'" placeholder="'+esc(tt("ytTitlePh"))+'" /></div>' +
     '<div class="fld"><span class="lab">'+esc(tt("ytDesc"))+'</span>' +
-    '<textarea id="yt-desc" class="w-text" rows="4" placeholder="'+
+    '<textarea id="yt-desc" class="w-text" rows="5" placeholder="'+
     esc(tt("ytDescPh"))+'">'+esc(st.ytDesc)+'</textarea></div>' +
     '<div class="fld"><span class="lab">'+esc(tt("ytTags"))+'</span>' +
     '<input type="text" id="yt-tags" class="w-text" value="'+esc(st.ytTags)+
@@ -9094,44 +9395,66 @@ function ytRender(){
        {v:"public",label:tt("ytPrivPublic")}], st.ytPriv)) +
     xFld("ytKids", toolChips("ytKids",
       [{v:"no",label:tt("ytKidsNo")},{v:"yes",label:tt("ytKidsYes")}], st.ytKids)) +
+    thumbHtml +
+    '<div class="fld"><span class="lab">'+esc(tt("ytSchedule"))+'</span>' +
+    '<input type="datetime-local" id="yt-schedule" class="w-text" value="'+
+    esc(st.ytSchedule)+'" />' +
+    '<p class="hint">'+esc(tt("ytScheduleNote"))+'</p></div>' +
+    '<div class="fld"><span class="lab">'+esc(tt("ytPlaylist"))+'</span>' +
+    '<select id="yt-playlist" class="w-text yt-select">'+playlistOpts+'</select>' +
+    (st.ytPlaylistId==="__new"
+      ? '<input type="text" id="yt-playlist-name" class="w-text" value="'+
+        esc(st.ytPlaylistName)+'" placeholder="'+esc(tt("ytPlaylistName"))+
+        '" style="margin-top:8px" />' : "") +
+    '</div>' +
+    '<div class="fld"><span class="lab">'+esc(tt("ytCaption"))+'</span>' +
+    '<div class="yt-row"><button class="btn btn-ghost btn-sm" id="yt-cap-pick">'+
+    esc(tt("ytThumbPick"))+'</button>' +
+    (st.ytCapFile
+      ? '<span class="hint">'+esc(st.ytCapFile.name)+'</span>'+
+        '<button class="btn btn-ghost btn-sm" id="yt-cap-rm">'+
+        esc(tt("ytRemove"))+'</button>' : "") +
+    '<select id="yt-cap-lang" class="w-text yt-select yt-cap-lang">' +
+    YT_CAP_LANGS.map(function(c){
+      return '<option value="'+c[0]+'"'+
+        (st.ytCapLang===c[0]?' selected':'')+'>'+esc(c[1])+'</option>';
+    }).join("")+'</select></div>' +
+    '<p class="hint">'+esc(tt("ytCaptionNote"))+'</p></div>' +
+    chaptersHtml + tplHtml + helperHtml +
     '<p class="tool-warn on">'+esc(tt("ytPrivateNote"))+'</p>' +
-    '<p class="hint">'+esc(tt("ytQuotaNote"))+' '+esc(tt("ytDirectNote"))+'</p>' +
+    '<p class="hint">'+esc(tt("ytDirectNote"))+'</p>' +
     '<div class="tool-summary" id="ytup-summary"></div>' +
     '<p class="hint bad" id="ytup-valid" style="margin-top:9px"></p>' +
     '<div class="tool-go"><button class="btn btn-primary" id="ytup-run">'+
     TOOL_ICONS.ytup+'<span id="ytup-run-label">'+esc(tt("ytupRun"))+'</span></button>' +
     '<p class="note">'+esc(tt("freeLocal"))+'</p></div></div>';
-  var progress='<div class="card progress" id="ytup-progress" aria-live="polite"'+
-    (st.running?'':' hidden')+'>' +
-    '<h2><span class="spin"></span><span>'+esc(tt("ytUploading"))+'</span></h2>' +
-    '<div class="bar"><i id="ytup-p-fill" style="width:'+st.ytPct+'%"></i></div>' +
-    '<div class="st"><span id="ytup-p-status"></span><span><b id="ytup-p-pct">'+
-    num(st.ytPct)+'%</b></span></div>' +
-    '<button class="btn btn-ghost btn-sm" id="ytup-cancel" style="margin-top:15px">'+
-    esc(tt("cancel"))+'</button></div>';
   var msg=st.ytMsg
     ? '<div class="err on"><h3>'+esc(tt("ytupError"))+'</h3><p>'+esc(st.ytMsg)+'</p></div>'
     : "";
   var done="";
-  if(st.ytDoneId){
-    var link="https://youtu.be/"+st.ytDoneId;
+  var lastDone=st.ytHistory[0];
+  if(lastDone && !st.running){
+    var link="https://youtu.be/"+lastDone.id;
     done='<div class="card controls yt-done"><h2>'+esc(tt("ytDone"))+'</h2>' +
       '<p class="yt-link mono">'+esc(link)+'</p><div class="yt-done-btns">' +
       '<a class="btn btn-primary" href="'+esc(link)+'" target="_blank" rel="noopener">'+
       esc(tt("ytOpenVideo"))+'</a>' +
       '<button class="btn btn-ghost" id="yt-copy">'+esc(tt("ytCopy"))+'</button>' +
-      '<button class="btn btn-ghost" id="yt-another">'+esc(tt("ytAnother"))+'</button>' +
       '</div></div>';
   }
   page.innerHTML=xToolHead("ytup", inputHtml)+connectCard+
-    '<div class="split-grid">'+fileHtml+form+'</div>'+progress+msg+done+
-    seoToolInfo("ytup");
+    '<div class="yt-studio"><div class="yt-studio-main">'+form+'</div>' +
+    '<div class="yt-studio-side">'+preview+queueHtml+recentHtml+'</div></div>'+
+    msg+done+seoToolInfo("ytup");
   ytBind(page);
   ytUpdate();
 }
+function slugPath(id){
+  return (window.CLIPFORGE_PAGE?"../":"")+(PAGE_SLUGS[id]||"")+"/";
+}
 function ytBind(page){
   var st=toolState.ytup;
-  initToolAnim(page, "ytup", !!(st.file||st.ytChannel||st.ytDoneId));
+  initToolAnim(page, "ytup", !!(st.ytQueue.length||st.ytChannel));
   var input=$("ytup-file");
   $$("[data-pick]",page).forEach(function(b){
     b.addEventListener("click",function(){
@@ -9140,8 +9463,8 @@ function ytBind(page){
     });
   });
   if(input) input.addEventListener("change",function(){
-    var f=input.files&&input.files[0]; input.value="";
-    if(f) ytSetFile(f);
+    var files=input.files; input.value="";
+    if(files&&files.length) ytAddFiles(files);
   });
   var drop=$("ytup-drop");
   if(drop){
@@ -9152,13 +9475,28 @@ function ytBind(page){
       drop.addEventListener(e,function(ev){ ev.preventDefault(); drop.classList.remove("over"); });
     });
     drop.addEventListener("drop",function(ev){
-      var f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];
-      if(f && !st.running) ytSetFile(f);
+      var files=ev.dataTransfer&&ev.dataTransfer.files;
+      if(files&&files.length&&!st.running) ytAddFiles(files);
     });
   }
+  $$("[data-go]",page).forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault(); go(a.dataset.go);
+    });
+  });
   if($("yt-connect")) $("yt-connect").addEventListener("click",ytConnect);
   if($("yt-disconnect")) $("yt-disconnect").addEventListener("click",ytDisconnect);
-  [["yt-title","ytTitle"],["yt-desc","ytDesc"],["yt-tags","ytTags"]].forEach(function(p){
+  if($("yt-channel")) $("yt-channel").addEventListener("change",function(){
+    var id=this.value;
+    st.ytChannels.forEach(function(c){ if(c.id===id) st.ytChannel=c; });
+    st.ytRecent=[]; ytFetchRecent(); ytRender();
+  });
+  if($("yt-title")) $("yt-title").addEventListener("input",function(){
+    st.ytTitle=this.value;
+    var it=ytSelItem(); if(it) it.title=this.value;
+    ytUpdate();
+  });
+  [["yt-desc","ytDesc"],["yt-tags","ytTags"]].forEach(function(p){
     if($(p[0])) $(p[0]).addEventListener("input",function(){
       st[p[1]]=this.value; ytUpdate();
     });
@@ -9170,19 +9508,151 @@ function ytBind(page){
     b.addEventListener("click",function(){
       var k=b.dataset.setting;
       st[k]=b.dataset.value;
+      if(k==="ytPriv"){ var it=ytSelItem(); if(it) it.priv=b.dataset.value; }
       $$('[data-setting="'+k+'"]',page).forEach(function(x){
         x.setAttribute("aria-pressed", x.dataset.value===b.dataset.value ? "true" : "false");
       });
       ytUpdate();
     });
   });
-  if($("ytup-run")) $("ytup-run").addEventListener("click",ytUpload);
+  $$("[data-qsel]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      st.ytSel=+b.dataset.qsel; ytRender();
+    });
+  });
+  $$("[data-qrm]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=+b.dataset.qrm, it=st.ytQueue[i];
+      if(it&&it.url) URL.revokeObjectURL(it.url);
+      st.ytQueue.splice(i,1);
+      if(st.ytSel>=st.ytQueue.length) st.ytSel=st.ytQueue.length-1;
+      ytRender();
+    });
+  });
+  if($("yt-thumb-pick")) $("yt-thumb-pick").addEventListener("click",function(){
+    if($("yt-thumb-file")) $("yt-thumb-file").click();
+  });
+  if($("yt-thumb-file")) $("yt-thumb-file").addEventListener("change",function(){
+    var f=this.files&&this.files[0]; this.value="";
+    if(!f) return;
+    if(st.ytThumbUrl) URL.revokeObjectURL(st.ytThumbUrl);
+    st.ytThumbFile=f; st.ytThumbUrl=URL.createObjectURL(f); ytRender();
+  });
+  if($("yt-thumb-rm")) $("yt-thumb-rm").addEventListener("click",function(){
+    if(st.ytThumbUrl) URL.revokeObjectURL(st.ytThumbUrl);
+    st.ytThumbFile=null; st.ytThumbUrl=""; ytRender();
+  });
+  if($("yt-schedule")) $("yt-schedule").addEventListener("change",function(){
+    st.ytSchedule=this.value; ytUpdate();
+  });
+  if($("yt-playlist")) $("yt-playlist").addEventListener("change",function(){
+    st.ytPlaylistId=this.value; ytRender();
+  });
+  if($("yt-playlist-name")) $("yt-playlist-name").addEventListener("input",function(){
+    st.ytPlaylistName=this.value;
+  });
+  if($("yt-cap-pick")) $("yt-cap-pick").addEventListener("click",function(){
+    if($("yt-cap-file")) $("yt-cap-file").click();
+  });
+  if($("yt-cap-file")) $("yt-cap-file").addEventListener("change",function(){
+    var f=this.files&&this.files[0]; this.value="";
+    if(f){ st.ytCapFile=f; ytRender(); }
+  });
+  if($("yt-cap-rm")) $("yt-cap-rm").addEventListener("click",function(){
+    st.ytCapFile=null; ytRender();
+  });
+  if($("yt-cap-lang")) $("yt-cap-lang").addEventListener("change",function(){
+    st.ytCapLang=this.value;
+  });
+  $$("[data-chap-t]",page).forEach(function(inp){
+    inp.addEventListener("input",function(){
+      st.ytChapters[+inp.dataset.chapT].t=inp.value; });
+  });
+  $$("[data-chap-title]",page).forEach(function(inp){
+    inp.addEventListener("input",function(){
+      st.ytChapters[+inp.dataset.chapTitle].title=inp.value; });
+  });
+  $$("[data-chap-rm]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      st.ytChapters.splice(+b.dataset.chapRm,1); ytRender();
+    });
+  });
+  if($("yt-chap-add")) $("yt-chap-add").addEventListener("click",function(){
+    st.ytChapters.push({t:st.ytChapters.length?"":"00:00",title:""});
+    ytRender();
+  });
+  if($("yt-tpl-name")) $("yt-tpl-name").addEventListener("input",function(){
+    st.ytTplName=this.value;
+  });
+  if($("yt-tpl-save")) $("yt-tpl-save").addEventListener("click",function(){
+    var name=st.ytTplName.trim()||("Template "+(st.ytTemplates.length+1));
+    st.ytTemplates.push(Object.assign({name:name},ytTplFromState(st)));
+    st.ytTplName=""; ytRender();
+  });
+  $$("[data-tpl-load]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=st.ytTemplates[+b.dataset.tplLoad]; if(!t) return;
+      st.ytDesc=t.desc||""; st.ytTags=t.tags||"";
+      st.ytCat=t.cat||"22"; st.ytPriv=t.priv||"private";
+      st.ytKids=t.kids||"no";
+      var it=ytSelItem(); if(it) it.priv=st.ytPriv;
+      ytRender();
+    });
+  });
+  $$("[data-tpl-del]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      st.ytTemplates.splice(+b.dataset.tplDel,1); ytRender();
+    });
+  });
+  if($("yt-tpl-export")) $("yt-tpl-export").addEventListener("click",function(){
+    var blob=new Blob([JSON.stringify(st.ytTemplates,null,2)],
+      {type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="clipforge-youtube-templates.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  });
+  if($("yt-tpl-import")) $("yt-tpl-import").addEventListener("click",function(){
+    if($("yt-tpl-file")) $("yt-tpl-file").click();
+  });
+  if($("yt-tpl-file")) $("yt-tpl-file").addEventListener("change",function(){
+    var f=this.files&&this.files[0]; this.value="";
+    if(!f) return;
+    f.text().then(function(t){
+      var arr=JSON.parse(t);
+      if(Array.isArray(arr)){
+        arr.forEach(function(x){
+          if(x&&typeof x==="object") st.ytTemplates.push({
+            name:String(x.name||"Template"),desc:String(x.desc||""),
+            tags:String(x.tags||""),cat:String(x.cat||"22"),
+            priv:String(x.priv||"private"),kids:String(x.kids||"no")});
+        });
+      }
+      ytRender();
+    }).catch(function(){ st.ytMsg=tt("ytUploadErr"); ytRender(); });
+  });
+  if($("yt-helper-btn")) $("yt-helper-btn").addEventListener("click",function(){
+    var it=ytSelItem();
+    st.ytSuggest=ytSuggest(st.ytTitle, it?it.file.name:"");
+    if(st.ytSuggest.desc && !st.ytDesc) st.ytDesc=st.ytSuggest.desc;
+    if(st.ytSuggest.tags && !st.ytTags) st.ytTags=st.ytSuggest.tags;
+    ytRender();
+  });
+  $$("[data-sug]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=st.ytSuggest.titles[+b.dataset.sug];
+      if(t){ st.ytTitle=t; var it=ytSelItem(); if(it) it.title=t; ytRender(); }
+    });
+  });
+  if($("ytup-run")) $("ytup-run").addEventListener("click",ytUploadQueue);
   if($("ytup-cancel")) $("ytup-cancel").addEventListener("click",function(){
     st.ytCancelled=true;
     if(st.ytXhr) try{ st.ytXhr.abort(); }catch(e){}
   });
   if($("yt-copy")) $("yt-copy").addEventListener("click",function(){
-    var link="https://youtu.be/"+st.ytDoneId, btn=this;
+    var link="https://youtu.be/"+(st.ytHistory[0]?st.ytHistory[0].id:""),
+        btn=this;
     function done(){ btn.textContent=tt("ytCopied"); }
     if(navigator.clipboard && navigator.clipboard.writeText)
       navigator.clipboard.writeText(link).then(done,function(){});
@@ -9193,59 +9663,70 @@ function ytBind(page){
       document.body.removeChild(ta);
     }
   });
-  if($("yt-another")) $("yt-another").addEventListener("click",function(){
-    st.file=null; st.ytTitle=""; st.ytDesc=""; st.ytTags="";
-    st.ytDoneId=""; st.ytMsg=""; st.ytPct=0; st.ytSent=0;
-    if(st.url){ URL.revokeObjectURL(st.url); st.url=null; }
-    ytRender();
-  });
 }
 function ytUpdate(){
   var st=toolState.ytup, sum=$("ytup-summary");
   if(!sum) return;
   var bits=[];
   if(st.ytChannel) bits.push("<b>"+esc(st.ytChannel.name)+"</b>");
-  if(st.file) bits.push(sizeText(st.file.size));
+  if(st.ytQueue.length) bits.push(num(st.ytQueue.length)+" × "+
+    esc(tt("ytQueue")));
   bits.push(esc(tt(st.ytPriv==="public"?"ytPrivPublic":
     st.ytPriv==="unlisted"?"ytPrivUnlisted":"ytPrivPrivate")));
+  if(st.ytSchedule) bits.push(esc(st.ytSchedule.replace("T"," ")));
   sum.innerHTML=bits.map(function(b,i){
     return (i?"<span>·</span>":"")+"<span>"+b+"</span>"; }).join("");
   if($("ytup-valid")) $("ytup-valid").textContent=ytValidMsg();
   if($("ytup-run")) $("ytup-run").disabled=!!ytValidMsg() || st.running;
 }
-function ytProgress(sent, total){
-  var st=toolState.ytup;
-  st.ytSent=sent;
-  st.ytPct=total ? Math.min(100, Math.floor(sent/total*100)) : 0;
-  if($("ytup-p-fill")) $("ytup-p-fill").style.width=st.ytPct+"%";
-  if($("ytup-p-pct")) $("ytup-p-pct").textContent=num(st.ytPct)+"%";
-  if($("ytup-p-status")) $("ytup-p-status").textContent=
-    sizeText(sent)+" / "+sizeText(total);
-}
-function ytFail(msg){
-  var st=toolState.ytup;
-  st.running=false; state.running=false; st.ytXhr=null;
-  st.ytMsg=msg; ytRender();
-}
-function ytUpload(){
+/* ---- upload pipeline ---- */
+function ytUploadQueue(){
   var st=toolState.ytup;
   if(st.running || ytValidMsg()) return;
   st.running=true; state.running=true; progressTool="ytup";
-  st.ytMsg=""; st.ytDoneId=""; st.ytCancelled=false; st.ytPct=0; st.ytSent=0;
+  st.ytMsg=""; st.ytCancelled=false;
   ytRender();
-  var file=st.file;
-  var meta={
+  var pending=st.ytQueue.filter(function(i){
+    return i.status==="ready"||i.status==="error"; });
+  var chain=Promise.resolve();
+  pending.forEach(function(item){
+    chain=chain.then(function(){
+      if(st.ytCancelled){ item.status="cancelled"; ytRender(); return; }
+      return ytUploadOne(item);
+    });
+  });
+  chain.then(function(){
+    st.running=false; state.running=false; st.ytXhr=null;
+    ytFetchRecent();
+    ytRender();
+  });
+}
+function ytMetaFor(item){
+  var st=toolState.ytup;
+  var status={privacyStatus:item.priv,
+    selfDeclaredMadeForKids:st.ytKids==="yes"};
+  if(st.ytSchedule){
+    status.privacyStatus="private";
+    status.publishAt=new Date(st.ytSchedule).toISOString();
+  }
+  return {
     snippet:{
-      title:st.ytTitle.trim().slice(0,100),
-      description:st.ytDesc||"",
+      title:item.title.trim().slice(0,100),
+      description:ytBuildDesc(st.ytDesc, st.ytChapters),
       tags:st.ytTags.split(",").map(function(t){ return t.trim(); })
              .filter(function(t){ return !!t; }).slice(0,30),
       categoryId:st.ytCat
     },
-    status:{privacyStatus:st.ytPriv,
-            selfDeclaredMadeForKids:st.ytKids==="yes"}
+    status:status
   };
-  fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",{
+}
+function ytUploadOne(item){
+  var st=toolState.ytup, file=item.file;
+  item.status="uploading"; item.pct=0; item.sent=0; item.error="";
+  item.notes=[];
+  st.ytSel=st.ytQueue.indexOf(item);
+  ytRender();
+  return fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",{
     method:"POST",
     headers:{
       Authorization:"Bearer "+st.ytToken,
@@ -9253,77 +9734,174 @@ function ytUpload(){
       "X-Upload-Content-Type":file.type||"video/*",
       "X-Upload-Content-Length":String(file.size)
     },
-    body:JSON.stringify(meta)
+    body:JSON.stringify(ytMetaFor(item))
   }).then(function(r){
-    if(r.status===401){ st.ytToken=null; st.ytChannel=null;
-      return ytFail(tt("ytAuthErr")); }
+    if(r.status===401){
+      st.ytToken=null; st.ytChannel=null;
+      item.status="error"; item.error=tt("ytAuthErr");
+      st.ytMsg=tt("ytAuthErr"); ytRender();
+      throw new Error("auth");
+    }
     if(!r.ok){
       return r.text().then(function(t){
-        if(/quota|uploadLimit/i.test(t)) return ytFail(tt("ytQuotaErr"));
-        return ytFail(tt("ytUploadErr"));
+        item.status="error";
+        item.error=/quota|uploadLimit/i.test(t)
+          ? tt("ytQuotaErr") : tt("ytUploadErr");
+        st.ytMsg=item.error; ytRender();
+        throw new Error("api");
       });
     }
     var session=r.headers.get("Location");
-    if(!session) return ytFail(tt("ytUploadErr"));
-    ytSendChunks(session, 0);
-  }).catch(function(){
-    if(st.ytCancelled) return ytFail(tt("ytCancelled"));
-    ytFail(tt("ytUploadErr"));
+    if(!session){
+      item.status="error"; item.error=tt("ytUploadErr"); ytRender();
+      throw new Error("api");
+    }
+    return ytSendChunks(item, session, 0);
+  }).then(function(id){
+    item.doneId=id; item.status="done"; item.pct=100;
+    st.ytHistory.unshift({id:id,title:item.title});
+    ytRender();
+    return ytPostSteps(item);
+  }).catch(function(e){
+    if(item.status==="uploading"){
+      item.status=st.ytCancelled?"cancelled":"error";
+      if(!item.error) item.error=st.ytCancelled
+        ? tt("ytCancelled") : tt("ytUploadErr");
+    }
+    ytRender();
   });
 }
-function ytSendChunks(session, start){
-  var st=toolState.ytup, file=st.file, CHUNK=8*1024*1024;
-  if(st.ytCancelled) return ytFail(tt("ytCancelled"));
-  if(start>=file.size) return ytFail(tt("ytUploadErr"));
-  var end=Math.min(start+CHUNK, file.size);
-  var xhr=new XMLHttpRequest();
-  st.ytXhr=xhr;
-  xhr.open("PUT", session, true);
-  xhr.setRequestHeader("Content-Range",
-    "bytes "+start+"-"+(end-1)+"/"+file.size);
-  if(file.type) xhr.setRequestHeader("Content-Type", file.type);
-  xhr.upload.onprogress=function(ev){
-    if(ev.lengthComputable) ytProgress(start+ev.loaded, file.size);
-  };
-  xhr.onload=function(){
-    st.ytXhr=null;
-    if(st.ytCancelled) return ytFail(tt("ytCancelled"));
-    if(xhr.status===200 || xhr.status===201){
-      var id="";
-      try{ id=JSON.parse(xhr.responseText).id||""; }catch(e){}
-      st.running=false; state.running=false;
-      st.ytPct=100; st.ytDoneId=id; st.ytMsg="";
-      ytRender();
-      var box=$("page-ytup")&&$("page-ytup").querySelector(".yt-done");
-      if(box) box.scrollIntoView({behavior:"smooth",block:"center"});
-      return;
-    }
-    if(xhr.status===308){
-      var range=xhr.getResponseHeader("Range");
-      var next=end;
-      if(range){
-        var m=/bytes=0-(\d+)/.exec(range);
-        if(m) next=parseInt(m[1],10)+1;
+function ytSendChunks(item, session, start){
+  var st=toolState.ytup, file=item.file, CHUNK=8*1024*1024;
+  return new Promise(function(resolve,reject){
+    if(st.ytCancelled) return reject(new Error("cancelled"));
+    if(start>=file.size) return reject(new Error("api"));
+    var end=Math.min(start+CHUNK, file.size);
+    var xhr=new XMLHttpRequest();
+    st.ytXhr=xhr;
+    xhr.open("PUT", session, true);
+    xhr.setRequestHeader("Content-Range",
+      "bytes "+start+"-"+(end-1)+"/"+file.size);
+    if(file.type) xhr.setRequestHeader("Content-Type", file.type);
+    xhr.upload.onprogress=function(ev){
+      if(ev.lengthComputable){
+        item.sent=start+ev.loaded;
+        item.pct=Math.min(100,Math.floor(item.sent/file.size*100));
+        var bar=document.querySelector(
+          '.yt-qitem[data-qi="'+st.ytQueue.indexOf(item)+'"] .yt-qbar i');
+        if(bar) bar.style.width=item.pct+"%";
       }
-      ytProgress(next, file.size);
-      return ytSendChunks(session, next);
-    }
-    if(xhr.status===401){ st.ytToken=null; st.ytChannel=null;
-      return ytFail(tt("ytAuthErr")); }
-    if(xhr.status===403 && /quota|uploadLimit/i.test(xhr.responseText||""))
-      return ytFail(tt("ytQuotaErr"));
-    ytFail(tt("ytUploadErr"));
-  };
-  xhr.onerror=function(){
-    st.ytXhr=null;
-    if(st.ytCancelled) return ytFail(tt("ytCancelled"));
-    ytFail(tt("ytUploadErr"));
-  };
-  xhr.onabort=function(){
-    st.ytXhr=null;
-    ytFail(tt("ytCancelled"));
-  };
-  xhr.send(file.slice(start, end));
+    };
+    xhr.onload=function(){
+      st.ytXhr=null;
+      if(st.ytCancelled) return reject(new Error("cancelled"));
+      if(xhr.status===200 || xhr.status===201){
+        var id="";
+        try{ id=JSON.parse(xhr.responseText).id||""; }catch(e){}
+        return id?resolve(id):reject(new Error("api"));
+      }
+      if(xhr.status===308){
+        var range=xhr.getResponseHeader("Range"), next=end;
+        if(range){
+          var m=/bytes=0-(\d+)/.exec(range);
+          if(m) next=parseInt(m[1],10)+1;
+        }
+        item.sent=next;
+        item.pct=Math.min(100,Math.floor(next/file.size*100));
+        return ytSendChunks(item, session, next).then(resolve,reject);
+      }
+      if(xhr.status===401){
+        st.ytToken=null; st.ytChannel=null;
+        item.error=tt("ytAuthErr"); st.ytMsg=item.error;
+        return reject(new Error("auth"));
+      }
+      if(xhr.status===403 && /quota|uploadLimit/i.test(xhr.responseText||"")){
+        item.error=tt("ytQuotaErr"); st.ytMsg=item.error;
+        return reject(new Error("quota"));
+      }
+      reject(new Error("api"));
+    };
+    xhr.onerror=function(){
+      st.ytXhr=null;
+      reject(new Error(st.ytCancelled?"cancelled":"api"));
+    };
+    xhr.onabort=function(){
+      st.ytXhr=null;
+      reject(new Error("cancelled"));
+    };
+    xhr.send(file.slice(start, end));
+  });
+}
+function ytPostSteps(item){
+  var st=toolState.ytup, steps=[];
+  if(st.ytThumbFile){
+    steps.push(fetch("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId="+
+      encodeURIComponent(item.doneId),{
+      method:"POST",
+      headers:{Authorization:"Bearer "+st.ytToken,
+        "Content-Type":st.ytThumbFile.type||"image/jpeg"},
+      body:st.ytThumbFile
+    }).then(function(r){
+      item.notes.push(tt("ytStepThumb")+": "+
+        (r.ok?tt("ytStepOk"):tt("ytStepFail")));
+    }).catch(function(){
+      item.notes.push(tt("ytStepThumb")+": "+tt("ytStepFail"));
+    }));
+  }
+  if(st.ytPlaylistId){
+    var plPromise;
+    if(st.ytPlaylistId==="__new"){
+      plPromise=ytApi("playlists?part=snippet,status",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          snippet:{title:(st.ytPlaylistName||item.title).slice(0,150)},
+          status:{privacyStatus:"public"}})
+      }).then(function(j){
+        st.ytPlaylistId=j.id;
+        st.ytPlaylists.push({id:j.id,
+          title:(j.snippet&&j.snippet.title)||st.ytPlaylistName});
+        return j.id;
+      });
+    }else plPromise=Promise.resolve(st.ytPlaylistId);
+    steps.push(plPromise.then(function(pid){
+      return ytApi("playlistItems?part=snippet",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({snippet:{playlistId:pid,
+          resourceId:{kind:"youtube#video",videoId:item.doneId}}})
+      });
+    }).then(function(){
+      item.notes.push(tt("ytStepPlaylist")+": "+tt("ytStepOk"));
+    }).catch(function(){
+      item.notes.push(tt("ytStepPlaylist")+": "+tt("ytStepFail"));
+    }));
+  }
+  if(st.ytCapFile){
+    steps.push(st.ytCapFile.arrayBuffer().then(function(buf){
+      var boundary="clipforge"+Date.now();
+      var meta=JSON.stringify({snippet:{videoId:item.doneId,
+        language:st.ytCapLang,name:"",isDraft:false}});
+      var head=new TextEncoder().encode(
+        "--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+
+        meta+"\r\n--"+boundary+
+        "\r\nContent-Type: application/octet-stream\r\n\r\n");
+      var tail=new TextEncoder().encode("\r\n--"+boundary+"--");
+      var body=new Blob([head,new Uint8Array(buf),tail]);
+      return fetch("https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet",{
+        method:"POST",
+        headers:{Authorization:"Bearer "+st.ytToken,
+          "Content-Type":"multipart/related; boundary="+boundary},
+        body:body
+      });
+    }).then(function(r){
+      item.notes.push(tt("ytStepCaption")+": "+
+        (r.ok?tt("ytStepOk"):tt("ytStepFail")));
+    }).catch(function(){
+      item.notes.push(tt("ytStepCaption")+": "+tt("ytStepFail"));
+    }));
+  }
+  return Promise.all(steps).then(function(){ ytRender(); });
 }
 
 /* YouTube Uploader UI strings + SEO/landing content (bn/en/hi),
@@ -11469,7 +12047,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.5.0";
+var APP_VERSION="1.6.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -11555,6 +12133,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.6.0","2026-12-15","tool",{
+  bn:["YouTube আপলোডার এখন পূর্ণ স্টুডিও","থাম্বনেইল, সময় ঠিক করে প্রকাশ, প্লেলিস্ট, SRT ক্যাপশন, অধ্যায়, একসঙ্গে অনেক ভিডিওর সারি, মেটাডেটা টেমপ্লেট, শিরোনাম-ট্যাগ সহায়ক, চ্যানেলের হিসাব আর সাম্প্রতিক আপলোড — সব এক স্টুডিও পেজে।"],
+  en:["YouTube Uploader is now a full studio","Custom thumbnail, scheduled publish, playlists, SRT captions, chapters, a bulk upload queue, metadata templates, a title and tags helper, channel stats and recent uploads — one studio page."],
+  hi:["YouTube अपलोडर अब पूरा स्टूडियो","कस्टम थंबनेल, समय तय करके प्रकाशन, प्लेलिस्ट, SRT कैप्शन, अध्याय, कई वीडियो की कतार, मेटाडेटा टेम्पलेट, शीर्षक-टैग सहायक, चैनल आँकड़े और हाल के अपलोड — एक स्टूडियो पेज पर।"]}],
  ["1.5.0","2026-12-15","tool",{
   bn:["YouTube আপলোডার টুল","নিজের YouTube চ্যানেল যুক্ত করে ClipForge থেকেই সরাসরি ভিডিও আপলোড — শিরোনাম, ট্যাগ, গোপনীয়তাসহ, ফাইল ব্রাউজার থেকে সরাসরি YouTube-এ। এখন টেস্টিং পর্যায়ে: শুধু অনুমোদিত অ্যাকাউন্ট যুক্ত হতে পারবে।"],
   en:["YouTube Uploader tool","Connect your own YouTube channel and upload straight from ClipForge — title, tags and privacy included, file sent browser to YouTube directly. In testing for now: only approved accounts can connect."],
@@ -11727,6 +12309,8 @@ var LANG_COUNT_OV={"bn":{"feat5T":"১০টি ভাষায়","feat5P":"En
   for(var k in YTT.en) TT[l][k]=YTT.en[k]; });
 Object.keys(YT_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT_UI[l]) TT[l][k]=YT_UI[l][k]; });
+Object.keys(YT2_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
+  for(var k in YT2_UI[l]) TT[l][k]=YT2_UI[l][k]; });
 
 collectI18n();
 syncTheme();

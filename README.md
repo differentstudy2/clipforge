@@ -140,6 +140,29 @@ not deployed).
 
 ## What's new in this update
 
+- **YouTube Uploader studio** (v1.6.0, 2026-12-15): the uploader became a
+  complete professional studio — left metadata form / right preview +
+  queue on desktop, stacked on mobile. Added: custom thumbnail upload
+  (`thumbnails.set`, verified-channel limit stated, link to Thumbnail
+  Maker), scheduled publish (`publishAt`, uploads private), playlist
+  pick/create + add after upload, SRT captions insert with language,
+  chapters helper appended to the description, channel switcher with
+  stats (subs/views/videos) and recent uploads with view counts, bulk
+  queue (multiple files, per-item title/privacy, sequential resumable
+  uploads, per-item progress/status/cancel, quota warning), metadata
+  templates (session-only + JSON export/import, no localStorage per the
+  cookie policy), a local title/description/tags helper (labelled not
+  AI), session upload history, and a split-then-upload bridge to the
+  Video Splitter. Scope gained `youtube.force-ssl` (needed for
+  captions/playlists/thumbnails), so connected users re-consent on next
+  connect; Client ID unchanged, token still memory-only. Core UI strings
+  in all 10 languages (`YT2_UI`), prose bn/en/hi + English fallback.
+  APP_VERSION 1.5.0 → 1.6.0 with timeline entry; cache
+  `?v=20261215-ytstudio`. Built by `tools-build/build_yt_studio.py`
+  (+ `yt_studio_block.js`, `yt_studio.css`); checked by
+  `tools-build/verify_yt_studio.js`. Real OAuth/upload still needs the
+  owner test as a test user.
+
 - **YouTube Uploader tool** (45 total, v1.5.0, 2026-12-15): connect your own
   YouTube channel with Google Identity Services (public Client ID from the
   `deshexam-youtube` Cloud project, no secret in the app) and upload a video
@@ -411,7 +434,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytuploader`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-ytstudio`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -436,6 +459,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 YouTube Uploader studio (v1.6.0): thumbnail, schedule,
+  playlists, SRT captions, chapters, bulk queue, metadata templates,
+  title/tags helper, channel stats/recent/history, split bridge;
+  scope +youtube.force-ssl (re-consent on connect). 45 live tools,
+  sitemap 55 URLs. Cache `?v=20261215-ytstudio`.
 - 2026-12-15 YouTube Uploader (v1.5.0): direct browser-to-YouTube API
   upload tool at `/youtube-uploader/` (GIS token client + resumable
   upload, token in memory only); Testing-mode/private-lock/quota limits

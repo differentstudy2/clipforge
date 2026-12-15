@@ -2366,3 +2366,43 @@
 .yt-link{word-break:break-all;font-size:15px;margin:0 0 14px}
 .yt-done-btns{display:flex;gap:10px;flex-wrap:wrap}
 #page-ytup .progress[hidden]{display:none}
+
+/* ===== YouTube Uploader studio (v1.6.0) ===== */
+.yt-studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);
+  gap:18px;align-items:start}
+.yt-studio-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.yt-studio-main{min-width:0}
+.yt-sec{margin:0 0 12px;font-size:16px}
+.yt-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.yt-row .w-text{flex:1;min-width:120px}
+.yt-chap-t{max-width:96px;flex:0 0 96px}
+.yt-thumb-prev{width:100%;max-width:320px;aspect-ratio:16/9;object-fit:cover;
+  border-radius:12px;border:1px solid var(--line2);display:block}
+.yt-stats{display:flex;gap:18px;flex-wrap:wrap}
+.yt-stats span{display:flex;flex-direction:column;align-items:center}
+.yt-stats b{font-size:17px}
+.yt-stats small{color:var(--muted);font-size:12px}
+.yt-chan-pick{margin-top:14px}
+.yt-queue{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.yt-qitem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.yt-qitem.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.yt-qmain{flex:1;min-width:160px;text-align:start;background:none;border:0;
+  color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;
+  font:inherit;padding:0}
+.yt-qmain small{color:var(--muted)}
+.yt-notes{color:var(--muted);font-size:12px}
+.yt-qbar{flex-basis:100%;height:8px;border-radius:99px;overflow:hidden;
+  background:var(--line2)}
+.yt-qbar i{display:block;height:100%;background:var(--accent);
+  transition:width .25s ease}
+.yt-recent,.yt-tpls,.yt-suggest{list-style:none;margin:0 0 14px;padding:0;
+  display:flex;flex-direction:column;gap:8px}
+.yt-recent li,.yt-tpls li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.yt-tpls li b{margin-inline-end:auto}
+.yt-suggest li .btn{white-space:normal;text-align:start}
+.yt-cap-lang{max-width:180px}
+@media (max-width:980px){
+  .yt-studio{grid-template-columns:1fr}
+  .yt-studio-side{order:-1}
+}
