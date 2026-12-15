@@ -142,6 +142,17 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio rail scroll** (v2.8.2, 2026-12-16): owner screenshot —
+  12 rail items overflowed short viewports, flex items shrank and
+  labels were cut, scrollbar was hidden. Rail now `overflow-y:auto`
+  with thin hover scrollbar, items `flex:0 0 auto` (min-height
+  52px), labels wrap instead of clipping, no horizontal overflow;
+  scroll position preserved across re-renders and the active item
+  scrolls into view; mobile rail scrolls horizontally. APP_VERSION
+  2.8.1 → 2.8.2, timeline entry, cache `?v=20261216-railscroll`,
+  SW `clipforge-shell-v2.8.2`. QC 10/10
+  (`tools-build/verify_railscroll.js`).
+
 - **Studio header flush + rail icons** (v2.8.1, 2026-12-16): owner
   screenshots — grey gap above Studio topbar (`.page` padding-top
   26px) and Analytics/Calendar/Account rail links had no icons.
@@ -973,6 +984,9 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio rail scroll (v2.8.2): rail overflow-y auto,
+  thin hover scrollbar, items never shrink, labels whole, active
+  item into view. QC 10/10. Cache `?v=20261216-railscroll`.
 - 2026-12-16 Studio header flush + rail icons (v2.8.1): topbar
   sticky top:0, zero top gap; Analytics/Calendar/Account icons.
   QC 10/10. Cache `?v=20261216-stickyhead`.

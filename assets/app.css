@@ -3660,3 +3660,32 @@ a.st-rail-link:hover{background:var(--st-panel2);color:var(--st-ink)}
 a.st-rail-link.on{background:var(--st-panel2);color:var(--st-ink);font-weight:700}
 a.st-rail-link.on .st-rail-ic{color:var(--st-org,#ff7a18)}
 @media(max-width:820px){a.st-rail-link{flex:0 0 auto;padding:7px 10px}}
+
+/* v2.8.2: Studio rail scroll (owner screenshot) — 12 rail items overflow
+   short viewports; flex items were shrinking and labels got cut, and the
+   scrollbar was hidden. Rail now scrolls with a thin hover scrollbar,
+   items never shrink, labels stay whole. */
+.st-app .st-rail{overflow-y:auto;overflow-x:hidden;min-height:0;
+ scrollbar-width:thin;scrollbar-color:transparent transparent;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.st-app .st-rail:hover,.st-app .st-rail:focus-within{
+ scrollbar-color:rgba(127,127,127,.55) transparent}
+.st-app .st-rail::-webkit-scrollbar{width:5px;height:5px}
+.st-app .st-rail::-webkit-scrollbar-track{background:transparent}
+.st-app .st-rail::-webkit-scrollbar-thumb{background:transparent;
+ border-radius:99px}
+.st-app .st-rail:hover::-webkit-scrollbar-thumb,
+.st-app .st-rail:focus-within::-webkit-scrollbar-thumb{
+ background:rgba(127,127,127,.55)}
+.st-app .st-rail>*{flex:0 0 auto}
+.st-app .st-rail-btn{min-height:52px}
+.st-rail-tx{overflow:visible;text-overflow:clip;white-space:normal;
+ overflow-wrap:anywhere}
+.st-rail-links{flex:0 0 auto}
+@media(max-width:820px){
+ .st-app .st-rail{flex-direction:row;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin}
+ .st-app .st-rail-btn{min-height:0}
+ .st-rail-links{display:flex;flex-direction:row;margin-top:0;
+  padding-top:0;border-top:0}
+}

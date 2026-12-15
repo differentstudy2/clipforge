@@ -13130,7 +13130,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.8.1";
+var APP_VERSION="2.8.2";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13216,6 +13216,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.8.2","2026-12-16","fix",{
+  bn:["Studio rail-এ scroll","বাঁয়ের icon rail-এ এখন scroll আছে — ছোট screen-এও AI Tools থেকে Account পর্যন্ত সব item-এ পৌঁছানো যাবে, label আর কাটবে না। যেই item-টা খোলা আছে, সেটা নিজে থেকে চোখের সামনে আসবে।"],
+  en:["Scroll in the Studio rail","The left icon rail now scrolls — on short screens every item from AI Tools to Account is reachable and labels are no longer cut off. The open item scrolls itself into view."],
+  hi:["Studio rail में scroll","बाएँ icon rail में अब scroll है — छोटी screen पर भी AI Tools से Account तक हर item तक पहुँचा जा सकेगा, label नहीं कटेंगे। जो item खुला है, वह खुद सामने आ जाएगा।"]}],
  ["2.8.1","2026-12-16","fix",{
   bn:["Studio header একদম ওপরে, rail-এ icon","Studio-র header এখন viewport-এর একদম ওপরে লেগে থাকে — ওপরে কোনো ফাঁকা জায়গা নেই, scroll করলেও সব screen-এ দেখা যায়। বাঁয়ের rail-এর নিচে Analytics, Calendar আর Account-এরও এখন অন্য item-এর মতো icon আছে।"],
   en:["Studio header flush to the top, rail icons complete","The Studio header now sits flush against the top of the viewport — no grey gap above it — and stays visible while scrolling on every screen. Analytics, Calendar and Account at the bottom of the left rail now have icons like every other rail item."],
@@ -15938,6 +15942,8 @@ function stStockAdd(id,title){
 }
 function renderStudio(){
   var page=$("page-studio"); if(!page) return;
+  var oldRail=page.querySelector(".st-rail");
+  if(oldRail) ST.railScroll=oldRail.scrollTop;
   var total=stTotal();
   /* v2.5.0: one full workspace screen at a time — no popup modals.
      Export/publish/dashboard/analytics/calendar/account replace the
@@ -16535,6 +16541,17 @@ function renderStudio(){
    '<input type="file" id="st-project-file" class="sr" accept=".json,application/json" aria-label="'+esc(stT("stLoadProject"))+'" />'+
    '<h1 class="sr">'+esc(stT("stSeoTitle"))+'</h1>';
   stBind(page);
+  var railEl=page.querySelector(".st-rail");
+  if(railEl){
+    if(ST.railScroll) railEl.scrollTop=ST.railScroll;
+    var onEl=railEl.querySelector(".st-rail-btn.on");
+    if(onEl){
+      var rTop=onEl.offsetTop, rBot=rTop+onEl.offsetHeight;
+      if(rTop<railEl.scrollTop||rBot>railEl.scrollTop+railEl.clientHeight)
+        onEl.scrollIntoView({block:"nearest"});
+    }
+    railEl.addEventListener("scroll",function(){ ST.railScroll=railEl.scrollTop; },{passive:true});
+  }
 }
 function stSeqStop(){
   ST.playing=false;
