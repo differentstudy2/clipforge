@@ -8723,7 +8723,10 @@ Object.assign(LAND_GUIDE,{"ringtone":{"bn":"সেটিং বাছাই: স
    App is in Google Testing mode: only approved test users can connect,
    and YouTube may lock API uploads to private until the app audit. */
 var YT_CLIENT_ID="1093486741130-vlu3420m8ffumqf5rvmbmjtvsp42iinh.apps.googleusercontent.com";
-var YT_SCOPE="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl";
+var YT_SCOPE="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/drive.file";
+/* Public browser key, referrer-restricted (Vercel domain + localhost:8000), Drive + Picker APIs only — safe in client code. */
+var YT_PICKER_KEY="AIzaSyBhy9vk1DiMcs-_43Wuk2sjCcm7bBTyESw";
+var YT_APP_ID="1093486741130";
 var YT_UI={
 en:{ytConnect:"Connect YouTube",ytDisconnect:"Disconnect",ytConnectedAs:"Connected channel",
  ytConnectNote:"Sign in on Google's own page and approve upload access. ClipForge never sees your password.",
@@ -8956,6 +8959,140 @@ ur:{ytStarting:"اپ لوڈ شروع ہو رہا ہے…",ytRetry:"دوبارہ 
 /* es/pt/fr/de/ar/id/ur packs overwrite TT later; build script merges
    YT_UI into every language again right before collectI18n(). */
 
+
+/* Drive + URL import strings (v1.7.0), all 10 languages. */
+var YT4_UI={
+en:{ytImport:"Import a video",ytDriveBtn:"Import from Google Drive",
+ ytDriveNote:"Pick videos from your Drive. Each file downloads to this browser first, then uploads to YouTube — large files take longer and use memory. Connecting asks Google for Drive permission for the files you pick.",
+ ytUrlPh:"Paste a direct video file link (https://…/video.mp4)",
+ ytUrlBtn:"Import from URL",
+ ytUrlNote:"Direct video file links only. YouTube or Facebook page links will not work, and some sites block browser downloads.",
+ ytImporting:"Importing",ytImported:"Added to the queue",
+ ytImportCancel:"Cancel import",ytImportCancelled:"Import cancelled. Nothing was added.",
+ ytDriveNeedConnect:"Connect your YouTube channel first — Drive import uses the same Google sign-in, and Google will ask for Drive permission.",
+ ytDriveErr:"Google Drive import failed. Reconnect and try again, or download the file and add it here.",
+ ytUrlBad:"That is not a valid http(s) link.",
+ ytUrlCors:"That site does not allow browser downloads (CORS). Download the file yourself, then add it with Add videos.",
+ ytUrlNotVideo:"That link is not a video file. Use a direct link ending in .mp4, .mov, .webm or similar — page links do not work.",
+ ytUrlHttp:"The link could not be downloaded (server error). Check the link and try again."},
+bn:{ytImport:"ভিডিও আমদানি করুন",ytDriveBtn:"Google Drive থেকে আমদানি",
+ ytDriveNote:"আপনার Drive থেকে ভিডিও বাছুন। প্রতিটা ফাইল আগে এই browser-এ নামবে, তারপর YouTube-এ উঠবে — বড় ফাইলে সময় ও memory বেশি লাগবে। যুক্ত হওয়ার সময় বাছা ফাইলের জন্য Google Drive-এর অনুমতি চাইবে।",
+ ytUrlPh:"সরাসরি ভিডিও ফাইলের link বসান (https://…/video.mp4)",
+ ytUrlBtn:"URL থেকে আমদানি",
+ ytUrlNote:"শুধু সরাসরি ভিডিও ফাইলের link। YouTube বা Facebook পেজের link চলবে না, আর কিছু site browser download বন্ধ রাখে।",
+ ytImporting:"আমদানি হচ্ছে",ytImported:"queue-তে যোগ হয়েছে",
+ ytImportCancel:"আমদানি বাতিল",ytImportCancelled:"আমদানি বাতিল হয়েছে। কিছু যোগ হয়নি।",
+ ytDriveNeedConnect:"আগে YouTube channel যুক্ত করুন — Drive আমদানিতে একই Google sign-in লাগে, আর Google Drive-এর অনুমতি চাইবে।",
+ ytDriveErr:"Google Drive থেকে আমদানি ব্যর্থ। আবার যুক্ত হয়ে চেষ্টা করুন, নয়তো ফাইল নামিয়ে এখানে যোগ করুন।",
+ ytUrlBad:"এটা ঠিক http(s) link নয়।",
+ ytUrlCors:"ওই site browser download-এর অনুমতি দেয় না (CORS)। ফাইলটা নিজে নামিয়ে Add videos দিয়ে যোগ করুন।",
+ ytUrlNotVideo:"এই link-টা ভিডিও ফাইল নয়। .mp4, .mov, .webm জাতীয় সরাসরি link দিন — পেজের link চলবে না।",
+ ytUrlHttp:"link-টা নামানো গেল না (server error)। link দেখে আবার চেষ্টা করুন।"},
+hi:{ytImport:"वीडियो आयात करें",ytDriveBtn:"Google Drive से आयात",
+ ytDriveNote:"अपने Drive से वीडियो चुनें। हर फ़ाइल पहले इस browser में उतरेगी, फिर YouTube पर चढ़ेगी — बड़ी फ़ाइल में समय और memory ज़्यादा लगेगी। जुड़ते समय चुनी फ़ाइलों के लिए Google Drive अनुमति माँगेगा।",
+ ytUrlPh:"सीधा वीडियो फ़ाइल link डालें (https://…/video.mp4)",
+ ytUrlBtn:"URL से आयात",
+ ytUrlNote:"सिर्फ़ सीधे वीडियो फ़ाइल link। YouTube या Facebook पेज link नहीं चलेगा, और कुछ site browser download रोकती हैं।",
+ ytImporting:"आयात हो रहा है",ytImported:"queue में जुड़ गया",
+ ytImportCancel:"आयात रद्द",ytImportCancelled:"आयात रद्द हुआ। कुछ नहीं जुड़ा।",
+ ytDriveNeedConnect:"पहले YouTube channel जोड़ें — Drive आयात में वही Google sign-in लगता है, और Google Drive अनुमति माँगेगा।",
+ ytDriveErr:"Google Drive आयात विफल। फिर जुड़कर कोशिश करें, या फ़ाइल उतारकर यहाँ जोड़ें।",
+ ytUrlBad:"यह सही http(s) link नहीं है।",
+ ytUrlCors:"वह site browser download की अनुमति नहीं देती (CORS)। फ़ाइल खुद उतारकर Add videos से जोड़ें।",
+ ytUrlNotVideo:"यह link वीडियो फ़ाइल नहीं है। .mp4, .mov, .webm जैसा सीधा link दें — पेज link नहीं चलेगा।",
+ ytUrlHttp:"link उतारा नहीं जा सका (server error)। link जाँचकर फिर कोशिश करें।"},
+es:{ytImport:"Importar un vídeo",ytDriveBtn:"Importar de Google Drive",
+ ytDriveNote:"Elige vídeos de tu Drive. Cada archivo se descarga primero a este navegador y luego sube a YouTube: los archivos grandes tardan más y usan memoria. Al conectar, Google pedirá permiso de Drive para los archivos elegidos.",
+ ytUrlPh:"Pega un enlace directo a un vídeo (https://…/video.mp4)",
+ ytUrlBtn:"Importar de URL",
+ ytUrlNote:"Solo enlaces directos a archivos de vídeo. Los enlaces de páginas de YouTube o Facebook no funcionan, y algunos sitios bloquean la descarga en el navegador.",
+ ytImporting:"Importando",ytImported:"Añadido a la cola",
+ ytImportCancel:"Cancelar importación",ytImportCancelled:"Importación cancelada. No se añadió nada.",
+ ytDriveNeedConnect:"Conecta primero tu canal de YouTube: la importación de Drive usa el mismo inicio de sesión de Google, que pedirá permiso de Drive.",
+ ytDriveErr:"La importación de Google Drive falló. Vuelve a conectar e inténtalo, o descarga el archivo y añádelo aquí.",
+ ytUrlBad:"Ese no es un enlace http(s) válido.",
+ ytUrlCors:"Ese sitio no permite descargas en el navegador (CORS). Descarga el archivo tú mismo y añádelo con Añadir vídeos.",
+ ytUrlNotVideo:"Ese enlace no es un archivo de vídeo. Usa un enlace directo .mp4, .mov, .webm o similar; los enlaces de página no funcionan.",
+ ytUrlHttp:"No se pudo descargar el enlace (error del servidor). Revisa el enlace e inténtalo de nuevo."},
+pt:{ytImport:"Importar um vídeo",ytDriveBtn:"Importar do Google Drive",
+ ytDriveNote:"Escolha vídeos do seu Drive. Cada arquivo baixa primeiro para este navegador e depois sobe para o YouTube — arquivos grandes demoram mais e usam memória. Ao conectar, o Google pedirá permissão do Drive para os arquivos escolhidos.",
+ ytUrlPh:"Cole um link direto de vídeo (https://…/video.mp4)",
+ ytUrlBtn:"Importar de URL",
+ ytUrlNote:"Apenas links diretos de arquivo de vídeo. Links de páginas do YouTube ou Facebook não funcionam, e alguns sites bloqueiam download no navegador.",
+ ytImporting:"Importando",ytImported:"Adicionado à fila",
+ ytImportCancel:"Cancelar importação",ytImportCancelled:"Importação cancelada. Nada foi adicionado.",
+ ytDriveNeedConnect:"Conecte primeiro seu canal do YouTube — a importação do Drive usa o mesmo login do Google, que pedirá permissão do Drive.",
+ ytDriveErr:"A importação do Google Drive falhou. Reconecte e tente de novo, ou baixe o arquivo e adicione aqui.",
+ ytUrlBad:"Esse não é um link http(s) válido.",
+ ytUrlCors:"Esse site não permite download no navegador (CORS). Baixe o arquivo você mesmo e adicione com Adicionar vídeos.",
+ ytUrlNotVideo:"Esse link não é um arquivo de vídeo. Use link direto .mp4, .mov, .webm ou similar — links de página não funcionam.",
+ ytUrlHttp:"Não foi possível baixar o link (erro do servidor). Confira o link e tente de novo."},
+fr:{ytImport:"Importer une vidéo",ytDriveBtn:"Importer de Google Drive",
+ ytDriveNote:"Choisissez des vidéos dans votre Drive. Chaque fichier se télécharge d'abord dans ce navigateur, puis part sur YouTube — les gros fichiers prennent plus de temps et de mémoire. À la connexion, Google demandera l'autorisation Drive pour les fichiers choisis.",
+ ytUrlPh:"Collez un lien direct de vidéo (https://…/video.mp4)",
+ ytUrlBtn:"Importer depuis une URL",
+ ytUrlNote:"Liens directs de fichiers vidéo uniquement. Les liens de pages YouTube ou Facebook ne fonctionnent pas, et certains sites bloquent le téléchargement navigateur.",
+ ytImporting:"Importation",ytImported:"Ajouté à la file",
+ ytImportCancel:"Annuler l'import",ytImportCancelled:"Import annulé. Rien n'a été ajouté.",
+ ytDriveNeedConnect:"Connectez d'abord votre chaîne YouTube — l'import Drive utilise la même connexion Google, qui demandera l'autorisation Drive.",
+ ytDriveErr:"L'import Google Drive a échoué. Reconnectez-vous et réessayez, ou téléchargez le fichier et ajoutez-le ici.",
+ ytUrlBad:"Ce n'est pas un lien http(s) valide.",
+ ytUrlCors:"Ce site n'autorise pas le téléchargement navigateur (CORS). Téléchargez le fichier vous-même, puis ajoutez-le avec Ajouter des vidéos.",
+ ytUrlNotVideo:"Ce lien n'est pas un fichier vidéo. Utilisez un lien direct .mp4, .mov, .webm ou similaire — les liens de page ne fonctionnent pas.",
+ ytUrlHttp:"Le lien n'a pas pu être téléchargé (erreur serveur). Vérifiez le lien et réessayez."},
+de:{ytImport:"Video importieren",ytDriveBtn:"Aus Google Drive importieren",
+ ytDriveNote:"Videos aus Ihrem Drive wählen. Jede Datei lädt zuerst in diesen Browser und dann zu YouTube hoch — große Dateien dauern länger und brauchen Speicher. Beim Verbinden fragt Google nach Drive-Berechtigung für die gewählten Dateien.",
+ ytUrlPh:"Direkten Video-Link einfügen (https://…/video.mp4)",
+ ytUrlBtn:"Aus URL importieren",
+ ytUrlNote:"Nur direkte Video-Datei-Links. YouTube- oder Facebook-Seitenlinks funktionieren nicht, und manche Seiten blockieren Browser-Downloads.",
+ ytImporting:"Import läuft",ytImported:"Zur Warteschlange hinzugefügt",
+ ytImportCancel:"Import abbrechen",ytImportCancelled:"Import abgebrochen. Nichts wurde hinzugefügt.",
+ ytDriveNeedConnect:"Zuerst YouTube-Kanal verbinden — Drive-Import nutzt dieselbe Google-Anmeldung, Google fragt nach Drive-Berechtigung.",
+ ytDriveErr:"Google-Drive-Import fehlgeschlagen. Erneut verbinden und versuchen, oder Datei herunterladen und hier hinzufügen.",
+ ytUrlBad:"Das ist kein gültiger http(s)-Link.",
+ ytUrlCors:"Diese Seite erlaubt keine Browser-Downloads (CORS). Datei selbst herunterladen und mit Videos hinzufügen ergänzen.",
+ ytUrlNotVideo:"Dieser Link ist keine Videodatei. Direkten .mp4-, .mov-, .webm-Link o. ä. nutzen — Seitenlinks funktionieren nicht.",
+ ytUrlHttp:"Link konnte nicht heruntergeladen werden (Serverfehler). Link prüfen und erneut versuchen."},
+ar:{ytImport:"استيراد فيديو",ytDriveBtn:"الاستيراد من Google Drive",
+ ytDriveNote:"اختر فيديوهات من Drive. يُنزَّل كل ملف أولًا إلى هذا المتصفح ثم يُرفع إلى YouTube — الملفات الكبيرة تستغرق وقتًا وذاكرة أكثر. عند الاتصال سيطلب Google إذن Drive للملفات المختارة.",
+ ytUrlPh:"الصق رابط ملف فيديو مباشر (https://…/video.mp4)",
+ ytUrlBtn:"الاستيراد من URL",
+ ytUrlNote:"روابط ملفات فيديو مباشرة فقط. روابط صفحات YouTube أو Facebook لا تعمل، وبعض المواقع تمنع التنزيل عبر المتصفح.",
+ ytImporting:"جارٍ الاستيراد",ytImported:"أُضيف إلى القائمة",
+ ytImportCancel:"إلغاء الاستيراد",ytImportCancelled:"أُلغي الاستيراد. لم يُضف شيء.",
+ ytDriveNeedConnect:"صِل قناة YouTube أولًا — استيراد Drive يستخدم تسجيل دخول Google نفسه، وسيطلب Google إذن Drive.",
+ ytDriveErr:"فشل الاستيراد من Google Drive. أعد الاتصال وحاول مجددًا، أو نزّل الملف وأضفه هنا.",
+ ytUrlBad:"هذا ليس رابط http(s) صالحًا.",
+ ytUrlCors:"هذا الموقع لا يسمح بالتنزيل عبر المتصفح (CORS). نزّل الملف بنفسك ثم أضفه بزر إضافة فيديوهات.",
+ ytUrlNotVideo:"هذا الرابط ليس ملف فيديو. استخدم رابطًا مباشرًا .mp4 أو .mov أو .webm — روابط الصفحات لا تعمل.",
+ ytUrlHttp:"تعذّر تنزيل الرابط (خطأ خادم). تحقق من الرابط وحاول مجددًا."},
+id:{ytImport:"Impor video",ytDriveBtn:"Impor dari Google Drive",
+ ytDriveNote:"Pilih video dari Drive Anda. Setiap file diunduh dulu ke browser ini, lalu diunggah ke YouTube — file besar lebih lama dan memakai memori. Saat terhubung, Google meminta izin Drive untuk file yang dipilih.",
+ ytUrlPh:"Tempel link file video langsung (https://…/video.mp4)",
+ ytUrlBtn:"Impor dari URL",
+ ytUrlNote:"Hanya link file video langsung. Link halaman YouTube atau Facebook tidak berfungsi, dan sebagian situs memblokir unduhan browser.",
+ ytImporting:"Mengimpor",ytImported:"Ditambah ke antrean",
+ ytImportCancel:"Batalkan impor",ytImportCancelled:"Impor dibatalkan. Tidak ada yang ditambahkan.",
+ ytDriveNeedConnect:"Hubungkan kanal YouTube dulu — impor Drive memakai login Google yang sama, dan Google akan meminta izin Drive.",
+ ytDriveErr:"Impor Google Drive gagal. Hubungkan ulang dan coba lagi, atau unduh file dan tambahkan di sini.",
+ ytUrlBad:"Itu bukan link http(s) yang valid.",
+ ytUrlCors:"Situs itu tidak mengizinkan unduhan browser (CORS). Unduh file sendiri, lalu tambahkan dengan Tambah video.",
+ ytUrlNotVideo:"Link itu bukan file video. Gunakan link langsung .mp4, .mov, .webm atau sejenisnya — link halaman tidak berfungsi.",
+ ytUrlHttp:"Link tidak dapat diunduh (kesalahan server). Periksa link dan coba lagi."},
+ur:{ytImport:"ویڈیو درآمد کریں",ytDriveBtn:"Google Drive سے درآمد",
+ ytDriveNote:"اپنے Drive سے ویڈیوز چنیں۔ ہر فائل پہلے اس براؤزر میں اترے گی، پھر YouTube پر چڑھے گی — بڑی فائل میں وقت اور میموری زیادہ لگے گی۔ جڑتے وقت Google چنی فائلوں کے لیے Drive اجازت مانگے گا۔",
+ ytUrlPh:"براہ راست ویڈیو فائل لنک لگائیں (https://…/video.mp4)",
+ ytUrlBtn:"URL سے درآمد",
+ ytUrlNote:"صرف براہ راست ویڈیو فائل لنک۔ YouTube یا Facebook صفحے کے لنک نہیں چلیں گے، اور کچھ سائٹس براؤزر ڈاؤن لوڈ روکتی ہیں۔",
+ ytImporting:"درآمد ہو رہا ہے",ytImported:"قطار میں شامل ہو گیا",
+ ytImportCancel:"درآمد منسوخ",ytImportCancelled:"درآمد منسوخ ہوئی۔ کچھ شامل نہیں ہوا۔",
+ ytDriveNeedConnect:"پہلے YouTube چینل جوڑیں — Drive درآمد میں وہی Google سائن ان لگتا ہے، اور Google Drive اجازت مانگے گا۔",
+ ytDriveErr:"Google Drive درآمد ناکام۔ دوبارہ جڑ کر کوشش کریں، یا فائل اتار کر یہاں شامل کریں۔",
+ ytUrlBad:"یہ درست http(s) لنک نہیں۔",
+ ytUrlCors:"وہ سائٹ براؤزر ڈاؤن لوڈ کی اجازت نہیں دیتی (CORS)۔ فائل خود اتار کر ویڈیوز شامل کریں سے جوڑیں۔",
+ ytUrlNotVideo:"یہ لنک ویڈیو فائل نہیں۔ .mp4، .mov، .webm جیسا براہ راست لنک دیں — صفحے کے لنک نہیں چلتے۔",
+ ytUrlHttp:"لنک اتارا نہیں جا سکا (سرور خرابی)۔ لنک جانچ کر دوبارہ کوشش کریں۔"}};
+
 TOOL_ICONS.ytup=xIcon('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10.4 9.4 4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/><path d="M12 2.8v2.2M8.5 3.9 10 5.6M15.5 3.9 14 5.6"/>');
 TOOL_DEFS.push({id:"ytup",tags:["YouTube","API","HD"],accept:"video",
   formats:"MP4 · MOV · WEBM · MKV · AVI · WMV · FLV · MPEG"});
@@ -8969,7 +9106,9 @@ toolState.ytup={file:null,url:null,ext:"",media:"video",duration:0,width:0,heigh
   ytCancelled:false,ytQueue:[],ytSel:-1,ytThumbFile:null,ytThumbUrl:"",
   ytSchedule:"",ytPlaylists:[],ytPlaylistId:"",ytPlaylistName:"",
   ytCapFile:null,ytCapLang:"en",ytChapters:[],ytTemplates:[],ytTplName:"",
-  ytSuggest:null,ytRecent:[],ytHistory:[],ytBanner:null};
+  ytSuggest:null,ytRecent:[],ytHistory:[],ytBanner:null,
+  ytImportUrl:"",ytImporting:false,ytImportAbort:null,
+  ytImportPct:0,ytImportName:""};
 DEMO_FILE.ytup="my-video.mp4";
 DEMO_VARIANT.ytup="rec";
 
@@ -9217,15 +9356,16 @@ function ytStatusLabel(s){
 /* ---- upload feedback banner (v1.6.1): always visible above the
    Upload button; validation, progress, success and the real Google
    error all land here, never silently below the fold. ---- */
-function ytSetBanner(kind, text, detail, link){
+function ytSetBanner(kind, text, detail, link, pct, noRetry){
   var st=toolState.ytup;
-  st.ytBanner={kind:kind,text:text||"",detail:detail||"",link:link||""};
+  st.ytBanner={kind:kind,text:text||"",detail:detail||"",link:link||"",
+    pct:(pct===undefined?null:pct),noRetry:!!noRetry};
 }
 function ytBannerHtml(){
   var st=toolState.ytup, b=st.ytBanner;
   if(!b) return "";
   var cur=st.ytQueue.filter(function(i){ return i.status==="uploading"; })[0];
-  var pct=cur?cur.pct:0;
+  var pct=(b.pct!==null&&b.pct!==undefined)?b.pct:(cur?cur.pct:0);
   var spin=b.kind==="busy"
     ? '<span class="yt-spin" aria-hidden="true"></span>' : "";
   var bar=b.kind==="busy"
@@ -9236,7 +9376,7 @@ function ytBannerHtml(){
     ? ' <a href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(b.link)+'</a>' : "";
   var detail=b.detail
     ? '<small class="yt-banner-detail">'+esc(tt("ytErrDetail"))+": "+esc(b.detail)+'</small>' : "";
-  var retry=b.kind==="error" && !st.running
+  var retry=b.kind==="error" && !st.running && !b.noRetry
     ? '<button class="btn btn-ghost btn-sm" id="yt-banner-retry">'+esc(tt("ytRetry"))+'</button>' : "";
   return '<div class="yt-banner yt-banner-'+b.kind+'" id="ytup-banner" role="status" aria-live="polite">' +
     '<div class="yt-banner-main">'+spin+'<span>'+esc(b.text)+pctHtml+link+'</span>'+retry+'</div>' +
@@ -9275,6 +9415,226 @@ function ytFailItem(item, parsed){
   st.ytMsg=parsed.msg;
   ytSetBanner("error", parsed.msg, parsed.detail);
   ytRender(); ytScrollBanner();
+}
+
+/* ---- Drive + URL import (v1.7.0) ---- */
+var YT_VIDEO_EXTS={mp4:1,mov:1,webm:1,mkv:1,avi:1,wmv:1,flv:1,mpeg:1,
+  mpg:1,m4v:1,"3gp":1};
+function ytExtOf(name){
+  var m=/\.([a-z0-9]+)$/i.exec(String(name||"").split(/[?#]/)[0]);
+  return m?m[1].toLowerCase():"";
+}
+function ytIsVideoType(type,name){
+  type=String(type||"").toLowerCase().split(";")[0].trim();
+  if(type.indexOf("video/")===0) return true;
+  if(type==="text/html"||type.indexOf("image/")===0||
+     type.indexOf("audio/")===0) return false;
+  return !!YT_VIDEO_EXTS[ytExtOf(name)];
+}
+function ytExtForType(type){
+  var map={"video/mp4":"mp4","video/quicktime":"mov","video/webm":"webm",
+    "video/x-matroska":"mkv","video/x-msvideo":"avi","video/x-ms-wmv":"wmv",
+    "video/x-flv":"flv","video/mpeg":"mpeg","video/3gpp":"3gp"};
+  return map[String(type||"").toLowerCase().split(";")[0].trim()]||"mp4";
+}
+function ytUrlFileName(url, disposition, type){
+  var name="", cd=String(disposition||"");
+  var m=/filename\*=UTF-8''([^;]+)/i.exec(cd);
+  if(m){ try{ name=decodeURIComponent(m[1].trim()); }catch(e){ name=m[1]; } }
+  if(!name){
+    m=/filename="?([^";]+)"?/i.exec(cd);
+    if(m) name=m[1].trim();
+  }
+  if(!name){
+    try{
+      var path=new URL(url).pathname;
+      name=decodeURIComponent(path.split("/").filter(function(x){
+        return !!x; }).pop()||"");
+    }catch(e){}
+  }
+  name=name.replace(/[\\/:*?"<>|]+/g," ").trim();
+  if(!name) name="video."+ytExtForType(type);
+  if(!YT_VIDEO_EXTS[ytExtOf(name)]) name+="."+ytExtForType(type);
+  return name;
+}
+function ytImportFail(msg, detail){
+  var st=toolState.ytup;
+  st.ytImporting=false; st.ytImportAbort=null;
+  ytSetBanner("error",msg,detail||"",null,null,true);
+  ytRender(); ytScrollBanner();
+}
+function ytImportProgress(name, loaded, total){
+  var st=toolState.ytup;
+  st.ytImportName=name;
+  st.ytImportPct=total?Math.min(100,Math.floor(loaded/total*100)):0;
+  var pctEl=$("yt-banner-pct"), barEl=$("yt-banner-bar-i"),
+      ip=$("yt-import-pct"), ib=$("yt-import-bar-i"),
+      lab=$("yt-import-label");
+  if(pctEl) pctEl.textContent=num(st.ytImportPct)+"%";
+  if(barEl) barEl.style.width=st.ytImportPct+"%";
+  if(ip) ip.textContent=num(st.ytImportPct)+"%";
+  if(ib) ib.style.width=st.ytImportPct+"%";
+  if(lab) lab.textContent=tt("ytImporting")+" — "+name;
+}
+function ytDownloadToFile(url, headers, name, typeHint, totalHint, corsMsg){
+  var st=toolState.ytup;
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  st.ytImportAbort=ctrl;
+  var opts={headers:headers||{}};
+  if(ctrl) opts.signal=ctrl.signal;
+  return fetch(url,opts).then(function(r){
+    if(!r.ok){
+      return r.text().then(function(t){
+        var e=new Error("http"); e.status=r.status; e.body=t; throw e;
+      });
+    }
+    var type=r.headers.get("content-type")||typeHint||"";
+    var total=totalHint||(+r.headers.get("content-length")||0);
+    var fname=name||ytUrlFileName(url,
+      r.headers.get("content-disposition"),type);
+    if(!ytIsVideoType(type,fname)){
+      if(r.body&&r.body.cancel) r.body.cancel();
+      var e2=new Error("notvideo"); throw e2;
+    }
+    ytImportProgress(fname,0,total);
+    if(!r.body||!r.body.getReader){
+      return r.blob().then(function(blob){
+        return {blob:blob,name:fname,type:type};
+      });
+    }
+    var reader=r.body.getReader(), chunks=[], loaded=0;
+    function pump(){
+      return reader.read().then(function(res){
+        if(res.done)
+          return {blob:new Blob(chunks,{type:type}),name:fname,type:type};
+        chunks.push(res.value); loaded+=res.value.length;
+        ytImportProgress(fname,loaded,total);
+        return pump();
+      });
+    }
+    return pump();
+  }).then(function(out){
+    var file;
+    try{ file=new File([out.blob],out.name,
+      {type:out.type||out.blob.type||"video/mp4"}); }
+    catch(e){ file=out.blob; file.name=out.name; }
+    return file;
+  }).catch(function(e){
+    if(e&&e.name==="AbortError"){ e.kind="cancelled"; throw e; }
+    if(e&&(e.message==="http"||e.message==="notvideo")) throw e;
+    var e3=new Error("cors"); e3.msg=corsMsg; throw e3;
+  });
+}
+function ytImportDone(file){
+  var st=toolState.ytup;
+  st.ytImporting=false; st.ytImportAbort=null; st.ytImportPct=0;
+  ytAddFiles([file]);
+  ytSetBanner("ok",tt("ytImported")+" — "+file.name,"",null,null,true);
+  ytRender(); ytScrollBanner();
+}
+function ytImportStart(name){
+  var st=toolState.ytup;
+  st.ytImporting=true; st.ytImportPct=0; st.ytImportName=name||"";
+  ytSetBanner("busy",tt("ytImporting")+(name?" — "+name:""),"",null,0,true);
+  ytRender(); ytScrollBanner();
+}
+function ytImportUrl(){
+  var st=toolState.ytup;
+  if(st.ytImporting||st.running) return;
+  var url=String(st.ytImportUrl||"").trim(), parsed=null;
+  try{ parsed=new URL(url); }catch(e){}
+  if(!parsed||(parsed.protocol!=="http:"&&parsed.protocol!=="https:")){
+    ytImportFail(tt("ytUrlBad")); return;
+  }
+  ytImportStart(ytUrlFileName(url,"",""));
+  ytDownloadToFile(url,{},null,"",0,tt("ytUrlCors"))
+  .then(ytImportDone)
+  .catch(function(e){
+    if(e&&e.kind==="cancelled") ytImportFail(tt("ytImportCancelled"));
+    else if(e&&e.message==="notvideo") ytImportFail(tt("ytUrlNotVideo"));
+    else if(e&&e.message==="http")
+      ytImportFail(tt("ytUrlHttp"),"HTTP "+e.status);
+    else ytImportFail(tt("ytUrlCors"));
+  });
+}
+function ytLoadPicker(cb){
+  if(window.gapi&&window.google&&google.picker) return cb(true);
+  var old=document.querySelector('script[data-yt-picker="1"]');
+  function load(){
+    try{ gapi.load("picker",function(){ cb(!!(window.google&&google.picker)); }); }
+    catch(e){ cb(false); }
+  }
+  if(old){
+    if(window.gapi) return load();
+    old.addEventListener("load",load);
+    old.addEventListener("error",function(){ cb(false); });
+    return;
+  }
+  var s=document.createElement("script");
+  s.src="https://apis.google.com/js/api.js"; s.async=true; s.defer=true;
+  s.setAttribute("data-yt-picker","1");
+  s.onload=load;
+  s.onerror=function(){ cb(false); };
+  document.head.appendChild(s);
+}
+function ytImportDrive(){
+  var st=toolState.ytup;
+  if(st.ytImporting||st.running) return;
+  if(!st.ytToken){ ytImportFail(tt("ytDriveNeedConnect")); return; }
+  ytLoadPicker(function(ok){
+    if(!ok){ ytImportFail(tt("ytDriveErr")); return; }
+    try{
+      var view=new google.picker.DocsView(google.picker.ViewId.DOCS)
+        .setIncludeFolders(true)
+        .setMimeTypes("video/mp4,video/quicktime,video/webm,"+
+          "video/x-matroska,video/x-msvideo,video/x-ms-wmv,video/x-flv,"+
+          "video/mpeg,video/3gpp");
+      var picker=new google.picker.PickerBuilder()
+        .addView(view)
+        .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
+        .setOAuthToken(st.ytToken)
+        .setDeveloperKey(YT_PICKER_KEY)
+        .setAppId(YT_APP_ID)
+        .setTitle(tt("ytDriveBtn"))
+        .setCallback(function(data){
+          if(!data||data.action!==google.picker.Action.PICKED) return;
+          var docs=data.docs||[];
+          if(!docs.length) return;
+          ytImportStart(docs[0].name||"");
+          var chain=Promise.resolve(), added=0;
+          docs.forEach(function(doc){
+            chain=chain.then(function(){
+              if(!st.ytImporting) return;
+              ytImportProgress(doc.name||"",0,+doc.sizeBytes||0);
+              return ytDownloadToFile(
+                "https://www.googleapis.com/drive/v3/files/"+
+                  encodeURIComponent(doc.id)+"?alt=media",
+                {Authorization:"Bearer "+st.ytToken},
+                doc.name||"video.mp4",doc.mimeType||"",
+                +doc.sizeBytes||0,tt("ytDriveErr"))
+              .then(function(file){
+                added++; ytAddFiles([file]);
+              });
+            });
+          });
+          chain.then(function(){
+            st.ytImporting=false; st.ytImportAbort=null;
+            ytSetBanner("ok",tt("ytImported")+
+              (added>1?" ("+num(added)+")":""),"",null,null,true);
+            ytRender(); ytScrollBanner();
+          }).catch(function(e){
+            if(e&&e.kind==="cancelled")
+              ytImportFail(tt("ytImportCancelled"));
+            else if(e&&e.message==="http"){
+              var parsed=ytParseApiError(e.body,e.status);
+              ytImportFail(tt("ytDriveErr"),parsed.detail);
+            }else ytImportFail(tt("ytDriveErr"));
+          });
+        })
+        .build();
+      picker.setVisible(true);
+    }catch(e){ ytImportFail(tt("ytDriveErr")); }
+  });
 }
 function ytRender(){
   var st=toolState.ytup, page=$("page-ytup");
@@ -9334,6 +9694,30 @@ function ytRender(){
       '</div><button class="btn btn-ghost btn-sm" data-pick="1" style="margin-top:14px">' +
       esc(tt("ytAddVideos"))+'</button></div></div>';
   }
+
+  var importHtml='<div class="card controls yt-import-card"><h3 class="yt-sec">'+
+    esc(tt("ytImport"))+'</h3>' +
+    '<button class="btn btn-ghost yt-drive-btn" id="yt-drive-btn"'+
+    (st.ytImporting||st.running?' disabled':'')+'>'+
+    esc(tt("ytDriveBtn"))+'</button>' +
+    '<p class="hint">'+esc(tt("ytDriveNote"))+'</p>' +
+    '<div class="yt-row"><input type="url" id="yt-import-url" class="w-text" '+
+    'value="'+esc(st.ytImportUrl)+'" placeholder="'+esc(tt("ytUrlPh"))+
+    '" />' +
+    '<button class="btn btn-ghost btn-sm" id="yt-url-btn"'+
+    (st.ytImporting||st.running?' disabled':'')+'>'+
+    esc(tt("ytUrlBtn"))+'</button></div>' +
+    '<p class="hint">'+esc(tt("ytUrlNote"))+'</p>' +
+    (st.ytImporting
+      ? '<p class="hint" id="yt-import-label">'+esc(tt("ytImporting"))+
+        (st.ytImportName?' — '+esc(st.ytImportName):'')+'</p>' +
+        '<span class="yt-qbar yt-banner-bar"><i id="yt-import-bar-i" style="width:'+
+        st.ytImportPct+'%"></i></span>' +
+        '<p class="hint"><b id="yt-import-pct">'+num(st.ytImportPct)+
+        '%</b> <button class="btn btn-ghost btn-sm" id="yt-import-cancel">'+
+        esc(tt("ytImportCancel"))+'</button></p>'
+      : "") +
+    '</div>';
   var queueHtml='<div class="card controls yt-queue-card"><h3 class="yt-sec">'+
     esc(tt("ytQueue"))+'</h3>';
   if(!st.ytQueue.length){
@@ -9534,7 +9918,7 @@ function ytRender(){
   }
   page.innerHTML=xToolHead("ytup", inputHtml)+connectCard+
     '<div class="yt-studio"><div class="yt-studio-main">'+form+'</div>' +
-    '<div class="yt-studio-side">'+preview+queueHtml+recentHtml+'</div></div>'+
+    '<div class="yt-studio-side">'+preview+importHtml+queueHtml+recentHtml+'</div></div>'+
     msg+done+seoToolInfo("ytup");
   ytBind(page);
   ytUpdate();
@@ -9559,6 +9943,20 @@ function ytBind(page){
     input.value="";
     if(files.length) ytAddFiles(files);
   });
+  if($("yt-drive-btn")) $("yt-drive-btn")
+    .addEventListener("click",ytImportDrive);
+  if($("yt-url-btn")) $("yt-url-btn")
+    .addEventListener("click",ytImportUrl);
+  if($("yt-import-url")){
+    $("yt-import-url").addEventListener("input",function(){
+      st.ytImportUrl=this.value; });
+    $("yt-import-url").addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"){ ev.preventDefault(); ytImportUrl(); } });
+  }
+  if($("yt-import-cancel")) $("yt-import-cancel")
+    .addEventListener("click",function(){
+      if(st.ytImportAbort) try{ st.ytImportAbort.abort(); }catch(e){}
+    });
   var drop=$("ytup-drop");
   if(drop){
     ["dragenter","dragover"].forEach(function(e){
@@ -10033,6 +10431,14 @@ var YSEO={"bn":{"ytup":["YouTube আপলোডার অনলাইন — Yo
 ["bn","en","hi"].forEach(function(l){ for(var k in YSEO[l]) SEO[l][k]=YSEO[l][k]; });
 Object.assign(LANDING,{"ytup":{"bn":[[["সরাসরি YouTube-এ","Google-এর অফিসিয়াল API দিয়ে ফাইল যায় ব্রাউজার → YouTube।"],["ভিডিওর সব তথ্য","শিরোনাম, বর্ণনা, ট্যাগ আর ক্যাটাগরি এক সহজ ফর্মে।"],["গোপনীয়তা আপনার হাতে","প্রাইভেট, আনলিস্টেড বা পাবলিক — নিরাপদ ডিফল্ট প্রাইভেট।"],["শিশুদের জন্য কিনা","বাধ্যতামূলক দর্শক-সেটিং ফর্মেই আছে।"],["অগ্রগতি আর বাতিল","শতাংশ দেখুন, চাইলে যেকোনো সময় আপলোড থামান।"]],"ClipForge-এ ক্লিপ এডিট করার পরের ধাপ সাধারণত YouTube-এ তোলা। এই টুল সেই ঘুরপথ বাঁচায়: একবার চ্যানেল যুক্ত করুন, তৈরি ভিডিও বাছুন, YouTube Studio-তে যা লিখতেন সেই তথ্যগুলো বসান, আর পেজ না ছেড়েই আপলোড করুন। ক্লাসের রেকর্ডিং তোলা শিক্ষক, Shorts ও রিলস নির্মাতা, আর Studio-র বড় ড্যাশবোর্ডের বদলে সহজ ফর্ম চান যাঁরা — সবার কাজে লাগবে।",[["Google কেন বলছে app যাচাই করা নয়?","ClipForge-এর YouTube সংযোগ এখনো Google-এর টেস্টিং পর্যায়ে আছে, তাই শুধু অনুমোদিত টেস্ট অ্যাকাউন্ট যুক্ত হতে পারে আর Google সতর্কবার্তা দেখায়। Google-এর যাচাই ও অডিট শেষ হলেই এটা বদলে যাবে।"],["আপলোড করা ভিডিও প্রাইভেট রয়ে গেল কেন?","app অডিট পাস না করা পর্যন্ত যাচাই-না-হওয়া API app দিয়ে তোলা ভিডিও YouTube প্রাইভেট আটকে রাখে, এখানে পাবলিক বাছলেও। পরে YouTube Studio থেকে দৃশ্যমানতা বদলাতে পারবেন, আর app যাচাই হলেই এই আটক উঠে যাবে।"]]],"en":[[["Straight to YouTube","The file uploads browser → YouTube with Google's official API."],["Full video details","Title, description, tags and category in one simple form."],["Privacy your way","Private, unlisted or public — private is the safe default."],["Made-for-kids answer","The required audience setting is part of the form."],["Progress and cancel","Watch the percentage climb and stop the upload any time."]],"If you edit a clip in ClipForge, the next step is usually putting it on YouTube. This tool saves the detour: connect your channel once, pick the finished video, fill in the details you would type in YouTube Studio anyway, and upload without leaving the page. It suits teachers posting class recordings, creators publishing Shorts and reels, and anyone who wants a simple upload form instead of the full Studio dashboard.",[["Why does Google say the app is not verified?","ClipForge's YouTube connection is still in Google's testing phase, so only approved test accounts can connect and Google shows a warning screen. This changes after Google completes its verification and audit of the app."],["Why did my uploaded video stay private?","YouTube locks videos uploaded through an unverified API app to private until the app passes Google's audit, even if you chose public here. You can change the visibility later in YouTube Studio, and the lock lifts once the app is verified."]]],"hi":[[["सीधे YouTube पर","Google के आधिकारिक API से फ़ाइल ब्राउज़र → YouTube जाती है।"],["वीडियो की सारी जानकारी","शीर्षक, विवरण, टैग और श्रेणी एक आसान फ़ॉर्म में।"],["गोपनीयता आपके हाथ","प्राइवेट, अनलिस्टेड या पब्लिक — सुरक्षित डिफ़ॉल्ट प्राइवेट।"],["बच्चों के लिए है या नहीं","ज़रूरी दर्शक-सेटिंग फ़ॉर्म में ही है।"],["प्रगति और रद्द","प्रतिशत देखें, चाहें तो कभी भी अपलोड रोकें।"]],"ClipForge में क्लिप एडिट करने के बाद अगला कदम आमतौर पर YouTube पर डालना होता है। यह टूल वह चक्कर बचाता है: एक बार चैनल जोड़ें, तैयार वीडियो चुनें, YouTube Studio में जो लिखते वही जानकारी भरें, और पेज छोड़े बिना अपलोड करें। क्लास रिकॉर्डिंग डालने वाले शिक्षक, Shorts और रील्स बनाने वाले, और Studio के बड़े डैशबोर्ड की जगह आसान फ़ॉर्म चाहने वाले — सबके काम आएगा।",[["Google क्यों कहता है कि ऐप सत्यापित नहीं है?","ClipForge का YouTube कनेक्शन अभी Google के परीक्षण चरण में है, इसलिए सिर्फ़ स्वीकृत टेस्ट खाते जुड़ सकते हैं और Google चेतावनी दिखाता है। Google का सत्यापन और ऑडिट पूरा होते ही यह बदल जाएगा।"],["अपलोड किया वीडियो प्राइवेट क्यों रह गया?","ऐप ऑडिट पास न करे तब तक असत्यापित API ऐप से डाले वीडियो YouTube प्राइवेट बंद रखता है, यहाँ पब्लिक चुनने पर भी। बाद में YouTube Studio से दृश्यता बदल सकते हैं, और ऐप सत्यापित होते ही यह रोक हट जाएगी।"]]]}});
 Object.assign(LAND2,{"ytup":{"bn":{"about":["আপলোড হয় YouTube-এর resumable পদ্ধতিতে খণ্ডে খণ্ডে, তাই নেট একটু কাঁপলেই পুরো ফাইল আবার শুরু হয় না, আর অগ্রগতির বার আসল পাঠানো বাইটই দেখায়। বড় ফাইল তবু আপনার সংযোগের গতির ওপর নির্ভর করে — ধীর আপলিংকে ৫০০ MB ভিডিও যেখান থেকেই তুলুন সময় লাগবে। সফল লিংক না আসা পর্যন্ত এই ট্যাব খোলা রাখুন; বন্ধ করলে আপলোড থেমে যাবে।","app যাচাই না হওয়া পর্যন্ত দুটো সৎ সীমা আছে। এক, শুধু app মালিকের অনুমোদিত টেস্ট অ্যাকাউন্ট যুক্ত হতে পারবে, তাই বেশিরভাগ দর্শক এখন Google-এর প্রত্যাখ্যান দেখবেন। দুই, ভাগ করা দৈনিক API কোটায় পুরো app মিলিয়ে দিনে প্রায় ছয়টা আপলোড হয়। দুটোই নতুন API app-এর জন্য Google-এর নিয়ম, ClipForge-এর বাধা নয়; যাচাই আর কোটা বাড়লে এগুলো শিথিল হবে।"],"faq":[["দিনে কয়টা ভিডিও আপলোড করা যাবে?","app একটা Google API কোটা ভাগ করে ব্যবহার করে, টেস্টিং অবস্থায় তা দিনে মোট প্রায় ছয়টা আপলোডের সমান। কোটা শেষ হলে টুল পরিষ্কার বার্তা দেখাবে; পরের দিন আবার চেষ্টা করুন বা YouTube Studio দিয়ে তুলুন।"],["অন্যের চ্যানেলে আপলোড করা যাবে?","শুধু আপনার Google অ্যাকাউন্টের মালিকানাধীন বা পরিচালিত চ্যানেলই যুক্ত হবে। সাইন-ইনই চ্যানেল ঠিক করে, তাই যে চ্যানেলে প্রকাশ করতে চান তার মালিক অ্যাকাউন্ট দিয়েই যুক্ত হোন।"],["আপলোডের মাঝে ইন্টারনেট চলে গেলে?","ফাইল খণ্ডে খণ্ডে যায়, অল্প বিচ্ছিন্নতায় আবার চলতে পারে। সংযোগ অনেকক্ষণ না থাকলে আপলোড বার্তাসহ ব্যর্থ হবে, আবার শুরু করতে পারবেন — অর্ধেক কিছু প্রকাশ হয় না।"],["ClipForge কি আমার ভিডিওর কপি রাখে?","না। পথে ClipForge সার্ভারই নেই: ব্রাউজার ফাইল সরাসরি YouTube-এ পাঠায়, আর অ্যাক্সেস টোকেন শুধু এই ট্যাবের মেমোরিতে থাকে যতক্ষণ না আপনি বিচ্ছিন্ন করেন বা ট্যাব বন্ধ করেন।"]],"fmt":{"in":"MP4 · MOV · WebM · MKV · AVI · WMV · FLV · MPEG","note":"app যাচাই না হওয়া পর্যন্ত YouTube API আপলোড প্রাইভেট রাখতে পারে আর শুধু অনুমোদিত টেস্ট অ্যাকাউন্ট যুক্ত হতে পারে। দৈনিক কোটা পুরো app মিলিয়ে প্রায় ছয়টা আপলোড।","out":"YouTube ভিডিও (প্রাইভেট, আনলিস্টেড বা পাবলিক)"},"tips":["গোপনীয়তা প্রাইভেট রেখে শুরু করুন, YouTube-এ ভিডিও দেখে নিন, তারপর Studio থেকে পাবলিক করুন।","শিরোনাম আপলোডের আগেই লিখুন — ফাইলের নাম শুধু শুরু, পরিষ্কার শিরোনামই ক্লিক আনে।","বিষয় নিয়ে সৎ কয়েকটা ট্যাগ দিন; অপ্রাসঙ্গিক ট্যাগের লম্বা তালিকা খুঁজে পেতে সাহায্য করে না।","MP4 (H.264 + AAC) YouTube-এ সবচেয়ে দ্রুত প্রসেস হয়, ফাইল অচেনা ফরম্যাটে হলে আগে এখানে বদলে নিন।"],"uc":[["শিক্ষক ও কোচিং","এখানে কাটা বা ছোট করা ক্লাসের রেকর্ডিং সরাসরি তুলে দিন।"],["Shorts ও রিলস নির্মাতা","তৈরি 9:16 ক্লিপ এক ধাপে নিজের চ্যানেলে পাঠান।"],["গল্প ও অডিওবুক চ্যানেল","পর্বের শিরোনাম, ট্যাগ, বর্ণনা সাজিয়ে আপলোড করুন।"],["দোকান ও পণ্যের ভিডিও","আগে আনলিস্টেড তুলে যাচাই করুন, তারপর পাবলিক করুন।"]]},"en":{"about":["The upload uses YouTube's resumable protocol in chunks, so a brief network hiccup does not restart the whole file, and the progress bar shows real bytes sent. Large files still depend on your connection speed — a 500 MB video on a slow uplink takes a while wherever you upload it from. Keep this tab open until the success link appears; closing it stops the upload.","Two honest limits apply while the app is unverified. First, only test accounts approved by the app owner can connect, so most visitors will see Google refuse the sign-in for now. Second, the shared daily API quota allows roughly six uploads a day across the whole app. Both limits are Google's rules for new API apps, not ClipForge restrictions, and they ease after verification and a quota increase."],"faq":[["How many videos can I upload per day?","The app shares one Google API quota, which works out to roughly six uploads a day in total while it is in testing. If the quota is used up, the tool shows a clear message and you can try again the next day or upload through YouTube Studio."],["Can I upload to someone else's channel?","Only a channel your Google account owns or manages can be connected. The sign-in decides the channel, so connect with the account that owns the channel you want to publish on."],["What happens if my internet drops mid-upload?","The upload sends the file in chunks and can resume after a short interruption. If the connection is gone for long, the upload fails with a message and you can start again — nothing is published half-way."],["Does ClipForge keep a copy of my video?","No. There is no ClipForge server in the path: your browser sends the file directly to YouTube, and the access token lives only in this tab's memory until you disconnect or close it."]],"fmt":{"in":"MP4 · MOV · WebM · MKV · AVI · WMV · FLV · MPEG","note":"While the app is unverified, YouTube may keep API uploads private and only approved test accounts can connect. Daily quota is about six uploads for the whole app.","out":"YouTube video (private, unlisted or public)"},"tips":["Start with privacy set to private, check the video on YouTube, then make it public in Studio.","Write the title before uploading — the file name is only a starting point, and a clear title earns the click.","Add a few honest tags about the topic; a long list of unrelated tags does not help discovery.","MP4 (H.264 + AAC) processes fastest on YouTube, so convert or compress here first if your file is unusual."],"uc":[["Teachers and coaching","Post the class recording right after trimming or compressing it here."],["Shorts and reels creators","Send the finished 9:16 clip to your channel in one step."],["Story and audiobook channels","Upload the episode with its title, tags and description ready."],["Shop and product videos","Publish a product clip as unlisted first and check it before going public."]]},"hi":{"about":["अपलोड YouTube की resumable विधि से टुकड़ों में होता है, इसलिए नेट थोड़ा डगमगाए तो पूरी फ़ाइल फिर से शुरू नहीं होती, और प्रगति बार असली भेजे बाइट दिखाता है। बड़ी फ़ाइल फिर भी आपके कनेक्शन की गति पर निर्भर है — धीमी अपलिंक पर 500 MB वीडियो कहीं से भी डालें, समय लगेगा। सफल लिंक आने तक यह टैब खुला रखें; बंद करने से अपलोड रुक जाएगा।","ऐप सत्यापित न हो तब तक दो ईमानदार सीमाएँ हैं। एक, सिर्फ़ ऐप मालिक के स्वीकृत टेस्ट खाते जुड़ पाएँगे, इसलिए ज़्यादातर दर्शक अभी Google का इनकार देखेंगे। दो, साझा दैनिक API कोटा में पूरे ऐप मिलाकर दिन में लगभग छह अपलोड होते हैं। दोनों नए API ऐप के लिए Google के नियम हैं, ClipForge की रोक नहीं; सत्यापन और कोटा बढ़ने पर ये ढीले होंगे।"],"faq":[["दिन में कितने वीडियो अपलोड हो सकते हैं?","ऐप एक Google API कोटा साझा करता है, परीक्षण स्थिति में वह दिन में कुल लगभग छह अपलोड के बराबर है। कोटा ख़त्म हो तो टूल साफ़ संदेश दिखाएगा; अगले दिन फिर कोशिश करें या YouTube Studio से डालें।"],["किसी और के चैनल पर अपलोड हो सकता है?","सिर्फ़ आपके Google खाते के स्वामित्व या प्रबंधन वाला चैनल जुड़ेगा। साइन-इन ही चैनल तय करता है, इसलिए जिस चैनल पर प्रकाशित करना है उसके मालिक खाते से जोड़ें।"],["अपलोड के बीच इंटरनेट चला जाए तो?","फ़ाइल टुकड़ों में जाती है, थोड़ी रुकावट के बाद फिर चल सकती है। कनेक्शन देर तक न रहे तो अपलोड संदेश सहित विफल होगा, फिर शुरू कर सकते हैं — आधा कुछ प्रकाशित नहीं होता।"],["क्या ClipForge मेरे वीडियो की प्रति रखता है?","नहीं। रास्ते में ClipForge सर्वर ही नहीं है: ब्राउज़र फ़ाइल सीधे YouTube भेजता है, और एक्सेस टोकन सिर्फ़ इस टैब की मेमोरी में रहता है जब तक आप अलग न करें या टैब बंद न करें।"]],"fmt":{"in":"MP4 · MOV · WebM · MKV · AVI · WMV · FLV · MPEG","note":"ऐप सत्यापित न हो तब तक YouTube API अपलोड प्राइवेट रख सकता है और सिर्फ़ स्वीकृत टेस्ट खाते जुड़ सकते हैं। दैनिक कोटा पूरे ऐप मिलाकर लगभग छह अपलोड है।","out":"YouTube वीडियो (प्राइवेट, अनलिस्टेड या पब्लिक)"},"tips":["गोपनीयता प्राइवेट रखकर शुरू करें, YouTube पर वीडियो देख लें, फिर Studio से पब्लिक करें।","शीर्षक अपलोड से पहले लिखें — फ़ाइल का नाम सिर्फ़ शुरुआत है, साफ़ शीर्षक ही क्लिक लाता है।","विषय पर ईमानदार कुछ टैग दें; अप्रासंगिक टैगों की लंबी सूची खोज में मदद नहीं करती।","MP4 (H.264 + AAC) YouTube पर सबसे तेज़ प्रोसेस होता है, फ़ाइल अनजान फ़ॉर्मैट में हो तो पहले यहाँ बदल लें।"],"uc":[["शिक्षक और कोचिंग","यहाँ काटी या छोटी की क्लास रिकॉर्डिंग सीधे डाल दें।"],["Shorts और रील्स निर्माता","तैयार 9:16 क्लिप एक कदम में अपने चैनल पर भेजें।"],["कहानी और ऑडियोबुक चैनल","एपिसोड का शीर्षक, टैग, विवरण सजाकर अपलोड करें।"],["दुकान और उत्पाद वीडियो","पहले अनलिस्टेड डालकर जाँचें, फिर पब्लिक करें।"]]}}});
+
+/* Drive/URL import SEO prose (v1.7.0): bn/en/hi, English fallback else. */
+LAND2.ytup.bn.about.push("ভিডিও Google Drive-এ থাকলে Drive থেকে সরাসরি আমদানি করা যায়, আর সরাসরি ভিডিও ফাইলের link থাকলে URL থেকেও আনা যায়। দুই ক্ষেত্রেই ফাইল আগে আপনার browser-এ নামে, তারপর YouTube-এ ওঠে — ClipForge সার্ভার পথে থাকে না। বড় ফাইলে তাই সময় বেশি লাগতে পারে।");
+LAND2.ytup.en.about.push("If the video lives in Google Drive you can import it straight from Drive, and a direct video file link can be imported from URL. Either way the file downloads to your browser first and then uploads to YouTube — no ClipForge server sits in between, so large files can take longer.");
+LAND2.ytup.hi.about.push("वीडियो Google Drive में हो तो Drive से सीधे आयात कर सकते हैं, और सीधा वीडियो फ़ाइल link हो तो URL से भी ला सकते हैं। दोनों में फ़ाइल पहले आपके browser में उतरती है, फिर YouTube पर चढ़ती है — बीच में ClipForge server नहीं है, इसलिए बड़ी फ़ाइल में समय ज़्यादा लग सकता है।");
+LAND2.ytup.bn.faq.push(["Google Drive বা URL থেকে ভিডিও আনা যাবে?","হ্যাঁ। Drive বোতামে আপনার Drive থেকে ভিডিও বাছা যায় (Google বাছা ফাইলের অনুমতি চাইবে), আর URL ঘরে সরাসরি ভিডিও ফাইলের link বসালে সেটা queue-তে যোগ হয়। ফাইল আগে browser-এ নামে, তারপর YouTube-এ ওঠে। YouTube/Facebook পেজের link চলবে না, আর কিছু site browser download বন্ধ রাখলে ফাইল নিজে নামিয়ে যোগ করতে হবে।"]);
+LAND2.ytup.en.faq.push(["Can I import a video from Google Drive or a URL?","Yes. The Drive button lets you pick videos from your Drive (Google asks permission for the files you pick), and the URL box adds a direct video file link to the queue. The file downloads to your browser first, then uploads to YouTube. YouTube or Facebook page links will not work, and if a site blocks browser downloads you will need to download the file yourself and add it."]);
+LAND2.ytup.hi.faq.push(["Google Drive या URL से वीडियो ला सकते हैं?","हाँ। Drive बटन से अपने Drive से वीडियो चुन सकते हैं (Google चुनी फ़ाइलों की अनुमति माँगेगा), और URL खाने में सीधा वीडियो फ़ाइल link डालने से वह queue में जुड़ जाता है। फ़ाइल पहले browser में उतरती है, फिर YouTube पर चढ़ती है। YouTube/Facebook पेज link नहीं चलेगा, और कोई site browser download रोके तो फ़ाइल खुद उतारकर जोड़नी होगी।"]);
 Object.assign(LAND_GUIDE,{"ytup":{"bn":"আগে যুক্ত হয়ে দেখানো চ্যানেলের নামটা মিলিয়ে নিন — যে Google অ্যাকাউন্ট বাছবেন সেটাই চ্যানেল ঠিক করে। গোপনীয়তা ভেবে বাছুন: শিরোনাম, থাম্বনেইল, বর্ণনা YouTube-এ যাচাইয়ের সময় প্রাইভেট, ক্লাস বা ক্লায়েন্টকে লিংক পাঠাতে আনলিস্টেড, সব তৈরি হলেই পাবলিক। শিশুদের জন্য কিনা প্রশ্নের উত্তর সৎভাবে দিন, কারণ মন্তব্য আর বিজ্ঞাপনে YouTube সেটা প্রয়োগ করে। Google সংযোগ প্রত্যাখ্যান করলে আপনার অ্যাকাউন্ট সম্ভবত এখনো অনুমোদিত টেস্ট তালিকায় নেই; এটা টেস্টিং পর্যায়ের সীমা, আপনার চ্যানেলের সমস্যা নয়।","en":"Connect first and confirm the channel name shown is the one you mean to publish on — the Google account you pick decides the channel. Choose privacy deliberately: private while you check title, thumbnail and description on YouTube, unlisted for sharing a link with a class or client, public only when everything is ready. Answer the made-for-kids question honestly, because YouTube applies it to comments and ads. If Google refuses the connection, your account is probably not on the approved test list yet; that is a testing-phase limit, not a problem with your channel.","hi":"पहले जुड़कर दिखाया चैनल नाम मिला लें — जो Google खाता चुनेंगे वही चैनल तय करता है। गोपनीयता सोचकर चुनें: शीर्षक, थंबनेल, विवरण YouTube पर जाँचते समय प्राइवेट, क्लास या ग्राहक को लिंक भेजने के लिए अनलिस्टेड, सब तैयार हो तभी पब्लिक। बच्चों के लिए है या नहीं, इसका उत्तर ईमानदारी से दें, क्योंकि टिप्पणियों और विज्ञापनों पर YouTube उसे लागू करता है। Google कनेक्शन ठुकराए तो आपका खाता शायद अभी स्वीकृत टेस्ट सूची में नहीं है; यह परीक्षण चरण की सीमा है, आपके चैनल की समस्या नहीं।"}});
 
 /* ===== all-tools directory (#all-tools): the 45 live tools first, then the
@@ -12168,7 +12574,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.6.2";
+var APP_VERSION="1.7.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -12254,6 +12660,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.7.0","2026-12-15","tool",{
+  bn:["YouTube আপলোডারে Drive ও URL থেকে ভিডিও","এখন Google Drive থেকে ভিডিও বেছে, কিংবা সরাসরি ভিডিও ফাইলের link বসিয়ে queue-তে যোগ করা যাবে। ফাইল আগে browser-এ নামবে, তারপর YouTube-এ উঠবে; অগ্রগতি আর error স্পষ্ট দেখাবে।"],
+  en:["Drive and URL import for the YouTube Uploader","Pick videos from Google Drive, or paste a direct video file link to add it to the queue. The file downloads to your browser first, then uploads to YouTube, with clear progress and errors."],
+  hi:["YouTube अपलोडर में Drive और URL से वीडियो","Google Drive से वीडियो चुनें, या सीधा वीडियो फ़ाइल link डालकर queue में जोड़ें। फ़ाइल पहले browser में उतरेगी, फिर YouTube पर चढ़ेगी; प्रगति और त्रुटि साफ़ दिखेगी।"]}],
  ["1.6.2","2026-12-15","fix",{
   bn:["YouTube আপলোডারে ভিডিও বাছাই ঠিক হলো","ভিডিও ফাইল বাছলেও queue-তে যোগ হচ্ছিল না — browser-এর live file list পরিষ্কার হয়ে যাওয়ায়। এখন ফাইল বাছলেই queue-তে দেখাবে আর শিরোনাম ফাইলের নাম থেকে নিজে বসবে।"],
   en:["YouTube Uploader file pick fixed","Choosing a video was not adding it to the queue — the browser's live file list was being cleared before it was read. Now the file appears in the queue at once, with the title filled from its name."],
@@ -12442,6 +12852,8 @@ Object.keys(YT2_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT2_UI[l]) TT[l][k]=YT2_UI[l][k]; });
 Object.keys(YT3_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT3_UI[l]) TT[l][k]=YT3_UI[l][k]; });
+Object.keys(YT4_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
+  for(var k in YT4_UI[l]) TT[l][k]=YT4_UI[l][k]; });
 
 collectI18n();
 syncTheme();

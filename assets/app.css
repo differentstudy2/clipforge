@@ -2423,3 +2423,8 @@
   border:2.5px solid var(--line2);border-top-color:var(--accent);
   animation:yt-spin .8s linear infinite;display:inline-block}
 @keyframes yt-spin{to{transform:rotate(360deg)}}
+
+/* YouTube Drive/URL import (v1.7.0) */
+.yt-import-card .yt-drive-btn{width:100%;justify-content:center}
+.yt-import-card .yt-row{margin-top:10px}
+.yt-import-card #yt-import-url{min-width:0}

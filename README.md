@@ -140,6 +140,24 @@ not deployed).
 
 ## What's new in this update
 
+- **YouTube Uploader Drive + URL import** (v1.7.0, 2026-12-15):
+  "Import from Google Drive" (Picker API, video mime types,
+  multiselect; public referrer-restricted browser key + app id
+  1093486741130; new `drive.file` scope, so Google asks Drive
+  permission on connect) and "Import from URL" (direct video file
+  links only, streamed download with progress + cancel, filename from
+  content-disposition/URL, honest CORS / not-a-video / HTTP errors;
+  YouTube/Facebook page links do not work). Imported files download
+  to the browser first, then join the upload queue — no ClipForge
+  server in between; large files take longer/use memory. Progress and
+  errors use the v1.6.1 banner plus an import card in the studio side
+  column. Core strings in all 10 languages (`YT4_UI`); SEO about + FAQ
+  in bn/en/hi with English fallback, static FAQ JSON-LD updated.
+  APP_VERSION 1.6.2 → 1.7.0 with timeline entry; cache
+  `?v=20261215-ytimport`. Checked by
+  `tools-build/verify_yt_import.js`. Owner test: reconnect (Drive
+  permission), pick a small Drive video, try a direct .mp4 URL.
+
 - **YouTube Uploader file-select fix** (v1.6.2, 2026-12-15): owner
   screenshot showed connected channel but choosing a video added
   nothing — queue stayed "No videos yet", validation said "Choose a
@@ -152,7 +170,7 @@ not deployed).
   slice-copy, single-file pickers capture the File object before
   clearing — only the YouTube picker had the bug. APP_VERSION
   1.6.1 → 1.6.2 with timeline entry; cache
-  `?v=20261215-ytfileselect`. Checked by
+  `?v=20261215-ytimport`. Checked by
   `tools-build/verify_yt_fileselect.js` (incl. live-FileList
   regression simulation). Owner retest: refresh, Add videos — file
   appears in queue with title auto-filled, then Upload.
@@ -469,7 +487,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytfileselect`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-ytimport`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -494,10 +512,15 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 YouTube Uploader Drive + URL import (v1.7.0): Drive
+  Picker (drive.file scope, re-consent on connect) + direct-URL
+  import with progress/cancel and honest CORS/not-video errors;
+  files download to browser first, then queue. 45 live tools,
+  sitemap 55 URLs. Cache `?v=20261215-ytimport`.
 - 2026-12-15 YouTube Uploader file-select fix (v1.6.2): live
   FileList was cleared before reading, so chosen videos never joined
   the queue; copy-then-clear fix + drop handler. 45 live tools,
-  sitemap 55 URLs. Cache `?v=20261215-ytfileselect`.
+  sitemap 55 URLs. Cache `?v=20261215-ytimport`.
 - 2026-12-15 YouTube Uploader feedback fix (v1.6.1): upload banner
   above the button (starting/%/success/Google error reason + retry),
   validation no longer silently disables, queue error text + retry.
