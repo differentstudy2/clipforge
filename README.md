@@ -140,6 +140,32 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio Phase 4** (v2.3.0, 2026-12-16): optional account +
+  cloud projects (Firebase **Spark/free only**, no Blaze) and PWA
+  install. Studio left rail gains **Account**: Google or
+  email/password sign-in, profile name, cloud projects (save the
+  current project, open/delete from any device), favourite +
+  recent tools synced to the account; the dashboard shows cloud
+  projects when signed in and session projects when not. **Media
+  files are never uploaded** — a cloud project stores only the
+  project JSON (timeline/text/captions/brand/calendar + media
+  filenames; re-add media by filename after opening). Firebase
+  SDK lazy-loads from Google's CDN only when the Account screen
+  is first opened. Until the owner pastes the Firebase web config
+  (see "Account & cloud projects" below) the screen honestly
+  shows "setup pending" and there is no sign-in; every tool stays
+  free without an account. PWA: `manifest.webmanifest` + 192/512
+  icons + `sw.js` (network-first shell cache, `/api/` never
+  cached, updates always win), install button on the Account
+  screen when the browser offers it. Core UI bn/en/hi full +
+  main labels in es/pt/fr/de/ar/id/ur, light/dark/RTL/mobile.
+  APP_VERSION 2.2.0 → 2.3.0 with timeline entry; cache
+  `?v=20261216-studio4`. Quality-gated by
+  `tools-build/verify_studio4.js` (10/10 before publish).
+  Note: Firebase Auth remembers sign-in on the device (its own
+  storage) — mention accounts in the Privacy/Cookie pages before
+  promoting sign-in publicly.
+
 - **Studio Phase 3** (v2.2.0, 2026-12-16): analytics screen
   (concept 04) reading the owner's real YouTube channel stats +
   recent uploads with views via the existing GIS token flow
@@ -597,6 +623,43 @@ both hosts can run side by side during the move.
 > The site is fully static and all processing is client-side, so both Vercel's and
 > Firebase's free tiers are enough. There is no server cost per user.
 
+## Account & cloud projects (Firebase, free Spark only)
+
+Optional sign-in for Studio cloud projects. No paid plan: stay on
+the **Spark** plan; do not enable Blaze. One-time owner setup:
+
+1. Go to console.firebase.google.com → **Add project** (e.g.
+   `clipforge`), Analytics optional/off. Confirm plan = Spark.
+2. **Build → Authentication → Get started** → enable **Google**
+   and **Email/Password** providers.
+3. Authentication → **Settings → Authorized domains**: add
+   `clipforge-ais.pages.dev` (and your real domain later;
+   `localhost` is already there).
+4. **Build → Firestore Database → Create database** → production
+   mode → location `asia-south1` (Mumbai) or nearest.
+5. Firestore → **Rules**: paste the contents of `firestore.rules`
+   from this repo (owner-only: each user reads/writes only
+   `users/{their uid}` and its `projects` subcollection) →
+   **Publish**.
+6. Project settings (gear) → **Your apps → Web (`</>`)** → register
+   app `ClipForge Web` (no Hosting needed) → copy the
+   `firebaseConfig` object.
+7. In `assets/app.js` find `CLIPFORGE_FIREBASE_CONFIG=null` and
+   replace `null` with that config object
+   (`{apiKey,authDomain,projectId,appId,...}` — this web config is
+   public by design, not a secret; the rules above are the lock).
+   Bump cache `?v=` in all `index.html`, push — Cloudflare
+   deploys automatically. The Account screen then shows real
+   sign-in instead of "setup pending".
+
+Data model: `users/{uid}` = {name, email, favourites[],
+recentTools[], updatedAt}; `users/{uid}/projects/{id}` =
+{name, aspect, clips, updatedAt, data} where `data` is the Studio
+project JSON string (media filenames only, never media files).
+Spark quotas (50k reads/20k writes a day, 1 GiB stored) are far
+above early use; project JSON over ~900 KB is refused in the UI
+with an honest error instead of failing silently.
+
 ## Before launch checklist
 
 - [ ] **Replace the placeholder domain.** Canonical tags, Open Graph URLs, `sitemap.xml`
@@ -674,7 +737,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261216-studio3`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-studio4`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -699,6 +762,15 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 ClipForge Studio Phase 4 (v2.3.0): optional
+  Firebase account (Google + email/password, Spark/free only) +
+  cloud projects (project JSON only, media never uploaded,
+  re-link by filename), profile name, favourite/recent tools
+  sync, dashboard cloud list when signed in; honest
+  "setup pending" until owner pastes `CLIPFORGE_FIREBASE_CONFIG`
+  (steps in README; `firestore.rules` owner-only). PWA install:
+  manifest + icons + network-first shell service worker.
+  QC 10/10 gate. Cache `?v=20261216-studio4`.
 - 2026-12-16 ClipForge Studio Phase 3 (v2.2.0): channel analytics
   (real YouTube stats/recent uploads via existing GIS flow),
   publish calendar (real YouTube publishAt schedule, other

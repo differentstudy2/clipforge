@@ -7,7 +7,9 @@
       "**/.*",
       "**/node_modules/**",
       "README.md",
-      "vercel.json"
+      "vercel.json",
+      "firestore.rules",
+      "tools-build/**"
     ],
     "cleanUrls": true,
     "trailingSlash": true,
@@ -35,5 +37,8 @@
         ]
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }

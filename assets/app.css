@@ -2840,3 +2840,13 @@ body.studio-mode .st-app .st-work{flex:1}
 .st-frame #st-preview-video{position:relative}
 @media(max-width:900px){.st-work-screen{grid-template-columns:92px 1fr}.st-cal-form{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.st-work-screen{display:flex;flex-direction:column}.st-stat-grid{grid-template-columns:1fr}.st-cal-week{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto}.st-cal-day{min-height:64px}.st-cal-form{grid-template-columns:1fr}}
+
+/* Phase 4: account + cloud projects */
+.st-acct-pending{border:1px dashed var(--border,#262e42);border-radius:12px;padding:14px}
+.st-acct-form{display:grid;gap:10px;max-width:420px;margin:10px 0}
+.st-fav-grid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.st-fav{border:1px solid var(--border,#262e42);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}
+.st-fav.on{border-color:#ff7a1a;color:#ff7a1a;font-weight:700}
+.st-recent li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-recent li small{opacity:.75}
+@media (max-width:640px){.st-acct-form{max-width:none}}
