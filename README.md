@@ -142,6 +142,16 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio header flush + rail icons** (v2.8.1, 2026-12-16): owner
+  screenshots — grey gap above Studio topbar (`.page` padding-top
+  26px) and Analytics/Calendar/Account rail links had no icons.
+  Studio mode zeroes page top padding/margin, topbar is sticky
+  `top:0` on every screen; rail bottom links now render icon +
+  11px label like other rail items, active orange. APP_VERSION
+  2.8.0 → 2.8.1, timeline entry, cache `?v=20261216-stickyhead`,
+  SW `clipforge-shell-v2.8.1`. QC 10/10
+  (`tools-build/verify_stickyhead.js`).
+
 - **Studio VEED-style editor panels** (v2.8.0, 2026-12-16): owner
   sent 17 VEED screenshots; rail is now AI Tools / Video / Audio /
   Image / Subtitles / Text / Elements / Brand Kit / Settings
@@ -963,6 +973,9 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Studio header flush + rail icons (v2.8.1): topbar
+  sticky top:0, zero top gap; Analytics/Calendar/Account icons.
+  QC 10/10. Cache `?v=20261216-stickyhead`.
 - 2026-12-16 Studio VEED-style panels (v2.8.0): rail AI Tools/
   Video/Audio/Image/Subtitles/Text/Elements/Brand Kit/Settings;
   functional presets/backgrounds/silence-trim/Archive stock/

@@ -13130,7 +13130,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.8.0";
+var APP_VERSION="2.8.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13216,6 +13216,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.8.1","2026-12-16","fix",{
+  bn:["Studio header একদম ওপরে, rail-এ icon","Studio-র header এখন viewport-এর একদম ওপরে লেগে থাকে — ওপরে কোনো ফাঁকা জায়গা নেই, scroll করলেও সব screen-এ দেখা যায়। বাঁয়ের rail-এর নিচে Analytics, Calendar আর Account-এরও এখন অন্য item-এর মতো icon আছে।"],
+  en:["Studio header flush to the top, rail icons complete","The Studio header now sits flush against the top of the viewport — no grey gap above it — and stays visible while scrolling on every screen. Analytics, Calendar and Account at the bottom of the left rail now have icons like every other rail item."],
+  hi:["Studio header बिल्कुल ऊपर, rail में icon","Studio का header अब viewport के बिल्कुल ऊपर चिपका रहता है — ऊपर कोई खाली जगह नहीं — और हर screen पर scroll करते समय भी दिखता है। बाएँ rail के नीचे Analytics, Calendar और Account के भी अब बाकी item जैसे icon हैं।"]}],
  ["2.8.0","2026-12-16","design",{
   bn:["Studio editor-এ VEED-ধাঁচের panel","বাঁয়ের rail এখন AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit আর Settings। Text style preset-এ tap করলেই timeline-এ লেখা বসে, background রঙ preview ও export-এ কাজ করে, নীরব অংশ বাদ দেওয়া যায়, Archive.org থেকে stock video খুঁজে যোগ করা যায়, Settings-এ মাপ/রঙ/FPS বদলানো যায়। যেসব AI সুবিধা এখনো নেই, সেগুলো স্পষ্ট 'শীঘ্রই' badge দিয়ে।"],
   en:["VEED-style panels in the Studio editor","The left rail is now AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit and Settings. Tap a text style preset and it lands on the timeline, background colours work in preview and export, silences can be trimmed out, stock videos can be searched on Archive.org and added, and Settings changes size, colour and FPS. AI features that do not exist yet are clearly badged 'Upcoming'."],
@@ -15959,7 +15963,10 @@ function renderStudio(){
    text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M12 6v13M8 19h8"/></svg>',
    elements:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.6"/></svg>',
    brand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.6-1.6.4-2.4c.8-.7 2-.6 3.1-.6A3.5 3.5 0 0 0 21 12.5C20.7 7.2 16.8 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"/></svg>',
-   settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'};
+   settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+   analytics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+   calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+   account:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
   var rail=panels.map(function(p){
     var on=(stView==="editor"&&ST.panel===p[0]);
     var inner='<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span><span class="st-rail-tx">'+esc(p[1])+'</span>';
@@ -15969,8 +15976,10 @@ function renderStudio(){
   '<span class="st-rail-links">'+
   [["analytics",stT("stAnalytics")],["calendar",stT("stCalendar")],
    ["account",stT("stAccount")]].map(function(p){
-    return '<a class="st-rail-link'+(stView===p[0]?' on':'')+'" href="'+
-      studioUrl(p[0])+'" data-st-panel="'+p[0]+'">'+esc(p[1])+'</a>';
+    return '<a class="st-rail-link st-rail-btn'+(stView===p[0]?' on':'')+'" href="'+
+      studioUrl(p[0])+'" data-st-panel="'+p[0]+'" aria-pressed="'+(stView===p[0])+'">'+
+      '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span>'+
+      '<span class="st-rail-tx">'+esc(p[1])+'</span></a>';
   }).join("")+'</span>'+
   '<span class="st-rail-foot"><b>'+num(ST.clips.length)+'</b> '+esc(stT("stClips"))+
   ' · '+tcDec(total)+'</span>';
