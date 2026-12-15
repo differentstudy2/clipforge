@@ -13130,7 +13130,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="2.8.3";
+var APP_VERSION="2.9.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13216,6 +13216,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.9.0","2026-12-16","design",{
+  bn:["Analytics Pro — নতুন পূর্ণাঙ্গ channel analytics page","Studio-র Analytics page এখন পূর্ণাঙ্গ: channel header, KPI card, Flagship Performance chart, Realtime Telemetry, Traffic Sources, সেরা দেশ, Format ও Device ভাগ, Overview/Content/Audience/Revenue/Scheduled tab, সেরা ভিডিওর table, demographics, দর্শক কখন আসেন তার heatmap, আয়ের chart আর Scheduled Publishing Queue — ভিডিওতে চাপলেই Video Inspector। Subscriber, মোট view, ভিডিও আর সাম্প্রতিক upload-এর view আসল YouTube তথ্য; watch time, CTR, আয়, traffic-এর মতো যেগুলো এখনো আসে না, সেগুলো উদাহরণ content স্পষ্ট 'শীঘ্রই' badge দিয়ে।"],
+  en:["Analytics Pro — a full channel analytics page","The Studio Analytics page is now complete: channel header, KPI cards, Flagship Performance chart, Realtime Telemetry, Traffic Sources, Top Geographies, Format & Device Split, Overview/Content/Audience/Revenue/Scheduled tabs, a top-videos table, demographics, a viewer-hours heatmap, revenue charts and the Scheduled Publishing Queue — tap a video for the Video Inspector. Subscribers, total views, videos and recent-upload views are real YouTube data; watch time, CTR, revenue, traffic and the like are example content clearly badged 'Upcoming' until they arrive."],
+  hi:["Analytics Pro — पूरा channel analytics page","Studio का Analytics page अब पूरा है: channel header, KPI card, Flagship Performance chart, Realtime Telemetry, Traffic Sources, प्रमुख देश, Format व Device हिस्सा, Overview/Content/Audience/Revenue/Scheduled tab, सबसे अच्छे वीडियो की table, demographics, दर्शक समय heatmap, आय chart और Scheduled Publishing Queue — वीडियो दबाते ही Video Inspector। Subscriber, कुल view, वीडियो और हाल के upload view असली YouTube data हैं; watch time, CTR, आय, traffic जैसी चीज़ें उदाहरण content हैं, साफ़ 'जल्द' badge के साथ।"]}],
  ["2.8.3","2026-12-16","design",{
   bn:["Studio-র নাম MdjMiah, header স্থির, profile ছবি","Studio-র নাম এখন MdjMiah। Header আর scroll-এর সঙ্গে উঠে যাবে না — সবসময় ওপরে স্থির থাকবে, শুধু নিচের অংশ scroll হবে। Workspace আরও চওড়া, আর header-এর একদম ডানদিকে profile avatar — sign-in থাকলে Google ছবি, না থাকলে নামের অক্ষর; চাপলেই Account page।"],
   en:["Studio is now MdjMiah, fixed header, profile avatar","The Studio is now named MdjMiah. The header no longer scrolls away — it stays fixed at the top and only the area below scrolls. The workspace is wider, and a profile avatar sits at the far right of the header: your Google photo when signed in, initials otherwise; tap it for the Account page."],
@@ -14335,7 +14339,7 @@ var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
  brand:{color:"#ff7a1a",logoName:"",logoFile:null,logoUrl:"",logoPos:"tr",
   logoSize:14,textSize:"m",textColor:"#ffffff",intro:"",outro:""},
  playing:false,recent:[],activity:[],dash:false,propsOpen:true,waveNote:"",screen:"",schedule:[],
- calOff:0,an:{status:"idle",channel:null,recent:[],msg:""},
+ calOff:0,an:{status:"idle",channel:null,recent:[],msg:"",tab:"overview",metric:"views",range:"28d",inspect:-1,sort:"views",fmt:"all"},
  acct:{status:"idle",user:null,profile:null,projects:[],msg:"",msgKind:"",cloudId:""}};
 /* direct load / refresh / bookmark: open the screen the URL names */
 stSetView((window.CLIPFORGE_PAGE&&window.CLIPFORGE_PAGE.indexOf("studio-")===0)
@@ -15203,6 +15207,242 @@ function stAnConnect(){
     }catch(e){ ST.an.status="err"; ST.an.msg=stT("stAnErr"); renderStudio(); }
   });
 }
+/* ---- Analytics Pro (v2.9.0): owner design file layout ----
+   Same-to-same sections as clipforge_studio_youtube_analytics_studio.html
+   recreated in the existing CSS system (no Tailwind/Chart.js CDN).
+   Real: channel name/avatar/subs/views/videos + recent uploads/views +
+   scheduled queue from the calendar. Everything the YouTube Data API
+   cannot give us here (watch time, CTR, revenue, traffic, geo,
+   demographics, retention) is example content, always badged Upcoming. */
+Object.assign(STUDIO_UI.en,{stAnSub:"Broadcast-grade telemetry for your YouTube channel — views, audience, monetization and the publishing queue.",
+ stAnConnected:"YouTube API Connected • Live Sync",stAnNotConnected:"Not connected yet",
+ stAnSync:"Sync Now",stAnExportReport:"Export Report",stAnDisconnect:"Disconnect",
+ stAnConnectTitle:"Connect your YouTube Studio",
+ stAnConnectNote:"Sign in securely with Google to stream your real subscriber, view and upload numbers, plus your scheduled publishing queue.",
+ stAnConnectFine:"Read-only YouTube Data API • Google OAuth 2.0",
+ stAnInsight:"Studio Insight",stAnInspect:"Inspect Video",
+ stAnTabOverview:"Overview",stAnTabContent:"Content",stAnTabAudience:"Audience",
+ stAnTabRevenue:"Revenue",stAnTabScheduled:"Scheduled",
+ stAnEstRevenue:"Est. Revenue",stAnCtr:"Impressions CTR",stAnWatch:"Watch Time",
+ stAnWatchVideos:"Watch Time & Videos",stAnLibrary:"Published Library",
+ stAnRevenueQueue:"Est. Revenue & Queue",stAnQueued:"queued",
+ stAnFlagship:"Flagship Performance",stAnFlagshipNote:"Interactive telemetry • Click any KPI card or tab to switch",
+ stAnCompare:"Compare prev.",stAnMetricSubs:"Subs",stAnMetricRevenue:"Revenue",
+ stAnRealtime:"Realtime Telemetry",stAnLive:"Live",stAnLast48:"Views • Last 48 hours",
+ stAnTop48:"Top Content (48h)",stAnTraffic:"Traffic Sources",
+ stAnTrafficNote:"Discovery breakdown across YouTube",stAnGeo:"Top Geographies",
+ stAnGeoNote:"Views & share by country",stAnFormatDevice:"Format & Device Split",
+ stAnFormatNote:"Long-form vs Shorts & viewing platforms",stAnLongForm:"Long-form",
+ stAnDevice:"Device Breakdown",stAnMobile:"Mobile",stAnDesktop:"Desktop",stAnTv:"Smart TV",
+ stAnTopPerf:"Top Performing",stAnSortViews:"Most Viewed",stAnSortCtr:"Highest CTR",
+ stAnSortLatest:"Latest",stAnSortRevenue:"Highest Revenue",stAnColVideo:"Video",
+ stAnColFormat:"Format",stAnColVisibility:"Visibility",stAnColDuration:"Avg. Duration",
+ stAnColRetention:"Retention",stAnPublic:"Public",
+ stAnReturning:"Returning vs. New Viewers",stAnReturningNote:"Audience loyalty & discovery velocity",
+ stAnReturningWord:"Returning",stAnNewWord:"New",stAnDemo:"Demographics",
+ stAnDemoNote:"Age group & subscription status",stAnYears:"years",
+ stAnSubscribed:"Subscribed",stAnNotSubscribed:"Not Subscribed",
+ stAnHeat:"When your viewers are on YouTube",stAnHeatPeak:"Peak Publishing Window",
+ stAnRev28:"Estimated Revenue (28D)",stAnRpm:"RPM (Revenue per 1K views)",
+ stAnCpm:"Playback-Based CPM",stAnRevMonthly:"Monthly Estimated Revenue",
+ stAnRevMonthlyNote:"Last 6 months monetization growth",stAnRevSources:"Revenue Sources",
+ stAnRevSourcesNote:"Monetization mix",stAnQueue:"Scheduled Publishing Queue",
+ stAnQueueNote:"Your real calendar entries — reschedule or open the calendar to add more",
+ stAnScheduleVideo:"Schedule Video",stAnInspector:"Studio Video Inspector",
+ stAnFunnel:"Impressions-to-Views Funnel",stAnImpressions:"Impressions",
+ stAnWatchHrs:"Watch Hrs",stAnRetentionCurve:"Audience Retention Curve",
+ stAnCopyLink:"Copy Link",stAnCopied:"Link copied",stAnAiTips:"AI Tips",
+ stAnOpenEditor:"Open in Editor",stAnReschedule:"Reschedule",stAnSave:"Save",
+ stAnClose:"Close",stAnRangeNote:"Range applies to the Upcoming telemetry preview; channel totals are lifetime.",
+ stAnYourChannel:"Your channel",stAnExampleChannel:"Example channel"});
+Object.assign(STUDIO_UI.bn,{stAnSub:"আপনার YouTube channel-এর broadcast-grade telemetry — view, audience, monetization আর publishing queue।",
+ stAnConnected:"YouTube API Connected • Live Sync",stAnNotConnected:"এখনো connect করা হয়নি",
+ stAnSync:"Sync করুন",stAnExportReport:"Report export",stAnDisconnect:"Disconnect",
+ stAnConnectTitle:"আপনার YouTube Studio connect করুন",
+ stAnConnectNote:"Google দিয়ে নিরাপদে sign in করে আসল subscriber, view আর upload-এর সংখ্যা আর scheduled publishing queue দেখুন।",
+ stAnConnectFine:"Read-only YouTube Data API • Google OAuth 2.0",
+ stAnInsight:"Studio Insight",stAnInspect:"ভিডিও দেখুন",
+ stAnTabOverview:"Overview",stAnTabContent:"Content",stAnTabAudience:"Audience",
+ stAnTabRevenue:"Revenue",stAnTabScheduled:"Scheduled",
+ stAnEstRevenue:"আনুমানিক আয়",stAnCtr:"Impressions CTR",stAnWatch:"Watch Time",
+ stAnWatchVideos:"Watch Time ও ভিডিও",stAnLibrary:"প্রকাশিত library",
+ stAnRevenueQueue:"আনুমানিক আয় ও Queue",stAnQueued:"queue-তে",
+ stAnFlagship:"Flagship Performance",stAnFlagshipNote:"Interactive telemetry • KPI card বা tab-এ চাপলেই বদলাবে",
+ stAnCompare:"আগের সঙ্গে তুলনা",stAnMetricSubs:"Subs",stAnMetricRevenue:"আয়",
+ stAnRealtime:"Realtime Telemetry",stAnLive:"Live",stAnLast48:"View • শেষ ৪৮ ঘণ্টা",
+ stAnTop48:"সেরা Content (48h)",stAnTraffic:"Traffic Sources",
+ stAnTrafficNote:"YouTube-এ discovery-র ভাগ",stAnGeo:"সেরা দেশ",
+ stAnGeoNote:"দেশ অনুযায়ী view ও ভাগ",stAnFormatDevice:"Format ও Device ভাগ",
+ stAnFormatNote:"Long-form বনাম Shorts ও দেখার platform",stAnLongForm:"Long-form",
+ stAnDevice:"Device-এর ভাগ",stAnMobile:"Mobile",stAnDesktop:"Desktop",stAnTv:"Smart TV",
+ stAnTopPerf:"সেরা পারফরম্যান্স",stAnSortViews:"সবচেয়ে বেশি view",stAnSortCtr:"সবচেয়ে বেশি CTR",
+ stAnSortLatest:"সাম্প্রতিক",stAnSortRevenue:"সবচেয়ে বেশি আয়",stAnColVideo:"ভিডিও",
+ stAnColFormat:"Format",stAnColVisibility:"Visibility",stAnColDuration:"গড় Duration",
+ stAnColRetention:"Retention",stAnPublic:"Public",
+ stAnReturning:"Returning বনাম New Viewer",stAnReturningNote:"Audience-এর আনুগত্য ও discovery",
+ stAnReturningWord:"Returning",stAnNewWord:"New",stAnDemo:"Demographics",
+ stAnDemoNote:"বয়সের দল ও subscription অবস্থা",stAnYears:"বছর",
+ stAnSubscribed:"Subscribed",stAnNotSubscribed:"Not Subscribed",
+ stAnHeat:"দর্শক কখন YouTube-এ থাকেন",stAnHeatPeak:"সেরা Publish সময়",
+ stAnRev28:"আনুমানিক আয় (28D)",stAnRpm:"RPM (প্রতি 1K view-এ আয়)",
+ stAnCpm:"Playback-Based CPM",stAnRevMonthly:"মাসিক আনুমানিক আয়",
+ stAnRevMonthlyNote:"শেষ ৬ মাসের monetization বৃদ্ধি",stAnRevSources:"আয়ের উৎস",
+ stAnRevSourcesNote:"Monetization-এর ভাগ",stAnQueue:"Scheduled Publishing Queue",
+ stAnQueueNote:"আপনার আসল calendar entry — সময় বদলান বা calendar খুলে আরও যোগ করুন",
+ stAnScheduleVideo:"ভিডিও schedule করুন",stAnInspector:"Studio Video Inspector",
+ stAnFunnel:"Impressions থেকে Views Funnel",stAnImpressions:"Impressions",
+ stAnWatchHrs:"Watch ঘণ্টা",stAnRetentionCurve:"Audience Retention Curve",
+ stAnCopyLink:"Link copy",stAnCopied:"Link copy হয়েছে",stAnAiTips:"AI Tips",
+ stAnOpenEditor:"Editor-এ খুলুন",stAnReschedule:"সময় বদলান",stAnSave:"Save",
+ stAnClose:"বন্ধ করুন",stAnRangeNote:"Range শুধু শীঘ্রই telemetry preview-র জন্য; channel-এর মোট সংখ্যা lifetime।",
+ stAnYourChannel:"আপনার channel",stAnExampleChannel:"উদাহরণ channel"});
+Object.assign(STUDIO_UI.hi,{stAnSub:"आपके YouTube channel की broadcast-grade telemetry — view, audience, monetization और publishing queue।",
+ stAnConnected:"YouTube API Connected • Live Sync",stAnNotConnected:"अभी connect नहीं हुआ",
+ stAnSync:"Sync करें",stAnExportReport:"Report export",stAnDisconnect:"Disconnect",
+ stAnConnectTitle:"अपना YouTube Studio connect करें",
+ stAnConnectNote:"Google से सुरक्षित sign in करके असली subscriber, view और upload आँकड़े व scheduled publishing queue देखें।",
+ stAnConnectFine:"Read-only YouTube Data API • Google OAuth 2.0",
+ stAnInsight:"Studio Insight",stAnInspect:"वीडियो देखें",
+ stAnTabOverview:"Overview",stAnTabContent:"Content",stAnTabAudience:"Audience",
+ stAnTabRevenue:"Revenue",stAnTabScheduled:"Scheduled",
+ stAnEstRevenue:"अनुमानित आय",stAnCtr:"Impressions CTR",stAnWatch:"Watch Time",
+ stAnWatchVideos:"Watch Time और वीडियो",stAnLibrary:"प्रकाशित library",
+ stAnRevenueQueue:"अनुमानित आय और Queue",stAnQueued:"queue में",
+ stAnFlagship:"Flagship Performance",stAnFlagshipNote:"Interactive telemetry • KPI card या tab दबाते ही बदलेगा",
+ stAnCompare:"पिछले से तुलना",stAnMetricSubs:"Subs",stAnMetricRevenue:"आय",
+ stAnRealtime:"Realtime Telemetry",stAnLive:"Live",stAnLast48:"View • पिछले 48 घंटे",
+ stAnTop48:"सबसे अच्छा Content (48h)",stAnTraffic:"Traffic Sources",
+ stAnTrafficNote:"YouTube पर discovery का हिस्सा",stAnGeo:"प्रमुख देश",
+ stAnGeoNote:"देश अनुसार view व हिस्सा",stAnFormatDevice:"Format और Device हिस्सा",
+ stAnFormatNote:"Long-form बनाम Shorts व देखने के platform",stAnLongForm:"Long-form",
+ stAnDevice:"Device का हिस्सा",stAnMobile:"Mobile",stAnDesktop:"Desktop",stAnTv:"Smart TV",
+ stAnTopPerf:"सबसे अच्छा प्रदर्शन",stAnSortViews:"सबसे ज़्यादा view",stAnSortCtr:"सबसे ज़्यादा CTR",
+ stAnSortLatest:"हाल के",stAnSortRevenue:"सबसे ज़्यादा आय",stAnColVideo:"वीडियो",
+ stAnColFormat:"Format",stAnColVisibility:"Visibility",stAnColDuration:"औसत Duration",
+ stAnColRetention:"Retention",stAnPublic:"Public",
+ stAnReturning:"Returning बनाम New Viewer",stAnReturningNote:"Audience की वफ़ादारी व discovery",
+ stAnReturningWord:"Returning",stAnNewWord:"New",stAnDemo:"Demographics",
+ stAnDemoNote:"उम्र समूह व subscription स्थिति",stAnYears:"साल",
+ stAnSubscribed:"Subscribed",stAnNotSubscribed:"Not Subscribed",
+ stAnHeat:"दर्शक कब YouTube पर होते हैं",stAnHeatPeak:"सबसे अच्छा Publish समय",
+ stAnRev28:"अनुमानित आय (28D)",stAnRpm:"RPM (प्रति 1K view आय)",
+ stAnCpm:"Playback-Based CPM",stAnRevMonthly:"मासिक अनुमानित आय",
+ stAnRevMonthlyNote:"पिछले 6 महीने की monetization वृद्धि",stAnRevSources:"आय के स्रोत",
+ stAnRevSourcesNote:"Monetization का हिस्सा",stAnQueue:"Scheduled Publishing Queue",
+ stAnQueueNote:"आपकी असली calendar entry — समय बदलें या calendar खोलकर और जोड़ें",
+ stAnScheduleVideo:"वीडियो schedule करें",stAnInspector:"Studio Video Inspector",
+ stAnFunnel:"Impressions से Views Funnel",stAnImpressions:"Impressions",
+ stAnWatchHrs:"Watch घंटे",stAnRetentionCurve:"Audience Retention Curve",
+ stAnCopyLink:"Link copy",stAnCopied:"Link copy हुआ",stAnAiTips:"AI Tips",
+ stAnOpenEditor:"Editor में खोलें",stAnReschedule:"समय बदलें",stAnSave:"Save",
+ stAnClose:"बंद करें",stAnRangeNote:"Range सिर्फ़ जल्द telemetry preview के लिए है; channel कुल आँकड़े lifetime हैं।",
+ stAnYourChannel:"आपका channel",stAnExampleChannel:"उदाहरण channel"});
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
+/* Example telemetry from the owner design file. ALWAYS shown inside
+   .st-mock with the Upcoming badge — never as the user's real data. */
+var ST_AN_MOCK={
+ kpi:{subs:"128,450",subsDelta:"+14.2%",milestone:"150K",milestonePct:85.6,
+  views:"5.42M",viewsDelta:"+18.6%",ctr:"8.4%",watch:"44.8K",watchDelta:"+11.9%",
+  videos:"148",revenue:"$4,890",revenueDelta:"+22.4%"},
+ series:{views:[42,48,45,56,61,58,70,76,72,84,92,104],
+  watch:[30,34,33,40,44,42,50,55,52,61,68,76],
+  subs:[18,22,21,27,31,30,36,41,39,47,54,63],
+  revenue:[22,26,25,32,37,35,43,49,46,56,64,74],
+  ctr:[52,55,53,59,63,61,67,71,69,76,82,90]},
+ realtime:"46,924",
+ top48:[["AI Video Editing Workflow 2026","16,420"],["3 Viral Hooks in 15 Seconds","12,840"],
+  ["Color Grading LUTs Masterclass","9,115"]],
+ traffic:[["Browse Features",34.2],["YouTube Search",26.8],["Suggested Videos",19.5],
+  ["Shorts Feed",13.4],["External",6.1]],
+ geo:[["India","1.84M",34],["United States","1.46M",27],["Bangladesh","867K",16],
+  ["United Kingdom","542K",10],["Canada","380K",7]],
+ format:[["Long-form","3.28M","60.5% • $4.1K"],["Shorts","2.14M","39.5% • $790"]],
+ device:[["Mobile",64],["Desktop",26],["Smart TV",10]],
+ videos:[
+  {title:"AI Video Editing Workflow 2026",fmt:"Long-form",views:184200,ctr:"9.4%",dur:"8:42",ret:68,rev:"$1,240"},
+  {title:"3 Viral Hooks in 15 Seconds",fmt:"Shorts",views:142800,ctr:"11.2%",dur:"0:41",ret:82,rev:"$310"},
+  {title:"Color Grading LUTs Masterclass",fmt:"Long-form",views:96400,ctr:"7.8%",dur:"6:15",ret:61,rev:"$860"},
+  {title:"Studio Lighting on a Budget",fmt:"Long-form",views:72100,ctr:"6.9%",dur:"5:03",ret:57,rev:"$540"},
+  {title:"Edit Faster: Keyboard Shortcuts",fmt:"Shorts",views:58900,ctr:"10.1%",dur:"0:35",ret:79,rev:"$190"},
+  {title:"Thumbnail Rules That Get Clicks",fmt:"Long-form",views:44700,ctr:"8.9%",dur:"4:48",ret:64,rev:"$420"}],
+ returning:[62,38],
+ demo:[["18–24",38.4],["25–34",34.2],["35–44",16.8],["45+",10.6]],
+ subscribed:[54,46],
+ revenue28:"$4,890.40",rpm:"$4.82",cpm:"$9.40",
+ revMonths:[["Jul",52],["Aug",61],["Sep",58],["Oct",72],["Nov",84],["Dec",100]],
+ revSources:[["Watch Page Ads","$3,420 (70%)",70],["Shorts Feed Ads","$790 (16%)",16],
+  ["Channel Memberships","$440 (9%)",9],["Super Chat & Thanks","$240 (5%)",5]],
+ retention:[100,86,78,72,68,65,62,60,58,57,56,55],
+ retentionTypical:[100,78,66,58,52,48,45,43,41,40,39,38]};
+function stAnFmt(n){
+  if(n==null||n==="") return "—";
+  n=+n; if(isNaN(n)) return "—";
+  if(n>=1e6) return (n/1e6).toFixed(2).replace(/\.?0+$/,"")+"M";
+  if(n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"")+"K";
+  return num(String(Math.round(n)));
+}
+function stAnLineSvg(points,color,dashed,area){
+  var w=640,h=220,pad=14,max=Math.max.apply(null,points)*1.12||1;
+  var step=(w-pad*2)/(points.length-1);
+  var pts=points.map(function(v,i){
+    return (pad+i*step).toFixed(1)+","+(h-pad-(v/max)*(h-pad*2)).toFixed(1); });
+  var d="M"+pts.join(" L");
+  var grid=[0.25,0.5,0.75].map(function(f){
+    var y=(h-pad-f*(h-pad*2)).toFixed(1);
+    return '<line x1="'+pad+'" x2="'+(w-pad)+'" y1="'+y+'" y2="'+y+
+      '" class="st-an-grid"/>'; }).join("");
+  return '<svg class="st-an-svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-hidden="true">'+
+    grid+(area?'<path d="'+d+' L'+(w-pad)+','+(h-pad)+' L'+pad+','+(h-pad)+
+      ' Z" fill="'+color+'" opacity="0.13"/>':"")+
+    '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3" '+
+    'stroke-linecap="round" stroke-linejoin="round"'+
+    (dashed?' stroke-dasharray="7 6" opacity="0.55"':"")+'/>'+
+    points.map(function(v,i){
+      var p=pts[i].split(",");
+      return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="'+color+'"/>'; }).join("")+
+    '</svg>';
+}
+function stAnDonut(parts){
+  var cols=["#ff6b00","#2563eb","#0d9488","#d62976","#94a3b8"],r=54,c=2*Math.PI*r,off=0;
+  var segs=parts.map(function(p,i){
+    var len=p[1]/100*c;
+    var s='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+cols[i%5]+
+      '" stroke-width="20" stroke-dasharray="'+len.toFixed(1)+' '+(c-len).toFixed(1)+
+      '" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 70 70)"/>';
+    off+=len; return s; }).join("");
+  return '<svg class="st-an-donut" viewBox="0 0 140 140" role="img" aria-hidden="true">'+segs+'</svg>';
+}
+function stAnBarRow(label,value,pct,color){
+  return '<div class="st-an-bar-row"><span>'+esc(label)+'</span>'+
+    '<i class="st-an-bar"><b style="width:'+Math.min(100,pct)+'%;background:'+
+    (color||"#ff6b00")+'"></b></i><em>'+esc(value)+'</em></div>';
+}
+function stAnCard(title,note,inner,mock,extra){
+  return '<section class="st-an-card'+(mock?' st-mock':'')+(extra?' '+extra:'')+'">'+
+    '<div class="st-an-card-head"><div><h4>'+esc(title)+'</h4>'+
+    (note?'<p>'+esc(note)+'</p>':"")+'</div>'+(mock?stUpBadge():"")+'</div>'+
+    (mock?'<p class="hint st-mock-note">'+esc(stT("stUpcomingNote"))+'</p>':"")+inner+'</section>';
+}
+function stAnKpi(label,value,sub,mock,metric,active){
+  return '<button type="button" class="st-an-kpi'+(mock?' st-mock-card':'')+
+    (active?' on':'')+'" data-st-an-metric="'+metric+'"><small>'+esc(label)+
+    (mock?' '+stUpBadge():"")+'</small><b>'+esc(value)+'</b>'+
+    (sub?'<span>'+sub+'</span>':"")+'</button>';
+}
+function stAnRows(connected){
+  if(connected&&ST.an.recent&&ST.an.recent.length){
+    return ST.an.recent.map(function(r,i){
+      return {id:r.id,title:r.title||r.id,fmt:"—",views:r.views==null?null:+r.views,
+        ctr:null,dur:"—",ret:null,rev:null,real:true,idx:i}; });
+  }
+  return ST_AN_MOCK.videos.map(function(v,i){
+    return {id:"",title:v.title,fmt:v.fmt,views:v.views,ctr:v.ctr,dur:v.dur,
+      ret:v.ret,rev:v.rev,real:false,idx:i}; });
+}
 function stAnChartHtml(rows,mock){
   var max=1;
   rows.forEach(function(r){ if(r.views>max) max=r.views; });
@@ -15218,52 +15458,256 @@ function stAnChartHtml(rows,mock){
 }
 function stAnalyticsHtml(){
   var an=ST.an, connected=!!toolState.ytup.ytToken;
-  var h='<div class="st-screen st-pro-screen"><div class="st-screen-head"><h3>'+
-    esc(stT("stAnTitle"))+'</h3>'+
-    (connected?'<button class="btn btn-ghost btn-sm" id="st-an-refresh">'+
-      esc(stT("stAnRefresh"))+'</button>':"")+'</div>'+
-    '<p class="hint">'+esc(stT("stAnNote"))+'</p>';
+  var ch=connected?an.channel:null;
+  var sched=stFutureSched();
+  var tab=an.tab||"overview", metric=an.metric||"views";
+  var rows=stAnRows(connected&&!!ch);
+  var h='<div class="st-screen st-pro-screen st-an-screen">';
+  /* Channel header (design: avatar, name, status, actions) */
+  var chanName=ch?ch.name:(connected?stT("stAnYourChannel"):stT("stAnExampleChannel"));
+  h+='<div class="st-an-head"><div class="st-an-head-main">'+
+    '<div class="st-an-head-title"><h3>'+esc(stT("stAnTitle"))+'</h3>'+
+    '<select id="st-an-range" class="st-an-range" aria-label="Range">'+
+    [["7d","7D"],["28d","28D"],["90d","90D"],["365d","365D"],["lifetime","Lifetime"]]
+    .map(function(o){ return '<option value="'+o[0]+'"'+
+      ((an.range||"28d")===o[0]?" selected":"")+'>'+o[1]+'</option>'; }).join("")+
+    '</select></div>'+
+    '<div class="st-an-chan">'+(ch&&ch.avatar?
+      '<img src="'+esc(ch.avatar)+'" alt="" />':
+      '<span class="st-an-chan-ini">'+esc((chanName||"M").slice(0,1).toUpperCase())+'</span>')+
+    '<span class="st-an-chan-main"><b>'+esc(chanName)+'</b>'+
+    '<small class="'+(connected?"st-an-live":"")+'">'+
+    esc(connected?stT("stAnConnected"):stT("stAnNotConnected"))+'</small></span></div>'+
+    '<p class="hint">'+esc(stT("stAnSub"))+'</p></div>'+
+    '<div class="st-an-head-actions">'+
+    (connected?
+      '<button class="btn btn-ghost btn-sm" id="st-an-refresh">'+esc(stT("stAnSync"))+'</button>'+
+      '<button class="btn btn-ghost btn-sm" id="st-an-export">'+esc(stT("stAnExportReport"))+'</button>'+
+      '<button class="btn btn-ghost btn-sm" id="st-an-disconnect">'+esc(stT("stAnDisconnect"))+'</button>'
+      :'<button class="btn btn-primary btn-sm" id="st-an-connect">'+esc(stT("stAnConnect"))+'</button>')+
+    '</div></div>';
   if(an.msg) h+='<p class="st-msg st-msg-err" role="status">'+esc(an.msg)+'</p>';
+  if(connected&&an.status==="loading")
+    h+='<p class="hint">'+esc(stT("stAnLoading"))+'</p>';
+  /* Connect banner (design) when not connected */
   if(!connected){
-    var mockRows=[{title:"Video 1",views:82},{title:"Video 2",views:64},
-      {title:"Video 3",views:91},{title:"Video 4",views:47},
-      {title:"Video 5",views:73},{title:"Video 6",views:58}];
-    h+='<button class="btn btn-primary" id="st-an-connect">'+
-      esc(stT("stAnConnect"))+'</button>'+
-      '<div class="st-stat-grid st-stat4">'+
-      stStatCard(stT("stSubs"),null,stT("stConnectForViews"),true)+
-      stStatCard(stT("stViews"),null,stT("stConnectForViews"),true)+
-      stStatCard(stT("stVideos"),null,stT("stConnectForViews"),true)+
-      stStatCard(stT("stStatScheduled"),stFutureSched().length,"",false)+
-      '</div>'+stAnChartHtml(mockRows,true)+'</div>';
-    return h;
+    h+='<section class="st-an-connect"><div><h4>'+esc(stT("stAnConnectTitle"))+'</h4>'+
+      '<p>'+esc(stT("stAnConnectNote"))+'</p><small>'+esc(stT("stAnConnectFine"))+'</small></div>'+
+      '<button class="btn btn-primary" id="st-an-connect2">'+esc(stT("stAnConnect"))+'</button></section>';
   }
-  if(an.status==="loading"||!an.channel){
-    h+='<p class="hint">'+esc(stT("stAnLoading"))+'</p></div>';
-    return h;
+  /* AI insight strip: real top video when connected, example otherwise */
+  var top=rows.slice().sort(function(a,b){ return (b.views||0)-(a.views||0); })[0];
+  h+='<section class="st-an-insight'+(ch?"":" st-mock")+'"><span aria-hidden="true">✦</span>'+
+    '<p><b>'+esc(stT("stAnInsight"))+':</b> '+
+    (ch&&top?esc(top.title)+' — '+esc(stAnFmt(top.views))+' '+esc(stT("stViewsWord"))
+      :esc(ST_AN_MOCK.top48[0][0])+' +42.8% CTR')+
+    (ch?"":" "+stUpBadge())+'</p>'+
+    (top?'<button class="btn btn-ghost btn-sm" data-st-an-inspect="'+top.idx+'">'+
+      esc(stT("stAnInspect"))+'</button>':"")+'</section>';
+  /* Tabs */
+  h+='<div class="st-an-tabs" role="tablist">'+
+    [["overview",stT("stAnTabOverview")],["content",stT("stAnTabContent")],
+     ["audience",stT("stAnTabAudience")],["revenue",stT("stAnTabRevenue")],
+     ["scheduled",stT("stAnTabScheduled")]].map(function(t){
+      return '<button type="button" role="tab" class="st-an-tab'+(tab===t[0]?" on":"")+
+        '" data-st-an-tab="'+t[0]+'">'+esc(t[1])+
+        (t[0]==="scheduled"?' <span class="st-count-chip">'+num(sched.length)+'</span>':"")+
+        '</button>'; }).join("")+'</div>';
+  if(tab==="overview"){
+    var M=ST_AN_MOCK.kpi;
+    h+='<div class="st-an-kpis">'+
+      stAnKpi(stT("stSubs"),ch?stAnFmt(ch.subs):M.subs,
+        ch?"":esc(M.subsDelta),!ch,"subs",metric==="subs")+
+      stAnKpi(stT("stViews"),ch?stAnFmt(ch.views):M.views,
+        ch?"":esc(M.viewsDelta),!ch,"views",metric==="views")+
+      stAnKpi(stT("stAnCtr"),M.ctr,"",true,"ctr",metric==="ctr")+
+      stAnKpi(stT("stAnWatchVideos"),M.watch+" hrs",
+        esc(M.watchDelta)+" • "+esc(stT("stAnLibrary"))+" "+
+        (ch?stAnFmt(ch.videos):M.videos),true,"watch",metric==="watch")+
+      stAnKpi(stT("stAnRevenueQueue"),M.revenue,
+        esc(M.revenueDelta)+" • "+num(sched.length)+" "+esc(stT("stAnQueued")),
+        true,"revenue",metric==="revenue")+'</div>';
+    if(!ch) h+='<div class="st-an-mile st-mock"><span>'+esc(M.milestone)+
+      ' Milestone</span><i class="st-an-bar"><b style="width:'+M.milestonePct+
+      '%;background:#ff6b00"></b></i><em>'+M.milestonePct+'%</em>'+stUpBadge()+'</div>';
+    h+='<div class="st-an-grid2">'+
+      stAnCard(stT("stAnFlagship"),stT("stAnFlagshipNote"),
+        '<div class="st-an-metric-tabs">'+
+        [["views",stT("stViewsWord")],["watch",stT("stAnWatch")],
+         ["subs",stT("stAnMetricSubs")],["revenue",stT("stAnMetricRevenue")],
+         ["ctr","CTR"]].map(function(m){
+          return '<button type="button" class="st-an-chip'+(metric===m[0]?" on":"")+
+            '" data-st-an-metric="'+m[0]+'">'+esc(m[1])+'</button>'; }).join("")+
+        '<span class="st-an-compare">'+esc(stT("stAnCompare"))+'</span></div>'+
+        stAnLineSvg(ST_AN_MOCK.series[metric]||ST_AN_MOCK.series.views,"#ff6b00",false,true),
+        true)+
+      stAnCard(stT("stAnRealtime"),"",
+        '<div class="st-an-realtime"><span class="st-an-live-dot"></span><b>'+
+        (ch?stAnFmt(rows.reduce(function(s,r){ return s+(r.views||0); },0))
+          :ST_AN_MOCK.realtime)+'</b><small>'+esc(stT("stAnLast48"))+'</small></div>'+
+        '<div class="st-an-rt-scale"><span>-48h</span><span>-24h</span><span>Now</span></div>'+
+        '<h5>'+esc(stT("stAnTop48"))+'</h5><ul class="st-an-top-list">'+
+        (ch?rows.slice().sort(function(a,b){ return (b.views||0)-(a.views||0); })
+            .slice(0,3).map(function(r){
+              return '<li><button type="button" data-st-an-inspect="'+r.idx+'">'+
+                esc(r.title)+'</button><b>'+esc(stAnFmt(r.views))+'</b></li>'; }).join("")
+          :ST_AN_MOCK.top48.map(function(r){
+              return '<li><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'; }).join(""))+
+        '</ul>',!ch)+'</div>';
+    h+='<div class="st-an-grid3">'+
+      stAnCard(stT("stAnTraffic"),stT("stAnTrafficNote"),
+        '<div class="st-an-donut-wrap">'+stAnDonut(ST_AN_MOCK.traffic)+
+        '<div class="st-an-donut-c"><b>'+(ch?stAnFmt(ch.views):ST_AN_MOCK.kpi.views)+
+        '</b><small>'+esc(stT("stViewsWord"))+'</small></div></div>'+
+        ST_AN_MOCK.traffic.map(function(t,i){
+          return stAnBarRow(t[0],t[1]+"%",t[1],
+            ["#ff6b00","#2563eb","#0d9488","#d62976","#94a3b8"][i]); }).join(""),true)+
+      stAnCard(stT("stAnGeo"),stT("stAnGeoNote"),
+        ST_AN_MOCK.geo.map(function(g){
+          return stAnBarRow(g[0],g[1]+" ("+g[2]+"%)",g[2]*2.6,"#2563eb"); }).join(""),true)+
+      stAnCard(stT("stAnFormatDevice"),stT("stAnFormatNote"),
+        ST_AN_MOCK.format.map(function(f){
+          return '<div class="st-an-fmt"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+
+            '</span><small>'+esc(f[2])+'</small></div>'; }).join("")+
+        '<h5>'+esc(stT("stAnDevice"))+'</h5>'+
+        ST_AN_MOCK.device.map(function(d,i){
+          return stAnBarRow([stT("stAnMobile"),stT("stAnDesktop"),stT("stAnTv")][i],
+            d[1]+"%",d[1],["#ff6b00","#0d9488","#d62976"][i]); }).join(""),true)+
+      '</div>';
+    var chartRows=rows.slice(0,6).map(function(r){
+      return {title:r.title.slice(0,18),views:r.views||0}; });
+    if(chartRows.length) h+=stAnChartHtml(chartRows,!ch);
   }
-  var ch=an.channel;
-  h+='<div class="st-an-chan">'+(ch.avatar?
-      '<img src="'+esc(ch.avatar)+'" alt="" />':"")+
-    '<b>'+esc(ch.name)+'</b></div>'+
-    '<div class="st-stat-grid st-stat4">'+
-    stStatCard(stT("stSubs"),ch.subs==null?null:(+ch.subs).toLocaleString("en-US"),"",false)+
-    stStatCard(stT("stViews"),ch.views==null?null:(+ch.views).toLocaleString("en-US"),"",false)+
-    stStatCard(stT("stVideos"),ch.videos==null?null:(+ch.videos).toLocaleString("en-US"),"",false)+
-    stStatCard(stT("stStatScheduled"),stFutureSched().length,"",false)+'</div>';
-  var rows=an.recent.filter(function(r){ return r.views!=null; })
-    .map(function(r){ return {title:(r.title||r.id).slice(0,18),views:+r.views}; });
-  if(rows.length) h+=stAnChartHtml(rows,false);
-  h+='<h4 class="st-grp">'+esc(stT("stRecentUploads"))+'</h4>';
-  if(!an.recent.length) h+='<p class="hint">'+esc(stT("stAnEmpty"))+'</p>';
-  else h+='<ul class="st-an-list">'+an.recent.map(function(r){
-    return '<li><a href="https://youtu.be/'+esc(r.id)+
-      '" target="_blank" rel="noopener">'+esc(r.title||r.id)+'</a>'+
-      '<span>'+(r.views==null?"—":num((+r.views).toLocaleString("en-US")))+' '+
-      esc(stT("stViewsWord"))+'</span></li>';
-  }).join("")+'</ul>';
-  return h+'</div>';
+  if(tab==="content"){
+    var sorted=rows.slice();
+    if(an.sort==="views") sorted.sort(function(a,b){ return (b.views||0)-(a.views||0); });
+    if(an.sort==="ctr") sorted.sort(function(a,b){
+      return parseFloat(b.ctr||0)-parseFloat(a.ctr||0); });
+    if(an.sort==="revenue") sorted.sort(function(a,b){
+      return parseFloat(String(b.rev||"0").replace(/[^0-9.]/g,""))-
+        parseFloat(String(a.rev||"0").replace(/[^0-9.]/g,"")); });
+    if(an.fmt&&an.fmt!=="all") sorted=sorted.filter(function(r){ return r.fmt===an.fmt; });
+    h+=stAnCard(stT("stAnTopPerf"),"",
+      '<div class="st-an-metric-tabs">'+
+      [["all","All"],["Long-form",stT("stAnLongForm")],["Shorts","Shorts"]].map(function(f){
+        return '<button type="button" class="st-an-chip'+
+          ((an.fmt||"all")===f[0]?" on":"")+'" data-st-an-fmt="'+f[0]+'">'+
+          esc(f[1])+'</button>'; }).join("")+
+      '<select id="st-an-sort" class="st-an-range" aria-label="Sort">'+
+      [["views",stT("stAnSortViews")],["ctr",stT("stAnSortCtr")],
+       ["latest",stT("stAnSortLatest")],["revenue",stT("stAnSortRevenue")]]
+      .map(function(o){ return '<option value="'+o[0]+'"'+
+        ((an.sort||"views")===o[0]?" selected":"")+'>'+esc(o[1])+'</option>'; }).join("")+
+      '</select></div>'+
+      '<div class="st-an-table-wrap"><table class="st-an-table"><thead><tr>'+
+      [stT("stAnColVideo"),stT("stAnColFormat"),stT("stAnColVisibility"),
+       stT("stViewsWord"),stT("stAnCtr"),stT("stAnColDuration"),
+       stT("stAnColRetention"),stT("stAnEstRevenue")].map(function(c){
+        return '<th>'+esc(c)+'</th>'; }).join("")+'</tr></thead><tbody>'+
+      sorted.map(function(r){
+        return '<tr><td><button type="button" class="st-an-vid" data-st-an-inspect="'+
+          r.idx+'">'+esc(r.title)+'</button></td><td>'+esc(r.fmt)+'</td><td>'+
+          esc(stT("stAnPublic"))+'</td><td class="st-an-num">'+
+          (r.views==null?"—":esc(stAnFmt(r.views)))+'</td><td class="st-an-num">'+
+          (r.ctr?esc(r.ctr):stUpBadge())+'</td><td class="st-an-num">'+esc(r.dur)+
+          '</td><td class="st-an-num">'+(r.ret!=null?num(r.ret)+"%":stUpBadge())+
+          '</td><td class="st-an-num">'+(r.rev?esc(r.rev):stUpBadge())+'</td></tr>';
+      }).join("")+'</tbody></table></div>',!ch);
+    var crows=rows.slice(0,6).map(function(r){
+      return {title:r.title.slice(0,18),views:r.views||0}; });
+    if(crows.length) h+=stAnChartHtml(crows,!ch);
+    if(ch&&!rows.length) h+='<p class="hint">'+esc(stT("stAnEmpty"))+'</p>';
+  }
+  if(tab==="audience"){
+    h+='<div class="st-an-grid2">'+
+      stAnCard(stT("stAnReturning"),stT("stAnReturningNote"),
+        stAnLineSvg([38,42,45,49,52,55,58,62],"#2563eb",false,true)+
+        '<div class="st-an-legend"><span><i style="background:#2563eb"></i>'+
+        esc(stT("stAnReturningWord"))+' (62%)</span><span><i style="background:#ff6b00"></i>'+
+        esc(stT("stAnNewWord"))+' (38%)</span></div>',true)+
+      stAnCard(stT("stAnDemo"),stT("stAnDemoNote"),
+        ST_AN_MOCK.demo.map(function(d){
+          return stAnBarRow(d[0]+" "+stT("stAnYears"),d[1]+"%",d[1]*2.2,"#0d9488");
+        }).join("")+
+        '<div class="st-an-legend"><span>'+esc(stT("stAnSubscribed"))+' 54%</span>'+
+        '<span>'+esc(stT("stAnNotSubscribed"))+' 46%</span></div>',true)+'</div>';
+    var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],heat="";
+    for(var di=0;di<7;di++){ heat+='<div class="st-an-heat-row"><span>'+days[di]+'</span>';
+      for(var hi2=0;hi2<12;hi2++){
+        var v=((di*7+hi2*13)%10)/10;
+        if(di>=3&&hi2>=8) v=0.65+((di+hi2)%4)/10;
+        heat+='<i title="'+days[di]+' '+(hi2*2)+':00" style="opacity:'+
+          (0.12+v*0.88).toFixed(2)+'"></i>'; }
+      heat+='</div>'; }
+    h+=stAnCard(stT("stAnHeat"),stT("stAnHeatPeak")+": Thu – Sun, 18:00 – 22:00 IST",
+      '<div class="st-an-heat">'+heat+'</div>',true);
+  }
+  if(tab==="revenue"){
+    h+='<div class="st-an-kpis st-an-kpis3">'+
+      stAnKpi(stT("stAnRev28"),ST_AN_MOCK.revenue28,"+22.4%",true,"revenue",false)+
+      stAnKpi(stT("stAnRpm"),ST_AN_MOCK.rpm,"",true,"revenue",false)+
+      stAnKpi(stT("stAnCpm"),ST_AN_MOCK.cpm,"+$0.85",true,"revenue",false)+'</div>';
+    var maxRev=100;
+    h+='<div class="st-an-grid2">'+
+      stAnCard(stT("stAnRevMonthly"),stT("stAnRevMonthlyNote"),
+        '<div class="st-an-rev-bars">'+ST_AN_MOCK.revMonths.map(function(m){
+          return '<div class="st-an-rev-col"><i style="height:'+
+            Math.round(m[1]/maxRev*100)+'%"></i><small>'+esc(m[0])+'</small></div>';
+        }).join("")+'</div>',true)+
+      stAnCard(stT("stAnRevSources"),stT("stAnRevSourcesNote"),
+        ST_AN_MOCK.revSources.map(function(s,i){
+          return stAnBarRow(s[0],s[1],s[2],
+            ["#ff6b00","#d62976","#2563eb","#0d9488"][i]); }).join(""),true)+'</div>';
+  }
+  if(tab==="scheduled"){
+    h+=stAnCard(stT("stAnQueue"),stT("stAnQueueNote"),
+      '<div class="st-an-queue-head"><b>'+num(sched.length)+' '+
+      esc(stT("stAnQueued"))+'</b><a class="btn btn-primary btn-sm" href="'+
+      studioUrl("calendar")+'">'+esc(stT("stAnScheduleVideo"))+'</a></div>'+
+      (sched.length?'<ul class="st-an-queue">'+sched.map(function(e){
+        var realIdx=ST.schedule.indexOf(e);
+        return '<li>'+stPlatLogo(e.platform)+'<span class="st-side-main"><b>'+
+          esc(e.title)+'</b><small>'+esc(stPlatName(e.platform))+' · '+
+          esc(stFmtWhen(new Date(e.when).getTime()))+' · '+
+          esc(e.platform==="youtube"?stT("stCalReal"):stT("stCalPlan"))+'</small></span>'+
+          '<input type="datetime-local" class="w-text st-an-resched-in" '+
+          'data-st-an-resched-in="'+realIdx+'" aria-label="'+esc(stT("stAnReschedule"))+'" />'+
+          '<button class="btn btn-ghost btn-sm" data-st-an-resched="'+realIdx+'">'+
+          esc(stT("stAnSave"))+'</button></li>'; }).join("")+'</ul>'
+        :'<p class="hint">'+esc(stT("stNoSchedYet"))+'</p>'+stMockSchedHtml()),
+      false);
+  }
+  /* Video inspector (design modal, as in-page panel) */
+  if(an.inspect!=null&&an.inspect>=0&&rows[an.inspect]){
+    var r=rows[an.inspect];
+    h+='<section class="st-an-inspector" role="dialog" aria-label="'+
+      esc(stT("stAnInspector"))+'"><div class="st-an-card-head"><div><h4>'+
+      esc(stT("stAnInspector"))+'</h4><p>'+esc(r.title)+'</p></div>'+
+      '<button class="btn btn-ghost btn-sm" id="st-an-inspect-close">'+
+      esc(stT("stAnClose"))+'</button></div>'+
+      '<h5>'+esc(stT("stAnFunnel"))+'</h5><div class="st-an-funnel">'+
+      [[stT("stAnImpressions"),r.real?null:"1.96M"],[stT("stAnCtr"),r.ctr],
+       [stT("stViewsWord"),r.views==null?null:stAnFmt(r.views)],
+       [stT("stAnWatchHrs"),r.real?null:"18.9K"]].map(function(f){
+        return '<div><small>'+esc(f[0])+'</small><b>'+
+          (f[1]?esc(f[1]):stUpBadge())+'</b></div>'; }).join("")+'</div>'+
+      '<h5>'+esc(stT("stAnRetentionCurve"))+' '+stUpBadge()+'</h5>'+
+      '<div class="st-an-ret">'+stAnLineSvg(ST_AN_MOCK.retention,"#ff6b00",false,true)+
+      stAnLineSvg(ST_AN_MOCK.retentionTypical,"#94a3b8",true,false)+'</div>'+
+      '<div class="st-an-insp-actions">'+
+      (r.id?'<button class="btn btn-ghost btn-sm" id="st-an-copy" data-vid="'+
+        esc(r.id)+'">'+esc(stT("stAnCopyLink"))+'</button>'+
+        '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://youtu.be/'+
+        esc(r.id)+'">YouTube</a>':"")+
+      '<button class="btn btn-ghost btn-sm" id="st-an-aitips">'+esc(stT("stAnAiTips"))+
+      ' '+stUpBadge()+'</button>'+
+      '<button class="btn btn-primary btn-sm" id="st-an-open-editor">'+
+      esc(stT("stAnOpenEditor"))+'</button></div></section>';
+  }
+  h+='<p class="hint st-an-range-note">'+esc(stT("stAnRangeNote"))+'</p></div>';
+  return h;
 }
+
 function stCalendarHtml(){
   var base=new Date(); base.setDate(1);
   base.setMonth(base.getMonth()+(ST.calOff||0));
@@ -16794,6 +17238,54 @@ function stBind(page){
   });
   on("st-an-connect","click",stAnConnect);
   on("st-an-refresh","click",stAnLoad);
+  on("st-an-connect2","click",stAnConnect);
+  on("st-an-disconnect","click",function(){
+    toolState.ytup.ytToken=""; ST.an.channel=null; ST.an.recent=[];
+    ST.an.status="idle"; ST.an.inspect=-1; renderStudio(); });
+  on("st-an-export","click",function(){
+    var ch=ST.an.channel, rows=stAnRows(!!ch);
+    var csv="title,views\n"+rows.map(function(r){
+      return '"'+String(r.title).replace(/"/g,'""')+'",'+(r.views==null?"":r.views);
+    }).join("\n");
+    if(ch) csv="channel,subscribers,total_views,videos\n\""+
+      String(ch.name).replace(/"/g,'""')+'",'+(ch.subs||"")+","+(ch.views||"")+","+(ch.videos||"")+"\n\n"+csv;
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+    a.download="mdjmiah-analytics.csv"; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); });
+  on("st-an-range","change",function(){ ST.an.range=this.value; renderStudio(); });
+  on("st-an-sort","change",function(){ ST.an.sort=this.value; renderStudio(); });
+  $$("[data-st-an-tab]",page).forEach(function(b){
+    b.addEventListener("click",function(){ ST.an.tab=b.dataset.stAnTab; renderStudio(); }); });
+  $$("[data-st-an-metric]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.an.metric=b.dataset.stAnMetric;
+      if(ST.an.tab!=="overview") ST.an.tab="overview";
+      renderStudio(); }); });
+  $$("[data-st-an-fmt]",page).forEach(function(b){
+    b.addEventListener("click",function(){ ST.an.fmt=b.dataset.stAnFmt; renderStudio(); }); });
+  $$("[data-st-an-inspect]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.an.inspect=+b.dataset.stAnInspect; renderStudio(); }); });
+  on("st-an-inspect-close","click",function(){ ST.an.inspect=-1; renderStudio(); });
+  on("st-an-open-editor","click",function(){ stGo("editor"); });
+  on("st-an-copy","click",function(){
+    var url="https://youtu.be/"+this.dataset.vid, btn=this;
+    function done(){ btn.textContent=stT("stAnCopied"); }
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(done,done); else done(); });
+  $$("[data-st-an-resched]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=+b.dataset.stAnResched;
+      var inp=document.querySelector('[data-st-an-resched-in="'+i+'"]');
+      var e=ST.schedule[i]; if(!e||!inp||!inp.value) return;
+      var cand={title:e.title,when:inp.value,platform:e.platform};
+      var err=stSchedValid(cand);
+      if(err){ ST.msg=stT(err); ST.msgKind="err"; renderStudio(); return; }
+      stPushHistory();
+      e.when=new Date(inp.value).toISOString();
+      ST.schedule.sort(function(x,y){ return x.when<y.when?-1:1; });
+      ST.msg=""; renderStudio(); }); });
   on("st-cal-prev","click",function(){ ST.calOff--; renderStudio(); });
   on("st-cal-next","click",function(){ ST.calOff++; renderStudio(); });
   on("st-cal-today","click",function(){ ST.calOff=0; renderStudio(); });

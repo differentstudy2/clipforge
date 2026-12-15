@@ -142,6 +142,33 @@ not deployed).
 
 ## What's new in this update
 
+- **Analytics Pro: full channel analytics page** (v2.9.0,
+  2026-12-16): owner-supplied design file
+  (`clipforge_studio_youtube_analytics_studio.html`, "YouTube
+  Analytics Pro") recreated same-to-same in the existing CSS system
+  — no Tailwind/Chart.js CDN, charts are lightweight inline SVG.
+  `/studio/analytics/` now has: channel header (avatar, live-sync
+  status, date-range selector, Sync Now / Export Report CSV /
+  Disconnect), orange Connect YouTube banner when disconnected,
+  Studio Insight strip, Overview/Content/Audience/Revenue/Scheduled
+  tabs, 5 KPI cards (click switches the Flagship Performance
+  metric), Flagship line chart, Realtime Telemetry + Top Content
+  (48h), Traffic Sources doughnut, Top Geographies, Format &
+  Device Split, Views-by-recent-video bars, Top Performing table
+  (format filter + sort), Returning vs New, Demographics,
+  viewer-hours heatmap, revenue KPI/monthly/sources, Scheduled
+  Publishing Queue with inline reschedule, and a Video Inspector
+  panel (funnel, retention curve, copy link, open in editor).
+  Real data: channel name/avatar, subscribers, total views, video
+  count, recent uploads + their views, scheduled queue (calendar).
+  Everything else (watch time, CTR, revenue, traffic, geo,
+  demographics, retention) is example content from the design
+  file, always dashed + "Upcoming/শীঘ্রই" badge, never fake-real.
+  Core labels bn/en/hi + English fallback in the other 7.
+  APP_VERSION 2.8.3 → 2.9.0, timeline entry,
+  cache `?v=20261216-analyticspro`, SW `clipforge-shell-v2.9.0`.
+  QC 10/10 (`tools-build/verify_analyticspro.js`).
+
 - **MdjMiah Studio: wider, fixed header, profile avatar** (v2.8.3,
   2026-12-16): owner feedback — workspace felt narrow, scrolling
   moved the whole page including the header, Studio needed its own
@@ -1003,6 +1030,13 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Analytics Pro (v2.9.0): /studio/analytics/ rebuilt
+  to owner design file (channel header, KPI cards, flagship/
+  realtime/traffic/geo/format charts, 5 tabs, top-videos table,
+  audience heatmap, revenue, scheduled queue + reschedule, video
+  inspector; SVG charts, no Tailwind/Chart.js). Real channel +
+  recent-upload data; rest example content badged Upcoming.
+  QC 10/10. Cache `?v=20261216-analyticspro`.
 - 2026-12-16 MdjMiah Studio (v2.8.3): Studio renamed MdjMiah,
   app-shell fixed header (only work area scrolls), wider rail/
   panel/content, profile avatar at header far right. QC 10/10.
