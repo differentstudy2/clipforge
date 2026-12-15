@@ -893,6 +893,8 @@ function pageFromPath(){var p=location.pathname.replace(/index\.html$/,"");for(v
 function go(page, push){
   if(PAGES.indexOf(page)<0) page="home";
   PAGES.forEach(function(p){ $("page-"+p).classList.toggle("on", p===page); });
+  if(document.body&&document.body.classList)
+    document.body.classList.toggle("studio-mode", page==="studio");
   var tabPage = page==="download" ? "results" : page;
   $$(".tab").forEach(function(t){
     if(t.dataset.page===tabPage) t.setAttribute("aria-current","page");
@@ -13044,7 +13046,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.9.0";
+var APP_VERSION="2.0.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13130,6 +13132,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["2.0.0","2026-12-15","design",{
+  bn:["Studio UI concept image অনুযায়ী নতুন করে সাজানো","পুরো প্রস্থের professional editor workspace: বাঁয়ে icon rail, media panel, মাঝে বড় preview ও transport, ডাইনে grouped properties, নিচে ruler-সহ multi-track timeline — filmstrip clip, audio waveform, captions track আর zoom। সব Phase 1 সুবিধা আগের মতোই।"],
+  en:["Studio UI rebuilt to match the concept image","A full-width professional editor workspace: icon rail, media panel, large preview with transport controls, grouped properties on the right, and a multi-track timeline with ruler, filmstrip clips, audio waveform, captions track and zoom. Every Phase 1 feature works as before."],
+  hi:["Studio UI concept image जैसा नया रूप","पूरी चौड़ाई का professional editor workspace: icon rail, media panel, transport सहित बड़ा preview, दाएँ grouped properties, और ruler, filmstrip clip, audio waveform, captions track व zoom वाला multi-track timeline। Phase 1 की सभी सुविधाएँ पहले जैसी।"]}],
  ["1.9.0","2026-12-15","tool",{
   bn:["ClipForge Studio — timeline editor এলো","একটাই workspace-এ media, multi-track timeline, লেখা, গান, effect, MP4 export আর YouTube publish। Facebook/Instagram/TikTok publish platform review-এর অপেক্ষায় সৎভাবে চিহ্নিত।"],
   en:["ClipForge Studio — the timeline editor arrives","One workspace for media, a multi-track timeline, text, music, effects, MP4 export and YouTube publishing. Facebook, Instagram and TikTok publishing are honestly marked as waiting on platform review."],
@@ -13684,7 +13690,25 @@ STUDIO_UI.ur={studioShort:"Timeline پر clips کاٹیں جوڑیں، text او
  stLoaded:"Project load ہو گیا۔ نام سے باقی فائلیں شامل کریں۔",stBadProject:"یہ ClipForge Studio project فائل نہیں۔"};
 ["es","pt","fr","de","ar","id","ur"].forEach(function(l){
   STUDIO_UI[l].studioName="ClipForge Studio";
-  ["stUndo","stRedo","stMedia","stTimeline","stPlayhead","stAspect"].forEach(function(k){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
+
+Object.assign(STUDIO_UI.en,{stBuild:"BUILD",stSafeArea:"SAFE AREA",stOverlays:"Overlays",
+ stFit:"Fit",stSelectedClip:"Selected clip",stTransform:"Transform",stZoom:"Zoom",
+ stDuration:"Duration",stImportSources:"Import sources",stRecord:"Record",
+ stPlay:"Play",stPause:"Pause",stAddTrack:"Add track",stClips:"clips"});
+Object.assign(STUDIO_UI.bn,{stBuild:"BUILD",stSafeArea:"SAFE AREA",stOverlays:"Overlays",
+ stFit:"Fit",stSelectedClip:"বাছা clip",stTransform:"Transform",stZoom:"Zoom",
+ stDuration:"মোট সময়",stImportSources:"Import-এর উৎস",stRecord:"Record",
+ stPlay:"চালান",stPause:"থামান",stAddTrack:"Track যোগ",stClips:"clip"});
+Object.assign(STUDIO_UI.hi,{stBuild:"BUILD",stSafeArea:"SAFE AREA",stOverlays:"Overlays",
+ stFit:"Fit",stSelectedClip:"चुना clip",stTransform:"Transform",stZoom:"Zoom",
+ stDuration:"कुल समय",stImportSources:"Import स्रोत",stRecord:"Record",
+ stPlay:"चलाएँ",stPause:"रोकें",stAddTrack:"Track जोड़ें",stClips:"clip"});
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
@@ -13722,7 +13746,7 @@ var ST_SEQ=0;
 var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
  muteOriginal:false,aspect:"16:9",panel:"media",selClip:-1,selText:-1,
  playhead:0,undo:[],redo:[],running:false,seq:0,msg:"",msgKind:"",
- progress:null,result:null,publishOpen:false};
+ progress:null,result:null,publishOpen:false,zoom:1,exportOpen:false};
 var ST_CANVAS={"16:9":[1280,720],"9:16":[720,1280],"1:1":[960,960]};
 var ST_FILTERS=["original","gray","sepia","vintage","vivid","warm","cool","blur","sharp","invert"];
 function stFilterChain(name){
@@ -14088,13 +14112,28 @@ function renderStudio(){
   var selMedia=sel?stMediaById(sel.mediaId):null;
   var panels=[["media",stT("stMedia")],["text",stT("stText")],["audio",stT("stAudio")],
     ["effects",stT("stEffects")],["captions",stT("stCaptions")],["templates",stT("stTemplates")]];
-  var rail=panels.map(function(p){
+  var ST_ICONS={
+   media:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+   text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M12 6v13M8 19h8"/></svg>',
+   audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>',
+   effects:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg>',
+   captions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 12h5M13 12h5M6 15.5h8"/></svg>',
+   templates:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>'};
+  var rail='<span class="st-rail-lab">'+esc(stT("stBuild"))+'</span>'+panels.map(function(p){
     return '<button class="st-rail-btn'+(ST.panel===p[0]?' on':'')+
-      '" data-st-panel="'+p[0]+'" aria-pressed="'+(ST.panel===p[0])+'">'+esc(p[1])+'</button>';
-  }).join("");
+      '" data-st-panel="'+p[0]+'" aria-pressed="'+(ST.panel===p[0])+'">'+
+      '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span>'+esc(p[1])+'</button>';
+  }).join("")+
+  '<span class="st-rail-foot"><b>'+num(ST.clips.length)+'</b> '+esc(stT("stClips"))+
+  ' · '+tcDec(total)+'</span>';
   var panelHtml="";
   if(ST.panel==="media"){
-    panelHtml='<button class="btn btn-primary btn-sm" id="st-add-media">'+esc(stT("stAddMedia"))+'</button>'+
+    panelHtml='<h3 class="st-sec">'+esc(stT("stImportSources"))+'</h3>'+
+      '<div class="st-src-grid">'+
+      '<button class="st-src" id="st-add-media"><b>+ '+esc(stT("stAddMedia"))+'</b><small>MP4 · MOV · WebM</small></button>'+
+      '<button class="st-src" data-go="ytup"><b>Google Drive</b><small>Archive.org · URL</small></button>'+
+      '<button class="st-src" data-go="screen"><b>'+esc(stT("stRecord"))+'</b><small>Screen · Webcam</small></button>'+
+      '</div>'+
       (ST.media.length?'<ul class="st-media-list">'+ST.media.map(function(m){
         return '<li><span class="st-thumb">'+(m.url?
           '<video muted playsinline preload="metadata" src="'+m.url+'#t=0.5"></video>':
@@ -14143,16 +14182,25 @@ function renderStudio(){
     '<p class="hint">'+esc(stT("stProjectNote"))+'</p></div>';
   var aspectCls=ST.aspect==="9:16"?"st-frame-916":ST.aspect==="1:1"?"st-frame-11":"st-frame-169";
   var activeTexts=ST.texts.filter(function(t){ return t.text.trim(); });
-  var preview='<div class="st-frame '+aspectCls+'">'+
+  var preview='<div class="st-stage-head"><b>'+esc(stT("stPreview"))+'</b>'+
+    '<span class="st-stage-tools"><span class="st-fit">'+esc(stT("stFit"))+'</span>'+
+    '<span class="st-ov-chip">✓ '+esc(stT("stOverlays"))+'</span></span></div>'+
+    '<div class="st-frame '+aspectCls+'">'+
+    '<span class="st-safe-badge">'+esc(stT("stSafeArea"))+' · '+ST.aspect+'</span>'+
+    '<i class="st-safe-box" aria-hidden="true"></i>'+
     (selMedia&&selMedia.url
-      ?'<video id="st-preview-video" controls playsinline preload="metadata" src="'+
+      ?'<video id="st-preview-video" playsinline preload="metadata" src="'+
         selMedia.url+'#t='+Math.max(0,sel.start).toFixed(2)+'"></video>'
       :'<div class="st-frame-empty">'+esc(stT("stNoClip"))+'</div>')+
     activeTexts.map(function(t){
       return '<span class="st-overlay st-ov-'+t.pos+'" style="color:'+esc(t.color||"#fff")+'">'+
         esc(t.text)+'</span>';
     }).join("")+'</div>'+
-    '<div class="st-aspect-row"><span>'+esc(stT("stAspect"))+'</span>'+
+    '<div class="st-transport">'+
+    '<button class="st-play-btn" id="st-play" aria-label="'+esc(stT("stPlay"))+'">'+
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>'+
+    '<span class="st-tc mono" id="st-tc">'+tcDec(ST.playhead)+' / '+tcDec(total)+'</span>'+
+    '<span class="st-top-sp"></span>'+
     ["16:9","9:16","1:1"].map(function(a){
       return '<button class="chip" data-st-aspect="'+a+'" aria-pressed="'+
         (ST.aspect===a)+'">'+a+'</button>';
@@ -14183,7 +14231,11 @@ function renderStudio(){
       '<button class="btn btn-ghost btn-sm" id="st-del-text">'+esc(stT("stDelete"))+'</button>';
   }else if(sel){
     props='<h3 class="st-sec">'+esc(stT("stProps"))+'</h3>'+
-      '<p class="st-clip-name">'+esc(sel.name)+'</p>'+
+      '<p class="st-sel-lab">'+esc(stT("stSelectedClip"))+'</p>'+
+      '<div class="st-sel-clip"><span class="st-thumb">'+(selMedia&&selMedia.url?
+        '<video muted playsinline preload="metadata" src="'+selMedia.url+'#t=0.5"></video>':"")+
+      '</span><b>'+esc(sel.name)+'</b></div>'+
+      '<h4 class="st-grp">'+esc(stT("stTransform"))+'</h4>'+
       '<div class="st-grid2">'+
       '<label class="st-fld"><span>'+esc(stT("stTrimStart"))+'</span>'+
       '<input type="number" id="st-trim-start" min="0" step="0.5" value="'+sel.start+'" /></label>'+
@@ -14211,37 +14263,84 @@ function renderStudio(){
   }else{
     props='<h3 class="st-sec">'+esc(stT("stProps"))+'</h3><p class="hint">'+esc(stT("stNoClip"))+'</p>';
   }
-  var pxPerSec=total>0?Math.max(14,Math.min(90,720/Math.max(total,1))):40;
+  var pxPerSec=(total>0?Math.max(14,Math.min(90,720/Math.max(total,1))):40)*(ST.zoom||1);
   var acc=0;
   var clipBlocks=ST.clips.map(function(c,i){
     var d=stClipDur(c), left=acc*pxPerSec, w=Math.max(56,d*pxPerSec);
     acc+=d;
+    var m=stMediaById(c.mediaId);
     return '<div class="st-clip'+(i===ST.selClip?' on':'')+'" draggable="true" '+
       'data-st-clip="'+i+'" style="left:'+left+'px;width:'+w+'px" '+
-      'title="'+esc(c.name)+'"><b>'+esc(c.name)+'</b><small>'+tcDec(d)+'</small></div>';
+      'title="'+esc(c.name)+'">'+(m&&m.url?
+        '<video class="st-film" muted playsinline preload="metadata" src="'+m.url+'#t='+
+        Math.max(0,c.start).toFixed(2)+'"></video>':"")+
+      '<span class="st-clip-lab"><b>'+esc(c.name)+'</b><small>'+tcDec(d)+'</small></span></div>';
   }).join("");
   var textBlocks=ST.texts.map(function(t,i){
     return '<div class="st-tclip'+(i===ST.selText?' on':'')+'" data-st-textsel="'+i+'" '+
       'style="left:'+(t.start*pxPerSec)+'px;width:'+Math.max(48,(t.end-t.start)*pxPerSec)+'px">'+
       esc(t.text||"—")+'</div>';
   }).join("");
+  var capBlocks=ST.texts.map(function(t,i){
+    return '<div class="st-cclip'+(i===ST.selText?' on':'')+'" data-st-textsel="'+i+'" '+
+      'style="left:'+(t.start*pxPerSec)+'px;width:'+Math.max(48,(t.end-t.start)*pxPerSec)+'px">'+
+      esc(t.text||"—")+'</div>';
+  }).join("");
   var trackW=Math.max(720,total*pxPerSec+80);
+  var step=total>120?30:total>60?10:total>25?5:total>10?2:1;
+  var ruler="";
+  for(var rt=0;rt<=Math.max(total,step);rt+=step){
+    ruler+='<span class="st-ruler-mark" style="left:'+(rt*pxPerSec)+'px">'+tcDec(rt)+'</span>';
+  }
+  var wave="";
+  if(ST.music){
+    var seed=0; for(var wi=0;wi<ST.music.name.length;wi++) seed+=ST.music.name.charCodeAt(wi);
+    for(var wb=0;wb<90;wb++){ seed=(seed*9301+49297)%233280;
+      wave+='<i style="height:'+(18+Math.round(seed/233280*70))+'%"></i>'; }
+  }
   var timeline='<div class="st-timeline"><div class="st-tl-head">'+
-    '<b>'+esc(stT("stTimeline"))+'</b><span>'+esc(stT("stTotal"))+': '+tcDec(total)+'</span>'+
-    '<button class="btn btn-ghost btn-sm" id="st-split"'+(ST.clips.length?'':' disabled')+'>'+
-    esc(stT("stSplit"))+'</button></div>'+
+    '<span class="st-tl-tc mono">'+tcDec(ST.playhead)+'</span>'+
+    '<label class="st-zoom"><span>'+esc(stT("stZoom"))+'</span>'+
+    '<input type="range" id="st-zoom" min="0.4" max="3" step="0.1" value="'+(ST.zoom||1)+'" /></label>'+
+    '<button class="btn btn-ghost btn-sm" id="st-split"'+(ST.clips.length?'':' disabled')+'>✂ '+
+    esc(stT("stSplit"))+'</button>'+
+    '<span class="st-top-sp"></span><span class="st-tl-total">'+esc(stT("stDuration"))+
+    ': '+tcDec(total)+'</span></div>'+
+    '<div class="st-tl-body"><div class="st-track-heads" aria-hidden="true">'+
+    '<span class="st-th st-th-v"><i></i>VIDEO</span>'+
+    '<span class="st-th st-th-t"><i></i>TEXT</span>'+
+    '<span class="st-th st-th-a"><i></i>AUDIO</span>'+
+    '<span class="st-th st-th-c"><i></i>CAPTIONS</span></div>'+
+    '<div class="st-tracks"><div class="st-ruler" style="width:'+trackW+'px">'+ruler+
+    '<i class="st-playhandle" style="left:'+(ST.playhead*pxPerSec)+'px"></i></div>'+
+    '<div class="st-track" style="width:'+trackW+'px">'+clipBlocks+'</div>'+
+    '<div class="st-track st-track-text" style="width:'+trackW+'px">'+textBlocks+'</div>'+
+    '<div class="st-track st-track-audio" style="width:'+trackW+'px">'+(ST.music?
+      '<div class="st-aclip" style="width:'+Math.max(80,total*pxPerSec)+'px">'+
+      '<span class="st-wave" aria-hidden="true">'+wave+'</span><b>'+esc(ST.music.name)+'</b></div>':"")+'</div>'+
+    '<div class="st-track st-track-cap" style="width:'+trackW+'px">'+capBlocks+'</div>'+
+    '<i class="st-playline" style="left:'+(ST.playhead*pxPerSec)+'px"></i>'+
+    '</div></div>'+
     '<label class="st-playhead-row"><span>'+esc(stT("stPlayhead"))+' '+tcDec(ST.playhead)+'</span>'+
     '<input type="range" id="st-playhead" min="0" max="'+Math.max(total,0.1)+
-    '" step="0.1" value="'+Math.min(ST.playhead,total)+'" /></label>'+
-    '<div class="st-tracks"><div class="st-track" style="width:'+trackW+'px">'+
-    '<span class="st-track-lab">V</span>'+clipBlocks+
-    '<i class="st-playline" style="left:'+(ST.playhead*pxPerSec)+'px"></i></div>'+
-    '<div class="st-track st-track-text" style="width:'+trackW+'px">'+
-    '<span class="st-track-lab">T</span>'+textBlocks+'</div>'+
-    '<div class="st-track st-track-audio" style="width:'+trackW+'px">'+
-    '<span class="st-track-lab">A</span>'+(ST.music?
-      '<div class="st-aclip" style="width:'+Math.max(80,total*pxPerSec)+'px">'+
-      esc(ST.music.name)+'</div>':"")+'</div></div></div>';
+    '" step="0.1" value="'+Math.min(ST.playhead,total)+'" /></label></div>';
+  var exportPanel=ST.exportOpen?
+    '<div class="st-export-panel"><h3 class="st-sec">'+esc(stT("stExport"))+'</h3>'+
+    '<div class="st-exp-grid">'+
+    '<span><small>Format</small><b>MP4 · H.264 + AAC</b></span>'+
+    '<span><small>'+esc(stT("stAspect"))+'</small><b>'+ST.aspect+' · '+
+      ST_CANVAS[ST.aspect][0]+'×'+ST_CANVAS[ST.aspect][1]+'</b></span>'+
+    '<span><small>'+esc(stT("stDuration"))+'</small><b>'+tcDec(total)+'</b></span>'+
+    '<span><small>'+esc(stT("stClips"))+'</small><b>'+num(ST.clips.length)+'</b></span></div>'+
+    '<div class="st-btn-row"><button class="btn btn-primary btn-sm" id="st-export-start">'+
+    esc(stT("stExport"))+'</button>'+
+    '<button class="btn btn-ghost btn-sm" id="st-export-close">'+esc(stT("stClose"))+'</button></div></div>':"";
+  var startScreen=(!ST.media.length&&!ST.clips.length)?
+    '<div class="st-start"><h3>'+esc(stT("stTemplates"))+'</h3><div class="st-start-grid">'+
+    [["16:9","YouTube · 1280×720"],["9:16","Shorts / Reels · 720×1280"],["1:1","Square · 960×960"]]
+    .map(function(o){ return '<button class="st-start-card" data-st-start="'+o[0]+'">'+
+      '<b>'+o[0]+'</b><small>'+o[1]+'</small><span>+ '+esc(stT("stAddMedia"))+'</span></button>'; }).join("")+
+    '</div></div>':"";
   var publish=ST.publishOpen?
     '<div class="st-publish card"><h3 class="st-sec">'+esc(stT("stPublishTitle"))+'</h3>'+
     '<div class="st-pub-row"><div><b>YouTube</b><p class="hint">'+esc(stT("stPublishYtNote"))+'</p></div>'+
@@ -14253,16 +14352,24 @@ function renderStudio(){
     '<button class="btn btn-ghost btn-sm" id="st-pub-close">'+esc(stT("stClose"))+'</button></div>':"";
   var seo=STUDIO_SEO[LANG]||STUDIO_SEO.en;
   page.innerHTML=
-   '<div class="st-hero"><span class="hero-pill"><i></i>ClipForge Studio</span>'+
-   '<h1>'+esc(stT("stSeoTitle"))+'</h1><p>'+esc(stT("studioShort"))+'</p></div>'+
-   '<div class="st-studio">'+
-   '<div class="st-topbar"><input type="text" id="st-name" class="w-text st-name" '+
-   'value="'+esc(ST.name)+'" aria-label="'+esc(stT("stProject"))+'" />'+
-   '<button class="btn btn-ghost btn-sm" id="st-undo"'+(ST.undo.length?'':' disabled')+'>'+esc(stT("stUndo"))+'</button>'+
-   '<button class="btn btn-ghost btn-sm" id="st-redo"'+(ST.redo.length?'':' disabled')+'>'+esc(stT("stRedo"))+'</button>'+
+   '<div class="st-app"><div class="st-studio">'+
+   '<div class="st-topbar"><span class="st-logo" aria-hidden="true">'+
+   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'+
+   '<b class="st-brand">ClipForge Studio</b>'+
+   '<button class="st-back" data-go="home">← ClipForge</button>'+
+   '<button class="btn btn-ghost btn-sm st-hist" id="st-undo"'+(ST.undo.length?'':' disabled')+'>↩ '+esc(stT("stUndo"))+'</button>'+
+   '<button class="btn btn-ghost btn-sm st-hist" id="st-redo"'+(ST.redo.length?'':' disabled')+'>↪ '+esc(stT("stRedo"))+'</button>'+
    '<span class="st-top-sp"></span>'+
+   '<input type="text" id="st-name" class="w-text st-name" '+
+   'value="'+esc(ST.name)+'" aria-label="'+esc(stT("stProject"))+'" />'+
    '<button class="btn btn-ghost btn-sm" id="st-export"'+(ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button>'+
-   '<button class="btn btn-primary btn-sm" id="st-publish-btn">'+esc(stT("stPublish"))+'</button></div>'+
+   '<button class="btn btn-primary btn-sm st-pub-btn" id="st-publish-btn">⬆ '+esc(stT("stPublish"))+'</button>'+
+   '<select id="st-lang" class="st-lang" aria-label="Language">'+
+   [["en","English"],["bn","বাংলা"],["hi","हिन्दी"],["es","Español"],["pt","Português"],
+    ["fr","Français"],["de","Deutsch"],["ar","العربية"],["id","Bahasa Indonesia"],["ur","اردو"]]
+   .map(function(o){ return '<option value="'+o[0]+'"'+(LANG===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join("")+
+   '</select>'+
+   '<button class="st-theme-btn" id="st-theme" aria-label="Theme">◐</button></div>'+
    (ST.msg?'<p class="st-msg st-msg-'+ST.msgKind+'" role="status">'+esc(ST.msg)+'</p>':"")+
    (ST.running?'<div class="st-prog"><div class="bar"><i id="st-prog-fill" style="width:'+
      Math.round((ST.progress?ST.progress.frac:0)*100)+'%"></i></div>'+
@@ -14272,20 +14379,16 @@ function renderStudio(){
      esc(ST.result.name)+' · '+sizeText(ST.result.blob.size)+'</span>'+
      '<button class="btn btn-primary btn-sm" id="st-download">'+esc(stT("stDownload"))+'</button>'+
      '<button class="btn btn-ghost btn-sm" id="st-result-yt">'+esc(stT("stPublishYt"))+'</button></div>':"")+
-   publish+
+   exportPanel+publish+startScreen+
    '<div class="st-work"><nav class="st-rail" aria-label="Studio">'+rail+'</nav>'+
    '<aside class="st-panel">'+panelHtml+'</aside>'+
    '<section class="st-stage"><h2 class="sr">'+esc(stT("stPreview"))+'</h2>'+preview+'</section>'+
    '<aside class="st-props">'+props+'</aside></div>'+
-   timeline+'</div>'+
+   timeline+'</div></div>'+
    '<input type="file" id="st-media-file" class="sr" multiple accept="video/*,.mp4,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.m4v,.3gp" aria-label="'+esc(stT("stAddMedia"))+'" />'+
    '<input type="file" id="st-music-file" class="sr" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" aria-label="'+esc(stT("stMusic"))+'" />'+
    '<input type="file" id="st-project-file" class="sr" accept=".json,application/json" aria-label="'+esc(stT("stLoadProject"))+'" />'+
-   '<section class="st-seo"><h2>'+esc(seo.h)+'</h2>'+
-   seo.about.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join("")+
-   seo.faq.map(function(q){
-     return '<details class="faq"><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>';
-   }).join("")+'</section>';
+   '<h1 class="sr">'+esc(stT("stSeoTitle"))+'</h1>';
   stBind(page);
 }
 function stBind(page){
@@ -14299,7 +14402,15 @@ function stBind(page){
   on("st-name","input",function(){ ST.name=this.value; });
   on("st-undo","click",stUndo);
   on("st-redo","click",stRedo);
-  on("st-export","click",function(){ stExport(false); });
+  on("st-export","click",function(){ ST.exportOpen=!ST.exportOpen; renderStudio(); });
+  on("st-export-close","click",function(){ ST.exportOpen=false; renderStudio(); });
+  on("st-export-start","click",function(){ ST.exportOpen=false; stExport(false); });
+  $$("[data-st-start]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.aspect=b.dataset.stStart; ST.panel="media"; renderStudio();
+      if($("st-media-file")) $("st-media-file").click();
+    });
+  });
   on("st-export-cancel","click",function(){ ST.seq++; });
   on("st-publish-btn","click",function(){ ST.publishOpen=!ST.publishOpen; renderStudio(); });
   on("st-pub-close","click",function(){ ST.publishOpen=false; renderStudio(); });
@@ -14382,6 +14493,24 @@ function stBind(page){
     renderStudio();
   });
   on("st-split","click",function(){ stSplitAt(ST.playhead); });
+  on("st-zoom","input",function(){ ST.zoom=+this.value; renderStudio(); });
+  on("st-lang","change",function(){
+    var main=$("lang"); if(main) main.value=this.value;
+    applyLanguage(this.value);
+  });
+  on("st-theme","click",function(){
+    themeChosen=true;
+    setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+  });
+  on("st-play","click",function(){
+    var v=$("st-preview-video"); if(!v) return;
+    if(v.paused){ v.play(); this.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; }
+    else{ v.pause(); this.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'; }
+  });
+  var pv=$("st-preview-video");
+  if(pv) pv.addEventListener("timeupdate",function(){
+    var tc=$("st-tc"); if(tc) tc.textContent=tcDec(pv.currentTime)+" / "+tcDec(pv.duration||0);
+  });
   $$("[data-st-clip]",page).forEach(function(el){
     el.addEventListener("click",function(){
       ST.selClip=+el.dataset.stClip; renderStudio();

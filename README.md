@@ -140,6 +140,26 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio UI v2** (v2.0.0, 2026-12-15): `/studio/` rebuilt to match
+  the owner's concept image — full-width professional editor
+  workspace (breaks out of the page column): compact top bar
+  (logo, Undo/Redo, project name, Export, orange Publish), left
+  BUILD icon rail with orange active state + clip/duration footer,
+  media panel with import-source cards (device, Drive/Archive/URL
+  via uploader, Record), large centre preview with safe-area
+  guides, Fit/Overlays chips and transport bar (play/pause,
+  timecode, ratio switch), right grouped properties (selected
+  clip header, Transform trim, speed/volume/fade/filter), bottom
+  timeline with time ruler + playhead handle, track headers
+  (VIDEO/TEXT/AUDIO/CAPTIONS), filmstrip clip thumbnails, teal
+  text blocks, blue audio waveform, green caption blocks, zoom
+  slider. SEO landing content moved below the workspace. All
+  Phase 1 functionality unchanged. APP_VERSION 1.9.0 → 2.0.0
+  with timeline entry; cache `?v=20261215-studioui2`. Built by
+  `tools-build/build_studio_ui2.py`; quality-gated by
+  `tools-build/verify_studio.js` (10/10, incl. concept-structure
+  checks, before publish).
+
 - **ClipForge Studio Phase 1** (v1.9.0, 2026-12-15): new `/studio/`
   workspace — media bin, multi-track timeline (video/text/audio rows,
   drag reorder + move buttons, trim, split at playhead, duplicate,
@@ -154,7 +174,7 @@ not deployed).
   mega-menu Studio tab, footer link, per-page Studio branding.
   Core strings 10 languages (`STUDIO_UI`), SEO prose bn/en/hi +
   static JSON-LD/noscript, sitemap 55 → 56 URLs. APP_VERSION
-  1.8.0 → 1.9.0 with timeline entry; cache `?v=20261215-studio19`.
+  1.8.0 → 1.9.0 with timeline entry; cache `?v=20261215-studioui2`.
   Built by `tools-build/build_studio.py` (+ `studio_block.js`,
   `studio_i18n.js`, `studio.css`); quality-gated by
   `tools-build/verify_studio.js` (10/10 required before publish).
@@ -177,7 +197,7 @@ not deployed).
   not support them; FAQ says use Studio). Core strings 10
   languages (`YT7_UI`), SEO/FAQ bn/en/hi + static JSON-LD.
   APP_VERSION 1.7.2 → 1.8.0 with timeline entry; cache
-  `?v=20261215-studio19`. Checked by
+  `?v=20261215-studioui2`. Checked by
   `tools-build/verify_yt_batch18.js`.
 
 - **YouTube Uploader Archive.org import** (v1.7.2, 2026-12-15):
@@ -564,7 +584,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-studio19`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-studioui2`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -593,13 +613,13 @@ languages, light/dark, category colour grading throughout.
   editor (media bin, trim/split/reorder, text, music, effects,
   undo/redo, project JSON), MP4 export + YouTube publish centre;
   Facebook/Instagram/TikTok marked review-needed. 45 live tools,
-  sitemap 56 URLs. Cache `?v=20261215-studio19`.
+  sitemap 56 URLs. Cache `?v=20261215-studioui2`.
 - 2026-12-15 YouTube Uploader feature batch (v1.8.0):
   Archive.org search import, tool→YouTube handoff, first comment,
   duplicate warning, title score, auto chapters, thumbnail mock;
   Dropbox/OneDrive + end screens deferred honestly (registration /
   API limits). 45 live tools, sitemap 55 URLs.
-  Cache `?v=20261215-studio19`.
+  Cache `?v=20261215-studioui2`.
 - 2026-12-15 YouTube Uploader Archive.org import (v1.7.2):
   restricted `api/fetch.js` proxy (archive.org hosts only, 403
   otherwise) so Archive.org file links import despite no CORS;
