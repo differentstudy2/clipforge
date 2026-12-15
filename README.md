@@ -140,6 +140,22 @@ not deployed).
 
 ## What's new in this update
 
+- **Account live — Firebase wired** (v2.3.1, 2026-12-16): the
+  optional Studio account is now really on. Firebase project
+  **`clipforge-f71da`** (Spark/free only): Google + Email/Password
+  auth enabled, `clipforge-ais.pages.dev` an authorized domain,
+  Firestore in `asia-south1` with this repo's owner-only
+  `firestore.rules` published, and the public web config set in
+  `CLIPFORGE_FIREBASE_CONFIG` (`assets/app.js`). Sign in from
+  Studio → Account; cloud projects store project JSON only,
+  media files are never uploaded. Privacy Policy (new section 8)
+  and Cookie Policy (new section 5) now cover the account in
+  bn/en/hi, with the English text as fallback in the other 7
+  languages; policy date 16 December 2026. APP_VERSION
+  2.3.0 → 2.3.1 with timeline entry; cache
+  `?v=20261216-firebase`. Quality-gated by
+  `tools-build/verify_firebase_wire.js` (10/10 before publish).
+
 - **Studio Phase 4** (v2.3.0, 2026-12-16): optional account +
   cloud projects (Firebase **Spark/free only**, no Blaze) and PWA
   install. Studio left rail gains **Account**: Google or
@@ -151,10 +167,10 @@ not deployed).
   project JSON (timeline/text/captions/brand/calendar + media
   filenames; re-add media by filename after opening). Firebase
   SDK lazy-loads from Google's CDN only when the Account screen
-  is first opened. Until the owner pastes the Firebase web config
-  (see "Account & cloud projects" below) the screen honestly
-  shows "setup pending" and there is no sign-in; every tool stays
-  free without an account. PWA: `manifest.webmanifest` + 192/512
+  is first opened. (At v2.3.0 the screen honestly showed "setup
+  pending" until the owner finished Firebase setup; the config
+  was wired in v2.3.1 — see above.) Every tool stays free
+  without an account. PWA: `manifest.webmanifest` + 192/512
   icons + `sw.js` (network-first shell cache, `/api/` never
   cached, updates always win), install button on the Account
   screen when the browser offers it. Core UI bn/en/hi full +
@@ -163,8 +179,7 @@ not deployed).
   `?v=20261216-studio4`. Quality-gated by
   `tools-build/verify_studio4.js` (10/10 before publish).
   Note: Firebase Auth remembers sign-in on the device (its own
-  storage) — mention accounts in the Privacy/Cookie pages before
-  promoting sign-in publicly.
+  storage) — covered in the Privacy/Cookie pages since v2.3.1.
 
 - **Studio Phase 3** (v2.2.0, 2026-12-16): analytics screen
   (concept 04) reading the owner's real YouTube channel stats +
@@ -626,7 +641,14 @@ both hosts can run side by side during the move.
 ## Account & cloud projects (Firebase, free Spark only)
 
 Optional sign-in for Studio cloud projects. No paid plan: stay on
-the **Spark** plan; do not enable Blaze. One-time owner setup:
+the **Spark** plan; do not enable Blaze.
+
+**Setup DONE (2026-12-16):** project **`clipforge-f71da`** —
+Google + Email/Password auth enabled, `clipforge-ais.pages.dev`
+authorized, Firestore `asia-south1` created with `firestore.rules`
+published, web config in `CLIPFORGE_FIREBASE_CONFIG`
+(`assets/app.js`). The steps below are kept as the record / for a
+future domain or project move:
 
 1. Go to console.firebase.google.com → **Add project** (e.g.
    `clipforge`), Analytics optional/off. Confirm plan = Spark.
@@ -737,7 +759,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261216-studio4`). Bump that version in all `index.html` files whenever
+  (`?v=20261216-firebase`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -762,6 +784,14 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-16 Account live — Firebase wired (v2.3.1): project
+  `clipforge-f71da` (Spark/free), Google + Email/Password auth,
+  `clipforge-ais.pages.dev` authorized, Firestore `asia-south1`
+  + owner-only rules published, public web config set in
+  `CLIPFORGE_FIREBASE_CONFIG`; Privacy section 8 + Cookie
+  section 5 cover the account (bn/en/hi, English fallback in
+  es/pt/fr/de/ar/id/ur), policy date 16 Dec 2026.
+  QC 10/10 gate. Cache `?v=20261216-firebase`.
 - 2026-12-16 ClipForge Studio Phase 4 (v2.3.0): optional
   Firebase account (Google + email/password, Spark/free only) +
   cloud projects (project JSON only, media never uploaded,
