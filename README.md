@@ -140,6 +140,27 @@ not deployed).
 
 ## What's new in this update
 
+- **YouTube Uploader Archive.org import** (v1.7.2, 2026-12-15):
+  owner wanted to import an Archive.org video link
+  (`archive.org/download/...mp4`). Archive.org and its
+  `dn*.us.archive.org` redirect send no CORS headers, so the
+  browser cannot fetch them directly. New restricted Vercel
+  serverless proxy `api/fetch.js` (GET/HEAD `?url=`): STRICT
+  allowlist — https on `archive.org` / `*.archive.org` only,
+  credentials rejected, every redirect hop re-validated, other
+  hosts get 403 JSON; streams upstream (no whole-file buffer),
+  forwards content-type/length/disposition/range, adds CORS.
+  URL import routes Archive.org links through `/api/fetch`,
+  other direct links stay browser-direct. UI note + FAQ updated
+  (note 10 languages, FAQ bn/en/hi + static JSON-LD).
+  NOTE: the proxy serves public Archive.org files only, and its
+  bandwidth counts against the Vercel project (Hobby limits
+  apply; `maxDuration` 60s in `vercel.json`).
+  APP_VERSION 1.7.1 → 1.7.2 with timeline entry; cache
+  `?v=20261215-ytarchive`. Checked by
+  `tools-build/verify_yt_archive.js`. Owner test: paste the
+  Archive.org link into URL import.
+
 - **YouTube Uploader OAuth scope fix** (v1.7.1, 2026-12-15): owner
   connect hit Google Error 400 `invalid_request` — "scopes that
   cannot be requested together" (`youtube.*` + `drive.file` in one
@@ -503,7 +524,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-ytscopes`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-ytarchive`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -528,6 +549,11 @@ languages, light/dark, category colour grading throughout.
   current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
 - 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
 
+- 2026-12-15 YouTube Uploader Archive.org import (v1.7.2):
+  restricted `api/fetch.js` proxy (archive.org hosts only, 403
+  otherwise) so Archive.org file links import despite no CORS;
+  bandwidth counts to Vercel. 45 live tools, sitemap 55 URLs.
+  Cache `?v=20261215-ytarchive`.
 - 2026-12-15 YouTube Uploader OAuth scope fix (v1.7.1): Google
   rejects youtube.* + drive.file together (Error 400); Connect now
   requests YouTube scopes only, Drive import its own drive.file

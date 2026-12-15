@@ -9483,7 +9483,7 @@ function ytImportProgress(name, loaded, total){
   if(ib) ib.style.width=st.ytImportPct+"%";
   if(lab) lab.textContent=tt("ytImporting")+" — "+name;
 }
-function ytDownloadToFile(url, headers, name, typeHint, totalHint, corsMsg){
+function ytDownloadToFile(url, headers, name, typeHint, totalHint, corsMsg, nameUrl){
   var st=toolState.ytup;
   var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
   st.ytImportAbort=ctrl;
@@ -9497,7 +9497,7 @@ function ytDownloadToFile(url, headers, name, typeHint, totalHint, corsMsg){
     }
     var type=r.headers.get("content-type")||typeHint||"";
     var total=totalHint||(+r.headers.get("content-length")||0);
-    var fname=name||ytUrlFileName(url,
+    var fname=name||ytUrlFileName(nameUrl||url,
       r.headers.get("content-disposition"),type);
     if(!ytIsVideoType(type,fname)){
       if(r.body&&r.body.cancel) r.body.cancel();
@@ -9545,6 +9545,9 @@ function ytImportStart(name){
   ytSetBanner("busy",tt("ytImporting")+(name?" — "+name:""),"",null,0,true);
   ytRender(); ytScrollBanner();
 }
+function ytIsArchiveUrl(parsed){
+  return !!parsed && /(^|\.)archive\.org$/i.test(parsed.hostname||"");
+}
 function ytImportUrl(){
   var st=toolState.ytup;
   if(st.ytImporting||st.running) return;
@@ -9554,7 +9557,12 @@ function ytImportUrl(){
     ytImportFail(tt("ytUrlBad")); return;
   }
   ytImportStart(ytUrlFileName(url,"",""));
-  ytDownloadToFile(url,{},null,"",0,tt("ytUrlCors"))
+  /* Archive.org sends no CORS headers, so its links go through our
+     restricted /api/fetch proxy (archive.org hosts only); every other
+     direct link is fetched straight from the browser as before. */
+  var fetchUrl=ytIsArchiveUrl(parsed)
+    ? "/api/fetch?url="+encodeURIComponent(url) : url;
+  ytDownloadToFile(fetchUrl,{},null,"",0,tt("ytUrlCors"),url)
   .then(ytImportDone)
   .catch(function(e){
     if(e&&e.kind==="cancelled") ytImportFail(tt("ytImportCancelled"));
@@ -10471,9 +10479,9 @@ Object.assign(LAND2,{"ytup":{"bn":{"about":["আপলোড হয় YouTube-�
 LAND2.ytup.bn.about.push("ভিডিও Google Drive-এ থাকলে Drive থেকে সরাসরি আমদানি করা যায়, আর সরাসরি ভিডিও ফাইলের link থাকলে URL থেকেও আনা যায়। দুই ক্ষেত্রেই ফাইল আগে আপনার browser-এ নামে, তারপর YouTube-এ ওঠে — ClipForge সার্ভার পথে থাকে না। বড় ফাইলে তাই সময় বেশি লাগতে পারে।");
 LAND2.ytup.en.about.push("If the video lives in Google Drive you can import it straight from Drive, and a direct video file link can be imported from URL. Either way the file downloads to your browser first and then uploads to YouTube — no ClipForge server sits in between, so large files can take longer.");
 LAND2.ytup.hi.about.push("वीडियो Google Drive में हो तो Drive से सीधे आयात कर सकते हैं, और सीधा वीडियो फ़ाइल link हो तो URL से भी ला सकते हैं। दोनों में फ़ाइल पहले आपके browser में उतरती है, फिर YouTube पर चढ़ती है — बीच में ClipForge server नहीं है, इसलिए बड़ी फ़ाइल में समय ज़्यादा लग सकता है।");
-LAND2.ytup.bn.faq.push(["Google Drive বা URL থেকে ভিডিও আনা যাবে?","হ্যাঁ। Drive বোতামে আপনার Drive থেকে ভিডিও বাছা যায় (Google বাছা ফাইলের অনুমতি চাইবে), আর URL ঘরে সরাসরি ভিডিও ফাইলের link বসালে সেটা queue-তে যোগ হয়। ফাইল আগে browser-এ নামে, তারপর YouTube-এ ওঠে। YouTube/Facebook পেজের link চলবে না, আর কিছু site browser download বন্ধ রাখলে ফাইল নিজে নামিয়ে যোগ করতে হবে।"]);
-LAND2.ytup.en.faq.push(["Can I import a video from Google Drive or a URL?","Yes. The Drive button lets you pick videos from your Drive (Google asks permission for the files you pick), and the URL box adds a direct video file link to the queue. The file downloads to your browser first, then uploads to YouTube. YouTube or Facebook page links will not work, and if a site blocks browser downloads you will need to download the file yourself and add it."]);
-LAND2.ytup.hi.faq.push(["Google Drive या URL से वीडियो ला सकते हैं?","हाँ। Drive बटन से अपने Drive से वीडियो चुन सकते हैं (Google चुनी फ़ाइलों की अनुमति माँगेगा), और URL खाने में सीधा वीडियो फ़ाइल link डालने से वह queue में जुड़ जाता है। फ़ाइल पहले browser में उतरती है, फिर YouTube पर चढ़ती है। YouTube/Facebook पेज link नहीं चलेगा, और कोई site browser download रोके तो फ़ाइल खुद उतारकर जोड़नी होगी।"]);
+LAND2.ytup.bn.faq.push(["Google Drive বা URL থেকে ভিডিও আনা যাবে?","হ্যাঁ। Drive বোতামে আপনার Drive থেকে ভিডিও বাছা যায় (Google বাছা ফাইলের অনুমতি চাইবে), আর URL ঘরে সরাসরি ভিডিও ফাইলের link বসালে সেটা queue-তে যোগ হয়। ফাইল আগে browser-এ নামে, তারপর YouTube-এ ওঠে। YouTube/Facebook পেজের link চলবে না, Archive.org-এর সরাসরি ফাইল link কাজ করবে। আর কিছু site browser download বন্ধ রাখলে ফাইল নিজে নামিয়ে যোগ করতে হবে।"]);
+LAND2.ytup.en.faq.push(["Can I import a video from Google Drive or a URL?","Yes. The Drive button lets you pick videos from your Drive (Google asks permission for the files you pick), and the URL box adds a direct video file link to the queue. The file downloads to your browser first, then uploads to YouTube. YouTube or Facebook page links will not work, Archive.org direct file links work. If another site blocks browser downloads you will need to download the file yourself and add it."]);
+LAND2.ytup.hi.faq.push(["Google Drive या URL से वीडियो ला सकते हैं?","हाँ। Drive बटन से अपने Drive से वीडियो चुन सकते हैं (Google चुनी फ़ाइलों की अनुमति माँगेगा), और URL खाने में सीधा वीडियो फ़ाइल link डालने से वह queue में जुड़ जाता है। फ़ाइल पहले browser में उतरती है, फिर YouTube पर चढ़ती है। YouTube/Facebook पेज link नहीं चलेगा, Archive.org के सीधे फ़ाइल link काम करेंगे। कोई और site browser download रोके तो फ़ाइल खुद उतारकर जोड़नी होगी।"]);
 Object.assign(LAND_GUIDE,{"ytup":{"bn":"আগে যুক্ত হয়ে দেখানো চ্যানেলের নামটা মিলিয়ে নিন — যে Google অ্যাকাউন্ট বাছবেন সেটাই চ্যানেল ঠিক করে। গোপনীয়তা ভেবে বাছুন: শিরোনাম, থাম্বনেইল, বর্ণনা YouTube-এ যাচাইয়ের সময় প্রাইভেট, ক্লাস বা ক্লায়েন্টকে লিংক পাঠাতে আনলিস্টেড, সব তৈরি হলেই পাবলিক। শিশুদের জন্য কিনা প্রশ্নের উত্তর সৎভাবে দিন, কারণ মন্তব্য আর বিজ্ঞাপনে YouTube সেটা প্রয়োগ করে। Google সংযোগ প্রত্যাখ্যান করলে আপনার অ্যাকাউন্ট সম্ভবত এখনো অনুমোদিত টেস্ট তালিকায় নেই; এটা টেস্টিং পর্যায়ের সীমা, আপনার চ্যানেলের সমস্যা নয়।","en":"Connect first and confirm the channel name shown is the one you mean to publish on — the Google account you pick decides the channel. Choose privacy deliberately: private while you check title, thumbnail and description on YouTube, unlisted for sharing a link with a class or client, public only when everything is ready. Answer the made-for-kids question honestly, because YouTube applies it to comments and ads. If Google refuses the connection, your account is probably not on the approved test list yet; that is a testing-phase limit, not a problem with your channel.","hi":"पहले जुड़कर दिखाया चैनल नाम मिला लें — जो Google खाता चुनेंगे वही चैनल तय करता है। गोपनीयता सोचकर चुनें: शीर्षक, थंबनेल, विवरण YouTube पर जाँचते समय प्राइवेट, क्लास या ग्राहक को लिंक भेजने के लिए अनलिस्टेड, सब तैयार हो तभी पब्लिक। बच्चों के लिए है या नहीं, इसका उत्तर ईमानदारी से दें, क्योंकि टिप्पणियों और विज्ञापनों पर YouTube उसे लागू करता है। Google कनेक्शन ठुकराए तो आपका खाता शायद अभी स्वीकृत टेस्ट सूची में नहीं है; यह परीक्षण चरण की सीमा है, आपके चैनल की समस्या नहीं।"}});
 
 /* ===== all-tools directory (#all-tools): the 45 live tools first, then the
@@ -12609,7 +12617,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="1.7.1";
+var APP_VERSION="1.7.2";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -12695,6 +12703,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["1.7.2","2026-12-15","tool",{
+  bn:["Archive.org link থেকে ভিডিও আমদানি","URL ঘরে Archive.org-এর সরাসরি ফাইল link বসালেই ভিডিও queue-তে যোগ হবে — Archive.org browser download-এর অনুমতি দেয় না বলে ফাইলটা আমাদের সীমিত proxy দিয়ে আসে, যা শুধু archive.org-এর জন্যই খোলা।"],
+  en:["Import videos from Archive.org links","Paste an Archive.org direct file link into the URL box and the video joins the queue — Archive.org blocks browser downloads, so the file comes through our restricted proxy, open to archive.org hosts only."],
+  hi:["Archive.org link से वीडियो आयात","URL खाने में Archive.org का सीधा फ़ाइल link डालते ही वीडियो queue में जुड़ जाएगा — Archive.org browser download रोकता है, इसलिए फ़ाइल हमारे सीमित proxy से आती है, जो सिर्फ़ archive.org के लिए खुला है।"]}],
  ["1.7.1","2026-12-15","fix",{
   bn:["Drive অনুমতি এখন আলাদা করে চাওয়া হবে","Google YouTube ও Drive-এর অনুমতি একসঙ্গে চাইলে error দিচ্ছিল, তাই Connect-এ শুধু YouTube অনুমতি, আর Drive আমদানির সময় আলাদা popup-এ Drive অনুমতি চাওয়া হবে।"],
   en:["Drive permission is now asked separately","Google rejects YouTube and Drive permissions in one request, so Connect asks only for YouTube, and Drive import asks for Drive permission in its own popup."],
@@ -12927,6 +12939,21 @@ Object.keys(YT4_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT4_UI[l]) TT[l][k]=YT4_UI[l][k]; });
 Object.keys(YT5_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
   for(var k in YT5_UI[l]) TT[l][k]=YT5_UI[l][k]; });
+
+/* Archive.org URL note (v1.7.2), all 10 languages. */
+var YT6_UI={
+en:{ytUrlNote:"Direct video file links only — Archive.org file links work too. YouTube or Facebook page links will not work, and some sites block browser downloads."},
+bn:{ytUrlNote:"শুধু সরাসরি ভিডিও ফাইলের link — Archive.org-এর ফাইল link-ও চলবে। YouTube বা Facebook পেজের link চলবে না, আর কিছু site browser download বন্ধ রাখে।"},
+hi:{ytUrlNote:"सिर्फ़ सीधे वीडियो फ़ाइल link — Archive.org फ़ाइल link भी चलेगा। YouTube या Facebook पेज link नहीं चलेगा, और कुछ site browser download रोकती हैं।"},
+es:{ytUrlNote:"Solo enlaces directos a archivos de vídeo: los enlaces de Archive.org también funcionan. Los enlaces de páginas de YouTube o Facebook no funcionan, y algunos sitios bloquean la descarga en el navegador."},
+pt:{ytUrlNote:"Apenas links diretos de arquivo de vídeo — links do Archive.org também funcionam. Links de páginas do YouTube ou Facebook não funcionam, e alguns sites bloqueiam download no navegador."},
+fr:{ytUrlNote:"Liens directs de fichiers vidéo uniquement — les liens Archive.org fonctionnent aussi. Les liens de pages YouTube ou Facebook ne fonctionnent pas, et certains sites bloquent le téléchargement navigateur."},
+de:{ytUrlNote:"Nur direkte Videodatei-Links — Archive.org-Links funktionieren auch. YouTube- oder Facebook-Seitenlinks funktionieren nicht, und manche Seiten blockieren Browser-Downloads."},
+ar:{ytUrlNote:"روابط مباشرة لملفات فيديو فقط — روابط Archive.org تعمل أيضًا. روابط صفحات YouTube أو Facebook لا تعمل، وبعض المواقع تمنع التنزيل من المتصفح."},
+id:{ytUrlNote:"Hanya link file video langsung — link Archive.org juga bisa. Link halaman YouTube atau Facebook tidak bisa, dan sebagian situs memblokir unduhan browser."},
+ur:{ytUrlNote:"صرف براہ راست ویڈیو فائل link — Archive.org فائل link بھی چلے گا۔ YouTube یا Facebook صفحے کے link نہیں چلیں گے، اور کچھ site browser download روکتی ہیں۔"}};
+Object.keys(YT6_UI).forEach(function(l){ if(!TT[l]) TT[l]={};
+  for(var k in YT6_UI[l]) TT[l][k]=YT6_UI[l][k]; });
 
 collectI18n();
 syncTheme();
