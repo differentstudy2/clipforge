@@ -393,7 +393,7 @@ languages, light/dark, category colour grading throughout.
   otherwise WebM).
 - Asset cache-busting: `assets/app.js` and `assets/app.css` are cached for a day
   (see `vercel.json`), so every page links them with a version query
-  (`?v=20261215-megamenu`). Bump that version in all `index.html` files whenever
+  (`?v=20261215-updates`). Bump that version in all `index.html` files whenever
   `app.js`/`app.css` change, or returning visitors keep the old files.
 - 2026-12-15 footer upgrade: main footer panel restyled (gradient backdrop,
   drifting orbs, top accent line, larger brand lockup + tagline, glass trust
@@ -415,5 +415,22 @@ languages, light/dark, category colour grading throughout.
   description becomes the tool's one-line description, so each tool feels
   like its own separate site. No side chip, no "ClipForge · <Tool>" lockup;
   copyright line keeps ClipForge. Home/non-tool pages keep generic brand;
-  current-tool menu/footer highlight unchanged. Cache `?v=20261215-megamenu`.
-- 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-megamenu`.
+  current-tool menu/footer highlight unchanged. Cache `?v=20261215-updates`.
+- 2026-12-15 header nav into mega menu (owner request): the Home/Split/Results/All tools/Guide pill left the header bar and now sits as the top row of the Tools mega menu, with its numbered badges, active-page state and Split/Results dots intact in all 10 languages. Header keeps brand (per-tool replacement on tool pages), Tools button, language switcher and theme toggle. Cache `?v=20261215-updates`.
+
+- 2026-12-15 Updates page + app version (owner request): new `/updates/`
+  page with a stylish vertical timeline of every major update (newest
+  first, version-tagged) and an honest "coming soon" section (next tool
+  batch, educational tools, own domain + Search Console, per-language
+  URLs/hreflang, real AdSense, lazy-loaded language packs, more of the
+  1,657 planned directory cards). Current version **v1.4.0**, defined once
+  as `APP_VERSION` in `assets/app.js` and shown on the Updates hero and in
+  the footer bottom bar. Linked from the footer Site column and the Tools
+  mega-menu nav row. Headings/labels in all 10 languages; timeline entry
+  text bn/en/hi with English fallback in the other seven (same pattern as
+  tool SEO prose). Sitemap now 54 URLs. Cache `?v=20261215-updates`.
+- **Versioning rule (from 2026-12-15):** every future update bumps
+  `APP_VERSION` in `assets/app.js` (patch = fix/small tweak, minor = new
+  tool/feature/design upgrade, major = big relaunch), adds a dated entry
+  at the top of `UPD_TIMELINE` in the same file, and adds a dated entry to
+  this README log — all in the same commit.

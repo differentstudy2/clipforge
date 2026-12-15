@@ -26,7 +26,7 @@ document.documentElement.dataset.theme =
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/app.css?v=20261215-megamenu" />
+<link rel="stylesheet" href="assets/app.css?v=20261215-updates" />
 </head>
 <body>
 
@@ -49,6 +49,7 @@ document.documentElement.dataset.theme =
       <button class="tab" data-page="results" role="tab" id="tab-results"><span class="n">৩</span>ফলাফল<span class="dot"></span></button>
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
+      <button class="tab" data-page="updates" role="tab">আপডেট</button>
     </div>
     </div>
     </div>
@@ -605,6 +606,7 @@ document.documentElement.dataset.theme =
   <section class="page" id="page-all-tools"></section>
 
   <!-- ================= RESULTS ================= -->
+  <section class="page" id="page-updates"></section>
   <section class="page" id="page-results">
     <div class="empty" id="res-empty">
       <h2>এখনো কোনো অংশ তৈরি হয়নি</h2>
@@ -1286,6 +1288,7 @@ document.documentElement.dataset.theme =
               <li><a href="./guide/">গাইড</a></li>
               <li><a href="#results">ফলাফল</a></li>
               <li><a href="./about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
+              <li><a href="./updates/" data-i18n="pageUpdates">আপডেট</a></li>
               <li><a href="./contact/" data-i18n="pageContact">যোগাযোগ</a></li>
             </ul>
           </nav>
@@ -1300,6 +1303,7 @@ document.documentElement.dataset.theme =
           </nav>
         </div>
         <div class="foot-base">
+          <span class="foot-ver" id="foot-ver">ClipForge v1.4.0</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1311,6 +1315,6 @@ document.documentElement.dataset.theme =
 </footer>
 
 <script>window.CLIPFORGE_PAGE="home";</script>
-<script src="assets/app.js?v=20261215-megamenu" defer></script>
+<script src="assets/app.js?v=20261215-updates" defer></script>
 </body>
 </html>
