@@ -142,6 +142,38 @@ not deployed).
 
 ## What's new in this update
 
+- **Professional Account upgrade** (v3.6.0, 2026-12-16): owner asked
+  what a professional Profile tab should hold, where cloud projects
+  actually save, why the channel needed reconnecting, and for
+  complete Settings, a live-ready Plan & Storage and a Chrome
+  install icon. Profile tab: avatar, name edit, email + verified
+  chip, sign-in method (providerData), account created / last
+  sign-in (Firebase metadata), copyable User ID, connected-accounts
+  summary, session sign-out, delete-account link to Danger zone.
+  Cloud Projects: clear note that project metadata saves to
+  **Firebase Firestore** under the account (not Cloudflare), media
+  never uploads and re-links by filename; usage count + estimated
+  metadata size, rename (inline) and duplicate. Connected Channel
+  persistence: on connect (Account/Publish/Analytics/uploader) the
+  channel id/name/avatar/subs/views/videos/uploads saves to the
+  Firestore profile (`profile.channel`), seeds Publish/Analytics/
+  Account on load so it shows connected everywhere; one silent GIS
+  refresh (`prompt:"none"`, login_hint) per session, honest note
+  that Google tokens expire ~1h and Reconnect is one tap; explicit
+  Disconnect clears the saved channel, token expiry (401) does not.
+  Studio Settings complete: language/theme/aspect/quality plus FPS
+  (24/30/60), default YouTube privacy, caption style and autosave
+  (60s cloud save while signed in) — saved to Firestore and inside
+  project JSON. Plan & Storage live-ready: no mock badge, real free
+  limits (`CF_FREE` 50 projects / ~900 KB each / 24 favourites),
+  real counts + metadata size + usage bar; only payment is not
+  live, Upgrade says so plainly. Privacy tab: Chrome install card
+  with Chrome icon (`beforeinstallprompt`, menu instructions
+  fallback), export-my-data JSON (profile/settings/channel/projects),
+  privacy summary + policy link. True tabs + centred 980px kept,
+  10 languages, light/dark/mobile. Cache `?v=20261216-acctpro`,
+  SW `clipforge-shell-v3.6.0`.
+
 - **Account true tabs + centred column** (v3.5.2, 2026-12-16):
   owner reported the Account left list only scrolled — every card
   stayed visible — and desktop cards stretched full-width. The

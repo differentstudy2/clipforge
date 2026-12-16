@@ -4334,3 +4334,44 @@ a.st-rail-link.on .st-rail-ava{border-color:var(--st-org,#ff7a18);
  .st-app .st-pub2.st-acctpro{padding:18px 14px 36px}
  .st-acct-layout{grid-template-columns:1fr}
 }
+
+/* ===== Professional Account upgrade (v3.6.0) ===== */
+.st-acct-kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.st-acct-kv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+ background:var(--st-panel2);border:1px solid var(--st-line);
+ border-radius:12px;padding:11px 14px;min-width:0}
+.st-acct-kv>span{color:var(--st-mut);font-size:12.5px;font-weight:700;
+ text-transform:uppercase;letter-spacing:.04em}
+.st-acct-kv>b{color:var(--st-ink);font-size:14.5px;word-break:break-all}
+.st-acct-uid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.st-acct-where{background:rgba(255,122,24,.08);
+ border:1px solid rgba(255,122,24,.35);border-radius:12px;
+ padding:13px 15px;margin-bottom:12px}
+.st-acct-where b{color:var(--st-ink);font-size:14.5px}
+.st-acct-where p{margin:5px 0 0;color:var(--st-mut);font-size:13.5px;line-height:1.55}
+.st-acct-rename-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.st-acct-rename-row .w-text{flex:1;min-width:140px}
+.st-acct-toggle{align-items:center}
+.st-acct-switch{position:relative;display:inline-block;width:48px;height:27px;flex:none}
+.st-acct-switch input{position:absolute;opacity:0;width:100%;height:100%;
+ margin:0;cursor:pointer;z-index:1}
+.st-acct-switch i{position:absolute;inset:0;border-radius:999px;
+ background:var(--st-line);transition:background .18s}
+.st-acct-switch i::after{content:"";position:absolute;top:3px;left:3px;
+ width:21px;height:21px;border-radius:50%;background:#fff;
+ box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .18s}
+.st-acct-switch input:checked+i{background:var(--st-org,#ff7a18)}
+.st-acct-switch input:checked+i::after{left:24px}
+.st-acct-switch input:focus-visible+i{outline:2px solid rgba(255,122,24,.7);
+ outline-offset:2px}
+.st-acct-install{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+ background:var(--st-panel2);border:1px solid var(--st-line);
+ border-radius:14px;padding:15px;margin-top:16px}
+.st-chrome-ic{flex:none;width:46px;height:46px}
+.st-chrome-ic svg{width:46px;height:46px;display:block;
+ filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.st-acct-install-main{flex:1;min-width:200px;display:flex;
+ flex-direction:column;gap:2px}
+.st-acct-install-main b{color:var(--st-ink);font-size:15.5px}
+.st-acct-install-main small{color:var(--st-mut);font-size:13px;line-height:1.5}
+@media(max-width:720px){.st-acct-kv-grid{grid-template-columns:1fr}}

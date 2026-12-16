@@ -9358,6 +9358,7 @@ function ytFetchChannels(){
       st.ytChannels.forEach(function(c){
         if(st.ytChannel && c.id===st.ytChannel.id) keep=c; });
       st.ytChannel=keep||st.ytChannels[0];
+      if(typeof cfSaveChannel==="function") cfSaveChannel(st.ytChannel);
       ytFetchPlaylists(); ytFetchRecent();
     }else st.ytMsg=tt("ytAuthErr");
     ytRender();
@@ -9397,6 +9398,7 @@ function ytFetchRecent(){
   }).catch(function(){ /* recent list is optional */ });
 }
 function ytDisconnect(){
+  if(typeof cfClearChannel==="function") cfClearChannel();
   var st=toolState.ytup, toks=[st.ytToken,st.ytDriveToken];
   st.ytToken=null; st.ytDriveToken=null;
   st.ytChannel=null; st.ytChannels=[];
@@ -10531,6 +10533,7 @@ function ytBind(page,opts){
   if($("yt-channel")) $("yt-channel").addEventListener("change",function(){
     var id=this.value;
     st.ytChannels.forEach(function(c){ if(c.id===id) st.ytChannel=c; });
+    if(typeof cfSaveChannel==="function") cfSaveChannel(st.ytChannel);
     st.ytRecent=[]; ytFetchRecent(); ytRender();
   });
   if($("yt-title")) $("yt-title").addEventListener("input",function(){
@@ -13152,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.5.2";
+var APP_VERSION="3.6.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13238,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.0","2026-12-16","design",{
+  bn:["Professional Account — channel আর বারবার connect নয়","MdjMiah Studio-র Account page এখন professional: Profile tab-এ ছবি, নাম, email, sign-in পদ্ধতি, account তৈরির তারিখ, শেষ sign-in, User ID copy আর connected account-এর সারাংশ। Cloud project কোথায় থাকে স্পষ্ট লেখা — তথ্য Firebase Firestore-এ save হয়, Cloudflare-এ নয়, media ফাইল কখনো upload হয় না; project rename আর duplicate-ও করা যায়। YouTube channel একবার connect করলেই account-এ save হয়ে সব জায়গায় connected দেখায় — token শেষ হলে silent refresh, না হলে এক tap Reconnect। Settings-এ FPS, default privacy, caption style আর autosave; Plan tab-এ আসল ফ্রি সীমা আর ব্যবহারের হিসাব; Privacy tab-এ Chrome install আর নিজের data export।"],
+  en:["Professional Account — no more reconnecting your channel","The MdjMiah Studio Account page is now professional: the Profile tab shows your photo, name, email, sign-in method, account creation date, last sign-in, a copyable User ID and a connected-accounts summary. Cloud projects explain exactly where they live — project data saves to Firebase Firestore, not Cloudflare, and media files never upload — with rename and duplicate too. Connect your YouTube channel once and it saves to your account, showing connected everywhere; when the Google token expires a silent refresh runs first, otherwise one tap on Reconnect. Settings gain FPS, default privacy, caption style and autosave; the Plan tab shows real free limits and usage; the Privacy tab adds Chrome install and export-my-data."],
+  hi:["Professional Account — channel बार-बार connect नहीं","MdjMiah Studio का Account page अब professional है: Profile tab में photo, नाम, email, sign-in तरीका, account बनने की तारीख, आख़िरी sign-in, copy होने वाला User ID और connected account सारांश। Cloud project कहाँ रहता है साफ़ लिखा है — जानकारी Firebase Firestore में save होती है, Cloudflare में नहीं, media फ़ाइल कभी upload नहीं होती; rename और duplicate भी। YouTube channel एक बार connect करें तो account में save होकर हर जगह connected दिखता है — token खत्म हो तो silent refresh, वरना एक tap Reconnect। Settings में FPS, default privacy, caption style व autosave; Plan tab में असली मुफ़्त सीमा व उपयोग; Privacy tab में Chrome install व अपना data export।"]}],
  ["3.5.2","2026-12-16","design",{
   bn:["Account page-এ আসল tab, card আর লম্বা নয়","MdjMiah Studio-র Account page-এর বাঁয়ের তালিকা এখন আসল tab: Profile, Cloud project, Tools, Connected channel, Settings, Plan, Privacy বা Danger zone — যেটায় চাপবেন শুধু সেই section-এর content-ই দেখা যাবে, বাকি card লুকানো থাকবে; খোলা tab কমলা রঙে চেনা যাবে, mobile-এর chip-এও একই। সঙ্গে desktop-এ পুরো page জুড়ে লম্বা হয়ে থাকা card ঠিক করা হয়েছে: content এখন মাঝখানে সর্বোচ্চ 980px চওড়া column-এ, দুই দিকে ফাঁকা margin — দেখতে পরিষ্কার, পড়তে সহজ। Sign in, Sign out আর সব setting আগের মতোই।"],
   en:["Account page gets real tabs, cards no longer stretch","The left list on the MdjMiah Studio Account page is now true tabs: Profile, Cloud projects, Tools, Connected channel, Settings, Plan, Privacy or Danger zone — tap one and only that section's content shows, the other cards stay hidden, and the open tab is highlighted in orange. The mobile chips work the same way. Desktop cards no longer stretch the full width of the page either: the content sits in a centred column at most 980px wide with clear margins on both sides, cleaner to look at and easier to read. Sign in, Sign out and every setting work as before."],
@@ -15303,7 +15310,7 @@ function renderPieces(ff,writeMedia,track,prog,alive,clipPieces,
 }
 function stProjectJson(){
   return JSON.stringify({app:"clipforge-studio",version:1,name:ST.name,
-    aspect:ST.aspect,muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
+    aspect:ST.aspect,fps:ST.fps||30,muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
     music:ST.music?{name:ST.music.name}:null,
     media:ST.media.map(function(m){return {id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h};}),
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
@@ -15321,6 +15328,7 @@ function stLoadProject(text){
   if(!s || s.app!=="clipforge-studio") return false;
   stPushHistory();
   ST.name=s.name||"My project"; ST.aspect=ST_CANVAS[s.aspect]?s.aspect:"16:9";
+  if([24,30,60].indexOf(+s.fps)>=0) ST.fps=+s.fps;
   ST.muteOriginal=!!s.muteOriginal;
   ST.musicVol=s.musicVol==null?0.6:s.musicVol;
   ST.media=(s.media||[]).map(function(m){
@@ -16021,7 +16029,8 @@ function cfProjectDoc(name,aspect,clips,json,nowIso){
 function cfDocToMeta(id,d){
   d=d||{};
   return {id:id,name:d.name||"My project",aspect:d.aspect||"16:9",
-    clips:d.clips||0,updatedAt:d.updatedAt||""};
+    clips:d.clips||0,updatedAt:d.updatedAt||"",
+    size:String(d.data||"").length};
 }
 var cfFb={loading:null,auth:null,db:null};
 function cfLoadScript(src){
@@ -16105,11 +16114,19 @@ function stScrollWrapTo(el,center){
 }
 function cfOnUser(u){
   ST.acct.user=u?{uid:u.uid,email:u.email||"",
-    name:u.displayName||"",photo:u.photoURL||""}:null;
+    name:u.displayName||"",photo:u.photoURL||"",
+    providers:(u.providerData||[]).map(function(p){ return p.providerId; }),
+    created:(u.metadata&&u.metadata.creationTime)||"",
+    lastSignIn:(u.metadata&&u.metadata.lastSignInTime)||"",
+    emailVerified:!!u.emailVerified}:null;
   ST.acct.status=u?"in":"out";
   if(typeof renderAuthHeader==="function") renderAuthHeader();
   if(typeof renderAuthPage==="function") renderAuthPage();
   if(!u){ ST.acct.profile=null; ST.acct.projects=[]; ST.acct.cloudId="";
+    if(typeof toolState!=="undefined"&&toolState.ytup&&
+       toolState.ytup.ytChannel&&toolState.ytup.ytChannel.saved)
+      toolState.ytup.ytChannel=null;
+    if(ST.an&&ST.an.channel&&ST.an.channel.saved) ST.an.channel=null;
     if(stStudioActive()) renderStudio(); return; }
   if(typeof cfAuthAfterSignIn==="function") cfAuthAfterSignIn();
   /* Avatar/name in the topbar must sync on every studio screen,
@@ -16117,6 +16134,7 @@ function cfOnUser(u){
   if(stStudioActive()) renderStudio();
   cfLoadProfile().then(cfLoadProjects).then(function(){
     if(stStudioActive()) renderStudio();
+    cfYtSilent();
   }).catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
 }
 function cfAcctMsg(m,kind){
@@ -16130,7 +16148,14 @@ function cfLoadProfile(){
     ST.acct.profile={name:d.name||ST.acct.user.name||"",
       favourites:Array.isArray(d.favourites)?d.favourites:[],
       recentTools:Array.isArray(d.recentTools)?d.recentTools:[],
-      settings:(d.settings&&typeof d.settings==="object")?d.settings:null};
+      settings:(d.settings&&typeof d.settings==="object")?d.settings:null,
+      channel:cfChanClean(d.channel)};
+    if(ST.acct.profile.channel){
+      var savedCh=Object.assign({},ST.acct.profile.channel,{saved:true});
+      if(typeof toolState!=="undefined"&&toolState.ytup&&
+         !toolState.ytup.ytChannel) toolState.ytup.ytChannel=savedCh;
+      if(ST.an&&!ST.an.channel) ST.an.channel=savedCh;
+    }
     if(ST.acct.profile.settings) cfApplySettings(ST.acct.profile.settings,false);
     if(!doc.exists) return cfSaveProfile();
   });
@@ -16141,7 +16166,57 @@ function cfSaveProfile(){
   return cfUserRef().set({name:p.name||"",email:ST.acct.user.email||"",
     favourites:p.favourites||[],recentTools:p.recentTools||[],
     settings:p.settings||ST.acct.settings||null,
+    channel:p.channel||null,
     updatedAt:new Date().toISOString()},{merge:true});
+}
+
+/* Connected-channel persistence (v3.6.0): channel identity saves to
+   the Firestore profile on connect, so it shows connected everywhere
+   and survives reloads. Only the Google access token expires (~1h);
+   a silent GIS refresh (prompt:"none") is tried once per session,
+   and Reconnect restores upload access when Google wants consent. */
+function cfChanClean(c){
+  if(!c||typeof c!=="object"||!c.id) return null;
+  return {id:String(c.id),name:String(c.name||""),
+    avatar:String(c.avatar||""),
+    subs:c.subs==null?null:String(c.subs),
+    views:c.views==null?null:String(c.views),
+    videos:c.videos==null?null:String(c.videos),
+    uploads:String(c.uploads||""),
+    publishedAt:String(c.publishedAt||"")};
+}
+function cfSaveChannel(ch){
+  var clean=cfChanClean(ch);
+  if(!clean||!ST.acct.user||!ST.acct.profile) return;
+  ST.acct.profile.channel=clean;
+  cfSaveProfile().catch(function(){});
+}
+function cfClearChannel(){
+  if(ST.acct.profile) ST.acct.profile.channel=null;
+  if(ST.acct.user&&cfFb.db) cfSaveProfile().catch(function(){});
+}
+function cfYtSilent(){
+  if(window.__cfYtSilentTried) return;
+  if(!ST.acct.user||!ST.acct.profile||!ST.acct.profile.channel) return;
+  if(typeof toolState!=="undefined"&&toolState.ytup&&toolState.ytup.ytToken)
+    return;
+  window.__cfYtSilentTried=true;
+  ytLoadGis(function(ok){
+    if(!ok) return;
+    try{
+      var client=google.accounts.oauth2.initTokenClient({
+        client_id:YT_CLIENT_ID,scope:YT_SCOPE,
+        callback:function(resp){
+          if(resp&&resp.access_token){
+            toolState.ytup.ytToken=resp.access_token;
+            ytFetchChannels();
+          }else if(stStudioActive()) renderStudio();
+        },
+        error_callback:function(){ if(stStudioActive()) renderStudio(); }});
+      client.requestAccessToken({prompt:"none",
+        login_hint:ST.acct.user.email||""});
+    }catch(e){ /* saved channel still shows; Reconnect is one tap */ }
+  });
 }
 function cfLoadProjects(){
   if(!ST.acct.user||!cfFb.db) return Promise.resolve();
@@ -16175,17 +16250,18 @@ function cfSignInEmail(create){
       :cfFb.auth.signInWithEmailAndPassword(email,pass);
   }).catch(function(){ cfAcctMsg(stT("stAcctErr"),"err"); });
 }
-function cfSaveCloud(){
-  if(!ST.acct.user||!cfFb.db){ cfAcctMsg(stT("stAcctErr"),"err"); return; }
+function cfSaveCloud(quiet){
+  if(!ST.acct.user||!cfFb.db){ if(!quiet) cfAcctMsg(stT("stAcctErr"),"err"); return; }
   var doc=cfProjectDoc(ST.name,ST.aspect,ST.clips.length,stProjectJson());
-  if(doc.data.length>900000){ cfAcctMsg(stT("stCloudErr"),"err"); return; }
+  if(doc.data.length>900000){ if(!quiet) cfAcctMsg(stT("stCloudErr"),"err"); return; }
   var col=cfUserRef().collection("projects");
   var ref=ST.acct.cloudId?col.doc(ST.acct.cloudId):col.doc();
   ref.set(doc).then(function(){
     ST.acct.cloudId=ref.id; stRememberRecent();
     return cfLoadProjects();
-  }).then(function(){ cfAcctMsg(stT("stCloudSaved"),"ok"); })
-  .catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
+  }).then(function(){ if(!quiet) cfAcctMsg(stT("stCloudSaved"),"ok");
+    else if(stStudioActive()) renderStudio(); })
+  .catch(function(){ if(!quiet) cfAcctMsg(stT("stCloudErr"),"err"); });
 }
 function cfOpenCloud(id){
   if(!ST.acct.user||!cfFb.db) return;
@@ -16205,6 +16281,47 @@ function cfDeleteCloud(id){
     return cfLoadProjects();
   }).then(function(){ cfAcctMsg(stT("stCloudDeleted"),"ok"); })
   .catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
+}
+
+function cfRenameCloud(id){
+  if(!ST.acct.user||!cfFb.db) return;
+  var name=(($("st-acct-rename-"+id)||{}).value||"").trim().slice(0,120);
+  if(!name) return;
+  cfUserRef().collection("projects").doc(id).update({name:name})
+  .then(function(){ ST.acct.renameId=""; return cfLoadProjects(); })
+  .then(function(){ cfAcctMsg(stT("stAcctRenamed"),"ok"); })
+  .catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
+}
+function cfDuplicateCloud(id){
+  if(!ST.acct.user||!cfFb.db) return;
+  var col=cfUserRef().collection("projects");
+  col.doc(id).get().then(function(doc){
+    if(!doc.exists) throw new Error("missing");
+    var d=doc.data();
+    return col.add(cfProjectDoc(
+      String(d.name||"My project").slice(0,100)+" "+stT("stAcctCopySuffix"),
+      d.aspect,d.clips,d.data||""));
+  }).then(function(){ return cfLoadProjects(); })
+  .then(function(){ cfAcctMsg(stT("stAcctDuplicated"),"ok"); })
+  .catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
+}
+function cfExportMyData(){
+  if(!ST.acct.user||!cfFb.db){ cfAcctMsg(stT("stAcctErr"),"err"); return; }
+  cfUserRef().collection("projects").get().then(function(qs){
+    var out={app:"clipforge",exportedAt:new Date().toISOString(),
+      account:{uid:ST.acct.user.uid,email:ST.acct.user.email,
+        name:ST.acct.user.name,providers:ST.acct.user.providers||[],
+        created:ST.acct.user.created||"",lastSignIn:ST.acct.user.lastSignIn||""},
+      profile:ST.acct.profile||null,
+      projects:qs.docs.map(function(d){
+        var v=d.data(); return {id:d.id,name:v.name,aspect:v.aspect,
+          clips:v.clips,updatedAt:v.updatedAt,data:v.data||""}; })};
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(
+      [JSON.stringify(out,null,2)],{type:"application/json"}));
+    a.download="clipforge-my-data.json"; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  }).catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
 }
 function cfToolLabel(id){
   for(var i=0;i<CF_QUICK_TOOLS.length;i++)
@@ -16296,16 +16413,140 @@ Object.assign(STUDIO_UI.hi,{stAcctSession:"Session",stAcctSignOutNote:"इस de
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
+
+/* Professional Account upgrade (v3.6.0) labels */
+Object.assign(STUDIO_UI.en,{stAcctEmail:"Email",stAcctMethod:"Sign-in method",
+ stAcctMethodGoogle:"Google",stAcctMethodEmail:"Email & password",
+ stAcctCreated:"Account created",stAcctLastSignIn:"Last sign-in",
+ stAcctUserId:"User ID",stAcctCopy:"Copy",stAcctCopied:"Copied.",
+ stAcctVerified:"Email verified",stAcctNotVerified:"Email not verified",
+ stAcctConnectedAccounts:"Connected accounts",
+ stAcctDeleteAccount:"Delete account data",
+ stAcctDeleteAccountNote:"Cloud projects, profile, favourites, settings and the saved channel are deleted from Firebase. Your Google account itself stays.",
+ stCloudWhere:"Where cloud projects live",
+ stCloudWhereNote:"Project data (timeline, text, captions, brand, calendar, settings and media filenames) saves to Firebase Firestore under your account — not Cloudflare. Media files never upload; when you open a project, re-add the same files and they re-link by filename.",
+ stCloudUsage:"Usage",stAcctRename:"Rename",stAcctDuplicate:"Duplicate",
+ stAcctCopySuffix:"copy",stAcctLastEdited:"Last edited",
+ stAcctRenamed:"Project renamed.",stAcctDuplicated:"Project duplicated.",
+ stChanSaved:"Saved channel",stChanReconnect:"Reconnect",
+ stChanTokenNote:"Your channel is saved to your account and shows as connected everywhere. Google access tokens expire after about an hour, so we try a silent refresh first; occasionally Google asks for consent again — one tap on Reconnect restores upload access. The saved channel info is never lost.",
+ stChanSyncNote:"Connect once here, in Publish or in Analytics — the channel syncs to your account and appears everywhere.",
+ stSetFps:"Default frame rate (FPS)",stSetPrivacy:"Default YouTube privacy",
+ stPrivPrivate:"Private",stPrivUnlisted:"Unlisted",stPrivPublic:"Public",
+ stSetCaption:"Default caption style",stCapClassic:"Classic",stCapBold:"Bold",
+ stCapMinimal:"Minimal",stAutosave:"Autosave cloud project",
+ stAutosaveNote:"Every minute, the current project saves to Firebase automatically while you are signed in.",
+ stPlanCurrent:"Current plan",stPlanFreeLimits:"Free plan limits",
+ stPlanProjects:"Cloud projects",stPlanMetaSize:"Project data size",
+ stPlanFav:"Favourite tools",stPlanUpgrade:"Upgrade",
+ stPlanUpgradeNote:"Paid plans are not live yet — payment is coming soon. The free plan above is fully working today.",
+ stExportData:"Export my data (JSON)",
+ stExportDataNote:"Download everything saved in your account: profile, settings, saved channel and cloud projects.",
+ stInstallChrome:"Install in Chrome",
+ stInstallHow:"In Chrome, open the ⋮ menu at the top right and choose “Install ClipForge” / “Add to Home screen”. If the install button appears here, one tap does it.",
+ stDataControls:"Your data controls"});
+Object.assign(STUDIO_UI.bn,{stAcctEmail:"Email",stAcctMethod:"Sign-in পদ্ধতি",
+ stAcctMethodGoogle:"Google",stAcctMethodEmail:"Email ও password",
+ stAcctCreated:"Account তৈরি",stAcctLastSignIn:"শেষ sign-in",
+ stAcctUserId:"User ID",stAcctCopy:"Copy",stAcctCopied:"Copy হয়েছে।",
+ stAcctVerified:"Email যাচাই করা",stAcctNotVerified:"Email যাচাই হয়নি",
+ stAcctConnectedAccounts:"Connected account",
+ stAcctDeleteAccount:"Account-এর data মুছুন",
+ stAcctDeleteAccountNote:"Cloud project, profile, প্রিয় tool, settings আর save করা channel Firebase থেকে মুছে যাবে। আপনার Google account থাকবে।",
+ stCloudWhere:"Cloud project কোথায় থাকে",
+ stCloudWhereNote:"Project-এর তথ্য (timeline, লেখা, caption, brand, ক্যালেন্ডার, settings আর media ফাইলের নাম) আপনার account-এর অধীনে Firebase Firestore-এ save হয় — Cloudflare-এ নয়। Media ফাইল কখনো upload হয় না; project খুললে একই ফাইল আবার যোগ করলেই নাম মিলিয়ে re-link হয়ে যায়।",
+ stCloudUsage:"ব্যবহার",stAcctRename:"নাম বদলান",stAcctDuplicate:"Duplicate",
+ stAcctCopySuffix:"copy",stAcctLastEdited:"শেষ বদল",
+ stAcctRenamed:"Project-এর নাম বদলেছে।",stAcctDuplicated:"Project duplicate হয়েছে।",
+ stChanSaved:"Save করা channel",stChanReconnect:"আবার connect করুন",
+ stChanTokenNote:"Channel আপনার account-এ save থাকে আর সব জায়গায় connected দেখায়। Google access token প্রায় এক ঘণ্টায় শেষ হয়ে যায়, তাই আগে silent refresh চেষ্টা হয়; মাঝে মাঝে Google আবার অনুমতি চায় — Reconnect-এ এক tap-এই upload access ফিরে আসে। Save করা channel তথ্য কখনো হারায় না।",
+ stChanSyncNote:"এখানে, Publish-এ বা Analytics-এ একবার connect করলেই channel account-এ sync হয়ে সব জায়গায় দেখা যায়।",
+ stSetFps:"Default frame rate (FPS)",stSetPrivacy:"Default YouTube privacy",
+ stPrivPrivate:"Private",stPrivUnlisted:"Unlisted",stPrivPublic:"Public",
+ stSetCaption:"Default caption style",stCapClassic:"Classic",stCapBold:"Bold",
+ stCapMinimal:"Minimal",stAutosave:"Cloud project autosave",
+ stAutosaveNote:"Sign in থাকলে প্রতি মিনিটে বর্তমান project নিজে থেকে Firebase-এ save হবে।",
+ stPlanCurrent:"বর্তমান plan",stPlanFreeLimits:"ফ্রি plan-এর সীমা",
+ stPlanProjects:"Cloud project",stPlanMetaSize:"Project data-র মাপ",
+ stPlanFav:"প্রিয় tool",stPlanUpgrade:"Upgrade",
+ stPlanUpgradeNote:"Paid plan এখনো live নয় — payment শীঘ্রই আসছে। ওপরের ফ্রি plan আজ পুরোপুরি কাজ করছে।",
+ stExportData:"আমার data export করুন (JSON)",
+ stExportDataNote:"Account-এ save করা সবকিছু download করুন: profile, settings, save করা channel আর cloud project।",
+ stInstallChrome:"Chrome-এ install করুন",
+ stInstallHow:"Chrome-এ ওপরে ডানদিকের ⋮ menu খুলে “Install ClipForge” / “Add to Home screen” বাছুন। এখানে install বোতাম এলে এক tap-এই হবে।",
+ stDataControls:"আপনার data control"});
+Object.assign(STUDIO_UI.hi,{stAcctEmail:"Email",stAcctMethod:"Sign-in तरीका",
+ stAcctMethodGoogle:"Google",stAcctMethodEmail:"Email व password",
+ stAcctCreated:"Account बना",stAcctLastSignIn:"आख़िरी sign-in",
+ stAcctUserId:"User ID",stAcctCopy:"Copy",stAcctCopied:"Copy हुआ।",
+ stAcctVerified:"Email सत्यापित",stAcctNotVerified:"Email सत्यापित नहीं",
+ stAcctConnectedAccounts:"Connected account",
+ stAcctDeleteAccount:"Account data हटाएँ",
+ stAcctDeleteAccountNote:"Cloud project, profile, पसंदीदा tool, settings और save किया channel Firebase से हट जाएगा। आपका Google account रहेगा।",
+ stCloudWhere:"Cloud project कहाँ रहता है",
+ stCloudWhereNote:"Project जानकारी (timeline, text, caption, brand, कैलेंडर, settings और media फ़ाइल नाम) आपके account के तहत Firebase Firestore में save होती है — Cloudflare में नहीं। Media फ़ाइल कभी upload नहीं होती; project खोलने पर वही फ़ाइल फिर जोड़ते ही नाम से re-link हो जाती है।",
+ stCloudUsage:"उपयोग",stAcctRename:"नाम बदलें",stAcctDuplicate:"Duplicate",
+ stAcctCopySuffix:"copy",stAcctLastEdited:"आख़िरी बदलाव",
+ stAcctRenamed:"Project का नाम बदला।",stAcctDuplicated:"Project duplicate हुआ।",
+ stChanSaved:"Save किया channel",stChanReconnect:"फिर connect करें",
+ stChanTokenNote:"Channel आपके account में save रहता है और हर जगह connected दिखता है। Google access token लगभग एक घंटे में खत्म हो जाता है, इसलिए पहले silent refresh कोशिश होती है; कभी-कभी Google फिर अनुमति मांगता है — Reconnect पर एक tap से upload access वापस आ जाता है। Save की channel जानकारी कभी नहीं खोती।",
+ stChanSyncNote:"यहाँ, Publish या Analytics में एक बार connect करें — channel account में sync होकर हर जगह दिखेगा।",
+ stSetFps:"Default frame rate (FPS)",stSetPrivacy:"Default YouTube privacy",
+ stPrivPrivate:"Private",stPrivUnlisted:"Unlisted",stPrivPublic:"Public",
+ stSetCaption:"Default caption style",stCapClassic:"Classic",stCapBold:"Bold",
+ stCapMinimal:"Minimal",stAutosave:"Cloud project autosave",
+ stAutosaveNote:"Sign in रहने पर हर मिनट मौजूदा project अपने आप Firebase में save होगा।",
+ stPlanCurrent:"मौजूदा plan",stPlanFreeLimits:"मुफ़्त plan की सीमा",
+ stPlanProjects:"Cloud project",stPlanMetaSize:"Project data आकार",
+ stPlanFav:"पसंदीदा tool",stPlanUpgrade:"Upgrade",
+ stPlanUpgradeNote:"Paid plan अभी live नहीं है — payment जल्द आ रहा है। ऊपर का मुफ़्त plan आज पूरी तरह काम कर रहा है।",
+ stExportData:"मेरा data export करें (JSON)",
+ stExportDataNote:"Account में save किया सब download करें: profile, settings, save किया channel और cloud project।",
+ stInstallChrome:"Chrome में install करें",
+ stInstallHow:"Chrome में ऊपर दाएँ ⋮ menu खोलकर “Install ClipForge” / “Add to Home screen” चुनें। यहाँ install बटन आए तो एक tap से होगा।",
+ stDataControls:"आपके data control"});
+[["es",{stAcctMethod:"Método de acceso",stAcctCreated:"Cuenta creada",stAcctLastSignIn:"Último acceso",stAcctCopy:"Copiar",stCloudWhere:"Dónde viven los proyectos",stAcctRename:"Renombrar",stAcctDuplicate:"Duplicar",stChanReconnect:"Reconectar",stSetPrivacy:"Privacidad de YouTube",stAutosave:"Guardado automático",stPlanCurrent:"Plan actual",stPlanUpgrade:"Mejorar",stExportData:"Exportar mis datos (JSON)",stInstallChrome:"Instalar en Chrome"}],
+ ["pt",{stAcctMethod:"Método de acesso",stAcctCreated:"Conta criada",stAcctLastSignIn:"Último acesso",stAcctCopy:"Copiar",stCloudWhere:"Onde vivem os projetos",stAcctRename:"Renomear",stAcctDuplicate:"Duplicar",stChanReconnect:"Reconectar",stSetPrivacy:"Privacidade do YouTube",stAutosave:"Salvamento automático",stPlanCurrent:"Plano atual",stPlanUpgrade:"Upgrade",stExportData:"Exportar meus dados (JSON)",stInstallChrome:"Instalar no Chrome"}],
+ ["fr",{stAcctMethod:"Méthode de connexion",stAcctCreated:"Compte créé",stAcctLastSignIn:"Dernière connexion",stAcctCopy:"Copier",stCloudWhere:"Où vivent les projets",stAcctRename:"Renommer",stAcctDuplicate:"Dupliquer",stChanReconnect:"Reconnecter",stSetPrivacy:"Confidentialité YouTube",stAutosave:"Sauvegarde auto",stPlanCurrent:"Formule actuelle",stPlanUpgrade:"Passer au supérieur",stExportData:"Exporter mes données (JSON)",stInstallChrome:"Installer dans Chrome"}],
+ ["de",{stAcctMethod:"Anmeldemethode",stAcctCreated:"Konto erstellt",stAcctLastSignIn:"Letzte Anmeldung",stAcctCopy:"Kopieren",stCloudWhere:"Wo Projekte liegen",stAcctRename:"Umbenennen",stAcctDuplicate:"Duplizieren",stChanReconnect:"Erneut verbinden",stSetPrivacy:"YouTube-Sichtbarkeit",stAutosave:"Autosave",stPlanCurrent:"Aktueller Plan",stPlanUpgrade:"Upgrade",stExportData:"Meine Daten exportieren (JSON)",stInstallChrome:"In Chrome installieren"}],
+ ["ar",{stAcctMethod:"طريقة تسجيل الدخول",stAcctCreated:"أُنشئ الحساب",stAcctLastSignIn:"آخر تسجيل دخول",stAcctCopy:"نسخ",stCloudWhere:"أين تعيش المشاريع",stAcctRename:"إعادة تسمية",stAcctDuplicate:"تكرار",stChanReconnect:"إعادة الاتصال",stSetPrivacy:"خصوصية YouTube",stAutosave:"حفظ تلقائي",stPlanCurrent:"الخطة الحالية",stPlanUpgrade:"ترقية",stExportData:"تصدير بياناتي (JSON)",stInstallChrome:"التثبيت في Chrome"}],
+ ["id",{stAcctMethod:"Metode masuk",stAcctCreated:"Akun dibuat",stAcctLastSignIn:"Terakhir masuk",stAcctCopy:"Salin",stCloudWhere:"Tempat proyek tersimpan",stAcctRename:"Ganti nama",stAcctDuplicate:"Duplikat",stChanReconnect:"Hubungkan lagi",stSetPrivacy:"Privasi YouTube",stAutosave:"Simpan otomatis",stPlanCurrent:"Paket saat ini",stPlanUpgrade:"Upgrade",stExportData:"Ekspor data saya (JSON)",stInstallChrome:"Instal di Chrome"}],
+ ["ur",{stAcctMethod:"Sign-in طریقہ",stAcctCreated:"Account بنا",stAcctLastSignIn:"آخری sign-in",stAcctCopy:"Copy",stCloudWhere:"Cloud project کہاں رہتا ہے",stAcctRename:"نام بدلیں",stAcctDuplicate:"Duplicate",stChanReconnect:"دوبارہ connect کریں",stSetPrivacy:"Default YouTube privacy",stAutosave:"Cloud project autosave",stPlanCurrent:"موجودہ plan",stPlanUpgrade:"Upgrade",stExportData:"میرا data export کریں (JSON)",stInstallChrome:"Chrome میں install کریں"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
+var CF_FREE={projects:50,projectKB:900,favourites:24,recent:12};
 function cfAcctSettings(){
   var s=ST.acct.settings||(ST.acct.profile&&ST.acct.profile.settings)||{};
   return {lang:s.lang||LANG,theme:s.theme||
     (document.documentElement.dataset.theme==="dark"?"dark":"light"),
     aspect:ST_CANVAS[s.aspect]?s.aspect:ST.aspect,
-    quality:s.quality||ST.exportQuality||"720p"};
+    quality:s.quality||ST.exportQuality||"720p",
+    fps:[24,30,60].indexOf(+s.fps)>=0?+s.fps:(ST.fps||30),
+    privacy:["private","unlisted","public"].indexOf(s.privacy)>=0?s.privacy:
+      ((typeof toolState!=="undefined"&&toolState.ytup&&toolState.ytup.ytPriv)||"private"),
+    capStyle:["classic","bold","minimal"].indexOf(s.capStyle)>=0?s.capStyle:
+      (ST.capStyle||"classic"),
+    autosave:!!s.autosave};
 }
 function cfApplySettings(s,save){
   if(!s) return;
   ST.acct.settings=s; ST.exportQuality=s.quality||"720p";
+  if([24,30,60].indexOf(+s.fps)>=0) ST.fps=+s.fps;
+  if(["classic","bold","minimal"].indexOf(s.capStyle)>=0) ST.capStyle=s.capStyle;
+  if(typeof toolState!=="undefined"&&toolState.ytup&&
+     ["private","unlisted","public"].indexOf(s.privacy)>=0)
+    toolState.ytup.ytPriv=s.privacy;
+  ST.autosave=!!s.autosave;
+  if(!window.__cfAutosaveTimer){
+    window.__cfAutosaveTimer=setInterval(function(){
+      if(ST.autosave&&ST.acct.user&&ST.clips.length&&!document.hidden)
+        cfSaveCloud(true);
+    },60000);
+  }
   if(ST.acct.profile) ST.acct.profile.settings=s;
   if(ST_CANVAS[s.aspect]) ST.aspect=s.aspect;
   if(s.theme&&typeof setTheme==="function"){ themeChosen=true; setTheme(s.theme); }
@@ -16329,7 +16570,7 @@ function cfDeleteAllCloud(){
     return batch.commit();
   }).then(function(){
     ST.acct.projects=[]; ST.acct.cloudId=""; ST.acct.delAllConfirm=false;
-    ST.acct.profile={name:"",favourites:[],recentTools:[],settings:null};
+    ST.acct.profile={name:"",favourites:[],recentTools:[],settings:null,channel:null};
     cfAcctMsg(stT("stAcctDeletedAll"),"ok");
   }).catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
 }
@@ -16337,6 +16578,8 @@ function stAcctYtChannel(){
   if(ST.an&&ST.an.channel) return ST.an.channel;
   if(typeof toolState!=="undefined"&&toolState.ytup&&toolState.ytup.ytChannel)
     return toolState.ytup.ytChannel;
+  if(ST.acct&&ST.acct.profile&&ST.acct.profile.channel)
+    return ST.acct.profile.channel;
   return null;
 }
 function stAcctIcon(n){
@@ -16443,24 +16686,61 @@ function stAccountHtml(){
        '<button class="btn btn-ghost btn-sm" id="st-acct-signup">'+esc(stT("stSignUp"))+'</button>'+
        '</div><p class="hint">'+esc(stT("stAcctNote"))+'</p></div>';
   }else{
+    var method=(a.user.providers||[]).map(function(x){
+      return x==="google.com"?stT("stAcctMethodGoogle"):
+        x==="password"?stT("stAcctMethodEmail"):x; }).join(" · ")||"—";
+    var fmtD=function(v){ if(!v) return "—";
+      var d=new Date(v); return isNaN(d)?String(v).slice(0,10):
+        d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}); };
+    var kv=function(k,v,extra){
+      return '<div class="st-acct-kv"><span>'+esc(k)+'</span><b>'+v+'</b>'+
+        (extra||"")+'</div>'; };
     h+='<div class="st-acct-name-row">'+
        '<label class="st-fld"><span>'+esc(stT("stProfileName"))+'</span>'+
        '<input type="text" id="st-acct-name" class="w-text" value="'+
        esc(p.name||"")+'" /></label>'+
        '<button class="btn btn-ghost btn-sm" id="st-acct-savename">'+
        esc(stT("stSaveProfile"))+'</button></div>'+
+       '<div class="st-acct-kv-grid">'+
+       kv(stT("stAcctEmail"),esc(a.user.email||"—"),
+         '<span class="st-pub2-chip '+(a.user.emailVerified?"st-pub2-ok":"st-pub2-off")+'">'+
+         esc(stT(a.user.emailVerified?"stAcctVerified":"stAcctNotVerified"))+'</span>')+
+       kv(stT("stAcctMethod"),esc(method))+
+       kv(stT("stAcctCreated"),esc(fmtD(a.user.created)))+
+       kv(stT("stAcctLastSignIn"),esc(fmtD(a.user.lastSignIn)))+
+       kv(stT("stAcctUserId"),'<code class="st-acct-uid">'+esc(a.user.uid)+'</code>',
+         '<button type="button" class="btn btn-ghost btn-sm" id="st-acct-copy-uid">'+
+         esc(stT("stAcctCopy"))+'</button>')+
+       kv(stT("stAcctConnectedAccounts"),
+         esc(method+(p.channel?" · YouTube: "+p.channel.name:"")))+
+       '</div>'+
        '<div class="st-acct-session"><span class="st-acct-session-main">'+
        '<b>'+esc(stT("stAcctSession"))+'</b><small>'+
        esc(stT("stAcctSignOutNote"))+'</small></span>'+
        '<button type="button" class="btn st-acct-signout-btn" id="st-acct-signout" data-st-signout>'+
-       stAcctIcon("out")+esc(stT("stSignOut"))+'</button></div>';
+       stAcctIcon("out")+esc(stT("stSignOut"))+'</button></div>'+
+       '<div class="st-acct-session st-acct-del-link"><span class="st-acct-session-main">'+
+       '<b>'+esc(stT("stAcctDeleteAccount"))+'</b><small>'+
+       esc(stT("stAcctDeleteAccountNote"))+'</small></span>'+
+       '<button type="button" class="btn btn-ghost btn-sm st-acct-del" '+
+       'data-st-acct-nav="st-acct-sec-danger" data-st-acct-tab="danger">'+
+       esc(stT("stAcctDanger"))+'</button></div>';
   }
   h+='</section>';
   /* Cloud projects */
+  var metaKB=Math.round(a.projects.reduce(function(t,r){
+    return t+(r.size||0); },0)/102.4)/10;
   h+='<section '+sec("projects")+
      stAcctSecHead("cloud",stT("stCloudProjects"),
        a.user?'<button class="btn btn-primary btn-sm" id="st-acct-savecloud">'+
-       esc(stT("stAcctSaveCurrent"))+'</button>':"");
+       esc(stT("stAcctSaveCurrent"))+'</button>':"")+
+     '<div class="st-acct-where"><b>'+esc(stT("stCloudWhere"))+'</b><p>'+
+     esc(stT("stCloudWhereNote"))+'</p></div>'+
+     (a.user?'<p class="hint">'+esc(stT("stCloudUsage"))+': '+
+       num(a.projects.length)+' / '+num(CF_FREE.projects)+' · '+
+       esc(stT("stPlanMetaSize"))+' ~'+num(metaKB)+' KB</p>'+
+       '<span class="st-proj-bar" aria-hidden="true"><i style="width:'+
+       Math.min(100,a.projects.length/CF_FREE.projects*100)+'%"></i></span>':"");
   if(a.user&&a.projects.length){
     h+='<div class="st-acct-proj-grid">'+a.projects.map(function(r){
       var grad={"16:9":"st-grad-a","9:16":"st-grad-b","1:1":"st-grad-c"}[r.aspect]||"st-grad-a";
@@ -16468,13 +16748,27 @@ function stAccountHtml(){
         '<span class="st-proj-play" aria-hidden="true">▶</span>'+
         '<span class="st-dur-badge">'+esc(r.aspect)+'</span></div>'+
         '<div class="st-proj-meta"><b>'+esc(r.name)+'</b><small>'+
-        num(r.clips)+' '+esc(stT("stClips"))+' · '+
-        esc(String(r.updatedAt||"").slice(0,10))+'</small>'+
-        '<span class="st-btn-row">'+
-        '<button class="btn btn-primary btn-sm" data-st-cloud-open="'+esc(r.id)+'">'+
-        esc(stT("stOpenCloud"))+'</button>'+
-        '<button class="btn btn-ghost btn-sm" data-st-cloud-del="'+esc(r.id)+'">'+
-        esc(stT("stDeleteCloud"))+'</button></span></div></article>';
+        num(r.clips)+' '+esc(stT("stClips"))+' · '+esc(stT("stAcctLastEdited"))+' '+
+        esc(String(r.updatedAt||"").slice(0,10))+
+        (r.size?' · ~'+num(Math.round(r.size/102.4)/10)+' KB':'')+'</small>'+
+        (a.renameId===r.id
+          ? '<span class="st-acct-rename-row">'+
+            '<input type="text" class="w-text" id="st-acct-rename-'+esc(r.id)+
+            '" value="'+esc(r.name)+'" maxlength="120" />'+
+            '<button class="btn btn-primary btn-sm" data-st-cloud-rename-save="'+esc(r.id)+'">'+
+            esc(stT("stAcctRename"))+'</button>'+
+            '<button class="btn btn-ghost btn-sm" data-st-cloud-rename-cancel="1">'+
+            esc(stT("stAcctCancel"))+'</button></span>'
+          : '<span class="st-btn-row">'+
+            '<button class="btn btn-primary btn-sm" data-st-cloud-open="'+esc(r.id)+'">'+
+            esc(stT("stOpenCloud"))+'</button>'+
+            '<button class="btn btn-ghost btn-sm" data-st-cloud-rename="'+esc(r.id)+'">'+
+            esc(stT("stAcctRename"))+'</button>'+
+            '<button class="btn btn-ghost btn-sm" data-st-cloud-dup="'+esc(r.id)+'">'+
+            esc(stT("stAcctDuplicate"))+'</button>'+
+            '<button class="btn btn-ghost btn-sm" data-st-cloud-del="'+esc(r.id)+'">'+
+            esc(stT("stDeleteCloud"))+'</button></span>')+
+        '</div></article>';
     }).join("")+'</div>';
   }else h+='<p class="hint">'+esc(a.user?stT("stCloudEmpty"):stT("stAcctGuestNote"))+'</p>';
   h+='</section>';
@@ -16497,6 +16791,8 @@ function stAccountHtml(){
   /* Connected channel */
   h+='<section '+sec("channel")+
      stAcctSecHead("play",stT("stAcctChannel"));
+  var liveTok=(typeof toolState!=="undefined"&&toolState.ytup&&
+    toolState.ytup.ytToken)||"";
   if(ch){
     h+='<div class="st-acct-chan">'+stPlatLogo("youtube")+
        (ch.avatar?'<img class="st-acct-chan-img" src="'+esc(ch.avatar)+
@@ -16504,8 +16800,13 @@ function stAccountHtml(){
        '<span class="st-pub2-chan-main"><b>'+esc(ch.name||"YouTube")+'</b><small>'+
        (ch.subs!=null?num(+ch.subs)+" "+esc(stT("stSubs"))+" · ":"")+
        (ch.videos!=null?num(+ch.videos)+" "+esc(stT("stVideos")):"")+
-       '</small></span><span class="st-pub2-chip st-pub2-ok">Connected</span></div>'+
+       '</small></span><span class="st-pub2-chip st-pub2-ok">'+
+       esc(liveTok?"Connected":stT("stChanSaved"))+'</span></div>'+
+       '<p class="hint">'+esc(stT("stChanSyncNote"))+'</p>'+
+       (liveTok?"":'<p class="hint">'+esc(stT("stChanTokenNote"))+'</p>')+
        '<div class="st-btn-row">'+
+       (liveTok?"":'<button class="btn btn-primary btn-sm" id="st-acct-yt-reconnect">'+
+         esc(stT("stChanReconnect"))+'</button>')+
        '<button class="btn btn-ghost btn-sm" id="st-acct-go-publish">'+esc(stT("stAcctOpenPublish"))+'</button>'+
        '<button class="btn btn-ghost btn-sm" id="st-acct-go-analytics">'+esc(stT("stAcctOpenAnalytics"))+'</button>'+
        '<button class="btn btn-ghost btn-sm" id="st-acct-yt-disconnect">'+esc(stT("stAcctDisconnect"))+'</button></div>';
@@ -16514,8 +16815,9 @@ function stAccountHtml(){
        '<span class="st-pub2-chan-main"><b>YouTube</b><small>'+
        esc(stT("stAcctChannelNone"))+'</small></span>'+
        '<span class="st-pub2-chip st-pub2-off">—</span></div>'+
+       '<p class="hint">'+esc(stT("stChanSyncNote"))+'</p>'+
        '<div class="st-btn-row">'+
-       '<button class="btn btn-primary btn-sm" id="st-acct-go-publish">'+
+       '<button class="btn btn-primary btn-sm" id="st-acct-yt-connect">'+
        esc(stT("stAcctConnectYt"))+'</button></div>';
   }
   h+='</section>';
@@ -16544,25 +16846,78 @@ function stAccountHtml(){
      [["720p","720p"],["1080p","1080p"],["4k","4K"]].map(function(x){
        return '<option value="'+x[0]+'"'+(set.quality===x[0]?" selected":"")+'>'+
          x[1]+(x[0]==="720p"?"":" · "+stT("stUpcoming"))+'</option>';
-     }).join("")+'</select></label></div>'+
-     '<p class="hint">'+esc(stT("stAcctQualityNote"))+'</p></section>';
-  /* Plan & storage (honest Upcoming mock) */
-  h+='<section '+sec("plan","st-mock")+
-     '<div class="st-mock-head"><b>'+esc(stT("stPlanTitle"))+'</b>'+stUpBadge()+'</div>'+
-     '<p class="hint st-mock-note">'+esc(stT("stAcctPlanNote"))+'</p>'+
-     '<div class="st-plan-row"><span><b>'+esc(stT("stPlanFree"))+'</b><small>'+
-     esc(stT("stStorageTitle"))+'</small></span>'+stUpBadge()+'</div>'+
+     }).join("")+'</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stSetFps"))+'</span>'+
+     '<select id="st-acct-fps" class="w-text">'+
+     [24,30,60].map(function(f){
+       return '<option value="'+f+'"'+(set.fps===f?" selected":"")+'>'+f+' FPS</option>';
+     }).join("")+'</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stSetPrivacy"))+'</span>'+
+     '<select id="st-acct-privacy" class="w-text">'+
+     [["private","stPrivPrivate"],["unlisted","stPrivUnlisted"],["public","stPrivPublic"]]
+     .map(function(x){
+       return '<option value="'+x[0]+'"'+(set.privacy===x[0]?" selected":"")+'>'+
+         esc(stT(x[1]))+'</option>'; }).join("")+'</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stSetCaption"))+'</span>'+
+     '<select id="st-acct-caption" class="w-text">'+
+     [["classic","stCapClassic"],["bold","stCapBold"],["minimal","stCapMinimal"]]
+     .map(function(x){
+       return '<option value="'+x[0]+'"'+(set.capStyle===x[0]?" selected":"")+'>'+
+         esc(stT(x[1]))+'</option>'; }).join("")+'</select></label>'+
+     '<label class="st-fld st-acct-toggle"><span>'+esc(stT("stAutosave"))+'</span>'+
+     '<span class="st-acct-switch"><input type="checkbox" id="st-acct-autosave"'+
+     (set.autosave?" checked":"")+' /><i aria-hidden="true"></i></span></label>'+
+     '</div><p class="hint">'+esc(stT("stAcctQualityNote"))+'</p>'+
+     '<p class="hint">'+esc(stT("stAutosaveNote"))+'</p></section>';
+  /* Plan & storage: live-ready free plan, real counts (v3.6.0).
+     Only payment is not live — said plainly, no mock badge. */
+  h+='<section '+sec("plan")+
+     stAcctSecHead("card",stT("stPlanTitle"),
+       '<span class="st-pub2-chip st-pub2-ok">'+esc(stT("stPlanFree"))+'</span>')+
+     '<div class="st-acct-kv-grid">'+
+     '<div class="st-acct-kv"><span>'+esc(stT("stPlanCurrent"))+'</span><b>'+
+       esc(stT("stPlanFree"))+'</b></div>'+
+     '<div class="st-acct-kv"><span>'+esc(stT("stPlanProjects"))+'</span><b>'+
+       num(a.projects.length)+' / '+num(CF_FREE.projects)+'</b></div>'+
+     '<div class="st-acct-kv"><span>'+esc(stT("stPlanMetaSize"))+'</span><b>~'+
+       num(metaKB)+' KB</b></div>'+
+     '<div class="st-acct-kv"><span>'+esc(stT("stPlanFav"))+'</span><b>'+
+       num(p.favourites.length)+' / '+num(CF_FREE.favourites)+'</b></div>'+
+     '</div>'+
      '<span class="st-proj-bar" aria-hidden="true"><i style="width:'+
-     Math.min(100,a.projects.length*4)+'%"></i></span>'+
-     '<p class="hint">'+esc(stT("stAcctStorageUsed"))+': '+num(a.projects.length)+'</p></section>';
+     Math.min(100,a.projects.length/CF_FREE.projects*100)+'%"></i></span>'+
+     '<p class="hint">'+esc(stT("stPlanFreeLimits"))+': '+
+     num(CF_FREE.projects)+' '+esc(stT("stPlanProjects"))+' · ~'+
+     num(CF_FREE.projectKB)+' KB/project · '+num(CF_FREE.favourites)+' '+
+     esc(stT("stPlanFav"))+'</p>'+
+     '<div class="st-btn-row"><button class="btn btn-primary btn-sm" '+
+     'id="st-acct-upgrade">'+esc(stT("stPlanUpgrade"))+'</button></div>'+
+     '<p class="hint">'+esc(stT("stPlanUpgradeNote"))+'</p></section>';
   /* Privacy + install */
   h+='<section '+sec("privacy")+
      stAcctSecHead("shield",stT("stAcctPrivacy"))+
      '<p class="hint">'+esc(stT("stAcctPrivacyNote"))+'</p>'+
-     '<div class="st-pub2-h st-acct-gap">'+esc(stT("stInstallApp"))+'</div>'+
-     '<p class="hint">'+esc(stT("stInstallNote"))+'</p>'+
-     '<button class="btn btn-ghost btn-sm" id="st-install"'+
-     (window.__cfInstallPrompt?'':' hidden')+'>'+esc(stT("stInstallApp"))+'</button></section>';
+     '<div class="st-pub2-h st-acct-gap">'+esc(stT("stDataControls"))+'</div>'+
+     '<p class="hint">'+esc(stT("stExportDataNote"))+'</p>'+
+     '<div class="st-btn-row"><button class="btn btn-ghost btn-sm" '+
+     'id="st-acct-export-data"'+(a.user?"":" disabled")+'>'+
+     esc(stT("stExportData"))+'</button>'+
+     '<a class="btn btn-ghost btn-sm" href="'+esc(pageUrl("privacy-policy"))+'">'+
+     esc(stT("stAcctPrivacy"))+'</a></div>'+
+     '<div class="st-acct-install">'+
+     '<span class="st-chrome-ic" aria-hidden="true"><svg viewBox="0 0 48 48">'+
+     '<circle cx="24" cy="24" r="21" fill="#fff"/>'+
+     '<path d="M24 3a21 21 0 0 1 18.2 10.5H24z" fill="#ea4335"/>'+
+     '<path d="M42.2 13.5A21 21 0 0 1 24 45l9.1-15.7z" fill="#fbbc05"/>'+
+     '<path d="M24 45A21 21 0 0 1 5.8 13.5L15 29.3z" fill="#34a853"/>'+
+     '<circle cx="24" cy="24" r="9.5" fill="#4285f4" stroke="#fff" stroke-width="3"/>'+
+     '</svg></span><span class="st-acct-install-main"><b>'+
+     esc(stT("stInstallChrome"))+'</b><small>'+esc(stT("stInstallNote"))+
+     '</small></span>'+
+     '<button class="btn btn-primary btn-sm" id="st-install">'+
+     esc(stT("stInstallApp"))+'</button></div>'+
+     '<p class="hint" id="st-install-how" hidden>'+esc(stT("stInstallHow"))+
+     '</p></section>';
   /* Danger zone */
   if(a.user){
     h+='<section '+sec("danger","st-acct-danger")+
@@ -18207,16 +18562,50 @@ function stBind(page){
     });
   });
   on("st-install","click",function(){
-    var p=window.__cfInstallPrompt; if(!p) return;
+    var p=window.__cfInstallPrompt;
+    if(!p){ var how=$("st-install-how"); if(how) how.hidden=false; return; }
     p.prompt(); p.userChoice.then(function(){ window.__cfInstallPrompt=null; });
   });
-  ["st-acct-lang","st-acct-theme","st-acct-aspect","st-acct-quality"].forEach(function(id){
+  on("st-acct-copy-uid","click",function(){
+    var uid=ST.acct.user?ST.acct.user.uid:"";
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(uid).then(function(){
+        cfAcctMsg(stT("stAcctCopied"),"ok"); }).catch(function(){});
+  });
+  on("st-acct-export-data","click",cfExportMyData);
+  on("st-acct-upgrade","click",function(){
+    cfAcctMsg(stT("stPlanUpgradeNote"),"ok"); });
+  on("st-acct-yt-connect","click",function(){ ytConnect(); });
+  on("st-acct-yt-reconnect","click",function(){ ytConnect(); });
+  $$("[data-st-cloud-rename]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.acct.renameId=b.dataset.stCloudRename; renderStudio(); });
+  });
+  $$("[data-st-cloud-rename-save]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      cfRenameCloud(b.dataset.stCloudRenameSave); });
+  });
+  $$("[data-st-cloud-rename-cancel]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.acct.renameId=""; renderStudio(); });
+  });
+  $$("[data-st-cloud-dup]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      cfDuplicateCloud(b.dataset.stCloudDup); });
+  });
+  ["st-acct-lang","st-acct-theme","st-acct-aspect","st-acct-quality",
+   "st-acct-fps","st-acct-privacy","st-acct-caption","st-acct-autosave"]
+  .forEach(function(id){
     on(id,"change",function(){
       var s=cfAcctSettings();
       s.lang=($("st-acct-lang")||{}).value||s.lang;
       s.theme=($("st-acct-theme")||{}).value||s.theme;
       s.aspect=($("st-acct-aspect")||{}).value||s.aspect;
       s.quality=($("st-acct-quality")||{}).value||s.quality;
+      s.fps=+(($("st-acct-fps")||{}).value||s.fps);
+      s.privacy=($("st-acct-privacy")||{}).value||s.privacy;
+      s.capStyle=($("st-acct-caption")||{}).value||s.capStyle;
+      s.autosave=!!($("st-acct-autosave")||{}).checked;
       cfApplySettings(s,true); renderStudio();
     });
   });
@@ -18227,7 +18616,9 @@ function stBind(page){
       toolState.ytup.ytToken=null; toolState.ytup.ytChannel=null;
       toolState.ytup.ytChannels=[]; }
     ST.an.channel=null; ST.an.anToken=""; ST.an.monToken="";
-    ST.an.real=null; ST.an.rev=null; renderStudio(); });
+    ST.an.real=null; ST.an.rev=null;
+    if(typeof cfClearChannel==="function") cfClearChannel();
+    renderStudio(); });
   on("st-acct-delete-all","click",function(){
     ST.acct.delAllConfirm=true; renderStudio(); });
   on("st-acct-delete-all-cancel","click",function(){
@@ -18237,7 +18628,8 @@ function stBind(page){
   on("st-an-refresh","click",stAnLoad);
   on("st-an-connect2","click",stAnConnect);
   on("st-an-disconnect","click",function(){
-    toolState.ytup.ytToken=""; ST.an.anToken=""; ST.an.monToken=""; ST.an.real=null; ST.an.rev=null; ST.an.cache={}; ST.an.revCache={}; ST.an.channel=null; ST.an.recent=[];
+    toolState.ytup.ytToken=""; toolState.ytup.ytChannel=null; ST.an.anToken=""; ST.an.monToken=""; ST.an.real=null; ST.an.rev=null; ST.an.cache={}; ST.an.revCache={}; ST.an.channel=null; ST.an.recent=[];
+    if(typeof cfClearChannel==="function") cfClearChannel();
     ST.an.status="idle"; ST.an.inspect=-1; renderStudio(); });
   on("st-an-export","click",function(){
     var ch=ST.an.channel, rows=stAnRows(!!ch);
@@ -18855,7 +19247,8 @@ function stAnLoad(){
     var parsed=stAnParse(chJson,null,null);
     if(parsed){ ST.an.channel=parsed.channel;
       var ch=((chJson&&chJson.items)||[])[0];
-      ST.an.channel.publishedAt=ch&&ch.snippet?ch.snippet.publishedAt:""; }
+      ST.an.channel.publishedAt=ch&&ch.snippet?ch.snippet.publishedAt:"";
+      if(typeof cfSaveChannel==="function") cfSaveChannel(ST.an.channel); }
     var uploads=ST.an.channel?ST.an.channel.uploads:"";
     var plP=uploads?ytApi("playlistItems?part=snippet,contentDetails&maxResults=25&playlistId="+
       encodeURIComponent(uploads)):Promise.resolve(null);
