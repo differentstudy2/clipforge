@@ -142,6 +142,25 @@ not deployed).
 
 ## What's new in this update
 
+- **Account Pro** (v3.3.0, 2026-12-16):
+  `/studio/account/` rebuilt studio-quality in the Publish v2 /
+  Analytics Pro design system (existing CSS variables, light/dark,
+  no CDN): profile hero card (Google photo or initials, name, email,
+  real counts — cloud projects, favourites, recent tools, current
+  aspect), Google + email sign-in, profile name edit, cloud project
+  cards (thumbnail gradient, aspect badge, clips, date, Open/Delete)
+  + Save current project, favourite/recent tools, Studio settings
+  (language, theme, default aspect, default export quality — applied
+  live, saved to the Firebase profile and carried in project JSON;
+  1080p/4K honestly Upcoming), connected YouTube channel status
+  (real channel/subs/videos when connected in-session, Connect /
+  Publish / Analytics / Disconnect), plan & storage honest Upcoming
+  mock (free plan, real saved-project count), privacy note (media
+  never uploads), PWA install, and a Danger zone that deletes all
+  cloud projects + profile data only after an inline confirmation.
+  10-language core labels. Cache `?v=20261216-accountpro`,
+  SW `clipforge-shell-v3.3.0`.
+
 - **Publish centre v2 design** (v3.2.0, 2026-12-16):
   `/studio/publish/` rebuilt same-to-same from the owner's
   `clipforge-publish-centre-v2.html` design file (no Tailwind CDN;
@@ -1257,6 +1276,7 @@ languages, light/dark, category colour grading throughout.
   at the top of `UPD_TIMELINE` in the same file, and adds a dated entry to
   this README log — all in the same commit.
 
+- 2026-12-16 Account Pro (v3.3.0): /studio/account/ studio-quality rebuild — profile hero with real counts, Google/email sign-in, cloud project cards, favourites/recent, settings (language/theme/aspect/quality saved to account + project JSON), connected YouTube channel status, honest Upcoming plan/storage, privacy note, danger-zone delete-all with confirm; QC 10/10.
 - 2026-12-16 Publish centre v2 design (v3.2.0): /studio/publish/ rebuilt from owner design file — stat cards, connected channels, New publish card, platform settings tabs with phone previews, week strip + live queue; real YouTube publish kept, others honest Upcoming; QC 10/10.
 - 2026-12-16 Publish centre ready (v3.1.0): embedded YouTube publish flow in /studio/publish/, FB/IG/TikTok/X variant prep saved in project, queue/recent/schedule; QC 10/10.
 - 2026-12-16 Analytics real data + management (v3.0.0): YouTube Analytics API v2 real reports, monetary revenue scope, Manage tab (edit/delete-confirm/comments/playlists); QC 10/10.

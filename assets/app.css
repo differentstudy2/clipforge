@@ -4042,3 +4042,36 @@ body.studio-mode .st-app .st-studio{height:100dvh;min-height:0;
  .st-pub2-two{grid-template-columns:1fr}
  .st-pub2-hero h3{font-size:24px}}
 @media(max-width:480px){.st-pub2-stats{grid-template-columns:1fr}}
+
+/* Account Pro (v3.3.0): profile/settings/channel/danger, pub2 system. */
+.st-acct-profile{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.st-acct-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;
+ border:2px solid rgba(255,122,26,.45)}
+.st-acct-ini{display:grid;place-items:center;color:#fff;font-size:32px;font-weight:800;
+ background:linear-gradient(135deg,#ff7a1a,#ea580c)}
+.st-acct-id{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:200px;flex:1}
+.st-acct-id b{font-size:22px;color:var(--st-ink)}
+.st-acct-id small{color:var(--st-mut);font-size:13px}
+.st-acct-stats{display:flex;gap:26px;flex-wrap:wrap}
+.st-acct-stats span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.st-acct-stats b{font-size:24px;color:var(--st-ink);font-variant-numeric:tabular-nums}
+.st-acct-stats small{color:var(--st-mut);font-size:12px;font-weight:600}
+.st-acct-signin{display:flex;flex-direction:column;gap:14px}
+.st-acct-google{align-self:flex-start}
+.st-acct-or{display:flex;align-items:center;gap:12px;color:var(--st-mut);font-size:12.5px;font-weight:700}
+.st-acct-or::before,.st-acct-or::after{content:"";flex:1;height:1px;background:var(--st-line)}
+.st-acct-name-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.st-acct-name-row .st-fld{flex:1;min-width:220px}
+.st-acct-proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.st-acct-set-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.st-acct-gap{margin-top:18px}
+.st-acct-chan{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+.st-acct-chan .st-plat-logo{flex:0 0 40px;width:40px;height:40px}
+.st-acct-chan .st-plat-logo svg{width:40px;height:40px}
+.st-acct-chan-img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.st-acct-danger{border-color:rgba(220,38,38,.45)}
+.st-acct-danger .st-pub2-h{color:#dc2626}
+.st-acct-del{color:#dc2626!important;border-color:rgba(220,38,38,.5)!important}
+.st-acct-del-yes{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important;font-weight:700}
+@media(max-width:720px){.st-acct-set-grid{grid-template-columns:1fr}
+ .st-acct-stats{gap:18px}.st-acct-photo{width:60px;height:60px}}

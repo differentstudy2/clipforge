@@ -13143,7 +13143,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.2.0";
+var APP_VERSION="3.3.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13229,6 +13229,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.3.0","2026-12-16","design",{
+  bn:["Account page studio quality-তে","MdjMiah Studio-র Account page এখন Publish আর Analytics-এর মতোই সাজানো: ওপরে profile card (ছবি, নাম, email, cloud project, প্রিয় tool আর সাম্প্রতিক tool-এর আসল সংখ্যা), Google বা email দিয়ে sign in, নাম বদলানো, cloud project-এর card থেকে খোলা বা মোছা, প্রিয় ও সাম্প্রতিক tool, Studio settings (ভাষা, theme, default aspect, export quality — account-এ save থাকে), connected YouTube channel-এর অবস্থা, গোপনীয়তার কথা (media কখনো upload হয় না), আর confirm করে সব cloud data মোছার Danger zone। Plan ও storage এখনো সৎভাবে 'শীঘ্রই'।"],
+  en:["Account page, studio quality","The MdjMiah Studio Account page now matches Publish and Analytics: a profile card on top (photo, name, email, real counts of cloud projects, favourites and recent tools), Google or email sign-in, name editing, cloud project cards to open or delete, favourite and recent tools, Studio settings (language, theme, default aspect, export quality — saved to your account), connected YouTube channel status, a plain privacy note (media never uploads), and a Danger zone to delete all cloud data with confirmation. Plan and storage stay honestly 'Upcoming'."],
+  hi:["Account page studio quality में","MdjMiah Studio का Account page अब Publish और Analytics जैसा सजा है: ऊपर profile card (photo, नाम, email, cloud project, पसंदीदा tool व हाल के tool की असली संख्या), Google या email से sign in, नाम बदलना, cloud project card से खोलना या हटाना, पसंदीदा व हाल के tool, Studio settings (भाषा, theme, default aspect, export quality — account में save रहती हैं), connected YouTube channel की स्थिति, गोपनीयता की बात (media कभी upload नहीं होती), और confirm करके सारा cloud data हटाने का Danger zone। Plan व storage अभी ईमानदारी से 'जल्द'।"]}],
  ["3.2.0","2026-12-16","design",{
   bn:["Publish centre নতুন design-এ","Publish page এখন নতুন সাজানো design-এ: ওপরে Scheduled, এই সপ্তাহে publish, Channel আর Current project card; Connected channels-এ প্রতিটা platform-এর আসল অবস্থা; New publish card-এ preview, শিরোনাম, caption, platform বাছাই, schedule ও thumbnail অবস্থা, check আর Save draft / Schedule / Publish বোতাম; Platform settings-এ YouTube, Facebook, Instagram, TikTok ও X tab — YouTube tab-এ পুরো আসল publish form ও phone preview, বাকিগুলোতে caption, format, aspect, hashtag আর phone preview-সহ variant প্রস্তুতি, সৎভাবে 'শীঘ্রই'। ডানদিকে এই সপ্তাহের calendar আর live Queue।"],
   en:["Publish centre, new design","The Publish page now follows the new design: Scheduled, Published this week, Channels and Current project cards on top; Connected channels with each platform's real status; a New publish card with preview, title, caption, platform selection, schedule and thumbnail state, checks and Save draft / Schedule / Publish buttons; Platform settings tabs for YouTube, Facebook, Instagram, TikTok and X — the YouTube tab holds the full real publish form with a phone preview, the others prepare caption, format, aspect and hashtags with a phone preview, honestly 'Upcoming'. This week's calendar and the live Queue sit on the right."],
@@ -14716,6 +14720,7 @@ function stSnapshot(){
     muteOriginal:ST.muteOriginal,musicVol:ST.musicVol,
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
     schedule:ST.schedule,publishVariants:ST.publishVariants,
+    settings:cfAcctSettings(),
     template:ST.template,
     brand:{color:ST.brand.color,logoName:ST.brand.logoName,
      logoPos:ST.brand.logoPos,logoSize:ST.brand.logoSize,
@@ -15274,6 +15279,7 @@ function stProjectJson(){
     media:ST.media.map(function(m){return {id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h};}),
     clips:ST.clips,texts:ST.texts,captions:ST.captions,capStyle:ST.capStyle,
     schedule:ST.schedule,publishVariants:ST.publishVariants,
+    settings:cfAcctSettings(),
     template:ST.template,
     brand:{color:ST.brand.color,logoName:ST.brand.logoName,
      logoPos:ST.brand.logoPos,logoSize:ST.brand.logoSize,
@@ -16046,7 +16052,9 @@ function cfLoadProfile(){
     var d=doc.exists?doc.data():{};
     ST.acct.profile={name:d.name||ST.acct.user.name||"",
       favourites:Array.isArray(d.favourites)?d.favourites:[],
-      recentTools:Array.isArray(d.recentTools)?d.recentTools:[]};
+      recentTools:Array.isArray(d.recentTools)?d.recentTools:[],
+      settings:(d.settings&&typeof d.settings==="object")?d.settings:null};
+    if(ST.acct.profile.settings) cfApplySettings(ST.acct.profile.settings,false);
     if(!doc.exists) return cfSaveProfile();
   });
 }
@@ -16055,6 +16063,7 @@ function cfSaveProfile(){
   var p=ST.acct.profile||{};
   return cfUserRef().set({name:p.name||"",email:ST.acct.user.email||"",
     favourites:p.favourites||[],recentTools:p.recentTools||[],
+    settings:p.settings||ST.acct.settings||null,
     updatedAt:new Date().toISOString()},{merge:true});
 }
 function cfLoadProjects(){
@@ -16131,87 +16140,297 @@ function cfChips(ids){
     return '<button class="btn btn-ghost btn-sm" data-go="'+esc(id)+'">'+
       esc(cfToolLabel(id))+'</button>'; }).join("")+'</div>';
 }
+/* ---- Account Pro (v3.3.0): studio-quality account page ---- */
+Object.assign(STUDIO_UI.en,{stAcctSub:"Your profile, cloud projects, connected channel and Studio settings — in one place.",
+ stAcctGuest:"Guest",stAcctGuestNote:"Not signed in. Editing and exporting stay free; sign in to save cloud projects and sync favourites.",
+ stAcctSettings:"Studio settings",stAcctLang:"Language",stAcctTheme:"Theme",
+ stAcctThemeLight:"Light",stAcctThemeDark:"Dark",stAcctAspect:"Default aspect",
+ stAcctQuality:"Default export quality",stAcctQualityNote:"The canvas size for new projects. 1080p and 4K export are on the way.",
+ stAcctSaved:"Settings saved.",stAcctChannel:"Connected channel",
+ stAcctChannelNone:"No YouTube channel connected in this session.",
+ stAcctConnectYt:"Connect YouTube",stAcctOpenPublish:"Open Publish",stAcctOpenAnalytics:"Open Analytics",
+ stAcctDisconnect:"Disconnect",stAcctPrivacy:"Privacy",
+ stAcctPrivacyNote:"Media files are never uploaded. A cloud project stores only project data — timeline, text, captions, brand, calendar and media filenames. YouTube uploads go straight from your browser to YouTube.",
+ stAcctDanger:"Danger zone",stAcctDeleteAll:"Delete all cloud data",
+ stAcctDeleteAllNote:"Deletes every cloud project and your saved profile data (name, favourites, recent tools, settings). This cannot be undone. Your Google account itself is not deleted.",
+ stAcctDeleteConfirm:"Yes, delete everything",stAcctCancel:"Cancel",
+ stAcctDeletedAll:"All cloud data deleted.",stAcctPlanNote:"Free plan today. Paid plans and larger cloud storage are on the way — example preview below.",
+ stAcctStorageUsed:"Cloud projects saved",stAcctCurrentProj:"Current project",
+ stAcctSaveCurrent:"Save current project",stAcctOr:"or"});
+Object.assign(STUDIO_UI.bn,{stAcctSub:"আপনার profile, cloud project, connected channel আর Studio settings — সব এক জায়গায়।",
+ stAcctGuest:"Guest",stAcctGuestNote:"Sign in করা নেই। Editing আর export ফ্রিই থাকবে; cloud project save আর প্রিয় tool sync করতে sign in করুন।",
+ stAcctSettings:"Studio settings",stAcctLang:"ভাষা",stAcctTheme:"Theme",
+ stAcctThemeLight:"Light",stAcctThemeDark:"Dark",stAcctAspect:"Default aspect",
+ stAcctQuality:"Default export quality",stAcctQualityNote:"নতুন project-এর canvas মাপ। 1080p আর 4K export সামনে আসছে।",
+ stAcctSaved:"Settings save হয়েছে।",stAcctChannel:"Connected channel",
+ stAcctChannelNone:"এই session-এ কোনো YouTube channel connect করা নেই।",
+ stAcctConnectYt:"YouTube connect করুন",stAcctOpenPublish:"Publish খুলুন",stAcctOpenAnalytics:"Analytics খুলুন",
+ stAcctDisconnect:"Disconnect",stAcctPrivacy:"গোপনীয়তা",
+ stAcctPrivacyNote:"Media ফাইল কখনো upload হয় না। Cloud project-এ শুধু project-এর তথ্য থাকে — timeline, লেখা, caption, brand, ক্যালেন্ডার আর media ফাইলের নাম। YouTube upload সরাসরি আপনার browser থেকে YouTube-এ যায়।",
+ stAcctDanger:"Danger zone",stAcctDeleteAll:"সব cloud data মুছুন",
+ stAcctDeleteAllNote:"সব cloud project আর save করা profile তথ্য (নাম, প্রিয় tool, সাম্প্রতিক tool, settings) মুছে যাবে। ফেরত আনা যাবে না। আপনার Google account মোছা হবে না।",
+ stAcctDeleteConfirm:"হ্যাঁ, সব মুছুন",stAcctCancel:"বাতিল",
+ stAcctDeletedAll:"সব cloud data মোছা হয়েছে।",stAcctPlanNote:"আজ ফ্রি plan। Paid plan আর বেশি cloud storage সামনে আসছে — নিচে উদাহরণ ঝলক।",
+ stAcctStorageUsed:"Save করা cloud project",stAcctCurrentProj:"বর্তমান project",
+ stAcctSaveCurrent:"বর্তমান project save করুন",stAcctOr:"অথবা"});
+Object.assign(STUDIO_UI.hi,{stAcctSub:"आपका profile, cloud project, connected channel और Studio settings — सब एक जगह।",
+ stAcctGuest:"Guest",stAcctGuestNote:"Sign in नहीं है। Editing और export मुफ़्त रहेंगे; cloud project save और पसंदीदा tool sync के लिए sign in करें।",
+ stAcctSettings:"Studio settings",stAcctLang:"भाषा",stAcctTheme:"Theme",
+ stAcctThemeLight:"Light",stAcctThemeDark:"Dark",stAcctAspect:"Default aspect",
+ stAcctQuality:"Default export quality",stAcctQualityNote:"नए project का canvas आकार। 1080p और 4K export आगे आ रहे हैं।",
+ stAcctSaved:"Settings save हुईं।",stAcctChannel:"Connected channel",
+ stAcctChannelNone:"इस session में कोई YouTube channel connect नहीं है।",
+ stAcctConnectYt:"YouTube connect करें",stAcctOpenPublish:"Publish खोलें",stAcctOpenAnalytics:"Analytics खोलें",
+ stAcctDisconnect:"Disconnect",stAcctPrivacy:"गोपनीयता",
+ stAcctPrivacyNote:"Media फ़ाइल कभी upload नहीं होती। Cloud project में सिर्फ़ project जानकारी रहती है — timeline, text, caption, brand, कैलेंडर और media फ़ाइल नाम। YouTube upload सीधे आपके browser से YouTube जाता है।",
+ stAcctDanger:"Danger zone",stAcctDeleteAll:"सारा cloud data हटाएँ",
+ stAcctDeleteAllNote:"सारे cloud project और save किया profile data (नाम, पसंदीदा tool, हाल के tool, settings) हट जाएगा। वापस नहीं आएगा। आपका Google account नहीं हटेगा।",
+ stAcctDeleteConfirm:"हाँ, सब हटाएँ",stAcctCancel:"रद्द करें",
+ stAcctDeletedAll:"सारा cloud data हटाया गया।",stAcctPlanNote:"आज मुफ़्त plan। Paid plan और ज़्यादा cloud storage आगे आ रहे हैं — नीचे उदाहरण झलक।",
+ stAcctStorageUsed:"Save किए cloud project",stAcctCurrentProj:"मौजूदा project",
+ stAcctSaveCurrent:"मौजूदा project save करें",stAcctOr:"या"});
+[["es",{stAcctSettings:"Ajustes del Studio",stAcctLang:"Idioma",stAcctTheme:"Tema",stAcctChannel:"Canal conectado",stAcctPrivacy:"Privacidad",stAcctDanger:"Zona de peligro",stAcctDeleteAll:"Borrar todos los datos en la nube",stAcctCancel:"Cancelar",stAcctGuest:"Invitado"}],
+ ["pt",{stAcctSettings:"Configurações do Studio",stAcctLang:"Idioma",stAcctTheme:"Tema",stAcctChannel:"Canal conectado",stAcctPrivacy:"Privacidade",stAcctDanger:"Zona de perigo",stAcctDeleteAll:"Excluir todos os dados na nuvem",stAcctCancel:"Cancelar",stAcctGuest:"Visitante"}],
+ ["fr",{stAcctSettings:"Réglages du Studio",stAcctLang:"Langue",stAcctTheme:"Thème",stAcctChannel:"Chaîne connectée",stAcctPrivacy:"Confidentialité",stAcctDanger:"Zone de danger",stAcctDeleteAll:"Supprimer toutes les données cloud",stAcctCancel:"Annuler",stAcctGuest:"Invité"}],
+ ["de",{stAcctSettings:"Studio-Einstellungen",stAcctLang:"Sprache",stAcctTheme:"Design",stAcctChannel:"Verbundener Kanal",stAcctPrivacy:"Datenschutz",stAcctDanger:"Gefahrenzone",stAcctDeleteAll:"Alle Cloud-Daten löschen",stAcctCancel:"Abbrechen",stAcctGuest:"Gast"}],
+ ["ar",{stAcctSettings:"إعدادات الاستوديو",stAcctLang:"اللغة",stAcctTheme:"المظهر",stAcctChannel:"القناة المتصلة",stAcctPrivacy:"الخصوصية",stAcctDanger:"منطقة الخطر",stAcctDeleteAll:"حذف كل بيانات السحابة",stAcctCancel:"إلغاء",stAcctGuest:"زائر"}],
+ ["id",{stAcctSettings:"Pengaturan Studio",stAcctLang:"Bahasa",stAcctTheme:"Tema",stAcctChannel:"Saluran terhubung",stAcctPrivacy:"Privasi",stAcctDanger:"Zona bahaya",stAcctDeleteAll:"Hapus semua data cloud",stAcctCancel:"Batal",stAcctGuest:"Tamu"}],
+ ["ur",{stAcctSettings:"Studio settings",stAcctLang:"زبان",stAcctTheme:"Theme",stAcctChannel:"منسلک چینل",stAcctPrivacy:"رازداری",stAcctDanger:"خطرے کا علاقہ",stAcctDeleteAll:"تمام cloud data حذف کریں",stAcctCancel:"منسوخ",stAcctGuest:"مہمان"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
+function cfAcctSettings(){
+  var s=ST.acct.settings||(ST.acct.profile&&ST.acct.profile.settings)||{};
+  return {lang:s.lang||LANG,theme:s.theme||
+    (document.documentElement.dataset.theme==="dark"?"dark":"light"),
+    aspect:ST_CANVAS[s.aspect]?s.aspect:ST.aspect,
+    quality:s.quality||ST.exportQuality||"720p"};
+}
+function cfApplySettings(s,save){
+  if(!s) return;
+  ST.acct.settings=s; ST.exportQuality=s.quality||"720p";
+  if(ST.acct.profile) ST.acct.profile.settings=s;
+  if(ST_CANVAS[s.aspect]) ST.aspect=s.aspect;
+  if(s.theme&&typeof setTheme==="function"){ themeChosen=true; setTheme(s.theme); }
+  if(s.lang&&s.lang!==LANG&&typeof applyLanguage==="function"){
+    applyLanguage(s.lang);
+    var sel=$("lang"); if(sel) sel.value=LANG;
+  }
+  if(save&&ST.acct.user&&ST.acct.profile){
+    ST.acct.profile.settings=s;
+    cfSaveProfile().then(function(){ cfAcctMsg(stT("stAcctSaved"),"ok"); })
+      .catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
+  }
+}
+function cfDeleteAllCloud(){
+  if(!ST.acct.user||!cfFb.db) return;
+  var ref=cfUserRef(), col=ref.collection("projects");
+  col.get().then(function(qs){
+    var batch=cfFb.db.batch();
+    qs.docs.forEach(function(d){ batch.delete(d.ref); });
+    batch.delete(ref);
+    return batch.commit();
+  }).then(function(){
+    ST.acct.projects=[]; ST.acct.cloudId=""; ST.acct.delAllConfirm=false;
+    ST.acct.profile={name:"",favourites:[],recentTools:[],settings:null};
+    cfAcctMsg(stT("stAcctDeletedAll"),"ok");
+  }).catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
+}
+function stAcctYtChannel(){
+  if(ST.an&&ST.an.channel) return ST.an.channel;
+  if(typeof toolState!=="undefined"&&toolState.ytup&&toolState.ytup.ytChannel)
+    return toolState.ytup.ytChannel;
+  return null;
+}
 function stAccountHtml(){
-  var a=ST.acct;
-  var h='<div class="st-screen"><div class="st-screen-head"><h3>'+
-    esc(stT("stAcctTitle"))+'</h3></div>'+
-    '<p class="hint">'+esc(stT("stAcctNote"))+'</p>';
+  var a=ST.acct, p=a.profile||{name:"",favourites:[],recentTools:[]};
+  var set=cfAcctSettings(), ch=stAcctYtChannel();
+  var name=p.name||(a.user&&a.user.name)||(a.user&&a.user.email)||stT("stAcctGuest");
+  var h='<div class="st-pub2 st-acctpro">';
+  h+='<div class="st-pub2-hero"><div><h3>'+esc(stT("stAccount"))+'</h3><p>'+
+     esc(stT("stAcctSub"))+'</p></div>'+
+     '<button class="btn btn-ghost btn-sm" id="st-dash-close">← '+
+     esc(stT("stOpenEditor"))+'</button></div>';
   if(a.msg) h+='<p class="st-msg st-msg-'+esc(a.msgKind||"ok")+
     '" role="status">'+esc(a.msg)+'</p>';
+  /* profile hero card */
+  h+='<section class="st-pub2-card st-acct-profile">';
+  if(a.user&&a.user.photo)
+    h+='<img class="st-acct-photo" src="'+esc(a.user.photo)+
+       '" alt="" referrerpolicy="no-referrer" />';
+  else h+='<span class="st-acct-photo st-acct-ini" aria-hidden="true">'+
+       esc(String(name).trim().charAt(0).toUpperCase()||"M")+'</span>';
+  h+='<div class="st-acct-id"><b>'+esc(name)+'</b><small>'+
+     esc(a.user?(a.user.email||""):stT("stAcctGuestNote"))+'</small>'+
+     '<span class="st-pub2-chip '+(a.user?"st-pub2-ok":"st-pub2-off")+'">'+
+     esc(a.user?stT("stSignedInAs"):stT("stAcctGuest"))+'</span></div>';
+  h+='<div class="st-acct-stats">'+
+     '<span><b>'+num(a.projects.length)+'</b><small>'+esc(stT("stCloudCount"))+'</small></span>'+
+     '<span><b>'+num(p.favourites.length)+'</b><small>'+esc(stT("stFavCount"))+'</small></span>'+
+     '<span><b>'+num(p.recentTools.length)+'</b><small>'+esc(stT("stRecentTools"))+'</small></span>'+
+     '<span><b>'+esc(ST.aspect)+'</b><small>'+esc(stT("stAcctCurrentProj"))+'</small></span></div>';
+  h+='</section>';
+  /* sign-in / profile edit */
   if(!cfFbReady()){
-    h+='<p class="st-acct-pending">'+esc(stT("stAcctPending"))+'</p>';
+    h+='<section class="st-pub2-card"><p class="st-acct-pending">'+
+       esc(stT("stAcctPending"))+'</p></section>';
   }else if(a.status==="idle"||a.status==="loading"){
-    h+='<p class="hint">'+esc(stT("stAcctLoading"))+'</p>';
+    h+='<section class="st-pub2-card"><p class="hint">'+
+       esc(stT("stAcctLoading"))+'</p></section>';
   }else if(!a.user){
-    h+='<div class="st-acct-form">'+
-      '<button class="btn btn-primary" id="st-acct-google">'+
-      esc(stT("stSignInGoogle"))+'</button>'+
-      '<label class="st-fld"><span>'+esc(stT("stEmail"))+'</span>'+
-      '<input type="email" id="st-acct-email" class="w-text" autocomplete="email" /></label>'+
-      '<label class="st-fld"><span>'+esc(stT("stPassword"))+'</span>'+
-      '<input type="password" id="st-acct-pass" class="w-text" autocomplete="current-password" /></label>'+
-      '<div class="st-btn-row">'+
-      '<button class="btn btn-primary btn-sm" id="st-acct-signin">'+esc(stT("stSignIn"))+'</button>'+
-      '<button class="btn btn-ghost btn-sm" id="st-acct-signup">'+esc(stT("stSignUp"))+'</button>'+
-      '</div></div>';
+    h+='<section class="st-pub2-card st-acct-signin"><div class="st-pub2-h">'+
+       esc(stT("stSignIn"))+'</div>'+
+       '<button class="btn btn-primary st-acct-google" id="st-acct-google">G · '+
+       esc(stT("stSignInGoogle"))+'</button>'+
+       '<div class="st-acct-or"><span>'+esc(stT("stAcctOr"))+'</span></div>'+
+       '<div class="st-pub2-two">'+
+       '<label class="st-fld"><span>'+esc(stT("stEmail"))+'</span>'+
+       '<input type="email" id="st-acct-email" class="w-text" autocomplete="email" /></label>'+
+       '<label class="st-fld"><span>'+esc(stT("stPassword"))+'</span>'+
+       '<input type="password" id="st-acct-pass" class="w-text" autocomplete="current-password" /></label></div>'+
+       '<div class="st-btn-row">'+
+       '<button class="btn btn-primary btn-sm" id="st-acct-signin">'+esc(stT("stSignIn"))+'</button>'+
+       '<button class="btn btn-ghost btn-sm" id="st-acct-signup">'+esc(stT("stSignUp"))+'</button>'+
+       '</div><p class="hint">'+esc(stT("stAcctNote"))+'</p></section>';
   }else{
-    var p=a.profile||{name:"",favourites:[],recentTools:[]};
-    h+='<section class="st-profile-card"><span class="st-avatar" aria-hidden="true">'+
-      esc(String(p.name||a.user.name||a.user.email||"?").trim().charAt(0).toUpperCase())+
-      '</span><div class="st-profile-main"><b>'+
-      esc(p.name||a.user.name||a.user.email)+'</b><small>'+
-      esc(a.user.email||"")+'</small></div>'+
-      '<span class="st-profile-stats"><b>'+num(a.projects.length)+'</b><small>'+
-      esc(stT("stCloudCount"))+'</small></span>'+
-      '<span class="st-profile-stats"><b>'+num(p.favourites.length)+'</b><small>'+
-      esc(stT("stFavCount"))+'</small></span></section>'+
-      '<p class="hint">'+esc(stT("stSignedInAs"))+' <b>'+
-      esc(p.name||a.user.name||a.user.email)+'</b>'+
-      (a.user.email?' · '+esc(a.user.email):"")+'</p>'+
-      '<div class="st-acct-form">'+
-      '<label class="st-fld"><span>'+esc(stT("stProfileName"))+'</span>'+
-      '<input type="text" id="st-acct-name" class="w-text" value="'+esc(p.name||"")+'" /></label>'+
-      '<div class="st-btn-row">'+
-      '<button class="btn btn-ghost btn-sm" id="st-acct-savename">'+esc(stT("stSaveProfile"))+'</button>'+
-      '<button class="btn btn-ghost btn-sm" id="st-acct-signout">'+esc(stT("stSignOut"))+'</button>'+
-      '</div></div>'+
-      '<h4 class="st-grp">'+esc(stT("stCloudProjects"))+'</h4>'+
-      '<button class="btn btn-primary btn-sm" id="st-acct-savecloud">'+
-      esc(stT("stSaveCloud"))+'</button>'+
-      (a.projects.length?'<ul class="st-recent">'+a.projects.map(function(r){
-        return '<li><b>'+esc(r.name)+'</b><small>'+esc(r.aspect)+' · '+
-          num(r.clips)+' '+esc(stT("stClips"))+' · '+
-          esc(String(r.updatedAt||"").slice(0,10))+'</small>'+
-          '<span class="st-btn-row">'+
-          '<button class="btn btn-ghost btn-sm" data-st-cloud-open="'+esc(r.id)+'">'+
-          esc(stT("stOpenCloud"))+'</button>'+
-          '<button class="btn btn-ghost btn-sm" data-st-cloud-del="'+esc(r.id)+'">'+
-          esc(stT("stDeleteCloud"))+'</button></span></li>'; }).join("")+'</ul>'
-        :'<p class="hint">'+esc(stT("stCloudEmpty"))+'</p>')+
-      '<h4 class="st-grp">'+esc(stT("stFavTools"))+'</h4>'+
-      '<p class="hint">'+esc(stT("stFavNote"))+'</p>'+
-      (p.favourites.length?cfChips(p.favourites)
-        :'<p class="hint">'+esc(stT("stNoFav"))+'</p>')+
-      '<div class="st-fav-grid">'+CF_QUICK_TOOLS.map(function(t){
-        var on=p.favourites.indexOf(t[0])>=0;
-        return '<button class="st-fav'+(on?' on':'')+'" data-st-fav="'+t[0]+
-          '" aria-pressed="'+on+'"><span aria-hidden="true">'+(on?'★':'☆')+
-          '</span> '+esc(t[1])+'</button>'; }).join("")+'</div>'+
-      '<h4 class="st-grp">'+esc(stT("stRecentTools"))+'</h4>'+
-      (p.recentTools.length?cfChips(p.recentTools)
-        :'<p class="hint">'+esc(stT("stNoRecentTools"))+'</p>');
+    h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
+       esc(stT("stProfileCard"))+'</div><div class="st-acct-name-row">'+
+       '<label class="st-fld"><span>'+esc(stT("stProfileName"))+'</span>'+
+       '<input type="text" id="st-acct-name" class="w-text" value="'+
+       esc(p.name||"")+'" /></label>'+
+       '<button class="btn btn-ghost btn-sm" id="st-acct-savename">'+
+       esc(stT("stSaveProfile"))+'</button>'+
+       '<button class="btn btn-ghost btn-sm" id="st-acct-signout">'+
+       esc(stT("stSignOut"))+'</button></div></section>';
   }
-  h+='<section class="st-side-card st-mock"><div class="st-mock-head"><b>'+
+  h+='<div class="st-pub2-cols"><div class="st-pub2-main">';
+  /* cloud projects */
+  h+='<section class="st-pub2-card"><div class="st-pub2-row st-pub2-secrow">'+
+     '<span class="st-pub2-h">'+esc(stT("stCloudProjects"))+'</span>'+
+     '<span class="st-pub2-spacer"></span>'+
+     (a.user?'<button class="btn btn-primary btn-sm" id="st-acct-savecloud">'+
+       esc(stT("stAcctSaveCurrent"))+'</button>':"")+'</div>';
+  if(a.user&&a.projects.length){
+    h+='<div class="st-acct-proj-grid">'+a.projects.map(function(r){
+      var grad={"16:9":"st-grad-a","9:16":"st-grad-b","1:1":"st-grad-c"}[r.aspect]||"st-grad-a";
+      return '<article class="st-proj-card"><div class="st-proj-thumb '+grad+'">'+
+        '<span class="st-proj-play" aria-hidden="true">▶</span>'+
+        '<span class="st-dur-badge">'+esc(r.aspect)+'</span></div>'+
+        '<div class="st-proj-meta"><b>'+esc(r.name)+'</b><small>'+
+        num(r.clips)+' '+esc(stT("stClips"))+' · '+
+        esc(String(r.updatedAt||"").slice(0,10))+'</small>'+
+        '<span class="st-btn-row">'+
+        '<button class="btn btn-primary btn-sm" data-st-cloud-open="'+esc(r.id)+'">'+
+        esc(stT("stOpenCloud"))+'</button>'+
+        '<button class="btn btn-ghost btn-sm" data-st-cloud-del="'+esc(r.id)+'">'+
+        esc(stT("stDeleteCloud"))+'</button></span></div></article>';
+    }).join("")+'</div>';
+  }else h+='<p class="hint">'+esc(a.user?stT("stCloudEmpty"):stT("stAcctGuestNote"))+'</p>';
+  h+='</section>';
+  /* favourites + recent */
+  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
+     esc(stT("stFavTools"))+'</div><p class="hint">'+esc(stT("stFavNote"))+'</p>'+
+     (p.favourites.length?cfChips(p.favourites)
+       :'<p class="hint">'+esc(stT("stNoFav"))+'</p>')+
+     '<div class="st-fav-grid">'+CF_QUICK_TOOLS.map(function(t){
+       var on=p.favourites.indexOf(t[0])>=0;
+       return '<button class="st-fav'+(on?' on':'')+'" data-st-fav="'+t[0]+
+         '" aria-pressed="'+on+'"'+(a.user?"":" disabled")+
+         '><span aria-hidden="true">'+(on?'★':'☆')+'</span> '+
+         esc(t[1])+'</button>'; }).join("")+'</div>'+
+     '<div class="st-pub2-h st-acct-gap">'+esc(stT("stRecentTools"))+'</div>'+
+     (p.recentTools.length?cfChips(p.recentTools)
+       :'<p class="hint">'+esc(stT("stNoRecentTools"))+'</p>')+'</section>';
+  /* settings */
+  var langNames={en:"English",bn:"বাংলা",hi:"हिन्दी",es:"Español",pt:"Português",
+    fr:"Français",de:"Deutsch",ar:"العربية",id:"Bahasa Indonesia",ur:"اردو"};
+  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
+     esc(stT("stAcctSettings"))+'</div><div class="st-acct-set-grid">'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctLang"))+'</span>'+
+     '<select id="st-acct-lang" class="w-text">'+SUPPORTED_LANGS.map(function(l){
+       return '<option value="'+l+'"'+(set.lang===l?" selected":"")+'>'+
+         esc(langNames[l]||l)+'</option>'; }).join("")+'</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctTheme"))+'</span>'+
+     '<select id="st-acct-theme" class="w-text">'+
+     '<option value="light"'+(set.theme==="light"?" selected":"")+'>'+esc(stT("stAcctThemeLight"))+'</option>'+
+     '<option value="dark"'+(set.theme==="dark"?" selected":"")+'>'+esc(stT("stAcctThemeDark"))+'</option>'+
+     '</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctAspect"))+'</span>'+
+     '<select id="st-acct-aspect" class="w-text">'+
+     ["16:9","9:16","1:1"].map(function(x){
+       return '<option value="'+x+'"'+(set.aspect===x?" selected":"")+'>'+x+'</option>';
+     }).join("")+'</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctQuality"))+'</span>'+
+     '<select id="st-acct-quality" class="w-text">'+
+     [["720p","720p"],["1080p","1080p"],["4k","4K"]].map(function(x){
+       return '<option value="'+x[0]+'"'+(set.quality===x[0]?" selected":"")+'>'+
+         x[1]+(x[0]==="720p"?"":" · "+stT("stUpcoming"))+'</option>';
+     }).join("")+'</select></label></div>'+
+     '<p class="hint">'+esc(stT("stAcctQualityNote"))+'</p></section>';
+  h+='</div><div class="st-pub2-side">';
+  /* connected channel */
+  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
+     esc(stT("stAcctChannel"))+'</div>';
+  if(ch){
+    h+='<div class="st-acct-chan">'+stPlatLogo("youtube")+
+       (ch.avatar?'<img class="st-acct-chan-img" src="'+esc(ch.avatar)+
+         '" alt="" referrerpolicy="no-referrer" />':"")+
+       '<span class="st-pub2-chan-main"><b>'+esc(ch.name||"YouTube")+'</b><small>'+
+       (ch.subs!=null?num(+ch.subs)+" "+esc(stT("stSubs"))+" · ":"")+
+       (ch.videos!=null?num(+ch.videos)+" "+esc(stT("stVideos")):"")+
+       '</small></span><span class="st-pub2-chip st-pub2-ok">Connected</span></div>'+
+       '<div class="st-btn-row">'+
+       '<button class="btn btn-ghost btn-sm" id="st-acct-go-publish">'+esc(stT("stAcctOpenPublish"))+'</button>'+
+       '<button class="btn btn-ghost btn-sm" id="st-acct-go-analytics">'+esc(stT("stAcctOpenAnalytics"))+'</button>'+
+       '<button class="btn btn-ghost btn-sm" id="st-acct-yt-disconnect">'+esc(stT("stAcctDisconnect"))+'</button></div>';
+  }else{
+    h+='<div class="st-acct-chan">'+stPlatLogo("youtube")+
+       '<span class="st-pub2-chan-main"><b>YouTube</b><small>'+
+       esc(stT("stAcctChannelNone"))+'</small></span>'+
+       '<span class="st-pub2-chip st-pub2-off">—</span></div>'+
+       '<div class="st-btn-row">'+
+       '<button class="btn btn-primary btn-sm" id="st-acct-go-publish">'+
+       esc(stT("stAcctConnectYt"))+'</button></div>';
+  }
+  h+='</section>';
+  /* plan & storage mock */
+  h+='<section class="st-pub2-card st-mock"><div class="st-mock-head"><b>'+
      esc(stT("stPlanTitle"))+'</b>'+stUpBadge()+'</div>'+
-     '<p class="hint st-mock-note">'+esc(stT("stUpcomingNote"))+'</p>'+
+     '<p class="hint st-mock-note">'+esc(stT("stAcctPlanNote"))+'</p>'+
      '<div class="st-plan-row"><span><b>'+esc(stT("stPlanFree"))+'</b><small>'+
      esc(stT("stStorageTitle"))+'</small></span>'+stUpBadge()+'</div>'+
-     '<span class="st-proj-bar" aria-hidden="true"><i style="width:12%"></i></span></section>'+
-     '<h4 class="st-grp">'+esc(stT("stInstallApp"))+'</h4>'+
+     '<span class="st-proj-bar" aria-hidden="true"><i style="width:'+
+     Math.min(100,a.projects.length*4)+'%"></i></span>'+
+     '<p class="hint">'+esc(stT("stAcctStorageUsed"))+': '+num(a.projects.length)+'</p></section>';
+  /* privacy + install */
+  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
+     esc(stT("stAcctPrivacy"))+'</div><p class="hint">'+
+     esc(stT("stAcctPrivacyNote"))+'</p>'+
+     '<div class="st-pub2-h st-acct-gap">'+esc(stT("stInstallApp"))+'</div>'+
      '<p class="hint">'+esc(stT("stInstallNote"))+'</p>'+
      '<button class="btn btn-ghost btn-sm" id="st-install"'+
-     (window.__cfInstallPrompt?'':' hidden')+'>'+esc(stT("stInstallApp"))+'</button>';
-  return h+'</div>';
+     (window.__cfInstallPrompt?'':' hidden')+'>'+esc(stT("stInstallApp"))+'</button></section>';
+  /* danger zone */
+  if(a.user){
+    h+='<section class="st-pub2-card st-acct-danger"><div class="st-pub2-h">'+
+       esc(stT("stAcctDanger"))+'</div><p class="hint">'+
+       esc(stT("stAcctDeleteAllNote"))+'</p>';
+    if(a.delAllConfirm)
+      h+='<div class="st-btn-row">'+
+         '<button class="btn btn-sm st-acct-del-yes" id="st-acct-delete-all-yes">'+
+         esc(stT("stAcctDeleteConfirm"))+'</button>'+
+         '<button class="btn btn-ghost btn-sm" id="st-acct-delete-all-cancel">'+
+         esc(stT("stAcctCancel"))+'</button></div>';
+    else
+      h+='<button class="btn btn-ghost btn-sm st-acct-del" id="st-acct-delete-all">'+
+         esc(stT("stAcctDeleteAll"))+'</button>';
+    h+='</section>';
+  }
+  h+='</div></div></div>';
+  return h;
 }
 /* ---- Professional screens helpers (v2.7.0) ----
    Real data first. Mock/example content is wrapped in .st-mock and
@@ -17807,6 +18026,29 @@ function stBind(page){
     var p=window.__cfInstallPrompt; if(!p) return;
     p.prompt(); p.userChoice.then(function(){ window.__cfInstallPrompt=null; });
   });
+  ["st-acct-lang","st-acct-theme","st-acct-aspect","st-acct-quality"].forEach(function(id){
+    on(id,"change",function(){
+      var s=cfAcctSettings();
+      s.lang=($("st-acct-lang")||{}).value||s.lang;
+      s.theme=($("st-acct-theme")||{}).value||s.theme;
+      s.aspect=($("st-acct-aspect")||{}).value||s.aspect;
+      s.quality=($("st-acct-quality")||{}).value||s.quality;
+      cfApplySettings(s,true); renderStudio();
+    });
+  });
+  on("st-acct-go-publish","click",function(){ stGo("publish"); });
+  on("st-acct-go-analytics","click",function(){ stGo("analytics"); });
+  on("st-acct-yt-disconnect","click",function(){
+    if(typeof toolState!=="undefined"&&toolState.ytup){
+      toolState.ytup.ytToken=null; toolState.ytup.ytChannel=null;
+      toolState.ytup.ytChannels=[]; }
+    ST.an.channel=null; ST.an.anToken=""; ST.an.monToken="";
+    ST.an.real=null; ST.an.rev=null; renderStudio(); });
+  on("st-acct-delete-all","click",function(){
+    ST.acct.delAllConfirm=true; renderStudio(); });
+  on("st-acct-delete-all-cancel","click",function(){
+    ST.acct.delAllConfirm=false; renderStudio(); });
+  on("st-acct-delete-all-yes","click",cfDeleteAllCloud);
   on("st-an-connect","click",stAnConnect);
   on("st-an-refresh","click",stAnLoad);
   on("st-an-connect2","click",stAnConnect);
