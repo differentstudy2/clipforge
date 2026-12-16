@@ -13152,7 +13152,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.5.1";
+var APP_VERSION="3.5.2";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13238,6 +13238,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.5.2","2026-12-16","design",{
+  bn:["Account page-এ আসল tab, card আর লম্বা নয়","MdjMiah Studio-র Account page-এর বাঁয়ের তালিকা এখন আসল tab: Profile, Cloud project, Tools, Connected channel, Settings, Plan, Privacy বা Danger zone — যেটায় চাপবেন শুধু সেই section-এর content-ই দেখা যাবে, বাকি card লুকানো থাকবে; খোলা tab কমলা রঙে চেনা যাবে, mobile-এর chip-এও একই। সঙ্গে desktop-এ পুরো page জুড়ে লম্বা হয়ে থাকা card ঠিক করা হয়েছে: content এখন মাঝখানে সর্বোচ্চ 980px চওড়া column-এ, দুই দিকে ফাঁকা margin — দেখতে পরিষ্কার, পড়তে সহজ। Sign in, Sign out আর সব setting আগের মতোই।"],
+  en:["Account page gets real tabs, cards no longer stretch","The left list on the MdjMiah Studio Account page is now true tabs: Profile, Cloud projects, Tools, Connected channel, Settings, Plan, Privacy or Danger zone — tap one and only that section's content shows, the other cards stay hidden, and the open tab is highlighted in orange. The mobile chips work the same way. Desktop cards no longer stretch the full width of the page either: the content sits in a centred column at most 980px wide with clear margins on both sides, cleaner to look at and easier to read. Sign in, Sign out and every setting work as before."],
+  hi:["Account page में असली tab, card अब लंबे नहीं","MdjMiah Studio के Account page की बाईं सूची अब असली tab है: Profile, Cloud project, Tools, Connected channel, Settings, Plan, Privacy या Danger zone — जिस पर दबाएँगे सिर्फ़ उसी section का content दिखेगा, बाकी card छिपे रहेंगे; खुला tab नारंगी रंग में पहचाना जाएगा, mobile के chip पर भी यही। साथ ही desktop पर पूरी page में फैले लंबे card ठीक किए गए हैं: content अब बीच में अधिकतम 980px चौड़े column में, दोनों ओर खाली margin — देखने में साफ़, पढ़ने में आसान। Sign in, Sign out और सभी setting पहले जैसी।"]}],
  ["3.5.1","2026-12-16","design",{
   bn:["Header-এ শুধু profile ছবি, rail-এও avatar","Main site আর MdjMiah Studio — দুই header-এই এখন নাম লেখা থাকে না, শুধু গোল profile ছবি (ছবি না থাকলে নামের অক্ষর); ছবিতে চাপলেই Account, Dashboard, Studio আর Sign out dropdown, আর sign-in না থাকলে Login বোতাম। Studio-র বাঁয়ের rail-এর নিচে Account item-এও sign-in থাকলে আপনার profile ছবিই দেখা যায় — কোন account-এ login আছেন এক নজরে বোঝা যায়; Account খোলা থাকলে ছবির চারদিকে কমলা ring। সব জায়গায় একই account sync, light/dark আর mobile-এও।"],
   en:["Profile photo only in the header, avatar in the rail too","Both headers — the main site and MdjMiah Studio — now show just your round profile photo (or your initials when there is no photo), with no name text beside it. Tap the photo for the Account, Dashboard, Studio and Sign out dropdown; signed out, a Login button shows instead. In the Studio's left rail, the Account item at the bottom also carries your profile photo when you are signed in, so it is clear at a glance which account is logged in — with an orange ring around it while Account is open. One account stays in sync everywhere, in light/dark and on mobile."],
@@ -14521,7 +14525,7 @@ var ST={name:"My project",media:[],clips:[],texts:[],music:null,musicVol:0.6,
   instagram:{aspect:"9:16",caption:"",tags:"",format:"Reel",useMain:false,extra:""},
   tiktok:{aspect:"9:16",caption:"",tags:"",format:"Only me",useMain:false,extra:""},
   x:{aspect:"16:9",caption:"",tags:"",format:"Video",useMain:false,extra:""}},
- acct:{status:"idle",user:null,profile:null,projects:[],msg:"",msgKind:"",cloudId:""}};
+ acct:{status:"idle",user:null,profile:null,projects:[],msg:"",msgKind:"",cloudId:"",tab:"profile"}};
 /* direct load / refresh / bookmark: open the screen the URL names */
 stSetView((window.CLIPFORGE_PAGE&&window.CLIPFORGE_PAGE.indexOf("studio-")===0)
   ?window.CLIPFORGE_PAGE.slice(7):(studioViewFromPath()||"editor"));
@@ -16352,10 +16356,11 @@ function stAcctSecHead(icon,title,right){
     stAcctIcon(icon)+'</span><h4>'+esc(title)+'</h4>'+
     '<span class="st-pub2-spacer"></span>'+(right||"")+'</div>';
 }
-/* Account reorganized (v3.5.0): profile hero with prominent Sign out,
-   icon section nav (left, sticky; chips on mobile) + grouped cards:
-   Profile / Cloud Projects / Tools / Connected Channel / Settings /
-   Plan / Privacy / Danger Zone. All previous ids/bindings kept. */
+/* Account reorganized (v3.5.0) + true tabs (v3.5.2): profile hero
+   with prominent Sign out, icon tab list (left, sticky; chips on
+   mobile) — clicking a tab shows ONLY that section's card, the rest
+   stay hidden; default Profile. Content column centred, max 980px,
+   so cards never stretch edge-to-edge on desktop. Ids kept. */
 function stAccountHtml(){
   var a=ST.acct, p=a.profile||{name:"",favourites:[],recentTools:[]};
   var set=cfAcctSettings(), ch=stAcctYtChannel();
@@ -16397,17 +16402,27 @@ function stAccountHtml(){
     ["plan","card",stT("stPlanTitle")],
     ["privacy","shield",stT("stAcctPrivacy")]];
   if(a.user) nav.push(["danger","alert",stT("stAcctDanger")]);
-  h+='<div class="st-acct-layout"><nav class="st-acct-nav" aria-label="'+
+  var tab=a.tab||"profile";
+  if(!nav.some(function(n){ return n[0]===tab; })) tab="profile";
+  a.tab=tab;
+  var sec=function(key,extra){
+    return 'class="st-pub2-card st-acct-sec'+(extra?" "+extra:"")+
+      (tab===key?" on":"")+'" id="st-acct-sec-'+key+'"'+
+      (tab===key?"":" hidden")+'>';
+  };
+  h+='<div class="st-acct-layout"><nav class="st-acct-nav" role="tablist" aria-label="'+
      esc(stT("stAccount"))+'">'+nav.map(function(n){
-       return '<button type="button" class="st-acct-nav-btn'+
-         (n[0]==="danger"?" danger":"")+'" data-st-acct-nav="st-acct-sec-'+n[0]+'">'+
+       return '<button type="button" role="tab" aria-selected="'+
+         (tab===n[0])+'" class="st-acct-nav-btn'+
+         (tab===n[0]?" on":"")+(n[0]==="danger"?" danger":"")+
+         '" data-st-acct-nav="st-acct-sec-'+n[0]+'" data-st-acct-tab="'+n[0]+'">'+
          stAcctIcon(n[1])+'<span>'+esc(n[2])+'</span></button>';
      }).join("")+
      (a.user?'<button type="button" class="st-acct-nav-btn signout" data-st-signout>'+
        stAcctIcon("out")+'<span>'+esc(stT("stSignOut"))+'</span></button>':"")+
      '</nav><div class="st-acct-body">';
   /* Profile / sign-in */
-  h+='<section class="st-pub2-card" id="st-acct-sec-profile">'+
+  h+='<section '+sec("profile")+
      stAcctSecHead("user",stT("stProfileCard"));
   if(!cfFbReady()){
     h+='<p class="st-acct-pending">'+esc(stT("stAcctPending"))+'</p>';
@@ -16442,7 +16457,7 @@ function stAccountHtml(){
   }
   h+='</section>';
   /* Cloud projects */
-  h+='<section class="st-pub2-card" id="st-acct-sec-projects">'+
+  h+='<section '+sec("projects")+
      stAcctSecHead("cloud",stT("stCloudProjects"),
        a.user?'<button class="btn btn-primary btn-sm" id="st-acct-savecloud">'+
        esc(stT("stAcctSaveCurrent"))+'</button>':"");
@@ -16464,7 +16479,7 @@ function stAccountHtml(){
   }else h+='<p class="hint">'+esc(a.user?stT("stCloudEmpty"):stT("stAcctGuestNote"))+'</p>';
   h+='</section>';
   /* Favourites + recent tools */
-  h+='<section class="st-pub2-card" id="st-acct-sec-tools">'+
+  h+='<section '+sec("tools")+
      stAcctSecHead("star",stT("stAcctTools"))+
      '<div class="st-pub2-h">'+esc(stT("stFavTools"))+'</div><p class="hint">'+
      esc(stT("stFavNote"))+'</p>'+
@@ -16480,7 +16495,7 @@ function stAccountHtml(){
      (p.recentTools.length?cfChips(p.recentTools)
        :'<p class="hint">'+esc(stT("stNoRecentTools"))+'</p>')+'</section>';
   /* Connected channel */
-  h+='<section class="st-pub2-card" id="st-acct-sec-channel">'+
+  h+='<section '+sec("channel")+
      stAcctSecHead("play",stT("stAcctChannel"));
   if(ch){
     h+='<div class="st-acct-chan">'+stPlatLogo("youtube")+
@@ -16507,7 +16522,7 @@ function stAccountHtml(){
   /* Settings */
   var langNames={en:"English",bn:"বাংলা",hi:"हिन्दी",es:"Español",pt:"Português",
     fr:"Français",de:"Deutsch",ar:"العربية",id:"Bahasa Indonesia",ur:"اردو"};
-  h+='<section class="st-pub2-card" id="st-acct-sec-settings">'+
+  h+='<section '+sec("settings")+
      stAcctSecHead("gear",stT("stAcctSettings"))+
      '<div class="st-acct-set-grid">'+
      '<label class="st-fld"><span>'+esc(stT("stAcctLang"))+'</span>'+
@@ -16532,7 +16547,7 @@ function stAccountHtml(){
      }).join("")+'</select></label></div>'+
      '<p class="hint">'+esc(stT("stAcctQualityNote"))+'</p></section>';
   /* Plan & storage (honest Upcoming mock) */
-  h+='<section class="st-pub2-card st-mock" id="st-acct-sec-plan">'+
+  h+='<section '+sec("plan","st-mock")+
      '<div class="st-mock-head"><b>'+esc(stT("stPlanTitle"))+'</b>'+stUpBadge()+'</div>'+
      '<p class="hint st-mock-note">'+esc(stT("stAcctPlanNote"))+'</p>'+
      '<div class="st-plan-row"><span><b>'+esc(stT("stPlanFree"))+'</b><small>'+
@@ -16541,7 +16556,7 @@ function stAccountHtml(){
      Math.min(100,a.projects.length*4)+'%"></i></span>'+
      '<p class="hint">'+esc(stT("stAcctStorageUsed"))+': '+num(a.projects.length)+'</p></section>';
   /* Privacy + install */
-  h+='<section class="st-pub2-card" id="st-acct-sec-privacy">'+
+  h+='<section '+sec("privacy")+
      stAcctSecHead("shield",stT("stAcctPrivacy"))+
      '<p class="hint">'+esc(stT("stAcctPrivacyNote"))+'</p>'+
      '<div class="st-pub2-h st-acct-gap">'+esc(stT("stInstallApp"))+'</div>'+
@@ -16550,7 +16565,7 @@ function stAccountHtml(){
      (window.__cfInstallPrompt?'':' hidden')+'>'+esc(stT("stInstallApp"))+'</button></section>';
   /* Danger zone */
   if(a.user){
-    h+='<section class="st-pub2-card st-acct-danger" id="st-acct-sec-danger">'+
+    h+='<section '+sec("danger","st-acct-danger")+
        stAcctSecHead("alert",stT("stAcctDanger"))+
        '<p class="hint">'+esc(stT("stAcctDeleteAllNote"))+'</p>';
     if(a.delAllConfirm)
@@ -18169,7 +18184,7 @@ function stBind(page){
     b.addEventListener("click",function(){ cfAuthSignOut(); }); });
   $$("[data-st-acct-nav]",page).forEach(function(b){
     b.addEventListener("click",function(){
-      stScrollWrapTo(document.getElementById(b.dataset.stAcctNav),false); }); });
+      ST.acct.tab=b.dataset.stAcctTab||"profile"; renderStudio(); }); });
   on("st-acct-savename","click",function(){
     if(!ST.acct.profile) return;
     ST.acct.profile.name=(($("st-acct-name")||{}).value||"").trim().slice(0,80);

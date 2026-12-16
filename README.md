@@ -142,6 +142,21 @@ not deployed).
 
 ## What's new in this update
 
+- **Account true tabs + centred column** (v3.5.2, 2026-12-16):
+  owner reported the Account left list only scrolled — every card
+  stayed visible — and desktop cards stretched full-width. The
+  section list is now true tabs (`ST.acct.tab`, default Profile):
+  clicking Profile / Cloud Projects / Tools / Connected Channel /
+  Settings / Plan / Privacy / Danger Zone shows ONLY that
+  section's card (`hidden` + `.on`), active tab orange-highlighted
+  (`aria-selected`), mobile chips identical, Danger tab only when
+  signed in (invalid tab falls back to Profile). Content column
+  centred at max 980px with side margins
+  (`.st-pub2.st-acctpro`), compact cards, narrower 216px tab rail.
+  All ids/bindings, guest sign-in, Sign out, light/dark and the
+  10 languages unchanged. Cache `?v=20261216-accttabs`,
+  SW `clipforge-shell-v3.5.2`.
+
 - **Avatar-only headers + rail account avatar** (v3.5.1,
   2026-12-16): owner asked for no name text in the header.
   Main site header and MdjMiah Studio header now show only the
