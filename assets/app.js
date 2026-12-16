@@ -13152,7 +13152,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.4.1";
+var APP_VERSION="3.5.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13238,6 +13238,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.5.0","2026-12-16","design",{
+  bn:["স্পষ্ট Logout + Account page নতুন করে সাজানো","Logout এখন সব জায়গায় স্পষ্ট: main site-এর header-এ profile ছবিতে চাপলেই Account, Dashboard, MdjMiah Studio আর লাল Sign out; MdjMiah Studio-র header avatar-এও একই dropdown (Account, Dashboard, Editor, Sign out); Account page-এর ওপরে বড় Sign out বোতাম। Sign out চাপলেই সঙ্গে সঙ্গে সব জায়গায় logout, নিচে 'Sign out হয়ে গেছে' বার্তা, আর Account/Login page থেকে সরাসরি home-এ ফেরত। Account page নতুন করে সাজানো: বাঁদিকে icon-সহ section তালিকা (Profile, Cloud project, প্রিয় tool, Connected channel, Settings, Plan, গোপনীয়তা, Danger zone), ডানদিকে পরিষ্কার grouped card — profile, cloud project, প্রিয় ও সাম্প্রতিক tool, channel, settings, plan, privacy আর danger zone আলাদা আলাদা, কোনো ভিড় নেই।"],
+  en:["Clear Logout everywhere + Account page reorganized","Logout is now clear everywhere: tap your profile photo in the main header for Account, Dashboard, MdjMiah Studio and a red Sign out; the MdjMiah Studio header avatar has the same dropdown (Account, Dashboard, Editor, Sign out); and the Account page carries a prominent Sign out button at the top. Signing out applies instantly across the whole site with a 'You have been signed out' toast, returning you home from the Account/Login pages. The Account page is reorganized: an icon section list on the left (Profile, Cloud projects, Favourite tools, Connected channel, Settings, Plan, Privacy, Danger zone) and clean grouped cards on the right — profile, cloud projects, favourite and recent tools, channel, settings, plan, privacy and danger zone, each in its own place with no clutter."],
+  hi:["स्पष्ट Logout + Account page फिर से सजा","Logout अब हर जगह स्पष्ट है: main header में profile photo दबाते ही Account, Dashboard, MdjMiah Studio और लाल Sign out; MdjMiah Studio के header avatar में भी वही dropdown (Account, Dashboard, Editor, Sign out); और Account page के ऊपर बड़ा Sign out बटन। Sign out दबाते ही पूरी site पर तुरंत logout, नीचे 'Sign out हो गया' संदेश, और Account/Login page से सीधे home वापसी। Account page फिर से सजा है: बाईं ओर icon सहित section सूची (Profile, Cloud project, पसंदीदा tool, Connected channel, Settings, Plan, गोपनीयता, Danger zone), दाईं ओर साफ़ grouped card — profile, cloud project, पसंदीदा व हाल के tool, channel, settings, plan, privacy और danger zone, हर एक अपनी जगह, कोई भीड़ नहीं।"]}],
  ["3.4.1","2026-12-16","fix",{
   bn:["Studio header ও avatar ঠিক করা + সব page যাচাই","MdjMiah Studio-র প্রতিটা screen-এ (Editor, Dashboard, Publish, Analytics, Calendar, Account, Export) header এখন সবসময় ওপরে থাকে — brand, Dashboard/Editor/Publish, Export, ভাষা, theme আর ডানদিকে আপনার profile ছবি ও নাম; sign-in না থাকলে Login বোতাম। আগে Account-এর মতো নিচের rail item খুললে পুরো page scroll হয়ে header হারিয়ে যেত, আর sign-in শেষ হলেও Editor/Publish-এ avatar বদলাত না — দুটোই ঠিক করা হয়েছে। সঙ্গে Settings-এর export quality বাছাই এখন সত্যিই save থাকে, সরু screen-এ header-এর কোনো অংশ কাটে না, আর সব Studio page, Login/Sign up ও main header যাচাই করে bug ঠিক করা হয়েছে।"],
   en:["Studio header + avatar fix, every page audited","The MdjMiah Studio header now stays pinned on every screen (Editor, Dashboard, Publish, Analytics, Calendar, Account, Export) — brand, Dashboard/Editor/Publish, Export, language, theme and your profile photo and name at the far right, or a Login button when signed out. Opening a low rail item like Account used to scroll the whole page and hide the header, and the avatar did not refresh on Editor/Publish after sign-in — both fixed. The Settings export-quality choice now really saves, nothing in the header clips on narrow screens, and every Studio page plus Login/Sign up and the main header was audited and fixed."],
@@ -16047,17 +16051,38 @@ function stAvatarHtml(){
     return '<a class="st-login-btn" id="st-avatar" href="'+esc(href)+'">'+
       esc(a.login)+'</a>';
   }
+  var a2=(typeof authUi==="function")?authUi():
+    {account:"Account",dashboard:"Dashboard",signOut:"Sign out"};
   var label=u.name||u.email||"Account";
   var inner;
   if(u.photo) inner='<img src="'+esc(u.photo)+'" alt="" referrerpolicy="no-referrer" />';
-  else { var src=(u.name||u.email||"M").trim();
-    var parts=src.split(/[\s@.]+/).filter(Boolean);
+  else { var src2=(u.name||u.email||"M").trim();
+    var parts=src2.split(/[\s@.]+/).filter(Boolean);
     var ini=((parts[0]&&parts[0][0])||"M")+((parts[1]&&parts[1][0])||"");
     inner='<span aria-hidden="true">'+esc(ini.toUpperCase())+'</span>'; }
-  return '<a class="st-user-chip" id="st-avatar" href="'+studioUrl("account")+
-    '" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
+  var open=!!ST.acctMenuOpen;
+  return '<span class="st-avatar-wrap" id="st-avatar-wrap">'+
+    '<button type="button" class="st-user-chip" id="st-avatar" '+
+    'aria-haspopup="menu" aria-expanded="'+(open?"true":"false")+'" '+
+    'aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
     '<span class="st-avatar">'+inner+'</span>'+
-    '<span class="st-user-name">'+esc(label)+'</span></a>';
+    '<span class="st-user-name">'+esc(label)+'</span>'+
+    '<svg class="st-user-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>'+
+    (open?
+     '<div class="st-user-menu" role="menu">'+
+     '<div class="st-user-menu-head"><span class="st-avatar">'+inner+'</span>'+
+     '<span class="st-user-menu-id"><b>'+esc(label)+'</b><small>'+
+     esc(u.email||"")+'</small></span></div>'+
+     '<button type="button" role="menuitem" data-st-acct-menu="account">'+
+       cfAuthIcon("user")+esc(a2.account)+'</button>'+
+     '<button type="button" role="menuitem" data-st-acct-menu="dashboard">'+
+       cfAuthIcon("grid")+esc(a2.dashboard)+'</button>'+
+     '<button type="button" role="menuitem" data-st-acct-menu="editor">'+
+       cfAuthIcon("play")+esc(stT("stEditor"))+'</button>'+
+     '<button type="button" role="menuitem" class="st-user-signout" '+
+       'id="st-avatar-signout">'+cfAuthIcon("out")+esc(a2.signOut)+'</button>'+
+     '</div>':"")+
+    '</span>';
 }
 function stStudioActive(){
   var page=$("page-studio");
@@ -16248,6 +16273,23 @@ Object.assign(STUDIO_UI.hi,{stAcctSub:"आपका profile, cloud project, conn
     if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
   });
 });
+/* Account reorganize + clear logout (v3.5.0) labels */
+Object.assign(STUDIO_UI.en,{stAcctSession:"Session",stAcctSignOutNote:"Sign out on this device. Your cloud projects and settings stay saved in your account.",stAcctTools:"Tools",stAcctOverview:"Overview"});
+Object.assign(STUDIO_UI.bn,{stAcctSession:"Session",stAcctSignOutNote:"এই device থেকে sign out করুন। Cloud project আর settings account-এ save থাকবে।",stAcctTools:"Tool",stAcctOverview:"সারাংশ"});
+Object.assign(STUDIO_UI.hi,{stAcctSession:"Session",stAcctSignOutNote:"इस device से sign out करें। Cloud project और settings account में save रहेंगे।",stAcctTools:"Tool",stAcctOverview:"सारांश"});
+[["es",{stAcctSession:"Sesión",stAcctTools:"Herramientas",stAcctOverview:"Resumen"}],
+ ["pt",{stAcctSession:"Sessão",stAcctTools:"Ferramentas",stAcctOverview:"Resumo"}],
+ ["fr",{stAcctSession:"Session",stAcctTools:"Outils",stAcctOverview:"Aperçu"}],
+ ["de",{stAcctSession:"Sitzung",stAcctTools:"Tools",stAcctOverview:"Überblick"}],
+ ["ar",{stAcctSession:"الجلسة",stAcctTools:"الأدوات",stAcctOverview:"نظرة عامة"}],
+ ["id",{stAcctSession:"Sesi",stAcctTools:"Alat",stAcctOverview:"Ringkasan"}],
+ ["ur",{stAcctSession:"Session",stAcctTools:"Tool",stAcctOverview:"خلاصہ"}]
+].forEach(function(pair){ Object.assign(STUDIO_UI[pair[0]],pair[1]); });
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(STUDIO_UI.en).forEach(function(k){
+    if(!STUDIO_UI[l][k]) STUDIO_UI[l][k]=STUDIO_UI.en[k];
+  });
+});
 function cfAcctSettings(){
   var s=ST.acct.settings||(ST.acct.profile&&ST.acct.profile.settings)||{};
   return {lang:s.lang||LANG,theme:s.theme||
@@ -16291,15 +16333,40 @@ function stAcctYtChannel(){
     return toolState.ytup.ytChannel;
   return null;
 }
+function stAcctIcon(n){
+  var p={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+    cloud:'<path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/>',
+    star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+    play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
+    gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+    card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/>',
+    shield:'<path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/>',
+    alert:'<path d="M12 3.5 2.8 20h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/>',
+    out:'<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'}[n]||"";
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
+function stAcctSecHead(icon,title,right){
+  return '<div class="st-acct-sec-head"><span class="st-acct-sec-ic" aria-hidden="true">'+
+    stAcctIcon(icon)+'</span><h4>'+esc(title)+'</h4>'+
+    '<span class="st-pub2-spacer"></span>'+(right||"")+'</div>';
+}
+/* Account reorganized (v3.5.0): profile hero with prominent Sign out,
+   icon section nav (left, sticky; chips on mobile) + grouped cards:
+   Profile / Cloud Projects / Tools / Connected Channel / Settings /
+   Plan / Privacy / Danger Zone. All previous ids/bindings kept. */
 function stAccountHtml(){
   var a=ST.acct, p=a.profile||{name:"",favourites:[],recentTools:[]};
   var set=cfAcctSettings(), ch=stAcctYtChannel();
   var name=p.name||(a.user&&a.user.name)||(a.user&&a.user.email)||stT("stAcctGuest");
+  var signOutBtn=a.user?
+    '<button type="button" class="btn st-acct-signout-btn" data-st-signout>'+
+    stAcctIcon("out")+esc(stT("stSignOut"))+'</button>':"";
   var h='<div class="st-pub2 st-acctpro">';
   h+='<div class="st-pub2-hero"><div><h3>'+esc(stT("stAccount"))+'</h3><p>'+
      esc(stT("stAcctSub"))+'</p></div>'+
+     '<span class="st-acct-hero-actions">'+signOutBtn+
      '<button class="btn btn-ghost btn-sm" id="st-dash-close">← '+
-     esc(stT("stOpenEditor"))+'</button></div>';
+     esc(stT("stOpenEditor"))+'</button></span></div>';
   if(a.msg) h+='<p class="st-msg st-msg-'+esc(a.msgKind||"ok")+
     '" role="status">'+esc(a.msg)+'</p>';
   /* profile hero card */
@@ -16319,16 +16386,33 @@ function stAccountHtml(){
      '<span><b>'+num(p.recentTools.length)+'</b><small>'+esc(stT("stRecentTools"))+'</small></span>'+
      '<span><b>'+esc(ST.aspect)+'</b><small>'+esc(stT("stAcctCurrentProj"))+'</small></span></div>';
   h+='</section>';
-  /* sign-in / profile edit */
+  /* section nav + grouped cards */
+  var nav=[["profile","user",stT("stProfileCard")],
+    ["projects","cloud",stT("stCloudProjects")],
+    ["tools","star",stT("stAcctTools")],
+    ["channel","play",stT("stAcctChannel")],
+    ["settings","gear",stT("stAcctSettings")],
+    ["plan","card",stT("stPlanTitle")],
+    ["privacy","shield",stT("stAcctPrivacy")]];
+  if(a.user) nav.push(["danger","alert",stT("stAcctDanger")]);
+  h+='<div class="st-acct-layout"><nav class="st-acct-nav" aria-label="'+
+     esc(stT("stAccount"))+'">'+nav.map(function(n){
+       return '<button type="button" class="st-acct-nav-btn'+
+         (n[0]==="danger"?" danger":"")+'" data-st-acct-nav="st-acct-sec-'+n[0]+'">'+
+         stAcctIcon(n[1])+'<span>'+esc(n[2])+'</span></button>';
+     }).join("")+
+     (a.user?'<button type="button" class="st-acct-nav-btn signout" data-st-signout>'+
+       stAcctIcon("out")+'<span>'+esc(stT("stSignOut"))+'</span></button>':"")+
+     '</nav><div class="st-acct-body">';
+  /* Profile / sign-in */
+  h+='<section class="st-pub2-card" id="st-acct-sec-profile">'+
+     stAcctSecHead("user",stT("stProfileCard"));
   if(!cfFbReady()){
-    h+='<section class="st-pub2-card"><p class="st-acct-pending">'+
-       esc(stT("stAcctPending"))+'</p></section>';
+    h+='<p class="st-acct-pending">'+esc(stT("stAcctPending"))+'</p>';
   }else if(a.status==="idle"||a.status==="loading"){
-    h+='<section class="st-pub2-card"><p class="hint">'+
-       esc(stT("stAcctLoading"))+'</p></section>';
+    h+='<p class="hint">'+esc(stT("stAcctLoading"))+'</p>';
   }else if(!a.user){
-    h+='<section class="st-pub2-card st-acct-signin"><div class="st-pub2-h">'+
-       esc(stT("stSignIn"))+'</div>'+
+    h+='<div class="st-acct-signin">'+
        '<button class="btn btn-primary st-acct-google" id="st-acct-google">G · '+
        esc(stT("stSignInGoogle"))+'</button>'+
        '<div class="st-acct-or"><span>'+esc(stT("stAcctOr"))+'</span></div>'+
@@ -16340,25 +16424,26 @@ function stAccountHtml(){
        '<div class="st-btn-row">'+
        '<button class="btn btn-primary btn-sm" id="st-acct-signin">'+esc(stT("stSignIn"))+'</button>'+
        '<button class="btn btn-ghost btn-sm" id="st-acct-signup">'+esc(stT("stSignUp"))+'</button>'+
-       '</div><p class="hint">'+esc(stT("stAcctNote"))+'</p></section>';
+       '</div><p class="hint">'+esc(stT("stAcctNote"))+'</p></div>';
   }else{
-    h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
-       esc(stT("stProfileCard"))+'</div><div class="st-acct-name-row">'+
+    h+='<div class="st-acct-name-row">'+
        '<label class="st-fld"><span>'+esc(stT("stProfileName"))+'</span>'+
        '<input type="text" id="st-acct-name" class="w-text" value="'+
        esc(p.name||"")+'" /></label>'+
        '<button class="btn btn-ghost btn-sm" id="st-acct-savename">'+
-       esc(stT("stSaveProfile"))+'</button>'+
-       '<button class="btn btn-ghost btn-sm" id="st-acct-signout">'+
-       esc(stT("stSignOut"))+'</button></div></section>';
+       esc(stT("stSaveProfile"))+'</button></div>'+
+       '<div class="st-acct-session"><span class="st-acct-session-main">'+
+       '<b>'+esc(stT("stAcctSession"))+'</b><small>'+
+       esc(stT("stAcctSignOutNote"))+'</small></span>'+
+       '<button type="button" class="btn st-acct-signout-btn" id="st-acct-signout" data-st-signout>'+
+       stAcctIcon("out")+esc(stT("stSignOut"))+'</button></div>';
   }
-  h+='<div class="st-pub2-cols"><div class="st-pub2-main">';
-  /* cloud projects */
-  h+='<section class="st-pub2-card"><div class="st-pub2-row st-pub2-secrow">'+
-     '<span class="st-pub2-h">'+esc(stT("stCloudProjects"))+'</span>'+
-     '<span class="st-pub2-spacer"></span>'+
-     (a.user?'<button class="btn btn-primary btn-sm" id="st-acct-savecloud">'+
-       esc(stT("stAcctSaveCurrent"))+'</button>':"")+'</div>';
+  h+='</section>';
+  /* Cloud projects */
+  h+='<section class="st-pub2-card" id="st-acct-sec-projects">'+
+     stAcctSecHead("cloud",stT("stCloudProjects"),
+       a.user?'<button class="btn btn-primary btn-sm" id="st-acct-savecloud">'+
+       esc(stT("stAcctSaveCurrent"))+'</button>':"");
   if(a.user&&a.projects.length){
     h+='<div class="st-acct-proj-grid">'+a.projects.map(function(r){
       var grad={"16:9":"st-grad-a","9:16":"st-grad-b","1:1":"st-grad-c"}[r.aspect]||"st-grad-a";
@@ -16376,9 +16461,11 @@ function stAccountHtml(){
     }).join("")+'</div>';
   }else h+='<p class="hint">'+esc(a.user?stT("stCloudEmpty"):stT("stAcctGuestNote"))+'</p>';
   h+='</section>';
-  /* favourites + recent */
-  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
-     esc(stT("stFavTools"))+'</div><p class="hint">'+esc(stT("stFavNote"))+'</p>'+
+  /* Favourites + recent tools */
+  h+='<section class="st-pub2-card" id="st-acct-sec-tools">'+
+     stAcctSecHead("star",stT("stAcctTools"))+
+     '<div class="st-pub2-h">'+esc(stT("stFavTools"))+'</div><p class="hint">'+
+     esc(stT("stFavNote"))+'</p>'+
      (p.favourites.length?cfChips(p.favourites)
        :'<p class="hint">'+esc(stT("stNoFav"))+'</p>')+
      '<div class="st-fav-grid">'+CF_QUICK_TOOLS.map(function(t){
@@ -16390,36 +16477,9 @@ function stAccountHtml(){
      '<div class="st-pub2-h st-acct-gap">'+esc(stT("stRecentTools"))+'</div>'+
      (p.recentTools.length?cfChips(p.recentTools)
        :'<p class="hint">'+esc(stT("stNoRecentTools"))+'</p>')+'</section>';
-  /* settings */
-  var langNames={en:"English",bn:"বাংলা",hi:"हिन्दी",es:"Español",pt:"Português",
-    fr:"Français",de:"Deutsch",ar:"العربية",id:"Bahasa Indonesia",ur:"اردو"};
-  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
-     esc(stT("stAcctSettings"))+'</div><div class="st-acct-set-grid">'+
-     '<label class="st-fld"><span>'+esc(stT("stAcctLang"))+'</span>'+
-     '<select id="st-acct-lang" class="w-text">'+SUPPORTED_LANGS.map(function(l){
-       return '<option value="'+l+'"'+(set.lang===l?" selected":"")+'>'+
-         esc(langNames[l]||l)+'</option>'; }).join("")+'</select></label>'+
-     '<label class="st-fld"><span>'+esc(stT("stAcctTheme"))+'</span>'+
-     '<select id="st-acct-theme" class="w-text">'+
-     '<option value="light"'+(set.theme==="light"?" selected":"")+'>'+esc(stT("stAcctThemeLight"))+'</option>'+
-     '<option value="dark"'+(set.theme==="dark"?" selected":"")+'>'+esc(stT("stAcctThemeDark"))+'</option>'+
-     '</select></label>'+
-     '<label class="st-fld"><span>'+esc(stT("stAcctAspect"))+'</span>'+
-     '<select id="st-acct-aspect" class="w-text">'+
-     ["16:9","9:16","1:1"].map(function(x){
-       return '<option value="'+x+'"'+(set.aspect===x?" selected":"")+'>'+x+'</option>';
-     }).join("")+'</select></label>'+
-     '<label class="st-fld"><span>'+esc(stT("stAcctQuality"))+'</span>'+
-     '<select id="st-acct-quality" class="w-text">'+
-     [["720p","720p"],["1080p","1080p"],["4k","4K"]].map(function(x){
-       return '<option value="'+x[0]+'"'+(set.quality===x[0]?" selected":"")+'>'+
-         x[1]+(x[0]==="720p"?"":" · "+stT("stUpcoming"))+'</option>';
-     }).join("")+'</select></label></div>'+
-     '<p class="hint">'+esc(stT("stAcctQualityNote"))+'</p></section>';
-  h+='</div><div class="st-pub2-side">';
-  /* connected channel */
-  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
-     esc(stT("stAcctChannel"))+'</div>';
+  /* Connected channel */
+  h+='<section class="st-pub2-card" id="st-acct-sec-channel">'+
+     stAcctSecHead("play",stT("stAcctChannel"));
   if(ch){
     h+='<div class="st-acct-chan">'+stPlatLogo("youtube")+
        (ch.avatar?'<img class="st-acct-chan-img" src="'+esc(ch.avatar)+
@@ -16442,28 +16502,55 @@ function stAccountHtml(){
        esc(stT("stAcctConnectYt"))+'</button></div>';
   }
   h+='</section>';
-  /* plan & storage mock */
-  h+='<section class="st-pub2-card st-mock"><div class="st-mock-head"><b>'+
-     esc(stT("stPlanTitle"))+'</b>'+stUpBadge()+'</div>'+
+  /* Settings */
+  var langNames={en:"English",bn:"বাংলা",hi:"हिन्दी",es:"Español",pt:"Português",
+    fr:"Français",de:"Deutsch",ar:"العربية",id:"Bahasa Indonesia",ur:"اردو"};
+  h+='<section class="st-pub2-card" id="st-acct-sec-settings">'+
+     stAcctSecHead("gear",stT("stAcctSettings"))+
+     '<div class="st-acct-set-grid">'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctLang"))+'</span>'+
+     '<select id="st-acct-lang" class="w-text">'+SUPPORTED_LANGS.map(function(l){
+       return '<option value="'+l+'"'+(set.lang===l?" selected":"")+'>'+
+         esc(langNames[l]||l)+'</option>'; }).join("")+'</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctTheme"))+'</span>'+
+     '<select id="st-acct-theme" class="w-text">'+
+     '<option value="light"'+(set.theme==="light"?" selected":"")+'>'+esc(stT("stAcctThemeLight"))+'</option>'+
+     '<option value="dark"'+(set.theme==="dark"?" selected":"")+'>'+esc(stT("stAcctThemeDark"))+'</option>'+
+     '</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctAspect"))+'</span>'+
+     '<select id="st-acct-aspect" class="w-text">'+
+     ["16:9","9:16","1:1"].map(function(x){
+       return '<option value="'+x+'"'+(set.aspect===x?" selected":"")+'>'+x+'</option>';
+     }).join("")+'</select></label>'+
+     '<label class="st-fld"><span>'+esc(stT("stAcctQuality"))+'</span>'+
+     '<select id="st-acct-quality" class="w-text">'+
+     [["720p","720p"],["1080p","1080p"],["4k","4K"]].map(function(x){
+       return '<option value="'+x[0]+'"'+(set.quality===x[0]?" selected":"")+'>'+
+         x[1]+(x[0]==="720p"?"":" · "+stT("stUpcoming"))+'</option>';
+     }).join("")+'</select></label></div>'+
+     '<p class="hint">'+esc(stT("stAcctQualityNote"))+'</p></section>';
+  /* Plan & storage (honest Upcoming mock) */
+  h+='<section class="st-pub2-card st-mock" id="st-acct-sec-plan">'+
+     '<div class="st-mock-head"><b>'+esc(stT("stPlanTitle"))+'</b>'+stUpBadge()+'</div>'+
      '<p class="hint st-mock-note">'+esc(stT("stAcctPlanNote"))+'</p>'+
      '<div class="st-plan-row"><span><b>'+esc(stT("stPlanFree"))+'</b><small>'+
      esc(stT("stStorageTitle"))+'</small></span>'+stUpBadge()+'</div>'+
      '<span class="st-proj-bar" aria-hidden="true"><i style="width:'+
      Math.min(100,a.projects.length*4)+'%"></i></span>'+
      '<p class="hint">'+esc(stT("stAcctStorageUsed"))+': '+num(a.projects.length)+'</p></section>';
-  /* privacy + install */
-  h+='<section class="st-pub2-card"><div class="st-pub2-h">'+
-     esc(stT("stAcctPrivacy"))+'</div><p class="hint">'+
-     esc(stT("stAcctPrivacyNote"))+'</p>'+
+  /* Privacy + install */
+  h+='<section class="st-pub2-card" id="st-acct-sec-privacy">'+
+     stAcctSecHead("shield",stT("stAcctPrivacy"))+
+     '<p class="hint">'+esc(stT("stAcctPrivacyNote"))+'</p>'+
      '<div class="st-pub2-h st-acct-gap">'+esc(stT("stInstallApp"))+'</div>'+
      '<p class="hint">'+esc(stT("stInstallNote"))+'</p>'+
      '<button class="btn btn-ghost btn-sm" id="st-install"'+
      (window.__cfInstallPrompt?'':' hidden')+'>'+esc(stT("stInstallApp"))+'</button></section>';
-  /* danger zone */
+  /* Danger zone */
   if(a.user){
-    h+='<section class="st-pub2-card st-acct-danger"><div class="st-pub2-h">'+
-       esc(stT("stAcctDanger"))+'</div><p class="hint">'+
-       esc(stT("stAcctDeleteAllNote"))+'</p>';
+    h+='<section class="st-pub2-card st-acct-danger" id="st-acct-sec-danger">'+
+       stAcctSecHead("alert",stT("stAcctDanger"))+
+       '<p class="hint">'+esc(stT("stAcctDeleteAllNote"))+'</p>';
     if(a.delAllConfirm)
       h+='<div class="st-btn-row">'+
          '<button class="btn btn-sm st-acct-del-yes" id="st-acct-delete-all-yes">'+
@@ -18059,8 +18146,18 @@ function stBind(page){
   on("st-acct-google","click",cfSignInGoogle);
   on("st-acct-signin","click",function(){ cfSignInEmail(false); });
   on("st-acct-signup","click",function(){ cfSignInEmail(true); });
-  on("st-acct-signout","click",function(){
-    if(cfFb.auth) cfFb.auth.signOut(); });
+  on("st-avatar","click",function(ev){
+    if(ev&&ev.stopPropagation) ev.stopPropagation();
+    ST.acctMenuOpen=!ST.acctMenuOpen; renderStudio(); });
+  $$("[data-st-acct-menu]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      ST.acctMenuOpen=false; stGo(b.dataset.stAcctMenu); }); });
+  on("st-avatar-signout","click",function(){ cfAuthSignOut(); });
+  $$("[data-st-signout]",page).forEach(function(b){
+    b.addEventListener("click",function(){ cfAuthSignOut(); }); });
+  $$("[data-st-acct-nav]",page).forEach(function(b){
+    b.addEventListener("click",function(){
+      stScrollWrapTo(document.getElementById(b.dataset.stAcctNav),false); }); });
   on("st-acct-savename","click",function(){
     if(!ST.acct.profile) return;
     ST.acct.profile.name=(($("st-acct-name")||{}).value||"").trim().slice(0,80);
@@ -19291,6 +19388,16 @@ var AUTH_UI={
     if(!AUTH_UI[l][k]) AUTH_UI[l][k]=AUTH_UI.en[k];
   });
 });
+Object.assign(AUTH_UI.en,{dashboard:"Dashboard",signedOut:"You have been signed out."});
+Object.assign(AUTH_UI.bn,{dashboard:"Dashboard",signedOut:"Sign out হয়ে গেছে।"});
+Object.assign(AUTH_UI.hi,{dashboard:"Dashboard",signedOut:"Sign out हो गया।"});
+Object.assign(AUTH_UI.es,{dashboard:"Panel",signedOut:"Has cerrado sesión."});
+Object.assign(AUTH_UI.pt,{dashboard:"Painel",signedOut:"Sessão terminada."});
+Object.assign(AUTH_UI.fr,{dashboard:"Tableau de bord",signedOut:"Vous êtes déconnecté."});
+Object.assign(AUTH_UI.de,{dashboard:"Dashboard",signedOut:"Sie wurden abgemeldet."});
+Object.assign(AUTH_UI.ar,{dashboard:"لوحة التحكم",signedOut:"تم تسجيل الخروج."});
+Object.assign(AUTH_UI.id,{dashboard:"Dasbor",signedOut:"Anda telah keluar."});
+Object.assign(AUTH_UI.ur,{dashboard:"Dashboard",signedOut:"سائن آؤٹ ہو گیا۔"});
 function authUi(){ return AUTH_UI[LANG]||AUTH_UI.en; }
 var cfAuthState={menuOpen:false,msg:"",msgKind:"",busy:false,redirected:false};
 function cfAuthNext(){
@@ -19317,6 +19424,13 @@ function cfAuthAvatarInner(u,cls){
   return '<span class="'+cls+' cf-auth-ini" aria-hidden="true">'+
     esc(cfAuthInitials(u).toUpperCase())+'</span>';
 }
+function cfAuthIcon(n){
+  var p={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+    grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+    play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
+    out:'<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'}[n]||"";
+  return '<svg class="cf-auth-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
 function renderAuthHeader(){
   var host=$("cf-auth"); if(!host) return;
   var u=ST.acct&&ST.acct.user, a=authUi();
@@ -19337,9 +19451,10 @@ function renderAuthHeader(){
      '<div class="cf-auth-menu" role="menu">'+
      '<div class="cf-auth-menu-head">'+cfAuthAvatarInner(u,"cf-auth-ava lg")+
      '<span><b>'+esc(label)+'</b><small>'+esc(u.email||a.signedInAs)+'</small></span></div>'+
-     '<a role="menuitem" href="'+studioUrl("account")+'">'+esc(a.account)+'</a>'+
-     '<a role="menuitem" href="'+studioUrl("editor")+'">'+esc(a.studio)+'</a>'+
-     '<button type="button" role="menuitem" id="cf-auth-signout">'+esc(a.signOut)+'</button>'+
+     '<a role="menuitem" href="'+studioUrl("account")+'">'+cfAuthIcon("user")+esc(a.account)+'</a>'+
+     '<a role="menuitem" href="'+studioUrl("dashboard")+'">'+cfAuthIcon("grid")+esc(a.dashboard)+'</a>'+
+     '<a role="menuitem" href="'+studioUrl("editor")+'">'+cfAuthIcon("play")+esc(a.studio)+'</a>'+
+     '<button type="button" role="menuitem" class="cf-auth-signout-item" id="cf-auth-signout">'+cfAuthIcon("out")+esc(a.signOut)+'</button>'+
      '</div>':"");
   var btn=$("cf-auth-btn");
   if(btn) btn.addEventListener("click",function(ev){
@@ -19354,10 +19469,20 @@ document.addEventListener("click",function(ev){
   if(cfAuthState.menuOpen&&!(ev.target.closest&&ev.target.closest("#cf-auth"))){
     cfAuthState.menuOpen=false; renderAuthHeader();
   }
+  if(typeof ST!=="undefined"&&ST&&ST.acctMenuOpen&&
+     !(ev.target.closest&&ev.target.closest("#st-avatar-wrap"))){
+    ST.acctMenuOpen=false;
+    if(typeof stStudioActive==="function"&&stStudioActive()&&
+       typeof renderStudio==="function") renderStudio();
+  }
 });
 document.addEventListener("keydown",function(ev){
-  if(ev.key==="Escape"&&cfAuthState.menuOpen){
-    cfAuthState.menuOpen=false; renderAuthHeader();
+  if(ev.key!=="Escape") return;
+  if(cfAuthState.menuOpen){ cfAuthState.menuOpen=false; renderAuthHeader(); }
+  if(typeof ST!=="undefined"&&ST&&ST.acctMenuOpen){
+    ST.acctMenuOpen=false;
+    if(typeof stStudioActive==="function"&&stStudioActive()&&
+       typeof renderStudio==="function") renderStudio();
   }
 });
 function cfAuthEnsure(){
@@ -19369,14 +19494,45 @@ function cfAuthEnsure(){
     });
   }
 }
+function cfToast(msg){
+  try{
+    var old=document.getElementById("cf-toast");
+    if(old&&old.remove) old.remove();
+    var t=document.createElement("div");
+    t.id="cf-toast"; t.className="cf-toast"; t.setAttribute("role","status");
+    t.textContent=msg;
+    document.body.appendChild(t);
+    setTimeout(function(){ t.classList.add("on"); },30);
+    setTimeout(function(){ t.classList.remove("on");
+      setTimeout(function(){ if(t.remove) t.remove(); },380); },3600);
+  }catch(e){}
+}
+/* One logout for the whole site: main header dropdown, Studio header
+   avatar dropdown, Account page and Login/Sign up all call this.
+   Instant sign-out, state syncs everywhere (one Firebase session),
+   toast confirms, and Account/Login pages return home. Elsewhere the
+   user stays put (editor work is never yanked away) with the Login
+   state showing in both headers. */
 function cfAuthSignOut(){
   cfAuthState.menuOpen=false;
+  if(typeof ST!=="undefined"&&ST) ST.acctMenuOpen=false;
+  var p=(typeof currentPage!=="undefined")?currentPage:"";
+  var goHome=(p==="login"||p==="signup")||
+    (typeof stStudioActive==="function"&&stStudioActive()&&
+     location.pathname.indexOf("/studio/account")>=0);
   cfFbInit().then(function(ok){
     if(ok&&cfFb.auth) return cfFb.auth.signOut();
   }).then(function(){
-    ST.acct.user=null; ST.acct.status="out";
-    renderAuthHeader(); renderAuthPage(); renderStudio();
-  }).catch(function(){});
+    if(typeof ST!=="undefined"&&ST&&ST.acct){
+      ST.acct.user=null; ST.acct.status="out"; ST.acct.profile=null;
+      ST.acct.projects=[]; ST.acct.cloudId=""; ST.acct.delAllConfirm=false;
+    }
+    renderAuthHeader(); renderAuthPage();
+    if(goHome&&typeof go==="function") go("home");
+    else if(typeof stStudioActive==="function"&&stStudioActive()&&
+            typeof renderStudio==="function") renderStudio();
+    cfToast(authUi().signedOut);
+  }).catch(function(){ cfToast(authUi().errGeneric); });
 }
 function cfAuthErr(e){
   var a=authUi(), code=(e&&e.code)||"";

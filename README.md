@@ -142,6 +142,28 @@ not deployed).
 
 ## What's new in this update
 
+- **Clear logout + Account page reorganized** (v3.5.0,
+  2026-12-16): Logout is visible everywhere — main header
+  profile dropdown (Account / Dashboard / MdjMiah Studio /
+  red Sign out, with icons), Studio header avatar dropdown
+  (Account / Dashboard / Editor / Sign out; avatar is now a
+  menu button, closes on outside click/Escape), Account page
+  prominent Sign out buttons (hero, section nav, Session row)
+  and Login/Sign up signed-in card. One `cfAuthSignOut()` for
+  all: instant Firebase sign-out, state syncs across main
+  site, tool pages and Studio (one session), "You have been
+  signed out" toast, Account/Login pages return home, other
+  screens stay put with Login showing in both headers.
+  `/studio/account/` reorganized: profile hero with real
+  counts, sticky icon section nav (Profile / Cloud Projects /
+  Tools / Connected Channel / Settings / Plan / Privacy /
+  Danger Zone + Sign out; horizontal chips on mobile) and
+  clean grouped cards, each section with icon header; all
+  previous ids/bindings kept (sign-in, name edit, cloud
+  open/delete/save, favourites, settings, channel, install,
+  danger delete-all confirm). 10-language labels, light/dark.
+  Cache `?v=20261216-logout`, SW `clipforge-shell-v3.5.0`.
+
 - **Studio header/avatar fix + full page audit** (v3.4.1,
   2026-12-16): owner screenshot — signed in on Account but the
   topbar/avatar was missing. Root cause: the rail's active-item
