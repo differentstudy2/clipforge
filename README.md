@@ -142,6 +142,21 @@ not deployed).
 
 ## What's new in this update
 
+- **Avatar-only headers + rail account avatar** (v3.5.1,
+  2026-12-16): owner asked for no name text in the header.
+  Main site header and MdjMiah Studio header now show only the
+  round profile photo when signed in (initials circle without a
+  photo; name/email still in the dropdown head and tooltip) —
+  dropdown unchanged (Account / Dashboard / Studio / red
+  Sign out), Login button when signed out. The Studio left
+  rail's bottom Account item replaces its person icon with the
+  signed-in user's avatar photo (label "Account" stays, orange
+  ring while Account is open, tooltip/aria-label carries the
+  account name/email so it is clear who is logged in); signed
+  out it keeps the person icon. One Firebase session syncs
+  everywhere, light/dark, mobile. Cache
+  `?v=20261216-avataronly`, SW `clipforge-shell-v3.5.1`.
+
 - **Clear logout + Account page reorganized** (v3.5.0,
   2026-12-16): Logout is visible everywhere — main header
   profile dropdown (Account / Dashboard / MdjMiah Studio /

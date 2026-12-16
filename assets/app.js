@@ -13152,7 +13152,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.5.0";
+var APP_VERSION="3.5.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13238,6 +13238,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.5.1","2026-12-16","design",{
+  bn:["Header-এ শুধু profile ছবি, rail-এও avatar","Main site আর MdjMiah Studio — দুই header-এই এখন নাম লেখা থাকে না, শুধু গোল profile ছবি (ছবি না থাকলে নামের অক্ষর); ছবিতে চাপলেই Account, Dashboard, Studio আর Sign out dropdown, আর sign-in না থাকলে Login বোতাম। Studio-র বাঁয়ের rail-এর নিচে Account item-এও sign-in থাকলে আপনার profile ছবিই দেখা যায় — কোন account-এ login আছেন এক নজরে বোঝা যায়; Account খোলা থাকলে ছবির চারদিকে কমলা ring। সব জায়গায় একই account sync, light/dark আর mobile-এও।"],
+  en:["Profile photo only in the header, avatar in the rail too","Both headers — the main site and MdjMiah Studio — now show just your round profile photo (or your initials when there is no photo), with no name text beside it. Tap the photo for the Account, Dashboard, Studio and Sign out dropdown; signed out, a Login button shows instead. In the Studio's left rail, the Account item at the bottom also carries your profile photo when you are signed in, so it is clear at a glance which account is logged in — with an orange ring around it while Account is open. One account stays in sync everywhere, in light/dark and on mobile."],
+  hi:["Header में सिर्फ़ profile photo, rail में भी avatar","Main site और MdjMiah Studio — दोनों header में अब नाम नहीं दिखता, सिर्फ़ गोल profile photo (photo न हो तो नाम के अक्षर); photo दबाते ही Account, Dashboard, Studio और Sign out dropdown, और sign-in न हो तो Login बटन। Studio के बाएँ rail के नीचे Account item में भी sign-in होने पर आपकी profile photo दिखती है — किस account में login हैं, एक नज़र में पता चलता है; Account खुला हो तो photo के चारों ओर नारंगी ring। हर जगह एक ही account sync, light/dark और mobile पर भी।"]}],
  ["3.5.0","2026-12-16","design",{
   bn:["স্পষ্ট Logout + Account page নতুন করে সাজানো","Logout এখন সব জায়গায় স্পষ্ট: main site-এর header-এ profile ছবিতে চাপলেই Account, Dashboard, MdjMiah Studio আর লাল Sign out; MdjMiah Studio-র header avatar-এও একই dropdown (Account, Dashboard, Editor, Sign out); Account page-এর ওপরে বড় Sign out বোতাম। Sign out চাপলেই সঙ্গে সঙ্গে সব জায়গায় logout, নিচে 'Sign out হয়ে গেছে' বার্তা, আর Account/Login page থেকে সরাসরি home-এ ফেরত। Account page নতুন করে সাজানো: বাঁদিকে icon-সহ section তালিকা (Profile, Cloud project, প্রিয় tool, Connected channel, Settings, Plan, গোপনীয়তা, Danger zone), ডানদিকে পরিষ্কার grouped card — profile, cloud project, প্রিয় ও সাম্প্রতিক tool, channel, settings, plan, privacy আর danger zone আলাদা আলাদা, কোনো ভিড় নেই।"],
   en:["Clear Logout everywhere + Account page reorganized","Logout is now clear everywhere: tap your profile photo in the main header for Account, Dashboard, MdjMiah Studio and a red Sign out; the MdjMiah Studio header avatar has the same dropdown (Account, Dashboard, Editor, Sign out); and the Account page carries a prominent Sign out button at the top. Signing out applies instantly across the whole site with a 'You have been signed out' toast, returning you home from the Account/Login pages. The Account page is reorganized: an icon section list on the left (Profile, Cloud projects, Favourite tools, Connected channel, Settings, Plan, Privacy, Danger zone) and clean grouped cards on the right — profile, cloud projects, favourite and recent tools, channel, settings, plan, privacy and danger zone, each in its own place with no clutter."],
@@ -16065,9 +16069,7 @@ function stAvatarHtml(){
     '<button type="button" class="st-user-chip" id="st-avatar" '+
     'aria-haspopup="menu" aria-expanded="'+(open?"true":"false")+'" '+
     'aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
-    '<span class="st-avatar">'+inner+'</span>'+
-    '<span class="st-user-name">'+esc(label)+'</span>'+
-    '<svg class="st-user-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>'+
+    '<span class="st-avatar">'+inner+'</span></button>'+
     (open?
      '<div class="st-user-menu" role="menu">'+
      '<div class="st-user-menu-head"><span class="st-avatar">'+inner+'</span>'+
@@ -17240,10 +17242,20 @@ function renderStudio(){
   '<span class="st-rail-links">'+
   [["analytics",stT("stAnalytics")],["calendar",stT("stCalendar")],
    ["account",stT("stAccount")]].map(function(p){
+    var ic='<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span>';
+    var ttl="";
+    if(p[0]==="account"&&ST.acct&&ST.acct.user){
+      var ru=ST.acct.user, rl=ru.name||ru.email||p[1];
+      ttl=' title="'+esc(rl)+'" aria-label="'+esc(p[1])+' — '+esc(rl)+'"';
+      if(ru.photo) ic='<span class="st-rail-ava" aria-hidden="true"><img src="'+
+        esc(ru.photo)+'" alt="" referrerpolicy="no-referrer" /></span>';
+      else { var rp=((ru.name||ru.email||"M").trim()).split(/[\s@.]+/).filter(Boolean);
+        ic='<span class="st-rail-ava st-rail-ini" aria-hidden="true">'+
+          esc((((rp[0]&&rp[0][0])||"M")+((rp[1]&&rp[1][0])||"")).toUpperCase())+'</span>'; }
+    }
     return '<a class="st-rail-link st-rail-btn'+(stView===p[0]?' on':'')+'" href="'+
-      studioUrl(p[0])+'" data-st-panel="'+p[0]+'" aria-pressed="'+(stView===p[0])+'">'+
-      '<span class="st-rail-ic" aria-hidden="true">'+ST_ICONS[p[0]]+'</span>'+
-      '<span class="st-rail-tx">'+esc(p[1])+'</span></a>';
+      studioUrl(p[0])+'" data-st-panel="'+p[0]+'" aria-pressed="'+(stView===p[0])+'"'+ttl+'>'+
+      ic+'<span class="st-rail-tx">'+esc(p[1])+'</span></a>';
   }).join("")+'</span>'+
   '<span class="st-rail-foot"><b>'+num(ST.clips.length)+'</b> '+esc(stT("stClips"))+
   ' · '+tcDec(total)+'</span>';
@@ -19443,10 +19455,8 @@ function renderAuthHeader(){
   var label=u.name||u.email||a.account;
   host.innerHTML=
     '<button type="button" class="cf-auth-btn" id="cf-auth-btn" aria-haspopup="menu" '+
-    'aria-expanded="'+(cfAuthState.menuOpen?"true":"false")+'" aria-label="'+esc(label)+'">'+
-    cfAuthAvatarInner(u,"cf-auth-ava")+
-    '<span class="cf-auth-name">'+esc(label)+'</span>'+
-    '<svg class="cf-auth-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>'+
+    'aria-expanded="'+(cfAuthState.menuOpen?"true":"false")+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
+    cfAuthAvatarInner(u,"cf-auth-ava")+'</button>'+
     (cfAuthState.menuOpen?
      '<div class="cf-auth-menu" role="menu">'+
      '<div class="cf-auth-menu-head">'+cfAuthAvatarInner(u,"cf-auth-ava lg")+
