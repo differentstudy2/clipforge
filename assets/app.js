@@ -826,6 +826,8 @@ function applyLanguage(lang){
   if(typeof updateSeo==="function") updateSeo(typeof currentPage!=="undefined"?currentPage:"home");
   if(typeof renderUpdates==="function") renderUpdates();
   if(typeof renderStudio==="function") renderStudio();
+  if(typeof renderAuthHeader==="function") renderAuthHeader();
+  if(typeof renderAuthPage==="function") renderAuthPage();
   if(typeof syncTheme==="function") syncTheme();
 }
 
@@ -885,8 +887,8 @@ var state={
 var ffmpeg=null, ffmpegReady=false, ffLogs=[];
 
 /* ---------- routing ---------- */
-var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro","ytup","studio","all-tools","updates","results","download","guide","about","privacy","terms","contact","disclaimer","cookies"];
-var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","ringtone":"ringtone-maker","audiomerge":"audio-merger","bass":"bass-booster","imgresize":"image-resizer","qr":"qr-code-generator","pdf2img":"pdf-to-image","img2pdf":"image-to-pdf","filters":"video-filters","meme":"meme-maker","intro":"intro-maker","ytup":"youtube-uploader","studio":"studio","all-tools":"all-tools","updates":"updates","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy"};
+var PAGES=["home","split","compress","gif","audio","convert","merge","vertical","soundtrack","watermark","rotate","volume","loop","reverse","fade","frames","trim","crop","resize","mute","text","thumbnail","slideshow","screen","webcam","voice","mp4mp3","movmp4","webmmp4","gifmp4","compressmp4","speed","addmusic","subtitles","imgcompress","ringtone","audiomerge","bass","imgresize","qr","pdf2img","img2pdf","filters","meme","intro","ytup","studio","all-tools","updates","results","download","guide","about","privacy","terms","contact","disclaimer","cookies","login","signup"];
+var PAGE_SLUGS={"home":"","split":"video-splitter","compress":"video-compressor","gif":"gif-maker","audio":"audio-cutter","convert":"format-converter","merge":"video-merge","vertical":"blur-background","soundtrack":"replace-audio","watermark":"watermark","rotate":"rotate-flip","volume":"volume-adjust","loop":"video-loop","reverse":"reverse-video","fade":"fade-in-out","frames":"frame-extractor","trim":"video-trimmer","crop":"crop-video","resize":"resize-video","mute":"mute-video","text":"add-text","thumbnail":"thumbnail-maker","slideshow":"slideshow-maker","screen":"screen-recorder","webcam":"webcam-recorder","voice":"voice-changer","mp4mp3":"mp4-to-mp3","movmp4":"mov-to-mp4","webmmp4":"webm-to-mp4","gifmp4":"gif-to-mp4","compressmp4":"compress-mp4","speed":"video-speed-changer","addmusic":"add-music-to-video","subtitles":"add-subtitles","imgcompress":"image-compressor","ringtone":"ringtone-maker","audiomerge":"audio-merger","bass":"bass-booster","imgresize":"image-resizer","qr":"qr-code-generator","pdf2img":"pdf-to-image","img2pdf":"image-to-pdf","filters":"video-filters","meme":"meme-maker","intro":"intro-maker","ytup":"youtube-uploader","studio":"studio","all-tools":"all-tools","updates":"updates","guide":"guide","about":"about","privacy":"privacy-policy","terms":"terms-of-service","contact":"contact","disclaimer":"disclaimer","cookies":"cookie-policy","login":"login","signup":"signup"};
 /* Studio screens are separate pages/URLs (v2.6.0): /studio/ is the
    editor, /studio/dashboard|publish|analytics|calendar|account|export/
    are their own folder pages. In-app switching uses pushState so the
@@ -984,6 +986,10 @@ function go(page, push){
       if(typeof initToolAnim==="function") initToolAnim(tp, page, hasWork);
       tp.classList.remove("anim-in"); void tp.offsetWidth; tp.classList.add("anim-in");
     }
+  }
+  if(page==="login"||page==="signup"){
+    if(typeof cfAuthEnsure==="function") cfAuthEnsure();
+    if(typeof renderAuthPage==="function") renderAuthPage(page);
   }
   if(typeof cfTrackTool==="function") cfTrackTool(page);
   window.scrollTo({top:0,left:0,behavior:"instant"});
@@ -6366,6 +6372,9 @@ function updateSeo(page){
       account:"stAccount",export:"stExport"}[sv];
     title=(svKey?stT(svKey)+" — MdjMiah Studio":stT("stSeoTitle"))+" | "+u.brand;
     desc=stT("stSeoDesc");
+  }else if((page==="login"||page==="signup") && typeof AUTH_UI!=="undefined" && AUTH_UI){
+    title=authUi()[page==="login"?"seoLoginT":"seoSignupT"]+" | "+u.brand;
+    desc=authUi()[page==="login"?"seoLoginD":"seoSignupD"];
   }else if(page==="updates" && typeof UPD_UI!=="undefined" && UPD_UI){
     title=updUi().seoTitle+" | "+u.brand;
     desc=updUi().seoDesc;
@@ -13143,7 +13152,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.3.0";
+var APP_VERSION="3.4.0";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13229,6 +13238,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.4.0","2026-12-16","design",{
+  bn:["সারা সাইটে একটাই account — header-এ Login / profile ছবি","এখন ClipForge-এর সব জায়গায় একটাই login: main site-এর header-এর একদম ডানদিকে Login বোতাম, sign-in থাকলে profile ছবি ও নাম — চাপলেই Account, MdjMiah Studio আর Sign out। Tool page, Studio আর Account page — সব একই Firebase session-এ sync, এক জায়গায় sign out করলে সব জায়গায় সঙ্গে সঙ্গে। নতুন /login/ আর /signup/ page: Google বা email দিয়ে sign in, নতুন account, password ভুলে গেলে reset email — sign-in-এর পর আগের page-এই ফিরে যাবেন। Account ঐচ্ছিকই থাকছে: tool আগের মতোই account ছাড়া ফ্রি, media কখনো upload হয় না।"],
+  en:["One account across the whole site — Login / profile photo in the header","ClipForge now has one login everywhere: a Login button at the far right of the main header, and when you are signed in your profile photo and name with Account, MdjMiah Studio and Sign out. Tool pages, the Studio and the Account page all share one Firebase session — sign out anywhere and it applies everywhere at once. New /login/ and /signup/ pages: Google or email sign-in, create an account, and a password-reset email if you forget it — after signing in you return to the page you came from. The account stays optional: tools remain free without one, and media never uploads."],
+  hi:["पूरी site पर एक ही account — header में Login / profile photo","ClipForge में अब हर जगह एक ही login है: main header के बिल्कुल दाएँ Login बटन, और sign-in होने पर profile photo व नाम के साथ Account, MdjMiah Studio और Sign out। Tool page, Studio और Account page — सब एक ही Firebase session में sync, कहीं से sign out करें तो हर जगह तुरंत। नए /login/ और /signup/ page: Google या email से sign in, नया account, password भूलने पर reset email — sign-in के बाद उसी page पर वापस आएँगे जहाँ से आए थे। Account वैकल्पिक ही है: tool पहले की तरह बिना account मुफ़्त, media कभी upload नहीं होती।"]}],
  ["3.3.0","2026-12-16","design",{
   bn:["Account page studio quality-তে","MdjMiah Studio-র Account page এখন Publish আর Analytics-এর মতোই সাজানো: ওপরে profile card (ছবি, নাম, email, cloud project, প্রিয় tool আর সাম্প্রতিক tool-এর আসল সংখ্যা), Google বা email দিয়ে sign in, নাম বদলানো, cloud project-এর card থেকে খোলা বা মোছা, প্রিয় ও সাম্প্রতিক tool, Studio settings (ভাষা, theme, default aspect, export quality — account-এ save থাকে), connected YouTube channel-এর অবস্থা, গোপনীয়তার কথা (media কখনো upload হয় না), আর confirm করে সব cloud data মোছার Danger zone। Plan ও storage এখনো সৎভাবে 'শীঘ্রই'।"],
   en:["Account page, studio quality","The MdjMiah Studio Account page now matches Publish and Analytics: a profile card on top (photo, name, email, real counts of cloud projects, favourites and recent tools), Google or email sign-in, name editing, cloud project cards to open or delete, favourite and recent tools, Studio settings (language, theme, default aspect, export quality — saved to your account), connected YouTube channel status, a plain privacy note (media never uploads), and a Danger zone to delete all cloud data with confirmation. Plan and storage stay honestly 'Upcoming'."],
@@ -16036,8 +16049,11 @@ function cfOnUser(u){
   ST.acct.user=u?{uid:u.uid,email:u.email||"",
     name:u.displayName||"",photo:u.photoURL||""}:null;
   ST.acct.status=u?"in":"out";
+  if(typeof renderAuthHeader==="function") renderAuthHeader();
+  if(typeof renderAuthPage==="function") renderAuthPage();
   if(!u){ ST.acct.profile=null; ST.acct.projects=[]; ST.acct.cloudId="";
     renderStudio(); return; }
+  if(typeof cfAuthAfterSignIn==="function") cfAuthAfterSignIn();
   cfLoadProfile().then(cfLoadProjects).then(function(){
     if(ST.screen==="account"||ST.dash) renderStudio();
   }).catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
@@ -19145,6 +19161,299 @@ function stAnalyticsHtml(){
   return h;
 }
 
+
+/* ===== site-wide account sync (v3.4.0) =====
+   One Firebase auth session (clipforge-f71da) shared by the main
+   header, every tool page, the MdjMiah Studio header avatar and the
+   Account page. The SDK lazy-loads after first paint (idle), so
+   pages stay fast; the header reserves a fixed slot so there is no
+   layout shift while the session resolves. /login/ and /signup/ are
+   real pages; after sign-in the user returns to ?next= (same-origin
+   path only) or the Studio account page. */
+var AUTH_UI={
+ en:{login:"Login",signup:"Sign up",account:"Account",studio:"MdjMiah Studio",
+  signOut:"Sign out",signedInAs:"Signed in as",
+  loginT:"Welcome back",loginSub:"Sign in to sync cloud projects, favourite tools and Studio settings across ClipForge.",
+  signupT:"Create your account",signupSub:"One free account for ClipForge and MdjMiah Studio — cloud projects, favourite tools and settings stay in sync.",
+  google:"Continue with Google",or:"or with email",name:"Your name",email:"Email",
+  pass:"Password",passHint:"At least 6 characters.",forgot:"Forgot password?",
+  noAccount:"New to ClipForge?",haveAccount:"Already have an account?",
+  resetSent:"Password reset email sent — check your inbox.",
+  signedIn:"You are signed in.",continueBtn:"Continue",checking:"Checking your session…",
+  privacy:"Media files are never uploaded. Your account only syncs project data, favourites and settings.",
+  seoLoginT:"Login — ClipForge Account",seoLoginD:"Sign in to ClipForge with Google or email to sync cloud projects, favourite tools and MdjMiah Studio settings. Tools stay free without an account.",
+  seoSignupT:"Sign up — Free ClipForge Account",seoSignupD:"Create a free ClipForge account with Google or email: cloud projects, favourite tools and MdjMiah Studio settings in sync. Media never uploads.",
+  errGeneric:"Sign-in failed. Please try again.",
+  errEmail:"That email address does not look right.",
+  errPass:"Password must be at least 6 characters.",
+  errCred:"Email or password is incorrect.",
+  errInUse:"An account with this email already exists — try logging in.",
+  errNoUser:"No account found for this email — create one first.",
+  errPopup:"The Google sign-in window was closed before finishing.",
+  errNetwork:"Network problem — check your connection and try again.",
+  errMany:"Too many attempts. Wait a little, then try again."},
+ bn:{login:"Login",signup:"Sign up",account:"Account",studio:"MdjMiah Studio",
+  signOut:"Sign out",signedInAs:"Sign in করা আছে",
+  loginT:"আবার স্বাগতম",loginSub:"Cloud project, প্রিয় tool আর Studio settings সারা ClipForge-এ sync করতে sign in করুন।",
+  signupT:"Account তৈরি করুন",signupSub:"ClipForge আর MdjMiah Studio-র জন্য একটাই ফ্রি account — cloud project, প্রিয় tool আর settings sync থাকবে।",
+  google:"Google দিয়ে চালিয়ে যান",or:"অথবা email দিয়ে",name:"আপনার নাম",email:"Email",
+  pass:"Password",passHint:"কমপক্ষে ৬ অক্ষর।",forgot:"Password ভুলে গেছেন?",
+  noAccount:"ClipForge-এ নতুন?",haveAccount:"আগেই account আছে?",
+  resetSent:"Password reset email পাঠানো হয়েছে — inbox দেখুন।",
+  signedIn:"আপনি sign in করা আছেন।",continueBtn:"চালিয়ে যান",checking:"Session দেখা হচ্ছে…",
+  privacy:"Media ফাইল কখনো upload হয় না। Account শুধু project-এর তথ্য, প্রিয় tool আর settings sync করে।",
+  seoLoginT:"Login — ClipForge Account",seoLoginD:"Google বা email দিয়ে ClipForge-এ sign in করুন: cloud project, প্রিয় tool আর MdjMiah Studio settings sync থাকবে। Account ছাড়াও tool ফ্রি।",
+  seoSignupT:"Sign up — ফ্রি ClipForge Account",seoSignupD:"Google বা email দিয়ে ফ্রি ClipForge account তৈরি করুন: cloud project, প্রিয় tool আর MdjMiah Studio settings sync থাকবে। Media কখনো upload হয় না।",
+  errGeneric:"Sign-in হয়নি। আবার চেষ্টা করুন।",
+  errEmail:"Email ঠিকানাটা ঠিক মনে হচ্ছে না।",
+  errPass:"Password কমপক্ষে ৬ অক্ষরের হতে হবে।",
+  errCred:"Email বা password ভুল।",
+  errInUse:"এই email-এ আগেই account আছে — login করে দেখুন।",
+  errNoUser:"এই email-এ account পাওয়া যায়নি — আগে তৈরি করুন।",
+  errPopup:"Google sign-in window শেষ হওয়ার আগেই বন্ধ হয়ে গেছে।",
+  errNetwork:"Network-এ সমস্যা — connection দেখে আবার চেষ্টা করুন।",
+  errMany:"অনেকবার চেষ্টা হয়েছে। একটু অপেক্ষা করে আবার করুন।"},
+ hi:{login:"Login",signup:"Sign up",account:"Account",studio:"MdjMiah Studio",
+  signOut:"Sign out",signedInAs:"Sign in है",
+  loginT:"फिर से स्वागत है",loginSub:"Cloud project, पसंदीदा tool और Studio settings पूरे ClipForge में sync करने के लिए sign in करें।",
+  signupT:"Account बनाएँ",signupSub:"ClipForge और MdjMiah Studio के लिए एक मुफ़्त account — cloud project, पसंदीदा tool और settings sync रहेंगे।",
+  google:"Google से आगे बढ़ें",or:"या email से",name:"आपका नाम",email:"Email",
+  pass:"Password",passHint:"कम से कम 6 अक्षर।",forgot:"Password भूल गए?",
+  noAccount:"ClipForge पर नए हैं?",haveAccount:"पहले से account है?",
+  resetSent:"Password reset email भेजा गया — inbox देखें।",
+  signedIn:"आप sign in हैं।",continueBtn:"आगे बढ़ें",checking:"Session देखा जा रहा है…",
+  privacy:"Media फ़ाइल कभी upload नहीं होती। Account सिर्फ़ project जानकारी, पसंदीदा tool और settings sync करता है।",
+  seoLoginT:"Login — ClipForge Account",seoLoginD:"Google या email से ClipForge में sign in करें: cloud project, पसंदीदा tool और MdjMiah Studio settings sync रहेंगे। बिना account भी tool मुफ़्त हैं।",
+  seoSignupT:"Sign up — मुफ़्त ClipForge Account",seoSignupD:"Google या email से मुफ़्त ClipForge account बनाएँ: cloud project, पसंदीदा tool और MdjMiah Studio settings sync रहेंगे। Media कभी upload नहीं होती।",
+  errGeneric:"Sign-in नहीं हुआ। फिर कोशिश करें।",
+  errEmail:"Email पता सही नहीं लग रहा।",
+  errPass:"Password कम से कम 6 अक्षर का हो।",
+  errCred:"Email या password गलत है।",
+  errInUse:"इस email से पहले से account है — login करके देखें।",
+  errNoUser:"इस email से account नहीं मिला — पहले बनाएँ।",
+  errPopup:"Google sign-in window पूरा होने से पहले बंद हो गई।",
+  errNetwork:"Network समस्या — connection देखकर फिर कोशिश करें।",
+  errMany:"बहुत कोशिशें हो गईं। थोड़ा रुककर फिर करें।"},
+ es:{login:"Iniciar sesión",signup:"Crear cuenta",account:"Cuenta",studio:"MdjMiah Studio",signOut:"Cerrar sesión",signedInAs:"Sesión iniciada como",loginT:"Hola de nuevo",signupT:"Crea tu cuenta",google:"Continuar con Google",or:"o con correo",name:"Tu nombre",email:"Correo",pass:"Contraseña",passHint:"Al menos 6 caracteres.",forgot:"¿Olvidaste tu contraseña?",noAccount:"¿Nuevo en ClipForge?",haveAccount:"¿Ya tienes cuenta?",resetSent:"Correo de restablecimiento enviado — revisa tu bandeja.",signedIn:"Has iniciado sesión.",continueBtn:"Continuar",checking:"Comprobando tu sesión…"},
+ pt:{login:"Entrar",signup:"Criar conta",account:"Conta",studio:"MdjMiah Studio",signOut:"Sair",signedInAs:"Sessão iniciada como",loginT:"Bem-vindo de volta",signupT:"Crie a sua conta",google:"Continuar com Google",or:"ou com e-mail",name:"O seu nome",email:"E-mail",pass:"Palavra-passe",passHint:"Pelo menos 6 caracteres.",forgot:"Esqueceu a palavra-passe?",noAccount:"Novo no ClipForge?",haveAccount:"Já tem conta?",resetSent:"E-mail de reposição enviado — verifique a caixa de entrada.",signedIn:"Sessão iniciada.",continueBtn:"Continuar",checking:"A verificar a sessão…"},
+ fr:{login:"Se connecter",signup:"Créer un compte",account:"Compte",studio:"MdjMiah Studio",signOut:"Se déconnecter",signedInAs:"Connecté en tant que",loginT:"Bon retour",signupT:"Créez votre compte",google:"Continuer avec Google",or:"ou avec e-mail",name:"Votre nom",email:"E-mail",pass:"Mot de passe",passHint:"Au moins 6 caractères.",forgot:"Mot de passe oublié ?",noAccount:"Nouveau sur ClipForge ?",haveAccount:"Vous avez déjà un compte ?",resetSent:"E-mail de réinitialisation envoyé — vérifiez votre boîte.",signedIn:"Vous êtes connecté.",continueBtn:"Continuer",checking:"Vérification de la session…"},
+ de:{login:"Anmelden",signup:"Konto erstellen",account:"Konto",studio:"MdjMiah Studio",signOut:"Abmelden",signedInAs:"Angemeldet als",loginT:"Willkommen zurück",signupT:"Konto erstellen",google:"Mit Google weiter",or:"oder mit E-Mail",name:"Ihr Name",email:"E-Mail",pass:"Passwort",passHint:"Mindestens 6 Zeichen.",forgot:"Passwort vergessen?",noAccount:"Neu bei ClipForge?",haveAccount:"Schon ein Konto?",resetSent:"E-Mail zum Zurücksetzen gesendet — Posteingang prüfen.",signedIn:"Sie sind angemeldet.",continueBtn:"Weiter",checking:"Sitzung wird geprüft…"},
+ ar:{login:"تسجيل الدخول",signup:"إنشاء حساب",account:"الحساب",studio:"MdjMiah Studio",signOut:"تسجيل الخروج",signedInAs:"مسجل الدخول باسم",loginT:"مرحبًا بعودتك",signupT:"أنشئ حسابك",google:"المتابعة عبر Google",or:"أو بالبريد الإلكتروني",name:"اسمك",email:"البريد الإلكتروني",pass:"كلمة المرور",passHint:"6 أحرف على الأقل.",forgot:"نسيت كلمة المرور؟",noAccount:"جديد على ClipForge؟",haveAccount:"لديك حساب بالفعل؟",resetSent:"تم إرسال بريد إعادة تعيين كلمة المرور — تحقق من بريدك.",signedIn:"أنت مسجل الدخول.",continueBtn:"متابعة",checking:"جارٍ التحقق من جلستك…"},
+ id:{login:"Masuk",signup:"Daftar",account:"Akun",studio:"MdjMiah Studio",signOut:"Keluar",signedInAs:"Masuk sebagai",loginT:"Selamat datang kembali",signupT:"Buat akun Anda",google:"Lanjut dengan Google",or:"atau dengan email",name:"Nama Anda",email:"Email",pass:"Kata sandi",passHint:"Minimal 6 karakter.",forgot:"Lupa kata sandi?",noAccount:"Baru di ClipForge?",haveAccount:"Sudah punya akun?",resetSent:"Email reset kata sandi terkirim — periksa kotak masuk.",signedIn:"Anda sudah masuk.",continueBtn:"Lanjut",checking:"Memeriksa sesi Anda…"},
+ ur:{login:"لاگ اِن",signup:"اکاؤنٹ بنائیں",account:"اکاؤنٹ",studio:"MdjMiah Studio",signOut:"سائن آؤٹ",signedInAs:"سائن اِن ہے",loginT:"خوش آمدید",signupT:"اپنا اکاؤنٹ بنائیں",google:"Google کے ساتھ جاری رکھیں",or:"یا email سے",name:"آپ کا نام",email:"Email",pass:"Password",passHint:"کم از کم 6 حروف۔",forgot:"Password بھول گئے؟",noAccount:"ClipForge پر نئے ہیں؟",haveAccount:"پہلے سے اکاؤنٹ ہے؟",resetSent:"Password reset email بھیج دیا گیا — inbox دیکھیں۔",signedIn:"آپ سائن اِن ہیں۔",continueBtn:"جاری رکھیں",checking:"Session دیکھا جا رہا ہے…"}
+};
+["es","pt","fr","de","ar","id","ur"].forEach(function(l){
+  Object.keys(AUTH_UI.en).forEach(function(k){
+    if(!AUTH_UI[l][k]) AUTH_UI[l][k]=AUTH_UI.en[k];
+  });
+});
+function authUi(){ return AUTH_UI[LANG]||AUTH_UI.en; }
+var cfAuthState={menuOpen:false,msg:"",msgKind:"",busy:false,redirected:false};
+function cfAuthNext(){
+  try{
+    var n=new URLSearchParams(location.search).get("next")||"";
+    if(n.charAt(0)==="/"&&n.charAt(1)!=="/"&&n.indexOf("\\")<0&&
+       !/^\/(login|signup)\b/.test(n)) return n;
+  }catch(e){}
+  return studioUrl("account");
+}
+function cfAuthLoginUrl(page){
+  var here=location.pathname;
+  var next=(here&&!/^\/(login|signup)\b/.test(here))?here:"";
+  return pageUrl(page)+(next?"?next="+encodeURIComponent(next):"");
+}
+function cfAuthInitials(u){
+  var src=((u&&(u.name||u.email))||"M").trim();
+  var parts=src.split(/[\s@.]+/).filter(Boolean);
+  return ((parts[0]&&parts[0][0])||"M")+((parts[1]&&parts[1][0])||"");
+}
+function cfAuthAvatarInner(u,cls){
+  if(u&&u.photo) return '<img class="'+cls+'" src="'+esc(u.photo)+
+    '" alt="" referrerpolicy="no-referrer" />';
+  return '<span class="'+cls+' cf-auth-ini" aria-hidden="true">'+
+    esc(cfAuthInitials(u).toUpperCase())+'</span>';
+}
+function renderAuthHeader(){
+  var host=$("cf-auth"); if(!host) return;
+  var u=ST.acct&&ST.acct.user, a=authUi();
+  if(!u){
+    cfAuthState.menuOpen=false;
+    host.innerHTML='<a class="cf-auth-login" href="'+esc(cfAuthLoginUrl("login"))+'">'+
+      esc(a.login)+'</a>';
+    return;
+  }
+  var label=u.name||u.email||a.account;
+  host.innerHTML=
+    '<button type="button" class="cf-auth-btn" id="cf-auth-btn" aria-haspopup="menu" '+
+    'aria-expanded="'+(cfAuthState.menuOpen?"true":"false")+'" aria-label="'+esc(label)+'">'+
+    cfAuthAvatarInner(u,"cf-auth-ava")+
+    '<span class="cf-auth-name">'+esc(label)+'</span>'+
+    '<svg class="cf-auth-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>'+
+    (cfAuthState.menuOpen?
+     '<div class="cf-auth-menu" role="menu">'+
+     '<div class="cf-auth-menu-head">'+cfAuthAvatarInner(u,"cf-auth-ava lg")+
+     '<span><b>'+esc(label)+'</b><small>'+esc(u.email||a.signedInAs)+'</small></span></div>'+
+     '<a role="menuitem" href="'+studioUrl("account")+'">'+esc(a.account)+'</a>'+
+     '<a role="menuitem" href="'+studioUrl("editor")+'">'+esc(a.studio)+'</a>'+
+     '<button type="button" role="menuitem" id="cf-auth-signout">'+esc(a.signOut)+'</button>'+
+     '</div>':"");
+  var btn=$("cf-auth-btn");
+  if(btn) btn.addEventListener("click",function(ev){
+    ev.stopPropagation();
+    cfAuthState.menuOpen=!cfAuthState.menuOpen;
+    renderAuthHeader();
+  });
+  var so=$("cf-auth-signout");
+  if(so) so.addEventListener("click",function(){ cfAuthSignOut(); });
+}
+document.addEventListener("click",function(ev){
+  if(cfAuthState.menuOpen&&!(ev.target.closest&&ev.target.closest("#cf-auth"))){
+    cfAuthState.menuOpen=false; renderAuthHeader();
+  }
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&cfAuthState.menuOpen){
+    cfAuthState.menuOpen=false; renderAuthHeader();
+  }
+});
+function cfAuthEnsure(){
+  if(ST.acct.status==="idle"){
+    ST.acct.status="loading";
+    cfFbInit().then(function(ok){
+      if(!ok&&ST.acct.status==="loading") ST.acct.status="out";
+      renderAuthHeader(); renderAuthPage();
+    });
+  }
+}
+function cfAuthSignOut(){
+  cfAuthState.menuOpen=false;
+  cfFbInit().then(function(ok){
+    if(ok&&cfFb.auth) return cfFb.auth.signOut();
+  }).then(function(){
+    ST.acct.user=null; ST.acct.status="out";
+    renderAuthHeader(); renderAuthPage(); renderStudio();
+  }).catch(function(){});
+}
+function cfAuthErr(e){
+  var a=authUi(), code=(e&&e.code)||"";
+  if(/invalid-email/.test(code)) return a.errEmail;
+  if(/weak-password/.test(code)) return a.errPass;
+  if(/email-already-in-use/.test(code)) return a.errInUse;
+  if(/user-not-found/.test(code)) return a.errNoUser;
+  if(/wrong-password|invalid-credential|invalid-login-credentials/.test(code)) return a.errCred;
+  if(/popup-closed|cancelled-popup/.test(code)) return a.errPopup;
+  if(/network/.test(code)) return a.errNetwork;
+  if(/too-many-requests/.test(code)) return a.errMany;
+  return a.errGeneric;
+}
+function cfAuthMsg(m,kind){
+  cfAuthState.msg=m||""; cfAuthState.msgKind=kind||"";
+  renderAuthPage();
+}
+function cfAuthAfterSignIn(){
+  var p=(typeof currentPage!=="undefined")?currentPage:"";
+  if((p==="login"||p==="signup")&&!cfAuthState.redirected){
+    cfAuthState.redirected=true;
+    var next=cfAuthNext();
+    setTimeout(function(){ location.assign(next); },350);
+  }
+}
+function authPageHtml(mode){
+  var a=authUi(), u=ST.acct&&ST.acct.user;
+  var isLogin=mode==="login";
+  var head='<div class="auth-hero"><span class="auth-mark" aria-hidden="true">'+
+    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>'+
+    '<h1>'+esc(isLogin?a.loginT:a.signupT)+'</h1><p>'+esc(isLogin?a.loginSub:a.signupSub)+'</p></div>';
+  if(u){
+    return '<div class="auth-wrap">'+head+
+     '<section class="auth-card auth-done">'+cfAuthAvatarInner(u,"cf-auth-ava xl")+
+     '<b>'+esc(u.name||u.email||a.account)+'</b><small>'+esc(u.email||"")+'</small>'+
+     '<p>'+esc(a.signedIn)+'</p>'+
+     '<a class="btn btn-primary auth-submit" href="'+esc(cfAuthNext())+'">'+esc(a.continueBtn)+'</a>'+
+     '<button type="button" class="btn btn-ghost auth-submit" id="auth-signout">'+esc(a.signOut)+'</button>'+
+     '</section><p class="auth-privacy">'+esc(a.privacy)+'</p></div>';
+  }
+  var msg=cfAuthState.msg?
+    '<p class="auth-msg '+(cfAuthState.msgKind==="ok"?"ok":"err")+'" role="alert">'+
+    esc(cfAuthState.msg)+'</p>':"";
+  return '<div class="auth-wrap">'+head+
+   '<section class="auth-card">'+msg+
+   '<button type="button" class="btn btn-ghost auth-google" id="auth-google"'+
+   (cfAuthState.busy?" disabled":"")+'>'+
+   '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'+
+   esc(a.google)+'</button>'+
+   '<div class="auth-or"><span>'+esc(a.or)+'</span></div>'+
+   '<form id="auth-form" novalidate>'+
+   (isLogin?"":'<label class="auth-fld"><span>'+esc(a.name)+'</span>'+
+     '<input type="text" id="auth-name" autocomplete="name" /></label>')+
+   '<label class="auth-fld"><span>'+esc(a.email)+'</span>'+
+   '<input type="email" id="auth-email" autocomplete="email" required /></label>'+
+   '<label class="auth-fld"><span>'+esc(a.pass)+'</span>'+
+   '<input type="password" id="auth-pass" autocomplete="'+
+   (isLogin?"current-password":"new-password")+'" required />'+
+   (isLogin?"":'<small>'+esc(a.passHint)+'</small>')+'</label>'+
+   (isLogin?'<button type="button" class="auth-forgot" id="auth-forgot">'+esc(a.forgot)+'</button>':"")+
+   '<button type="submit" class="btn btn-primary auth-submit" id="auth-submit"'+
+   (cfAuthState.busy?" disabled":"")+'>'+esc(isLogin?a.login:a.signup)+'</button>'+
+   '</form>'+
+   '<p class="auth-switch">'+esc(isLogin?a.noAccount:a.haveAccount)+' '+
+   '<a href="'+esc(cfAuthLoginUrl(isLogin?"signup":"login"))+'">'+
+   esc(isLogin?a.signup:a.login)+'</a></p>'+
+   '</section><p class="auth-privacy">'+esc(a.privacy)+'</p></div>';
+}
+function renderAuthPage(mode){
+  var p=mode||((typeof currentPage!=="undefined")?currentPage:"");
+  if(p!=="login"&&p!=="signup") return;
+  var host=$("page-"+p); if(!host) return;
+  var keep={};
+  ["auth-name","auth-email","auth-pass"].forEach(function(id){
+    var el=$(id); if(el) keep[id]=el.value;
+  });
+  host.innerHTML=authPageHtml(p);
+  Object.keys(keep).forEach(function(id){
+    var el=$(id); if(el&&keep[id]) el.value=keep[id];
+  });
+  var g=$("auth-google");
+  if(g) g.addEventListener("click",function(){
+    cfAuthState.busy=true; cfAuthMsg("","");
+    cfFbInit().then(function(ok){
+      if(!ok) throw new Error("load");
+      return cfFb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    }).catch(function(e){ cfAuthState.busy=false; cfAuthMsg(cfAuthErr(e),"err"); });
+  });
+  var form=$("auth-form");
+  if(form) form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var email=(($("auth-email")||{}).value||"").trim();
+    var pass=($("auth-pass")||{}).value||"";
+    var name=(($("auth-name")||{}).value||"").trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ cfAuthMsg(authUi().errEmail,"err"); return; }
+    if(pass.length<6){ cfAuthMsg(authUi().errPass,"err"); return; }
+    cfAuthState.busy=true; cfAuthMsg("","");
+    cfFbInit().then(function(ok){
+      if(!ok) throw new Error("load");
+      return p==="signup"
+        ? cfFb.auth.createUserWithEmailAndPassword(email,pass)
+        : cfFb.auth.signInWithEmailAndPassword(email,pass);
+    }).then(function(cred){
+      if(p==="signup"&&name&&cred&&cred.user&&cred.user.updateProfile)
+        return cred.user.updateProfile({displayName:name});
+    }).catch(function(e){ cfAuthState.busy=false; cfAuthMsg(cfAuthErr(e),"err"); });
+  });
+  var fg=$("auth-forgot");
+  if(fg) fg.addEventListener("click",function(){
+    var email=(($("auth-email")||{}).value||"").trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ cfAuthMsg(authUi().errEmail,"err"); return; }
+    cfFbInit().then(function(ok){
+      if(!ok) throw new Error("load");
+      return cfFb.auth.sendPasswordResetEmail(email);
+    }).then(function(){ cfAuthMsg(authUi().resetSent,"ok"); })
+    .catch(function(e){ cfAuthMsg(cfAuthErr(e),"err"); });
+  });
+  var so=$("auth-signout");
+  if(so) so.addEventListener("click",function(){ cfAuthSignOut(); });
+}
+
 collectI18n();
 syncTheme();
 initTools();
@@ -19164,6 +19473,11 @@ go((initHash==="results"||initHash==="download") ? initHash : initPage, false);
 if(initStudioView&&initHash!=="results"&&initHash!=="download")
   stGo(initStudioView,false);
 /* first render done: fade out the boot skeleton */
+if(typeof renderAuthHeader==="function") renderAuthHeader();
+if(typeof cfAuthEnsure==="function"){
+  if(window.requestIdleCallback) requestIdleCallback(function(){ cfAuthEnsure(); },{timeout:2500});
+  else setTimeout(function(){ cfAuthEnsure(); },900);
+}
 window.__cfBooted=true;
 var cfBoot=document.getElementById("cf-boot");
 if(cfBoot){ cfBoot.classList.add("cfb-done");

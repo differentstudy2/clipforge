@@ -142,6 +142,20 @@ not deployed).
 
 ## What's new in this update
 
+- **Site-wide account sync** (v3.4.0, 2026-12-16): one Firebase
+  auth session (clipforge-f71da) everywhere — main header far
+  right shows Login when signed out, profile photo/initials +
+  name dropdown (Account / MdjMiah Studio / Sign out) when
+  signed in; tool pages, Studio header avatar and Account page
+  share the session, sign-out applies instantly everywhere.
+  SDK lazy-loads on idle after first paint; header slot is
+  reserved (no layout shift). New `/login/` and `/signup/`
+  pages: Google + email/password, create account, forgot
+  password (reset email), real Firebase error messages,
+  redirect back to `?next=` (same-origin only) or Studio
+  account. Links in mega menu + footer, sitemap 64 URLs.
+  10-language core labels. Cache `?v=20261216-authsync`,
+  SW `clipforge-shell-v3.4.0`.
 - **Account Pro** (v3.3.0, 2026-12-16):
   `/studio/account/` rebuilt studio-quality in the Publish v2 /
   Analytics Pro design system (existing CSS variables, light/dark,

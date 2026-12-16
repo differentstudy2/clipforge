@@ -45,7 +45,7 @@ html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
 #cf-boot.cfb-done{opacity:0;pointer-events:none}
 </style>
 <noscript><style>#cf-boot{display:none!important}</style></noscript>
-<link rel="stylesheet" href="../assets/app.css?v=20261216-accountpro" />
+<link rel="stylesheet" href="../assets/app.css?v=20261216-authsync" />
 </head>
 <body>
 <div id="cf-boot" role="status" aria-label="ClipForge loading"><div class="cfb-brand"><span class="cfb-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>ClipForge</div><div class="cfb-skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="cfb-bar" aria-hidden="true"><i></i></div></div>
@@ -72,6 +72,8 @@ html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
       <button class="tab" data-page="all-tools" role="tab">সব টুল</button>
       <button class="tab" data-page="guide" role="tab">গাইড</button>
       <button class="tab" data-page="updates" role="tab">আপডেট</button>
+      <button class="tab" data-page="login" role="tab">Login</button>
+      <button class="tab" data-page="signup" role="tab">Sign up</button>
     </div>
     </div>
     </div>
@@ -103,6 +105,7 @@ html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
       </button>
     </div>
+    <div class="cf-auth" id="cf-auth" aria-live="polite"><span class="cf-auth-skel" aria-hidden="true"></span></div>
   </nav>
 </header>
 
@@ -1278,6 +1281,8 @@ html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
     </article>
   </section>
 
+  <section class="page" id="page-login"></section>
+  <section class="page" id="page-signup"></section>
 </main>
 
 <footer>
@@ -1319,6 +1324,8 @@ html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
               <li><a href="../about/" data-i18n="pageAbout">আমাদের সম্পর্কে</a></li>
               <li><a href="../updates/" data-i18n="pageUpdates">আপডেট</a></li>
               <li><a href="../contact/" data-i18n="pageContact">যোগাযোগ</a></li>
+              <li><a href="../login/">Login</a></li>
+              <li><a href="../signup/">Sign up</a></li>
             </ul>
           </nav>
           <nav class="foot-col" aria-label="আইনি">
@@ -1332,7 +1339,7 @@ html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
           </nav>
         </div>
         <div class="foot-base">
-          <span class="foot-ver" id="foot-ver">ClipForge v2.7.1</span>
+          <span class="foot-ver" id="foot-ver">ClipForge v3.4.0</span>
           <span data-i18n="footRights">© ২০২৬ ClipForge</span>
           <span>ইঞ্জিন: FFmpeg (WebAssembly)</span>
           <span class="langs">বাংলা · English · हिन्दी</span>
@@ -1344,6 +1351,6 @@ html[data-theme="dark"] #cf-boot{background:#0d1117;color:#eef2f6}
 </footer>
 
 <script>window.CLIPFORGE_PAGE="privacy";</script>
-<script src="../assets/app.js?v=20261216-accountpro" defer></script>
+<script src="../assets/app.js?v=20261216-authsync" defer></script>
 </body>
 </html>
