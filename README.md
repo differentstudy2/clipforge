@@ -142,6 +142,27 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio header/avatar fix + full page audit** (v3.4.1,
+  2026-12-16): owner screenshot — signed in on Account but the
+  topbar/avatar was missing. Root cause: the rail's active-item
+  `scrollIntoView` scrolled the document, pushing the header
+  off-screen on Account/Analytics/Calendar; Publish tab/publish
+  jumps did the same. Rail and screen containers now scroll
+  internally only, document scroll resets after studio render,
+  and `html` is locked in studio mode. Auth resolution now
+  re-renders the Studio on every screen (avatar was stale on
+  Editor/Publish/Analytics/Calendar/Export), signed-out header
+  shows a Login pill (next = current studio page), signed-in
+  shows photo/initials + name. Audit of editor/dashboard/
+  publish/analytics/calendar/account/export + login/signup +
+  main header (render sim guest+signed, 9 editor panels,
+  bn/hi/ar/ur/de, duplicate ids, tag balance, binding scan)
+  also fixed: Settings export-quality select was unbound
+  (now wired to `ST.exportQuality` 720p/1080p, selected state,
+  project settings applied on load), topbar clipping at narrow
+  widths, props slide-over wider than small phones. Cache
+  `?v=20261216-headerfix`, SW `clipforge-shell-v3.4.1`.
+
 - **Site-wide account sync** (v3.4.0, 2026-12-16): one Firebase
   auth session (clipforge-f71da) everywhere — main header far
   right shows Login when signed out, profile photo/initials +

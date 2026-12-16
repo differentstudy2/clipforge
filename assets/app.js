@@ -13152,7 +13152,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.4.0";
+var APP_VERSION="3.4.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13238,6 +13238,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.4.1","2026-12-16","fix",{
+  bn:["Studio header ও avatar ঠিক করা + সব page যাচাই","MdjMiah Studio-র প্রতিটা screen-এ (Editor, Dashboard, Publish, Analytics, Calendar, Account, Export) header এখন সবসময় ওপরে থাকে — brand, Dashboard/Editor/Publish, Export, ভাষা, theme আর ডানদিকে আপনার profile ছবি ও নাম; sign-in না থাকলে Login বোতাম। আগে Account-এর মতো নিচের rail item খুললে পুরো page scroll হয়ে header হারিয়ে যেত, আর sign-in শেষ হলেও Editor/Publish-এ avatar বদলাত না — দুটোই ঠিক করা হয়েছে। সঙ্গে Settings-এর export quality বাছাই এখন সত্যিই save থাকে, সরু screen-এ header-এর কোনো অংশ কাটে না, আর সব Studio page, Login/Sign up ও main header যাচাই করে bug ঠিক করা হয়েছে।"],
+  en:["Studio header + avatar fix, every page audited","The MdjMiah Studio header now stays pinned on every screen (Editor, Dashboard, Publish, Analytics, Calendar, Account, Export) — brand, Dashboard/Editor/Publish, Export, language, theme and your profile photo and name at the far right, or a Login button when signed out. Opening a low rail item like Account used to scroll the whole page and hide the header, and the avatar did not refresh on Editor/Publish after sign-in — both fixed. The Settings export-quality choice now really saves, nothing in the header clips on narrow screens, and every Studio page plus Login/Sign up and the main header was audited and fixed."],
+  hi:["Studio header व avatar ठीक, हर page जाँच","MdjMiah Studio का header अब हर screen (Editor, Dashboard, Publish, Analytics, Calendar, Account, Export) पर ऊपर रहता है — brand, Dashboard/Editor/Publish, Export, भाषा, theme और बिल्कुल दाएँ आपकी profile photo व नाम; sign-in न हो तो Login बटन। पहले Account जैसा नीचे का rail item खोलने पर पूरा page scroll होकर header गायब हो जाता था, और sign-in के बाद Editor/Publish में avatar नहीं बदलता था — दोनों ठीक। Settings की export quality पसंद अब सच में save रहती है, संकरी screen पर header का कोई हिस्सा नहीं कटता, और सभी Studio page, Login/Sign up व main header जाँचकर bug ठीक किए गए।"]}],
  ["3.4.0","2026-12-16","design",{
   bn:["সারা সাইটে একটাই account — header-এ Login / profile ছবি","এখন ClipForge-এর সব জায়গায় একটাই login: main site-এর header-এর একদম ডানদিকে Login বোতাম, sign-in থাকলে profile ছবি ও নাম — চাপলেই Account, MdjMiah Studio আর Sign out। Tool page, Studio আর Account page — সব একই Firebase session-এ sync, এক জায়গায় sign out করলে সব জায়গায় সঙ্গে সঙ্গে। নতুন /login/ আর /signup/ page: Google বা email দিয়ে sign in, নতুন account, password ভুলে গেলে reset email — sign-in-এর পর আগের page-এই ফিরে যাবেন। Account ঐচ্ছিকই থাকছে: tool আগের মতোই account ছাড়া ফ্রি, media কখনো upload হয় না।"],
   en:["One account across the whole site — Login / profile photo in the header","ClipForge now has one login everywhere: a Login button at the far right of the main header, and when you are signed in your profile photo and name with Account, MdjMiah Studio and Sign out. Tool pages, the Studio and the Account page all share one Firebase session — sign out anywhere and it applies everywhere at once. New /login/ and /signup/ pages: Google or email sign-in, create an account, and a password-reset email if you forget it — after signing in you return to the page you came from. The account stays optional: tools remain free without one, and media never uploads."],
@@ -15328,6 +15332,8 @@ function stLoadProject(text){
     Object.assign(ST.brand,s.brand);
     if(ST.brand.logoName&&lf){ ST.brand.logoFile=lf; ST.brand.logoUrl=lu; }
     else { ST.brand.logoFile=null; ST.brand.logoUrl=""; } }
+  if(s.settings&&typeof cfApplySettings==="function")
+    cfApplySettings(s.settings,false);
   ST.music=s.music?{name:s.music.name,file:null,url:""}:null;
   stRememberRecent();
   ST.selClip=ST.clips.length?0:-1; ST.selText=ST.texts.length?0:-1;
@@ -16034,16 +16040,37 @@ function cfFbInit(){
 function cfUserRef(){ return cfFb.db.collection("users").doc(ST.acct.user.uid); }
 function stAvatarHtml(){
   var u=ST.acct&&ST.acct.user;
-  var label=u?(u.name||u.email||"Account"):"Account";
+  if(!u){
+    var a=(typeof authUi==="function")?authUi():{login:"Login"};
+    var href=(typeof cfAuthLoginUrl==="function")?cfAuthLoginUrl("login"):
+      pageUrl("login");
+    return '<a class="st-login-btn" id="st-avatar" href="'+esc(href)+'">'+
+      esc(a.login)+'</a>';
+  }
+  var label=u.name||u.email||"Account";
   var inner;
-  if(u&&u.photo) inner='<img src="'+esc(u.photo)+'" alt="" referrerpolicy="no-referrer" />';
-  else if(u){ var src=(u.name||u.email||"M").trim();
-    var parts=src.split(/\s+/);
-    var ini=(parts[0][0]||"M")+((parts[1]&&parts[1][0])||"");
+  if(u.photo) inner='<img src="'+esc(u.photo)+'" alt="" referrerpolicy="no-referrer" />';
+  else { var src=(u.name||u.email||"M").trim();
+    var parts=src.split(/[\s@.]+/).filter(Boolean);
+    var ini=((parts[0]&&parts[0][0])||"M")+((parts[1]&&parts[1][0])||"");
     inner='<span aria-hidden="true">'+esc(ini.toUpperCase())+'</span>'; }
-  else inner='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
-  return '<a class="st-avatar" id="st-avatar" href="'+studioUrl("account")+
-    '" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+inner+'</a>';
+  return '<a class="st-user-chip" id="st-avatar" href="'+studioUrl("account")+
+    '" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
+    '<span class="st-avatar">'+inner+'</span>'+
+    '<span class="st-user-name">'+esc(label)+'</span></a>';
+}
+function stStudioActive(){
+  var page=$("page-studio");
+  return !!(page&&page.classList&&page.classList.contains("on"));
+}
+function stScrollWrapTo(el,center){
+  /* Scroll only the screen container — never the document, or the
+     topbar (brand/pill/avatar) scrolls off-screen. */
+  if(!el) return;
+  var wrap=el.closest?el.closest(".st-screen-wrap"):null;
+  if(!wrap){ return; }
+  var top=el.offsetTop-(center?Math.max(0,(wrap.clientHeight-el.offsetHeight)/2):12);
+  wrap.scrollTo({top:Math.max(0,top),behavior:"smooth"});
 }
 function cfOnUser(u){
   ST.acct.user=u?{uid:u.uid,email:u.email||"",
@@ -16052,18 +16079,21 @@ function cfOnUser(u){
   if(typeof renderAuthHeader==="function") renderAuthHeader();
   if(typeof renderAuthPage==="function") renderAuthPage();
   if(!u){ ST.acct.profile=null; ST.acct.projects=[]; ST.acct.cloudId="";
-    renderStudio(); return; }
+    if(stStudioActive()) renderStudio(); return; }
   if(typeof cfAuthAfterSignIn==="function") cfAuthAfterSignIn();
+  /* Avatar/name in the topbar must sync on every studio screen,
+     not only Account/Dashboard. */
+  if(stStudioActive()) renderStudio();
   cfLoadProfile().then(cfLoadProjects).then(function(){
-    if(ST.screen==="account"||ST.dash) renderStudio();
+    if(stStudioActive()) renderStudio();
   }).catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
-  if(ST.screen==="account") renderStudio();
 }
 function cfAcctMsg(m,kind){
   ST.acct.msg=m||""; ST.acct.msgKind=kind||"";
-  if(ST.screen==="account"||ST.dash) renderStudio();
+  if(stStudioActive()) renderStudio();
 }
 function cfLoadProfile(){
+  if(!ST.acct.user||!cfFb.db) return Promise.resolve();
   return cfUserRef().get().then(function(doc){
     var d=doc.exists?doc.data():{};
     ST.acct.profile={name:d.name||ST.acct.user.name||"",
@@ -16083,7 +16113,7 @@ function cfSaveProfile(){
     updatedAt:new Date().toISOString()},{merge:true});
 }
 function cfLoadProjects(){
-  if(!ST.acct.user) return Promise.resolve();
+  if(!ST.acct.user||!cfFb.db) return Promise.resolve();
   return cfUserRef().collection("projects")
     .orderBy("updatedAt","desc").limit(50).get()
     .then(function(qs){
@@ -16115,7 +16145,7 @@ function cfSignInEmail(create){
   }).catch(function(){ cfAcctMsg(stT("stAcctErr"),"err"); });
 }
 function cfSaveCloud(){
-  if(!ST.acct.user){ cfAcctMsg(stT("stAcctErr"),"err"); return; }
+  if(!ST.acct.user||!cfFb.db){ cfAcctMsg(stT("stAcctErr"),"err"); return; }
   var doc=cfProjectDoc(ST.name,ST.aspect,ST.clips.length,stProjectJson());
   if(doc.data.length>900000){ cfAcctMsg(stT("stCloudErr"),"err"); return; }
   var col=cfUserRef().collection("projects");
@@ -16127,7 +16157,7 @@ function cfSaveCloud(){
   .catch(function(){ cfAcctMsg(stT("stCloudErr"),"err"); });
 }
 function cfOpenCloud(id){
-  if(!ST.acct.user) return;
+  if(!ST.acct.user||!cfFb.db) return;
   cfUserRef().collection("projects").doc(id).get().then(function(doc){
     if(!doc.exists||!stLoadProject(doc.data().data||"")){
       cfAcctMsg(stT("stCloudErr"),"err"); return;
@@ -17309,8 +17339,12 @@ function renderStudio(){
      '<h4 class="st-ai-sec">'+esc(stT("stExportSettings"))+'</h4>'+
      '<label class="st-fld"><span>'+esc(stT("stQuality"))+'</span>'+
      '<select id="st-set-quality" class="w-text">'+
-     '<option value="std">'+esc(stT("stQualityStd"))+'</option>'+
-     '<option value="high">'+esc(stT("stQualityHigh"))+'</option></select></label>'+
+     '<option value="720p"'+
+      ((ST.exportQuality==="1080p"||ST.exportQuality==="4k")?"":" selected")+'>'+
+      esc(stT("stQualityStd"))+'</option>'+
+     '<option value="1080p"'+
+      ((ST.exportQuality==="1080p"||ST.exportQuality==="4k")?" selected":"")+'>'+
+      esc(stT("stQualityHigh"))+'</option></select></label>'+
      '<h4 class="st-ai-sec">'+esc(stT("stBackground"))+'</h4>'+
      '<label class="st-fld"><span>'+esc(stT("stBgColor"))+' <b>'+esc(ST.bgColor)+'</b></span>'+
      '<input type="color" id="st-set-bgcolor" value="'+esc(ST.bgColor)+'" /></label>'+
@@ -17688,12 +17722,19 @@ function renderStudio(){
     if(ST.railScroll) railEl.scrollTop=ST.railScroll;
     var onEl=railEl.querySelector(".st-rail-btn.on");
     if(onEl){
+      /* Scroll the rail only. scrollIntoView also scrolls the
+         document, which pushed the topbar/avatar off-screen on
+         Account/Analytics/Calendar (owner screenshot v3.4.0). */
       var rTop=onEl.offsetTop, rBot=rTop+onEl.offsetHeight;
-      if(rTop<railEl.scrollTop||rBot>railEl.scrollTop+railEl.clientHeight)
-        onEl.scrollIntoView({block:"nearest"});
+      if(rTop<railEl.scrollTop) railEl.scrollTop=rTop;
+      else if(rBot>railEl.scrollTop+railEl.clientHeight)
+        railEl.scrollTop=rBot-railEl.clientHeight;
     }
     railEl.addEventListener("scroll",function(){ ST.railScroll=railEl.scrollTop; },{passive:true});
   }
+  if(document.body&&document.body.classList&&
+     document.body.classList.contains("studio-mode")&&window.scrollY)
+    window.scrollTo(0,0);
 }
 function stSeqStop(){
   ST.playing=false;
@@ -17851,8 +17892,7 @@ function stBind(page){
     $$("[data-st-pub-tabgo]",page).forEach(function(b){
       b.addEventListener("click",function(){
         stPubShowTab(b.dataset.stPubTabgo);
-        var el=page.querySelector(".st-pub2-settings");
-        if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"});
+        stScrollWrapTo(page.querySelector(".st-pub2-settings"),false);
         if(b.dataset.stPubTabgo==="youtube"){
           var c=$("yt-connect"); if(c) c.focus();
         }
@@ -17889,7 +17929,7 @@ function stBind(page){
     on("st-pub2-publish","click",function(){
       stPubShowTab("youtube");
       var run=$("ytup-run");
-      if(run){ run.scrollIntoView({behavior:"smooth",block:"center"}); run.click(); }
+      if(run){ stScrollWrapTo(run,true); run.click(); }
     });
     $$("[data-st-var-format]",page).forEach(function(b){
       b.addEventListener("click",function(){
@@ -18012,6 +18052,10 @@ function stBind(page){
     ST.showGhost=this.checked; renderStudio(); });
   on("st-set-fps","change",function(){
     ST.fps=+this.value||30; renderStudio(); });
+  on("st-set-quality","change",function(){
+    ST.exportQuality=this.value==="1080p"?"1080p":"720p";
+    if(ST.acct.settings) ST.acct.settings.quality=ST.exportQuality;
+    renderStudio(); });
   on("st-acct-google","click",cfSignInGoogle);
   on("st-acct-signin","click",function(){ cfSignInEmail(false); });
   on("st-acct-signup","click",function(){ cfSignInEmail(true); });

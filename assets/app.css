@@ -4155,3 +4155,44 @@ body.studio-mode .st-app .st-studio{height:100dvh;min-height:0;
  .cf-auth-login{padding:8px 14px}
  .cf-auth-menu{width:min(264px,86vw)}
 }
+
+/* ===== Studio header/avatar fix + page audit (v3.4.1) =====
+   Owner screenshot: signed in on Account but topbar/avatar missing —
+   rail scrollIntoView scrolled the document. JS now scrolls the rail
+   and screen containers only; CSS locks html too and keeps every
+   topbar item (brand, pill, Export, language, theme, avatar/Login)
+   visible at narrow widths. */
+html:has(body.studio-mode){height:100dvh;overflow:hidden}
+.st-app .st-topbar{overflow:visible}
+.st-app .st-topbar>*{min-width:0}
+.st-login-btn{flex:0 0 auto;display:inline-flex;align-items:center;
+ justify-content:center;min-height:38px;padding:8px 18px;border-radius:999px;
+ background:linear-gradient(135deg,#ff9a3c,#ff6a00);color:#1a0e05;
+ font-weight:800;text-decoration:none;white-space:nowrap}
+.st-login-btn:hover{filter:brightness(1.06)}
+.st-login-btn:focus-visible{outline:2px solid rgba(255,122,24,.75);
+ outline-offset:2px}
+.st-user-chip{flex:0 1 auto;display:inline-flex;align-items:center;gap:8px;
+ min-height:42px;padding:3px 12px 3px 3px;border:1px solid var(--st-line);
+ border-radius:999px;background:var(--st-panel2);color:var(--st-ink);
+ font-weight:700;text-decoration:none;max-width:220px}
+.st-user-chip:hover{border-color:var(--st-org,#ff7a18)}
+.st-user-chip:focus-visible{outline:2px solid rgba(255,122,24,.75);
+ outline-offset:2px}
+.st-user-chip .st-avatar{margin:0}
+.st-user-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ font-size:14px}
+.st-app .st-name{text-align:start}
+.st-app .st-props{max-width:92vw}
+@media(max-width:1180px){
+ .st-brand-sub{display:none}
+ .st-app .st-name{flex:0 1 120px}
+ .st-lang{max-width:118px}
+ .st-user-name{display:none}
+ .st-user-chip{padding:3px;max-width:44px}
+ .st-back{white-space:nowrap}
+}
+@media(max-width:900px){
+ .st-app .st-name{flex:1 1 90px}
+ .st-lang{max-width:96px}
+}
