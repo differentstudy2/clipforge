@@ -142,6 +142,30 @@ not deployed).
 
 ## What's new in this update
 
+- **Publish centre v2 design** (v3.2.0, 2026-12-16):
+  `/studio/publish/` rebuilt same-to-same from the owner's
+  `clipforge-publish-centre-v2.html` design file (no Tailwind CDN;
+  existing CSS variables, light/dark): hero + Back to Editor, four
+  stat cards (Scheduled, Published this week, Channels, Current
+  project — real counts/state), Connected channels 2-column cards
+  with honest status chips (YouTube real Connected/Connect;
+  Facebook/Instagram Meta review, TikTok audit, X developer app —
+  Upcoming, manual posting), New publish card (aspect preview with
+  the queued video, title/caption synced with the YouTube form,
+  platform selection chips, schedule/thumbnail state, OK/Check
+  checks, Save draft = project JSON, Schedule = calendar, Publish =
+  the real YouTube upload), Platform settings tabs
+  (YouTube/Facebook/Instagram/TikTok/X; YouTube pane = the full
+  embedded publish form + Shorts phone preview + API note, other
+  panes = use-main toggle, caption with character count, format,
+  aspect, location/page/visibility, hashtags, copy-caption and a
+  phone preview — variant prep saved in the project, honestly
+  Upcoming), right rail with this week's calendar strip (today
+  highlighted, scheduled days marked) and the live Queue
+  (uploading progress, scheduled, recently published; labelled
+  example rows only when empty). All v3.1.0 publish functionality
+  kept. Cache `?v=20261216-publishv2`, SW `clipforge-shell-v3.2.0`.
+
 - **Publish centre ready** (v3.1.0, 2026-12-16):
   `/studio/publish/` is now the complete publish flow. The YouTube
   Uploader engine/form is embedded in the Studio Publish screen
@@ -1233,5 +1257,6 @@ languages, light/dark, category colour grading throughout.
   at the top of `UPD_TIMELINE` in the same file, and adds a dated entry to
   this README log — all in the same commit.
 
+- 2026-12-16 Publish centre v2 design (v3.2.0): /studio/publish/ rebuilt from owner design file — stat cards, connected channels, New publish card, platform settings tabs with phone previews, week strip + live queue; real YouTube publish kept, others honest Upcoming; QC 10/10.
 - 2026-12-16 Publish centre ready (v3.1.0): embedded YouTube publish flow in /studio/publish/, FB/IG/TikTok/X variant prep saved in project, queue/recent/schedule; QC 10/10.
 - 2026-12-16 Analytics real data + management (v3.0.0): YouTube Analytics API v2 real reports, monetary revenue scope, Manage tab (edit/delete-confirm/comments/playlists); QC 10/10.
