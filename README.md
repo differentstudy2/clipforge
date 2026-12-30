@@ -142,6 +142,22 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio editor alignment + viewport fit** (v3.6.3, 2026-12-31):
+  owner screenshot v3.6.2. (1) Timeline clip appeared in the TEXT
+  row, VIDEO row empty: `.st-track-heads` grid rows begin with the
+  24px ruler row but the heads had no ruler spacer, so every label
+  sat one row too high; added `.st-th-ruler` spacer in the render,
+  clip/labels/ruler/playhead now align lane-for-lane. (2) Huge
+  empty area below the timeline: v3.6.1 `.st-work{height:100%}`
+  made the work grid studio-height *plus* topbar; work area is a
+  flex child again (`flex:1;min-height:0`), editor fits exactly
+  100dvh, document never scrolls, left panel scrolls internally,
+  timeline pinned bottom. (3) Preview frame width budget now
+  reserves topbar + canvas tools + timeline (`100dvh - 440px`), so
+  the project-aspect frame (16:9/9:16/1:1) is never clipped by the
+  stage into a wide black box. Cache `?v=20261231-alignfix`, SW
+  `clipforge-shell-v3.6.3`.
+
 - **Studio editor layout fix** (v3.6.2, 2026-12-31): owner screenshot
   red boxes. (1) Left panel clipped at right edge — grid columns
   `1fr` = minmax(auto,1fr), nowrap buttons forced overflow; fixed

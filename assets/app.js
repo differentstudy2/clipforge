@@ -13155,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.6.2";
+var APP_VERSION="3.6.3";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13241,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.3","2026-12-31","fix",{
+  bn:["Studio timeline clip ঠিক track-এ, workspace ঠিক screen-এ","MdjMiah Studio editor-এর timeline-এ clip এখন ঠিক VIDEO track-এর lane-এ বসে — আগে track-এর নামগুলো এক row ওপরে ছিল বলে clip TEXT row-তে দেখাত, VIDEO row ফাঁকা থাকত। Ruler, playhead আর সব track label এখন একই লাইনে মিলে যায়। Workspace এখন ঠিক viewport-এর উচ্চতায় আটকে থাকে: timeline-এর নিচে বড় ফাঁকা জায়গা নেই, page scroll হয় না, শুধু বাঁয়ের panel নিজের ভেতরে scroll হয়, timeline একদম নিচে। Preview frame project-এর aspect অনুযায়ী (16:9, 9:16 বা 1:1) মাঝখানে বসে, safe area ঠিকঠাক — খাড়া clip-এও অতিরিক্ত কালো জায়গা কম।"],
+  en:["Studio timeline clip in the right track, workspace fits the screen","In the MdjMiah Studio editor the timeline clip now sits exactly in the VIDEO track lane — the track labels used to sit one row too high, so the clip appeared in the TEXT row while the VIDEO row looked empty. The ruler, playhead and every track label now line up. The workspace is locked to exactly the viewport height: no huge empty area below the timeline, the page itself never scrolls, only the left panel scrolls internally, and the timeline stays pinned to the bottom. The preview frame follows the project aspect (16:9, 9:16 or 1:1) centred in the stage with a correct safe area — even a vertical clip no longer sits in excessive black."],
+  hi:["Studio timeline clip सही track में, workspace ठीक screen में","MdjMiah Studio editor की timeline में clip अब ठीक VIDEO track की lane में बैठता है — पहले track के नाम एक row ऊपर थे, इसलिए clip TEXT row में दिखता था और VIDEO row खाली लगता था। Ruler, playhead और हर track label अब एक ही लाइन में मिलते हैं। Workspace अब ठीक viewport की ऊँचाई पर रहता है: timeline के नीचे बड़ी खाली जगह नहीं, page scroll नहीं होता, सिर्फ़ बायाँ panel अपने अंदर scroll होता है, timeline बिल्कुल नीचे रहता है। Preview frame project के aspect (16:9, 9:16 या 1:1) के अनुसार बीच में बैठता है, safe area सही — खड़े clip में भी अतिरिक्त काली जगह कम।"]}],
  ["3.6.2","2026-12-31","fix",{
   bn:["Studio editor layout ঠিক — panel সরু, preview মাঝখানে, timeline পরিষ্কার","MdjMiah Studio editor-এর তিনটে layout সমস্যা ঠিক করা হয়েছে: বাঁয়ের Video panel-এর ডানদিক কেটে যেত (Record বোতাম, 'সব দেখুন') — এখন panel সরু (320px) হলেও ভেতরের সবকিছু পুরো দেখা যায়, আর preview ও timeline ডানদিকে আগের চেয়ে বেশি জায়গা পায়। Preview box এখন stage-এর ঠিক মাঝখানে, ডানদিকে বড় ফাঁকা জায়গা নেই। Timeline-এ TEXT, AUDIO আর CAPTIONS track ঢেকে রাখা বিশাল কমলা block সরানো হয়েছে — clip এখন শুধু VIDEO track-এ thumbnail আর নামসহ বসে, বাকি track ফাঁকা lane হিসেবে দেখা যায়, playhead আর ruler ঠিকঠাক।"],
   en:["Studio editor layout fixed — narrower panel, centred preview, clean timeline","Three MdjMiah Studio editor layout bugs are fixed: the left Video panel used to clip at its right edge (the Record button, 'View all') — the panel is now narrower (320px) with everything fully visible inside, giving the preview and timeline more width on the right. The preview box now sits dead centre of the stage with no big empty area on the right. The giant orange block that covered the TEXT, AUDIO and CAPTIONS tracks is gone — the clip sits only in the VIDEO track with its thumbnail and label, the other tracks show as empty lanes, and the playhead and ruler are correct."],
@@ -18115,6 +18119,7 @@ function renderStudio(){
     '<span class="st-tl-total">'+esc(stT("stDuration"))+
     ': '+tcDec(total)+'</span></div>'+
     '<div class="st-tl-body"><div class="st-track-heads" aria-hidden="true">'+
+    '<span class="st-th st-th-ruler"></span>'+
     '<span class="st-th st-th-v"><i></i>VIDEO</span>'+
     '<span class="st-th st-th-t"><i></i>TEXT</span>'+
     '<span class="st-th st-th-a"><i></i>AUDIO</span>'+

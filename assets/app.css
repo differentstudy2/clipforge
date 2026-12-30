@@ -4452,3 +4452,36 @@ body.studio-mode .st-app .st-work{height:100%;align-items:stretch}
 @media(max-width:820px){
  .st-app .st-work{display:flex;flex-direction:column}
  .st-app .st-panel{width:100%}}
+
+
+/* ===== Studio editor alignment + viewport fit (v3.6.3) =====
+   Owner screenshot v3.6.2: (1) timeline clip appeared in the TEXT
+   row with VIDEO empty — .st-track-heads grid rows start with the
+   24px ruler row but the heads had no ruler spacer, so every label
+   sat one row too high; a .st-th-ruler spacer now fills that row.
+   (2) Huge empty area below the timeline / page taller than the
+   viewport — v3.6.1 `.st-work{height:100%}` made the work grid as
+   tall as the whole studio *plus* the topbar. The work area is a
+   flex child again (flex:1, min-height:0), so the editor fits
+   exactly 100dvh, the document never scrolls, only the left panel
+   scrolls internally and the timeline stays pinned to the bottom.
+   (3) Preview frame height budget now reserves topbar + canvas
+   tools + timeline, so the aspect frame is never clipped by the
+   stage (a clipped 16:9 frame looked like a wide black box with a
+   vertical clip lost inside it). */
+.st-th-ruler{border-top:0}
+body.studio-mode .st-app .st-work{height:auto;flex:1 1 auto;min-height:0}
+.st-app .st-rail,.st-app .st-panel{height:auto;min-height:0}
+.st-maincol{height:auto;min-height:0}
+.st-app .st-stage{flex:1 1 auto;min-height:0;overflow:hidden}
+.st-frame-169{width:min(100%,calc((100dvh - 440px)*16/9),1240px)}
+.st-frame-916{width:min(100%,calc((100dvh - 440px)*9/16),380px)}
+.st-frame-11{width:min(100%,calc(100dvh - 440px),600px)}
+@media(max-width:820px){
+ body.studio-mode .st-app .st-work{height:auto;overflow-y:auto}
+ .st-maincol{height:auto}
+ .st-app .st-stage{overflow:visible}
+ .st-frame-169{width:100%}
+ .st-frame-916{width:min(100%,320px)}
+ .st-frame-11{width:min(100%,480px)}
+}
