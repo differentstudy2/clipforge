@@ -142,6 +142,15 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio live-check defect fixes** (v3.6.7, 2026-12-31): preview
+  height budget 100dvh-428px so frame+tools fit stage without
+  clipping header/timeline; Generate/Voice Cloning two-button cards
+  wrap text+badge inside; Export right column gains real settings
+  summary (FPS/aspect/format/duration); Calendar Monday-first
+  weekday header row; Brand Kit duplicate heading removed;
+  Analytics header balanced grid. Cache `?v=20261231-livefix`, SW
+  `clipforge-shell-v3.6.7`.
+
 - **Studio comprehensive polish** (v3.6.6, 2026-12-31): owner asked
   to improve every tab/panel. Live visual check first (preview small,
   Export lower-right empty, rail bottom icon below fold). CSS pass:
@@ -150,7 +159,7 @@ not deployed).
   title + dense spacing + input/button max-width, timeline denser,
   screens max 1320 centred + table/img overflow guards, Export
   equal-height columns with CTA pinned bottom. Bengali/light/dark/
-  mobile. Cache `?v=20261231-studiopolish`, SW
+  mobile. Cache `?v=20261231-livefix`, SW
   `clipforge-shell-v3.6.6`.
 
 - **Studio Export overlap fix** (v3.6.5, 2026-12-31): owner

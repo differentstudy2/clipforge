@@ -4587,3 +4587,40 @@ body.studio-mode .st-app .st-work{height:auto;flex:1 1 auto;min-height:0}
  .st-frame-916{width:min(100%,340px)}
  .st-frame-11{width:min(100%,500px)}
 }
+
+/* ===== Studio live-check defect fixes (v3.6.7) ===== */
+/* 1 Preview fits stage: budget leaves header+tools+timeline room */
+.st-app .st-stage{padding:10px 20px 4px;justify-content:center;overflow:hidden}
+.st-frame-169{width:min(100%,calc((100dvh - 428px)*16/9),1280px)}
+.st-frame-916{width:min(100%,calc((100dvh - 428px)*9/16),400px)}
+.st-frame-11{width:min(100%,calc(100dvh - 428px),580px)}
+.st-canvas-tools{margin-top:6px;flex:none}
+/* 2/3 Panel two-button cards: text+badge inside, wrap not clip */
+.st-two-btn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.st-two-btn .btn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+ gap:4px 6px;min-width:0;padding:10px 6px;white-space:normal;overflow:visible;
+ text-overflow:clip;line-height:1.25;text-align:center}
+.st-two-btn .st-up-badge{flex:none;padding:1px 6px;font-size:10px}
+.st-ai-row,.st-gen-row,.st-mock-head{flex-wrap:wrap;min-width:0}
+.st-ai-row b,.st-gen-row b{min-width:0;overflow-wrap:anywhere}
+.st-ai-card{overflow:hidden}
+.st-ai-card .st-up-badge{margin-top:6px}
+/* 4 Export right column filled */
+.st-exp-right{grid-template-rows:none;align-content:start}
+.st-exp-settings{padding-top:12px}
+.st-exp-settings .st-grp{margin:0 0 4px}
+/* 5 Calendar weekday header */
+.st-cal-wd span{text-align:center;font-size:12px;font-weight:800;
+ color:var(--st-mut);padding:2px 0;text-transform:uppercase;letter-spacing:.04em}
+/* 6 Analytics header balanced */
+.st-an-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.st-an-head-main{min-width:0}
+.st-an-head-actions{justify-content:flex-end}
+@media(max-width:900px){.st-an-head{grid-template-columns:minmax(0,1fr)}
+ .st-an-head-actions{justify-content:flex-start}}
+@media(max-width:820px){
+ .st-frame-169{width:100%}
+ .st-frame-916{width:min(100%,320px)}
+ .st-frame-11{width:min(100%,480px)}
+ .st-app .st-stage{overflow:visible}
+}

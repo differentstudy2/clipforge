@@ -13155,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.6.6";
+var APP_VERSION="3.6.7";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13241,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.7","2026-12-31","fix",{
+  bn:["Studio-র বাকি defect ঠিক","Live check-এ ধরা পড়া বাকি সমস্যাগুলো ঠিক করা হয়েছে — preview আর header/timeline-এ কাটে না, Generate ও Voice Cloning বোতামের লেখা ও Upcoming badge card-এর ভেতরেই থাকে, Export-এর ডানদিকে এখন settings সারাংশ, Calendar-এ সপ্তাহের দিনের header, Brand Kit-এ duplicate heading নেই, Analytics header সমানভাবে সাজানো।"],
+  en:["Remaining Studio defects fixed","Defects found in the live check are fixed — the preview no longer clips against the header or timeline, Generate and Voice Cloning button text and Upcoming badges stay inside their cards, the Export right column now carries a settings summary, Calendar shows weekday headers, Brand Kit has no duplicate heading, and the Analytics header is balanced."],
+  hi:["Studio के बाकी defect ठीक","Live check में मिले बाकी defect ठीक किए गए — preview अब header/timeline से नहीं कटता, Generate व Voice Cloning बटन का text व Upcoming badge card के अंदर रहते हैं, Export के दाईं ओर अब settings सारांश, Calendar में सप्ताह के दिन के header, Brand Kit में duplicate heading नहीं, Analytics header संतुलित।"]}],
  ["3.6.6","2026-12-31","design",{
   bn:["Studio-র সব tab একসঙ্গে improve","MdjMiah Studio-র সব tab আর panel — AI Tools, Video, শব্দ, Image, Subtitle, লেখা, Elements, Brand Kit, Settings, Dashboard, Publish, Analytics, Calendar, Account আর Export — একসঙ্গে check করে improve করা হয়েছে। Preview এখন আগের চেয়ে বড়, Export page-এর নিচের ফাঁকা জায়গা ভরে দুই column সমান, বাঁয়ের rail-এর সব icon (Accountসহ) scroll ছাড়াই দেখা যায়, panel-এর title scroll-এর সময় ওপরে আটকে থাকে, আর সব জায়গায় ঘন, পরিষ্কার, professional layout — কাটা, overlap বা ফাঁকা void ছাড়া।"],
   en:["Every Studio tab improved together","All MdjMiah Studio tabs and panels — AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit, Settings, Dashboard, Publish, Analytics, Calendar, Account and Export — were audited and improved in one pass. The preview is larger, the Export page lower empty area is filled with equal-height columns, every rail icon including Account fits without scrolling, panel titles stay pinned while scrolling, and the layout is dense, clean and professional everywhere — no clipping, overlap or empty voids."],
@@ -16009,7 +16013,10 @@ function stCalendarHtml(){
     ["youtube","facebook","instagram","tiktok"].map(function(p){
       return '<span class="st-cal-chip st-cal-'+p+'">'+stPlatLogo(p)+
         esc(stPlatName(p))+'</span>'; }).join("")+'</div>'+
-    '<div class="st-cal-grid">'+grid+'</div>'+
+    '<div class="st-cal-grid"><div class="st-cal-week st-cal-wd">'+
+    [1,2,3,4,5,6,0].map(function(d){ return '<span>'+
+      esc(new Date(2024,0,d).toLocaleDateString(undefined,{weekday:"short"}))+
+      '</span>'; }).join("")+'</div>'+grid+'</div>'+
     '<section class="st-side-card"><h4 class="st-grp">'+
     esc(stT("stUpcomingSched"))+'</h4>'+
     (stFutureSched().length?stSchedListHtml(6):stMockSchedHtml())+
@@ -17475,6 +17482,13 @@ function stExportHtml(total){
      esc(ST.result.name)+' · '+sizeText(ST.result.blob.size)+'</span>'+
      '<button class="btn btn-primary btn-sm" data-st-dl="1">'+esc(stT("stDownload"))+'</button>'+
      '<button class="btn btn-ghost btn-sm" data-st-yt="1">'+esc(stT("stPublishYt"))+'</button></div>':"")+
+   '<div class="st-exp-summary st-exp-settings"><h4 class="st-grp">'+
+   esc(stT("stExportSettings"))+'</h4>'+
+   row(stT("stFps"),num(ST.fps||30)+" fps")+
+   row(stT("stAspect"),ST.aspect+" · "+cv[0]+"×"+cv[1])+
+   row("Format","MP4 · H.264 + AAC")+
+   row(stT("stDuration"),tcDec(total))+'</div>'+
+   '<p class="hint">'+esc(stT("stQualityNote"))+'</p>'+
    '<div class="st-btn-row st-exp-cta"><button class="btn btn-primary st-exp-big" id="st-export-start"'+
    (ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button></div>'+
    '</section></div></div>';
@@ -17887,7 +17901,6 @@ function renderStudio(){
           '<b>'+esc(tplNames[t.id])+'</b><small>'+t.aspect+' · '+esc(stT("stCapStyle"))+': '+
           esc(t.capStyle)+'</small><span>'+esc(stT("stTplApply"))+'</span></button>';
       }).join("")+'</div>'+
-      '<h3 class="st-sec">'+esc(stT("stBrandKit"))+'</h3>'+
       '<label class="st-fld"><span>'+esc(stT("stBrandColor"))+'</span>'+
       '<input type="color" id="st-brand-color" value="'+esc(ST.brand.color||"#ff7a1a")+'" /></label>'+
       '<p class="hint">'+esc(ST.brand.logoName||stT("stLogo"))+'</p>'+
