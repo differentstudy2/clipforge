@@ -13155,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.6.4";
+var APP_VERSION="3.6.5";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13241,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.5","2026-12-31","fix",{
+  bn:["Export page-এর overlap ঠিক","MdjMiah Studio-র Export page-এ দুই column একে অপরের ওপর উঠে যাচ্ছিল, preview, quality আর Export বোতাম বাঁয়ে জড়ো হয়ে কেটে যাচ্ছিল। কারণটা পাওয়া গেছে — editor-এর grid নিয়ম Exportসহ সব screen-এ লেগে যাচ্ছিল। এখন বাঁয়ে preview ও সারাংশ, ডানে quality আর বড় Export বোতাম পাশাপাশি পরিষ্কার, বড় screen, laptop আর mobile — সবখানেই overlap ছাড়া।"],
+  en:["Export page overlap fixed","On the MdjMiah Studio Export page the two columns overlapped each other, with the preview, quality cards and Export button stacked and clipped on the left. The cause was found — the editor's grid rule was also applying to every other screen, Export included. Now preview and summary sit cleanly on the left, quality and the big Export button on the right, with no overlap on large screens, laptops or mobile."],
+  hi:["Export page का overlap ठीक","MdjMiah Studio के Export page पर दोनों column एक-दूसरे पर चढ़ रहे थे, preview, quality और Export बटन बाईं ओर सिमटकर कट रहे थे। कारण मिल गया — editor का grid नियम Export समेत हर screen पर लग रहा था। अब बाईं ओर preview व सारांश, दाईं ओर quality और बड़ा Export बटन साफ़ साथ-साथ, बड़ी screen, laptop और mobile — हर जगह बिना overlap।"]}],
  ["3.6.4","2026-12-31","fix",{
   bn:["Export page পুরো workspace জুড়ে","MdjMiah Studio-র Export page আর বাঁদিকে সরু column-এ আটকে নেই, ডানদিকে বিশাল ফাঁকা জায়গাও নেই। এখন বাঁয়ে project preview আর সারাংশ (format, canvas, সময়কাল, clip, লেখা, caption), ডানে quality বেছে নেওয়া, সতর্কবার্তা, progress আর বড় Export বোতাম — মাঝখানে সাজানো, ঘন, professional। Export-এর কাজ আগের মতোই।"],
   en:["Export page uses the full workspace","The MdjMiah Studio Export page is no longer squeezed into a narrow left column with a huge empty area on the right. Now the left side shows the project preview and summary (format, canvas, duration, clips, text, captions) and the right side holds the quality options, warnings, progress and a big Export button — centred, dense and professional. Export itself works exactly as before."],

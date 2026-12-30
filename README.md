@@ -142,6 +142,19 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio Export overlap fix** (v3.6.5, 2026-12-31): owner
+  screenshot v3.6.4 — Export columns overlapped, stacked/clipped
+  left, right empty. Root cause: later editor rules
+  `.st-app .st-work{grid-template-columns:76px 320px ...}` tie in
+  specificity with `.st-app .st-work-screen` and win by order, so
+  every non-editor screen got rail | 320px screen | empty 1fr.
+  Screen grid now `.st-app .st-work.st-work-screen` (76px +
+  minmax(0,1fr)); Export panel width:100% max 1180 centred,
+  columns minmax(0,1fr) minmax(0,1.1fr), children min-width:0,
+  quality grid minmax(0,1fr) tracks; stacks ≤900px, screen flex
+  column ≤820px. No overlap 1920/1366/mobile. Cache
+  `?v=20261231-exportoverlap`, SW `clipforge-shell-v3.6.5`.
+
 - **Studio Export full workspace** (v3.6.4, 2026-12-31): owner
   screenshot — Export content squeezed in a narrow left column, huge
   empty right (`.st-pro-screen` margin auto shrink-to-fit inside the
