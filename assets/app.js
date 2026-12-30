@@ -13155,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.6.5";
+var APP_VERSION="3.6.6";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13241,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.6","2026-12-31","design",{
+  bn:["Studio-র সব tab একসঙ্গে improve","MdjMiah Studio-র সব tab আর panel — AI Tools, Video, শব্দ, Image, Subtitle, লেখা, Elements, Brand Kit, Settings, Dashboard, Publish, Analytics, Calendar, Account আর Export — একসঙ্গে check করে improve করা হয়েছে। Preview এখন আগের চেয়ে বড়, Export page-এর নিচের ফাঁকা জায়গা ভরে দুই column সমান, বাঁয়ের rail-এর সব icon (Accountসহ) scroll ছাড়াই দেখা যায়, panel-এর title scroll-এর সময় ওপরে আটকে থাকে, আর সব জায়গায় ঘন, পরিষ্কার, professional layout — কাটা, overlap বা ফাঁকা void ছাড়া।"],
+  en:["Every Studio tab improved together","All MdjMiah Studio tabs and panels — AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit, Settings, Dashboard, Publish, Analytics, Calendar, Account and Export — were audited and improved in one pass. The preview is larger, the Export page lower empty area is filled with equal-height columns, every rail icon including Account fits without scrolling, panel titles stay pinned while scrolling, and the layout is dense, clean and professional everywhere — no clipping, overlap or empty voids."],
+  hi:["Studio के सभी tab एक साथ improve","MdjMiah Studio के सभी tab व panel — AI Tools, Video, Audio, Image, Subtitles, Text, Elements, Brand Kit, Settings, Dashboard, Publish, Analytics, Calendar, Account व Export — एक साथ जाँचकर improve किए गए। Preview अब बड़ा है, Export page के नीचे की खाली जगह भरकर दोनों column बराबर, rail के सभी icon (Account समेत) बिना scroll दिखते हैं, panel title scroll पर ऊपर रहता है, और हर जगह घना, साफ़, professional layout — बिना कटे, overlap या खाली void।"]}],
  ["3.6.5","2026-12-31","fix",{
   bn:["Export page-এর overlap ঠিক","MdjMiah Studio-র Export page-এ দুই column একে অপরের ওপর উঠে যাচ্ছিল, preview, quality আর Export বোতাম বাঁয়ে জড়ো হয়ে কেটে যাচ্ছিল। কারণটা পাওয়া গেছে — editor-এর grid নিয়ম Exportসহ সব screen-এ লেগে যাচ্ছিল। এখন বাঁয়ে preview ও সারাংশ, ডানে quality আর বড় Export বোতাম পাশাপাশি পরিষ্কার, বড় screen, laptop আর mobile — সবখানেই overlap ছাড়া।"],
   en:["Export page overlap fixed","On the MdjMiah Studio Export page the two columns overlapped each other, with the preview, quality cards and Export button stacked and clipped on the left. The cause was found — the editor's grid rule was also applying to every other screen, Export included. Now preview and summary sit cleanly on the left, quality and the big Export button on the right, with no overlap on large screens, laptops or mobile."],
