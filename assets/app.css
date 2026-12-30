@@ -4375,3 +4375,32 @@ a.st-rail-link.on .st-rail-ava{border-color:var(--st-org,#ff7a18);
 .st-acct-install-main b{color:var(--st-ink);font-size:15.5px}
 .st-acct-install-main small{color:var(--st-mut);font-size:13px;line-height:1.5}
 @media(max-width:720px){.st-acct-kv-grid{grid-template-columns:1fr}}
+
+/* ===== Studio editor fill + dense layout (v3.6.1) =====
+   Owner screenshot: huge empty area below the timeline. Workspace
+   now fills the viewport height: stage flexes, canvas larger and
+   centred, timeline pinned to the bottom, panel scrolls itself. */
+body.studio-mode .st-app .st-work{height:100%;align-items:stretch}
+.st-app .st-rail,.st-app .st-panel{height:100%;min-height:0}
+.st-app .st-panel{overflow-y:auto;overscroll-behavior:contain}
+.st-maincol{height:100%;min-height:0}
+.st-app .st-stage{flex:1 1 auto;min-height:0;overflow:hidden;
+ padding:18px 28px 10px;justify-content:center}
+.st-frame-169{width:min(100%,calc((100dvh - 330px)*16/9),1240px)}
+.st-frame-916{width:min(100%,calc((100dvh - 330px)*9/16),380px)}
+.st-frame-11{width:min(100%,calc(100dvh - 330px),600px)}
+.st-app .st-timeline{margin-top:auto;flex:none;width:100%}
+.st-tl-body{width:100%}
+.st-tracks{min-width:0;flex:1}
+.st-tracks>*{min-width:100%}
+.st-import-row{display:flex;margin:2px 0 16px}
+.st-import-row .btn{flex:1;justify-content:center}
+@media(max-width:820px){
+ body.studio-mode .st-app .st-work{height:auto}
+ .st-maincol{height:auto}
+ .st-app .st-stage{overflow:visible;padding:14px 12px 8px}
+ .st-frame-169{width:100%}
+ .st-frame-916{width:min(100%,320px)}
+ .st-frame-11{width:min(100%,480px)}
+ .st-app .st-panel{height:auto;overflow:visible}
+}

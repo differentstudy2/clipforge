@@ -13155,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.6.0";
+var APP_VERSION="3.6.1";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13241,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.1","2026-12-31","fix",{
+  bn:["Studio editor পুরো screen জুড়ে, timeline একদম নিচে","MdjMiah Studio editor এখন viewport-এর পুরো উচ্চতা ব্যবহার করে: timeline-এর নিচে বড় ফাঁকা জায়গা আর নেই, timeline workspace-এর একদম নিচে আটকে থাকে, canvas আগের চেয়ে বড় আর মাঝখানে, বাঁয়ের panel নিজের ভেতরে scroll হয়। Video panel-এ বড় বড় Google Drive আর Record block সরিয়ে এক লাইনের compact import row; কোনো clip না থাকলে waveform-এর decode note-ও দেখায় না। Timeline track এখন পুরো চওড়া জুড়ে।"],
+  en:["Studio editor fills the screen, timeline pinned to the bottom","The MdjMiah Studio editor now uses the full viewport height: no more huge empty area below the timeline, the timeline stays pinned to the bottom of the workspace, the canvas is larger and centred, and the left panel scrolls on its own. The oversized Google Drive and Record blocks in the Video panel are replaced by one compact import row, and the waveform decode note stays hidden until a clip is added. Timeline tracks now span the full width."],
+  hi:["Studio editor पूरी screen में, timeline बिल्कुल नीचे","MdjMiah Studio editor अब viewport की पूरी ऊँचाई इस्तेमाल करता है: timeline के नीचे बड़ी खाली जगह नहीं, timeline workspace के बिल्कुल नीचे रहता है, canvas पहले से बड़ा और बीच में, बायाँ panel अपने अंदर scroll होता है। Video panel के बड़े Google Drive व Record block हटाकर एक compact import row; कोई clip न हो तो waveform decode note भी नहीं दिखता। Timeline track अब पूरी चौड़ाई में।"]}],
  ["3.6.0","2026-12-16","design",{
   bn:["Professional Account — channel আর বারবার connect নয়","MdjMiah Studio-র Account page এখন professional: Profile tab-এ ছবি, নাম, email, sign-in পদ্ধতি, account তৈরির তারিখ, শেষ sign-in, User ID copy আর connected account-এর সারাংশ। Cloud project কোথায় থাকে স্পষ্ট লেখা — তথ্য Firebase Firestore-এ save হয়, Cloudflare-এ নয়, media ফাইল কখনো upload হয় না; project rename আর duplicate-ও করা যায়। YouTube channel একবার connect করলেই account-এ save হয়ে সব জায়গায় connected দেখায় — token শেষ হলে silent refresh, না হলে এক tap Reconnect। Settings-এ FPS, default privacy, caption style আর autosave; Plan tab-এ আসল ফ্রি সীমা আর ব্যবহারের হিসাব; Privacy tab-এ Chrome install আর নিজের data export।"],
   en:["Professional Account — no more reconnecting your channel","The MdjMiah Studio Account page is now professional: the Profile tab shows your photo, name, email, sign-in method, account creation date, last sign-in, a copyable User ID and a connected-accounts summary. Cloud projects explain exactly where they live — project data saves to Firebase Firestore, not Cloudflare, and media files never upload — with rename and duplicate too. Connect your YouTube channel once and it saves to your account, showing connected everywhere; when the Google token expires a silent refresh runs first, otherwise one tap on Reconnect. Settings gain FPS, default privacy, caption style and autosave; the Plan tab shows real free limits and usage; the Privacy tab adds Chrome install and export-my-data."],
@@ -17671,8 +17675,7 @@ function renderStudio(){
           '</li>';
       }).join("")+'</ul>'
       :'<p class="hint">'+esc(stT("stMediaEmpty"))+'</p>')+
-     '<div class="st-src-grid"><button class="st-src" data-go="ytup"><b>Google Drive</b><small>Archive.org · URL</small></button>'+
-     '<button class="st-src" data-go="screen"><b>'+esc(stT("stRecord"))+'</b><small>Screen · Webcam</small></button></div>'+
+     '<div class="st-import-row"><button class="btn btn-ghost btn-sm" data-go="ytup">Google Drive · Archive.org · URL</button></div>'+
      stSecHead(stT("stTalkingChars"),true)+stMockGrid(8,"st-mock-4",stT("stTalkingChars"))+
      stSecHead(stT("stStockVideos"),false)+
      '<div class="st-chips"><button class="chip" aria-pressed="true">All</button>'+
@@ -18102,7 +18105,7 @@ function renderStudio(){
     esc(stT("stSplit"))+'</button>'+
     '<span class="st-top-sp"></span>'+transport+
     '<span class="st-top-sp"></span>'+
-    '<span class="st-wave-note">'+esc(waveReal?stT("stWaveReal"):stT("stWaveFallback"))+'</span>'+
+    ((ST.clips.length||ST.music)?'<span class="st-wave-note">'+esc(waveReal?stT("stWaveReal"):stT("stWaveFallback"))+'</span>':'')+
     '<label class="st-zoom"><span>'+esc(stT("stZoom"))+'</span>'+
     '<input type="range" id="st-zoom" min="0.4" max="3" step="0.1" value="'+(ST.zoom||1)+'" /></label>'+
     '<span class="st-tl-total">'+esc(stT("stDuration"))+

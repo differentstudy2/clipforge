@@ -142,6 +142,20 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio editor fill + dense layout** (v3.6.1, 2026-12-31): owner
+  screenshot showed a huge empty area below the timeline. Workspace
+  now fills viewport height (work grid stretch, rail/panel/maincol
+  100% height, panel own scroll), stage flexes with a larger centred
+  canvas (frame width capped by viewport height per aspect),
+  timeline pinned to the workspace bottom (`margin-top:auto`),
+  timeline tracks span full width (`min-width:100%`). Video panel:
+  duplicate oversized Google Drive + Record blocks removed, one
+  compact import row (Drive · Archive.org · URL); Record stays in
+  the top two-button row. Waveform decode note hidden when no
+  clip/music. Audit: all studio screens/panels render in 10
+  languages, no duplicate ids or undefined/NaN. Cache
+  `?v=20261231-studiofill`, SW `clipforge-shell-v3.6.1`.
+
 - **Professional Account upgrade** (v3.6.0, 2026-12-16): owner asked
   what a professional Profile tab should hold, where cloud projects
   actually save, why the channel needed reconnecting, and for
