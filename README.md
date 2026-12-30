@@ -142,6 +142,16 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio Export full workspace** (v3.6.4, 2026-12-31): owner
+  screenshot — Export content squeezed in a narrow left column, huge
+  empty right (`.st-pro-screen` margin auto shrink-to-fit inside the
+  screen-wrap grid). Export panel now width:100% centred max 1180px,
+  two columns: left project preview (aspect frame) + summary rows
+  (format/canvas/duration/clips/text/captions), right quality cards,
+  long-video warning, progress/result and a full-width big Export
+  button; stacks on mobile. Export logic unchanged. Cache
+  `?v=20261231-exportpro`, SW `clipforge-shell-v3.6.4`.
+
 - **Studio editor alignment + viewport fit** (v3.6.3, 2026-12-31):
   owner screenshot v3.6.2. (1) Timeline clip appeared in the TEXT
   row, VIDEO row empty: `.st-track-heads` grid rows begin with the

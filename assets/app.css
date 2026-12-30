@@ -4485,3 +4485,25 @@ body.studio-mode .st-app .st-work{height:auto;flex:1 1 auto;min-height:0}
  .st-frame-916{width:min(100%,320px)}
  .st-frame-11{width:min(100%,480px)}
 }
+
+/* ===== Studio Export full workspace (v3.6.4) =====
+   Owner screenshot: content squeezed in a narrow left column, huge
+   empty right. Cause: .st-pro-screen margin:0 auto inside the
+   screen-wrap grid shrink-to-fit the panel. Now width:100% centred
+   max-width, two columns: preview+summary | quality+progress+CTA. */
+.st-app .st-export-panel.st-exp-pro{width:100%;max-width:1180px;margin:0 auto;box-sizing:border-box}
+.st-exp-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;margin-top:16px}
+.st-exp-left,.st-exp-right{min-width:0;display:grid;gap:14px;align-content:start}
+.st-exp-preview{position:relative;max-height:420px;margin-inline:auto;width:min(100%,340px);border-radius:16px;display:grid;place-items:center;align-content:center;gap:12px;color:#fff;background:linear-gradient(150deg,#312e81,#7c3aed 55%,#ff7a18);overflow:hidden}
+.st-exp-preview b{max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.st-exp-summary{background:var(--st-panel);border:1px solid var(--st-line);border-radius:14px;padding:6px 16px}
+.st-exp-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--st-line)}
+.st-exp-row:last-child{border-bottom:0}
+.st-exp-row small{color:var(--st-mut);font-weight:700}
+.st-exp-row b{text-align:end}
+.st-exp-right .st-grp{margin:0}
+.st-exp-right .st-q-grid{margin:0}
+.st-exp-cta{margin-top:6px}
+.st-exp-big{width:100%;justify-content:center;padding:16px 24px;font-size:17px;border-radius:13px}
+@media(max-width:900px){.st-exp-cols{grid-template-columns:1fr}.st-exp-preview{max-height:340px}}
+@media(max-width:640px){.st-exp-right .st-q-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.st-q-card{padding:12px 10px}.st-q-card b{font-size:16px}}

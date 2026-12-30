@@ -13155,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.6.3";
+var APP_VERSION="3.6.4";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13241,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.4","2026-12-31","fix",{
+  bn:["Export page পুরো workspace জুড়ে","MdjMiah Studio-র Export page আর বাঁদিকে সরু column-এ আটকে নেই, ডানদিকে বিশাল ফাঁকা জায়গাও নেই। এখন বাঁয়ে project preview আর সারাংশ (format, canvas, সময়কাল, clip, লেখা, caption), ডানে quality বেছে নেওয়া, সতর্কবার্তা, progress আর বড় Export বোতাম — মাঝখানে সাজানো, ঘন, professional। Export-এর কাজ আগের মতোই।"],
+  en:["Export page uses the full workspace","The MdjMiah Studio Export page is no longer squeezed into a narrow left column with a huge empty area on the right. Now the left side shows the project preview and summary (format, canvas, duration, clips, text, captions) and the right side holds the quality options, warnings, progress and a big Export button — centred, dense and professional. Export itself works exactly as before."],
+  hi:["Export page पूरे workspace में","MdjMiah Studio का Export page अब बाईं ओर संकरे column में अटका नहीं है, दाईं ओर बड़ी खाली जगह भी नहीं। अब बाईं ओर project preview और सारांश (format, canvas, अवधि, clip, text, caption), दाईं ओर quality विकल्प, चेतावनी, progress और बड़ा Export बटन — बीच में सजा, घना, professional। Export का काम पहले जैसा ही।"]}],
  ["3.6.3","2026-12-31","fix",{
   bn:["Studio timeline clip ঠিক track-এ, workspace ঠিক screen-এ","MdjMiah Studio editor-এর timeline-এ clip এখন ঠিক VIDEO track-এর lane-এ বসে — আগে track-এর নামগুলো এক row ওপরে ছিল বলে clip TEXT row-তে দেখাত, VIDEO row ফাঁকা থাকত। Ruler, playhead আর সব track label এখন একই লাইনে মিলে যায়। Workspace এখন ঠিক viewport-এর উচ্চতায় আটকে থাকে: timeline-এর নিচে বড় ফাঁকা জায়গা নেই, page scroll হয় না, শুধু বাঁয়ের panel নিজের ভেতরে scroll হয়, timeline একদম নিচে। Preview frame project-এর aspect অনুযায়ী (16:9, 9:16 বা 1:1) মাঝখানে বসে, safe area ঠিকঠাক — খাড়া clip-এও অতিরিক্ত কালো জায়গা কম।"],
   en:["Studio timeline clip in the right track, workspace fits the screen","In the MdjMiah Studio editor the timeline clip now sits exactly in the VIDEO track lane — the track labels used to sit one row too high, so the clip appeared in the TEXT row while the VIDEO row looked empty. The ruler, playhead and every track label now line up. The workspace is locked to exactly the viewport height: no huge empty area below the timeline, the page itself never scrolls, only the left panel scrolls internally, and the timeline stays pinned to the bottom. The preview frame follows the project aspect (16:9, 9:16 or 1:1) centred in the stage with a correct safe area — even a vertical clip no longer sits in excessive black."],
@@ -17431,14 +17435,23 @@ function stExportHtml(total){
       (state==="on"?'<span class="st-q-on">✓ '+esc(stT("stAspect"))+' '+ST.aspect+'</span>'
         :stUpBadge())+'</article>';
   }
-  return '<div class="st-export-panel st-pro-screen"><div class="st-screen-head"><h3>'+
+  function row(k,v){return '<div class="st-exp-row"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>';}
+  var ar=ST.aspect==="9:16"?"9/16":ST.aspect==="1:1"?"1/1":"16/9";
+  return '<div class="st-export-panel st-pro-screen st-exp-pro"><div class="st-screen-head"><h3>'+
    esc(stT("stExport"))+'</h3>'+
    '<button class="btn btn-ghost btn-sm" id="st-export-close">← '+esc(stT("stEditor"))+'</button></div>'+
-   '<div class="st-exp-grid">'+
-   '<span><small>Format</small><b>MP4 · H.264 + AAC</b></span>'+
-   '<span><small>'+esc(stT("stAspect"))+'</small><b>'+ST.aspect+' · '+cv[0]+'×'+cv[1]+'</b></span>'+
-   '<span><small>'+esc(stT("stDuration"))+'</small><b>'+tcDec(total)+'</b></span>'+
-   '<span><small>'+esc(stT("stClips"))+'</small><b>'+num(ST.clips.length)+'</b></span></div>'+
+   '<div class="st-exp-cols"><section class="st-exp-left">'+
+   '<div class="st-exp-preview" style="aspect-ratio:'+ar+'"><span class="st-proj-play">▶</span>'+
+   '<b>'+esc(ST.name)+'</b><span class="st-dur-badge">'+tcDec(total)+'</span></div>'+
+   '<div class="st-exp-summary">'+
+   row("Format","MP4 · H.264 + AAC")+
+   row(stT("stAspect"),ST.aspect+" · "+cv[0]+"×"+cv[1])+
+   row(stT("stDuration"),tcDec(total))+
+   row(stT("stClips"),num(ST.clips.length))+
+   row(stT("stText"),num(ST.texts.length))+
+   row(stT("stCaptions"),num(ST.captions.length))+
+   '</div></section>'+
+   '<section class="st-exp-right">'+
    '<h4 class="st-grp">'+esc(stT("stQuality"))+'</h4>'+
    '<div class="st-q-grid">'+qCard(cv[1]+"p",cv[0]+"×"+cv[1],"on")+
    qCard("1080p","1920×1080","soon")+qCard("4K","3840×2160","soon")+'</div>'+
@@ -17454,8 +17467,9 @@ function stExportHtml(total){
      esc(ST.result.name)+' · '+sizeText(ST.result.blob.size)+'</span>'+
      '<button class="btn btn-primary btn-sm" data-st-dl="1">'+esc(stT("stDownload"))+'</button>'+
      '<button class="btn btn-ghost btn-sm" data-st-yt="1">'+esc(stT("stPublishYt"))+'</button></div>':"")+
-   '<div class="st-btn-row"><button class="btn btn-primary" id="st-export-start"'+
-   (ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button></div></div>';
+   '<div class="st-btn-row st-exp-cta"><button class="btn btn-primary st-exp-big" id="st-export-start"'+
+   (ST.running?' disabled':'')+'>'+esc(stT("stExport"))+'</button></div>'+
+   '</section></div></div>';
 }
 
 /* ---- VEED-style panels (v2.8.0) ---- */
