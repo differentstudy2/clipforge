@@ -13155,7 +13155,7 @@ function applyDirFilter(){
    entry at the top of UPD_TIMELINE, and log it in README — same commit.
    Timeline entry text is bn/en/hi; other languages fall back to English
    (headings/labels are translated in all 10, like tool SEO prose). */
-var APP_VERSION="3.6.1";
+var APP_VERSION="3.6.2";
 var UPD_UI={
  bn:{pill:"সব আপডেট এক জায়গায়",h1a:"কী নতুন এসেছে,",h1b:"কী আসছে সামনে",
   sub:"ClipForge-এর প্রতিটা বড় আপডেটের টাইমলাইন — নতুন টুল, ডিজাইন, ভাষা আর SEO। সামনে যা আসছে, তাও এখানেই।",
@@ -13241,6 +13241,10 @@ var UPD_UI={
 function updUi(){ return UPD_UI[LANG]||UPD_UI.en; }
 /* [version, date, category, {bn:[title,desc], en:[...], hi:[...]}] newest first */
 var UPD_TIMELINE=[
+ ["3.6.2","2026-12-31","fix",{
+  bn:["Studio editor layout ঠিক — panel সরু, preview মাঝখানে, timeline পরিষ্কার","MdjMiah Studio editor-এর তিনটে layout সমস্যা ঠিক করা হয়েছে: বাঁয়ের Video panel-এর ডানদিক কেটে যেত (Record বোতাম, 'সব দেখুন') — এখন panel সরু (320px) হলেও ভেতরের সবকিছু পুরো দেখা যায়, আর preview ও timeline ডানদিকে আগের চেয়ে বেশি জায়গা পায়। Preview box এখন stage-এর ঠিক মাঝখানে, ডানদিকে বড় ফাঁকা জায়গা নেই। Timeline-এ TEXT, AUDIO আর CAPTIONS track ঢেকে রাখা বিশাল কমলা block সরানো হয়েছে — clip এখন শুধু VIDEO track-এ thumbnail আর নামসহ বসে, বাকি track ফাঁকা lane হিসেবে দেখা যায়, playhead আর ruler ঠিকঠাক।"],
+  en:["Studio editor layout fixed — narrower panel, centred preview, clean timeline","Three MdjMiah Studio editor layout bugs are fixed: the left Video panel used to clip at its right edge (the Record button, 'View all') — the panel is now narrower (320px) with everything fully visible inside, giving the preview and timeline more width on the right. The preview box now sits dead centre of the stage with no big empty area on the right. The giant orange block that covered the TEXT, AUDIO and CAPTIONS tracks is gone — the clip sits only in the VIDEO track with its thumbnail and label, the other tracks show as empty lanes, and the playhead and ruler are correct."],
+  hi:["Studio editor layout ठीक — panel संकरा, preview बीच में, timeline साफ़","MdjMiah Studio editor की तीन layout समस्याएँ ठीक हुईं: बाएँ Video panel का दायाँ किनारा कट जाता था (Record बटन, 'सभी देखें') — अब panel संकरा (320px) है फिर भी अंदर सब कुछ पूरा दिखता है, और preview व timeline को दाईं ओर पहले से ज़्यादा जगह मिलती है। Preview box अब stage के ठीक बीच में है, दाईं ओर बड़ी खाली जगह नहीं। Timeline में TEXT, AUDIO और CAPTIONS track ढकने वाला विशाल नारंगी block हटाया गया — clip अब सिर्फ़ VIDEO track में thumbnail और नाम सहित बैठता है, बाकी track खाली lane दिखते हैं, playhead और ruler सही हैं।"]}],
  ["3.6.1","2026-12-31","fix",{
   bn:["Studio editor পুরো screen জুড়ে, timeline একদম নিচে","MdjMiah Studio editor এখন viewport-এর পুরো উচ্চতা ব্যবহার করে: timeline-এর নিচে বড় ফাঁকা জায়গা আর নেই, timeline workspace-এর একদম নিচে আটকে থাকে, canvas আগের চেয়ে বড় আর মাঝখানে, বাঁয়ের panel নিজের ভেতরে scroll হয়। Video panel-এ বড় বড় Google Drive আর Record block সরিয়ে এক লাইনের compact import row; কোনো clip না থাকলে waveform-এর decode note-ও দেখায় না। Timeline track এখন পুরো চওড়া জুড়ে।"],
   en:["Studio editor fills the screen, timeline pinned to the bottom","The MdjMiah Studio editor now uses the full viewport height: no more huge empty area below the timeline, the timeline stays pinned to the bottom of the workspace, the canvas is larger and centred, and the left panel scrolls on its own. The oversized Google Drive and Record blocks in the Video panel are replaced by one compact import row, and the waveform decode note stays hidden until a clip is added. Timeline tracks now span the full width."],

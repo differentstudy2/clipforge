@@ -142,6 +142,21 @@ not deployed).
 
 ## What's new in this update
 
+- **Studio editor layout fix** (v3.6.2, 2026-12-31): owner screenshot
+  red boxes. (1) Left panel clipped at right edge — grid columns
+  `1fr` = minmax(auto,1fr), nowrap buttons forced overflow; fixed
+  with minmax(0,1fr) panel grids, panel min-width:0/overflow-x
+  hidden/scrollbar-gutter. Panel also narrowed 400px -> 320px
+  (300/280 at narrower breakpoints) so preview + timeline get more
+  width. (2) Preview centred in stage (align-items/margin-inline
+  auto, frame aspect caps kept 16:9/9:16/1:1). (3) Giant orange
+  block over TEXT/AUDIO/CAPTIONS: v3.6.1 `.st-tracks>*{min-width:
+  100%}` hit the playline <i>, stretching the 2px line full width;
+  now only ruler/track rows get min-width:100%, playline locked
+  2px, filmstrip thumbnails position:relative inside the VIDEO
+  track clip. Cache `?v=20261231-layoutfix`, SW
+  `clipforge-shell-v3.6.2`.
+
 - **Studio editor fill + dense layout** (v3.6.1, 2026-12-31): owner
   screenshot showed a huge empty area below the timeline. Workspace
   now fills viewport height (work grid stretch, rail/panel/maincol

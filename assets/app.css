@@ -4404,3 +4404,51 @@ body.studio-mode .st-app .st-work{height:100%;align-items:stretch}
  .st-frame-11{width:min(100%,480px)}
  .st-app .st-panel{height:auto;overflow:visible}
 }
+
+/* ===== Studio editor layout fix (v3.6.2) =====
+   Owner screenshot red boxes: (1) left panel content clipped at the
+   right edge — grid columns used minmax(auto,1fr) so nowrap buttons
+   (Generate + badge) forced overflow; (2) preview box off-centre
+   with a big empty right area; (3) giant orange block covering
+   TEXT/AUDIO/CAPTIONS — v3.6.1 `.st-tracks>*{min-width:100%}` also
+   hit the playline <i>, stretching the 2px orange line full width. */
+.st-app .st-panel{min-width:0;overflow-x:hidden;scrollbar-gutter:stable}
+.st-app .st-panel>*{max-width:100%;min-width:0}
+.st-two-btn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.st-two-btn .btn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.st-sec-head{min-width:0}
+.st-sec-head h4{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-viewall{flex:none;white-space:nowrap}
+.st-mock-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.st-mock-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-app .st-media-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-app .st-media-list li{min-width:0}
+.st-media-meta{min-width:0}
+.st-media-meta b,.st-media-meta small{display:block;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.st-stock-search{min-width:0}
+.st-stock-search .btn{flex:none}
+.st-app .st-stage{align-items:center;width:100%}
+.st-app .st-frame{margin-inline:auto}
+.st-canvas-tools{max-width:100%}
+.st-tracks>.st-ruler,.st-tracks>.st-track{min-width:100%}
+.st-app .st-tracks>.st-playline{min-width:0;width:2px;max-width:2px}
+.st-filmstrip{position:absolute;inset:0}
+.st-filmstrip .st-film{position:relative;inset:auto;min-width:0}
+.st-app .st-clip{max-height:42px}
+@media(max-width:820px){
+ .st-app .st-panel{overflow-x:hidden}
+ .st-app .st-stage{align-items:center}
+}
+/* Owner follow-up: narrower left panel (~320px) so preview +
+   timeline on the right get more width; content stays unclipped. */
+.st-app .st-work{grid-template-columns:76px 320px minmax(0,1fr)}
+.st-app .st-panel{padding:20px 18px}
+@media(max-width:1280px){
+ .st-app .st-work{grid-template-columns:76px 300px minmax(0,1fr)}}
+@media(max-width:1024px){
+ .st-app .st-work{grid-template-columns:76px 280px minmax(0,1fr)}}
+@media(max-width:820px){
+ .st-app .st-work{display:flex;flex-direction:column}
+ .st-app .st-panel{width:100%}}
